@@ -87,6 +87,32 @@ Döntsük el, hogy az alábbi halmazok a megadott művelet(ek)re nézve csoporto
     Itt $\frac{a}{a^2 - 2b^2} \in \mathbb{Q}$ és $-\frac{b}{a^2 - 2b^2} \in \mathbb{Q}$, tehát $x^{-1} \in K$.
   - Minden nem nulla elem invertálható, a szorzás kommutatív és $1 \ne 0$, így $K$ **test**. (Mivel test, egyben integritási tartomány, kommutatív egységelemes gyűrű, az összeadásra nézve Abel-csoport, és a nemnulla elemei a szorzásra nézve Abel-csoportot alkotnak.)
 
+::: elmelet
+**Elméleti háttér és bizonyítás — az algebrai struktúrák hierarchiája és a másodfokú $\mathbb{Q}(\sqrt{d})$ testbővítések.**
+
+**1. Az egy- és kétműveletes struktúrák egymásra épülése:**
+- **Egy művelettel $\langle G, * \rangle$:**
+  - *Félcsoport:* a művelet asszociatív ($(a*b)*c = a*(b*c)$).
+  - *Monoid (egységelemes félcsoport):* van kétoldali egységelem ($e * a = a * e = a$).
+  - *Csoport:* monoid, amelyben minden elemnek van kétoldali inverze ($a * a^{-1} = a^{-1} * a = e$).
+  - *Abel-csoport (kommutatív csoport):* olyan csoport, amelyben a művelet kommutatív ($a * b = b * a$).
+- **Két művelettel $\langle R, +, \cdot \rangle$:**
+  $$\text{Gyűrű} \supset \text{Kommutatív egységelemes gyűrű} \supset \text{Integritási tartomány} \supset \text{Test}.$$
+
+**2. Tétel (Résztest-kritérium és másodfokú számtestek):** *Legyen $d \in \mathbb{Z}$ olyan egész szám, amely nem négyzetszám (tehát $\sqrt{d} \notin \mathbb{Q}$). Ekkor a*
+$$\mathbb{Q}(\sqrt{d}) = \{a + b\sqrt{d} \mid a, b \in \mathbb{Q}\}$$
+*halmaz a komplex számok szokásos összeadásával és szorzásával **testet** alkot.*
+
+**Bizonyítás:**
+1. *Az előállítás egyértelműsége és a norma:* Ha $a + b\sqrt{d} = c + e\sqrt{d}$ ($a,b,c,e \in \mathbb{Q}$), akkor $(a - c) + (b - e)\sqrt{d} = 0$. Ha $b - e \neq 0$ lenne, akkor $\sqrt{d} = -\frac{a-c}{b-e} \in \mathbb{Q}$ racionális lenne, ami ellentmond annak, hogy $d$ nem négyzetszám! Tehát $b = e$ és $a = c$.
+   Ugyanígy egy $x = a + b\sqrt{d}$ elemre a **normája**, $N(x) = (a + b\sqrt{d})(a - b\sqrt{d}) = a^2 - d b^2 \in \mathbb{Q}$ pontosan akkor $0$, ha $a = b = 0$ (különben $b \neq 0 \implies d = (a/b)^2$ racionális négyzet lenne).
+2. *Zártság és inverz:* Mivel $\mathbb{Q}(\sqrt{d}) \subseteq \mathbb{C}$, az asszociativitás, kommutativitás és disztributivitás öröklődik $\mathbb{C}$-ből. Az összeg, különbség és szorzat képlete:
+   $$(a + b\sqrt{d}) \pm (c + e\sqrt{d}) = (a \pm c) + (b \pm e)\sqrt{d}, \qquad (a + b\sqrt{d})(c + e\sqrt{d}) = (ac + dbe) + (ae + bc)\sqrt{d}$$
+   racionális együtthatós marad, $0 = 0 + 0\sqrt{d}$ és $1 = 1 + 0\sqrt{d}$ benne van a halmazban, minden $x = a + b\sqrt{d} \neq 0$ elemre pedig $N(x) = a^2 - db^2 \neq 0$ miatt az
+   $$x^{-1} = \frac{a - b\sqrt{d}}{a^2 - db^2} = \frac{a}{a^2 - db^2} + \frac{-b}{a^2 - db^2}\sqrt{d}$$
+   inverz is eleme $\mathbb{Q}(\sqrt{d})$-nek. $\blacksquare$
+:::
+
 ---
 
 ## 2. feladat
@@ -163,7 +189,29 @@ Az $f(x) = x^2 - 1$ másodfokú polinomnak tehát **4 különböző gyöke van $
 (Egy másik egyszerű példa: $g(x) = x(x - 1) = x^2 - x$, amelynek gyökei $c \in \{0, 1, 6, 10\}$, szintén 4 darab gyök.)
 
 ::: elmelet
-**Elméleti háttér.** Az a tétel, miszerint egy $n$-edfokú polinomnak legfeljebb $n$ gyöke lehet, csak **integritási tartományok** (nullosztómentes gyűrűk, így különösen testek) felett érvényes. Ha a gyűrű nem nullosztómentes, akkor egy szorzat $g(x)h(x) = 0$ úgy is teljesülhet, hogy sem $g(x)$, sem $h(x)$ nem nulla, csupán értékeik nullosztópárt alkotnak (például $(4 - 1)(4 + 1) = 3 \cdot 5 = 15 \equiv 0$).
+**Elméleti háttér és bizonyítás — egységek, nullosztók $\mathbb{Z}_m$-ben és a polinomok gyökeinek száma.**
+
+**1. Tétel (Egységek és nullosztók kizárják egymást):** *Bármely $R$ kommutatív, egységelemes gyűrűben egy invertálható elem (egység) soha nem lehet nullosztó.*
+*Bizonyítás:* Tegyük fel, hogy $u \in R^\times$ invertálható (létezik $u^{-1} \in R$, amelyre $u^{-1} u = 1$), és valamely $b \in R$-re $u b = 0$. Szorozzuk meg az egyenlőséget balról $u^{-1}$-gyel:
+$$b = 1 \cdot b = (u^{-1} u) b = u^{-1} (u b) = u^{-1} \cdot 0 = 0.$$
+Tehát nem létezik olyan $b \neq 0$, amelyre $ub = 0$, vagyis $u$ nem nullosztó. $\blacksquare$
+
+**2. Tétel (A $\mathbb{Z}_m$ gyűrű nem nulla elemeinek osztályozása):** *A $\mathbb{Z}_m$ maradékosztály-gyűrű bármely nem nulla $\overline{a} \in \mathbb{Z}_m \setminus \{\overline{0}\}$ elemére pontosan az alábbi két eset egyike teljesül:*
+1. **$\operatorname{lnko}(a, m) = 1$:** ekkor $\overline{a}$ **invertálható elem (egység)** $\mathbb{Z}_m$-ben;
+2. **$\operatorname{lnko}(a, m) = d > 1$:** ekkor $\overline{a}$ **nullosztó** $\mathbb{Z}_m$-ben.
+*Következmény:* $\mathbb{Z}_m$ pontosan akkor test (és pontosan akkor integritási tartomány), ha $m$ prímszám!
+
+*Bizonyítás:*
+1. Ha $\operatorname{lnko}(a, m) = 1$, akkor a Bézout-lemma szerint léteznek $u, v \in \mathbb{Z}$ egészek, amelyekre $au + mv = 1$, azaz $au \equiv 1 \pmod m$, tehát $\overline{a} \cdot \overline{u} = \overline{1}$ ($\overline{a}$ invertálható).
+2. Ha $\operatorname{lnko}(a, m) = d > 1$, akkor legyen $b = \frac{m}{d}$. Mivel $1 < d < m$ (hiszen $\overline{a} \neq \overline{0} \implies m \nmid a$), ezért $1 < b < m$, tehát $\overline{b} \neq \overline{0}$ a $\mathbb{Z}_m$ gyűrűben! Ugyanakkor:
+   $$a \cdot b = a \cdot \frac{m}{d} = \frac{a}{d} \cdot m \equiv 0 \pmod m \implies \overline{a} \cdot \overline{b} = \overline{0},$$
+   tehát $\overline{a}$ valóban nullosztó (és az 1. Tétel szerint nem lehet invertálható). $\blacksquare$
+
+**3. Tétel (Polinomok gyökeinek száma integritási tartomány felett):** *Ha $R$ integritási tartomány (nullosztómentes), akkor egy $n$-edfokú ($n \ge 0$) nem nulla $f \in R[x]$ polinomnak legfeljebb $n$ különböző gyöke lehet $R$-ben.*
+*Bizonyítás ($n$ szerinti teljes indukcióval):* $n = 0$-ra $f(x) = a_0 \neq 0$ konstans, $0$ gyöke van. Ha $\deg f = n \ge 1$ és $f$-nek nincs gyöke, akkor $0 \le n$. Ha van egy $c \in R$ gyöke ($f(c) = 0$), akkor a Bézout-tétel szerint $f(x) = (x - c) g(x)$, ahol $\deg g = n - 1$. Ha $c' \neq c$ egy másik gyöke $f$-nek, akkor:
+$$0 = f(c') = (c' - c) g(c').$$
+Mivel $R$ **nullosztómentes** és $c' - c \neq 0$, ebből szükségszerűen $g(c') = 0$ következik! Az indukciós feltevés szerint a $(n-1)$-edfokú $g$-nek legfeljebb $n - 1$ gyöke van, így $f$-nek legfeljebb $1 + (n - 1) = n$ gyöke lehet. $\blacksquare$
+*(Nullosztós gyűrűben, mint $\mathbb{Z}_{15}$, a $(c' - c) g(c') = 0$ szorzat úgy is lehet $0$, hogy egyik tényező sem $0$: pl. $c' = 4$-re $(4 - 1)(4 + 1) = 3 \cdot 5 = 15 \equiv 0 \pmod{15}$!)*
 :::
 
 ---
@@ -201,6 +249,23 @@ Mivel feltevésünk szerint $a_n \ne 0$ és $b_m \ne 0$, ez a feltétel azt jele
 
 Összefoglalva: $\deg(fg) < \deg(f) + \deg(g)$ **pontosan akkor fordulhat elő, ha a két polinom főegyütthatójának szorzata a gyűrű nulleleme: $a_n b_m = 0$**. Nullosztómentes gyűrűben (integritási tartományban, testben) ez soha nem fordulhat elő, ott mindig $\deg(fg) = \deg(f) + \deg(g)$.
 
+::: elmelet
+**Elméleti háttér és bizonyítás — a fokszámtétel és egy meglepő jelenség: nemkonstans invertálható polinomok nullosztós gyűrűk felett.**
+
+**1. Tétel (Általános fokszámtétel kommutatív gyűrű felett):** *Tetszőleges $R$ kommutatív gyűrű és $f, g \in R[x]$ polinomok esetén:*
+1. $\deg(f + g) \le \max(\deg f, \deg g)$ (és ha $\deg f \neq \deg g$, akkor egyenlőség áll fenn);
+2. $\deg(f g) \le \deg f + \deg g$, és **egyenlőség pontosan akkor áll fenn**, ha $f$ és $g$ főegyütthatójának szorzata nem nulla ($a_n b_m \neq 0$). Speciálisan, ha legalább az egyik polinom főegyütthatója nem nullosztó (például egység, vagy a polinom normált: $a_n = 1$), akkor bármely nem nulla $g \in R[x]$ polinomra $\deg(fg) = \deg f + \deg g$!
+
+**Bizonyítás:**
+Ha $\deg f = n$ és $\deg g = m$, akkor $f(x) = \sum_{i=0}^n a_i x^i$ ($a_n \neq 0$) és $g(x) = \sum_{j=0}^m b_j x^j$ ($b_m \neq 0$). A szorzatpolinom definíciója szerint minden $k > n + m$ indexre az $i + j = k$ feltétel miatt vagy $i > n$ (ekkor $a_i = 0$), vagy $j > m$ (ekkor $b_j = 0$), így $c_k = \sum_{i+j=k} a_i b_j = 0$. Tehát $\deg(fg) \le n + m$. A $k = n + m$ fokú tag együtthatója egyetlen szorzatból áll: $c_{n+m} = a_n b_m$. Ezért $\deg(fg) = n + m \iff c_{n+m} \neq 0 \iff a_n b_m \neq 0$. $\blacksquare$
+
+**2. Érdekesség — elsőfokú polinomnak lehet inverze $\mathbb{Z}_{10}[x]$-ben!**
+Integritási tartomány felett egy elsőfokú polinomot bármilyen nem nulla polinommal megszorozva a fokszám legalább $1$ marad, így sosem kaphatjuk a $0$-adfokú $1$ konstans polinomot.
+A $\mathbb{Z}_{10}[x]$ gyűrűben viszont vegyük az $f(x) = 5x + 1$ elsőfokú polinomot, és szorozzuk meg önmagával:
+$$(5x + 1)(5x + 1) = 25x^2 + 10x + 1 \equiv 0x^2 + 0x + 1 = 1 \pmod{10}!$$
+Tehát $\mathbb{Z}_{10}[x]$-ben az $5x + 1$ elsőfokú polinom **invertálható elem (egység)**, és az inverze önmaga! (Általános tétel: $R[x]$-ben az $a_0 + a_1 x + \dots + a_n x^n$ polinom pontosan akkor egység, ha $a_0 \in R^\times$ egység, az $a_1, \dots, a_n$ együtthatók pedig nilpotensek, azaz valamely hatványuk $0$; itt $5 \in \mathbb{Z}_{10}$ nem is nilpotens, csak $2 \cdot 5 = 0$ miatt $(5x+1)(5x-1) = 25x^2 - 1 \equiv 5x^2 - 1$, viszont $\mathbb{Z}_4[x]$-ben $(2x+1)^2 = 4x^2 + 4x + 1 \equiv 1 \pmod 4$, mert $2^2 \equiv 0 \pmod 4$ nilpotens!)
+:::
+
 ---
 
 ## 4. feladat
@@ -236,6 +301,27 @@ Mivel $R$ nullosztómentes, és $a_n \ne 0, b_m \ne 0$, ezért
 $$a_n b_m \ne 0.$$
 Ez azt jelenti, hogy az $fg$ polinomnak legalább egy együtthatója (nevezetesen $c_{n+m}$) nem nulla, így $fg \ne 0$, sőt $\deg(fg) = n + m$.
 Tehát $R[x]$-ben nem létezik két nem nulla polinom, amelynek szorzata nulla, vagyis $R[x]$ nullosztómentes. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér és bizonyítás — az $R[x]$ polinomgyűrű egységei integritási tartomány felett és többszörös polinomgyűrűk.**
+
+**1. Tétel (Integritási tartomány feletti polinomgyűrű egységei):** *Ha $R$ integritási tartomány (kommutatív, egységelemes, nullosztómentes gyűrű), akkor az $R[x]$ polinomgyűrű is integritási tartomány, és az $R[x]$ gyűrű invertálható elemei (egységei) pontosan az $R$ alapgyűrű invertálható elemei (mint nulladfokú konstans polinomok):*
+$$\big(R[x]\big)^\times = R^\times.$$
+*Speciálisan, ha $K$ test, akkor $(K[x])^\times = K^\times = K \setminus \{0\}$ (a nem nulla konstans polinomok).*
+
+**Bizonyítás:**
+- *$\supseteq$ tartalmazás:* Ha $u \in R^\times$ invertálható $R$-ben ($u u^{-1} = 1$), akkor $u$ és $u^{-1}$ mint konstans polinomok $R[x]$-ben is egymás inverzei, tehát $R^\times \subseteq (R[x])^\times$.
+- *$\subseteq$ tartalmazás:* Tegyük fel, hogy $f(x) \in (R[x])^\times$ invertálható polinom, azaz létezik olyan $g(x) \in R[x]$, amelyre:
+  $$f(x) g(x) = 1.$$
+  Mivel $1 \neq 0$, sem $f$, sem $g$ nem lehet a nullapolinom ($\deg f \ge 0$ és $\deg g \ge 0$). Mivel $R$ integritási tartomány, a 4. feladat bizonyítása szerint érvényes a fokszámtétel:
+  $$\deg f + \deg g = \deg(f g) = \deg(1) = 0.$$
+  Két nemnegatív egész szám ($\deg f \ge 0,\ \deg g \ge 0$) összege csak úgy lehet $0$, ha mindkettő $0$:
+  $$\deg f = 0 \qquad \text{és} \qquad \deg g = 0.$$
+  Tehát $f(x) = a_0 \in R$ és $g(x) = b_0 \in R$ konstans polinomok, amelyekre $a_0 b_0 = 1$, vagyis $f = a_0 \in R^\times$. $\blacksquare$
+
+**2. Következmény többváltozós polinomgyűrűkre:**
+A 4. feladat tételét indukcióval alkalmazva: ha $R$ integritási tartomány, akkor $R[x_1]$ is az, így $(R[x_1])[x_2] = R[x_1, x_2]$ is az, és általában az $n$-változós $R[x_1, x_2, \dots, x_n]$ polinomgyűrű is integritási tartomány!
+:::
 
 ---
 
@@ -284,6 +370,26 @@ A felbontás $\mathbb{Z}$ felett (felbonthatatlan egész számok és primitív i
 $$P(x) = 2 \cdot 5 \cdot (x^2 - 3)(x^2 + 4).$$
 (A felbontás tényezői a $2, 5 \in \mathbb{Z}[x]$ nulladfokú, valamint az $x^2 - 3, x^2 + 4 \in \mathbb{Z}[x]$ másodfokú irreducibilis elemek; egységszerestől, azaz előjeltől eltekintve egyértelműen.)
 
+::: elmelet
+**Elméleti háttér és bizonyítás — irreducibilis polinomok $\mathbb{C}[x]$-ben, $\mathbb{R}[x]$-ben, $\mathbb{Q}[x]$-ben és $\mathbb{Z}[x]$-ben.**
+
+**1. Definíció (Irreducibilis / felbonthatatlan elem):** Egy $R$ integritási tartományban egy nem nulla és nem egység $p \in R \setminus (\{0\} \cup R^\times)$ elemet **irreducibilisnek (felbonthatatlannak)** nevezünk, ha bármely $p = a b$ ($a, b \in R$) felbontásban $a \in R^\times$ vagy $b \in R^\times$ (azaz nem írható fel két nem-egység szorzataként).
+- Test ($K = \mathbb{C}, \mathbb{R}, \mathbb{Q}$) feletti $K[x]$ polinomgyűrűben az egységek pontosan a nem nulla konstansok ($K^\times$), így egy $f \in K[x]$ polinom pontosan akkor irreducibilis, ha $\deg f \ge 1$, és nem bontható fel két nála alacsonyabb, de legalább elsőfokú $K[x]$-beli polinom szorzatára. (A $10$ konstans tehát $\mathbb{C}[x], \mathbb{R}[x], \mathbb{Q}[x]$-ben **egység**, nem irreducibilis tényező!)
+- $\mathbb{Z}[x]$-ben viszont az egységek csak $\{1, -1\}$, így a konstans $10 = 2 \cdot 5$ számot is fel kell bontani a $\mathbb{Z}$-beli irreducibilis elemekre ($2$ és $5$ prímszámokra)!
+
+**2. Tétel (Irreducibilis polinomok $\mathbb{C}[x]$-ben és $\mathbb{R}[x]$-ben):**
+1. *$\mathbb{C}[x]$-ben az irreducibilis polinomok pontosan az **elsőfokú** polinomok.*
+   *Bizonyítás:* Az **algebra alaptétele** (Gauss) szerint minden $\deg f \ge 1$ komplex együtthatós polinomnak van komplex $z_1 \in \mathbb{C}$ gyöke, így a Bézout-tétel szerint $(x - z_1) \mid f(x)$. Ha $\deg f \ge 2$, akkor $f(x) = (x - z_1) g(x)$ két legalább elsőfokú polinom szorzata, tehát reducibilis.
+2. *$\mathbb{R}[x]$-ben az irreducibilis polinomok pontosan az **elsőfokú** polinomok, valamint a **negatív diszkriminánsú ($b^2 - 4ac < 0$) másodfokú** polinomok.*
+   *Bizonyítás:* Legyen $f(x) \in \mathbb{R}[x]$ egy $\deg f \ge 2$ valós együtthatós polinom. Az algebra alaptétele szerint $f$-nek van egy $z \in \mathbb{C}$ komplex gyöke: $f(z) = 0$.
+   - Ha $z \in \mathbb{R}$ valós, akkor $(x - z) \in \mathbb{R}[x]$ valós elsőfokú osztója $f$-nek.
+   - Ha $z = u + vi \in \mathbb{C} \setminus \mathbb{R}$ ($v \neq 0$) nem valós, akkor mivel $f$ együtthatói valósak ($\overline{a_k} = a_k$), a konjugált is gyöke $f$-nek:
+     $$f(\overline{z}) = \sum a_k (\overline{z})^k = \overline{\sum a_k z^k} = \overline{f(z)} = \overline{0} = 0.$$
+     Mivel $z \neq \overline{z}$, a $\mathbb{C}[x]$-beli felbontásban $(x - z)$ és $(x - \overline{z})$ is osztója $f$-nek, így a szorzatuk is osztója $f(x)$-nek:
+     $$q(x) = (x - z)(x - \overline{z}) = x^2 - (z + \overline{z})x + z\overline{z} = x^2 - 2u x + (u^2 + v^2) \in \mathbb{R}[x]!$$
+     Ez a $q(x)$ egy **valós együtthatós**, negatív diszkriminánsú ($D = 4u^2 - 4(u^2 + v^2) = -4v^2 < 0$) másodfokú polinom, amely osztja $f(x)$-et $\mathbb{R}[x]$-ben! Ezért egy $\mathbb{R}[x]$-beli polinom sem lehet irreducibilis, ha a foka $\ge 3$. $\blacksquare$
+:::
+
 ---
 
 ## 6. feladat
@@ -331,6 +437,29 @@ Ugyanez a példa $\mathbb{Q}$ felett is működik, vagy vehetjük $\mathbb{Q}$ f
 $$f(x) = (x^2 - 2)(x^2 - 3) = x^4 - 5x^2 + 6 \in \mathbb{Q}[x]$$
 polinomot, amelynek gyökei $\pm\sqrt{2}, \pm\sqrt{3} \notin \mathbb{Q}$, tehát nincs racionális gyöke, mégis két másodfokú racionális polinom szorzata.
 
+::: elmelet
+**Elméleti háttér és bizonyítás — a Bézout-tétel (gyöktényező kiemelése) és a racionális gyökök tétele.**
+
+**1. Tétel (Bézout-tétel):** *Legyen $R$ kommutatív, egységelemes gyűrű, $f(x) \in R[x]$ és $c \in R$. Ekkor $f(x)$-et az $(x - c)$ normált elsőfokú polinommal maradékosan elosztva a maradék éppen az $f(c)$ helyettesítési érték. Következésképpen:*
+$$(x - c) \mid f(x) \text{ az } R[x] \text{ gyűrűben} \quad \Longleftrightarrow \quad f(c) = 0.$$
+
+**Bizonyítás:**
+Mivel az $x - c$ osztó főegyütthatója $1 \in R^\times$ (egység!), a maradékos osztás bármely kommutatív, egységelemes gyűrű felett elvégezhető: létezik $q(x) \in R[x]$ és egy $\deg r < \deg(x - c) = 1$ fokú, tehát **konstans** $r \in R$ maradék, amelyre:
+$$f(x) = (x - c) q(x) + r.$$
+Helyettesítsük be ebbe a polinomazonosságba az $x = c$ elemet (a behelyettesítési homomorfizmus szorzás- és összeadástartó):
+$$f(c) = (c - c) q(c) + r = 0 \cdot q(c) + r = r.$$
+Tehát $f(x) = (x - c) q(x) + f(c)$, amiből $(x - c) \mid f(x) \iff r = 0 \iff f(c) = 0$. $\blacksquare$
+*(Alternatív bizonyítás maradékos osztás nélkül: $f(x) - f(c) = \sum_{k=1}^n a_k (x^k - c^k) = (x - c) \sum_{k=1}^n a_k (x^{k-1} + x^{k-2}c + \dots + c^{k-1})$, így $f(x) - f(c)$ mindig osztható $(x - c)$-vel!)*
+
+**2. Tétel (Racionális gyökök tétele — hogyan ellenőrizzük, hogy egy másod- vagy harmadfokú polinomnak van-e gyöke $\mathbb{Q}$-ban?):**
+*Ha az $f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$ egész együtthatós polinomnak gyöke az $x = \frac{u}{v} \in \mathbb{Q}$ racionális szám, ahol $u, v \in \mathbb{Z}$, $v \neq 0$ és $\operatorname{lnko}(u, v) = 1$, akkor:*
+$$u \mid a_0 \qquad (\text{a számláló osztja a konstans tagot}) \qquad \text{és} \qquad v \mid a_n \qquad (\text{a nevező osztja a főegyütthatót}).$$
+*Bizonyítás:* Behelyettesítve $x = \frac{u}{v}$-t és beszorozva $v^n$-nel:
+$$a_n u^n + a_{n-1} u^{n-1} v + \dots + a_1 u v^{n-1} + a_0 v^n = 0.$$
+- Átrendezve: $a_0 v^n = -u(a_n u^{n-1} + \dots + a_1 v^{n-1})$, tehát $u \mid a_0 v^n$. Mivel $\operatorname{lnko}(u, v) = 1 \implies \operatorname{lnko}(u, v^n) = 1$, ebből $u \mid a_0$.
+- Hasonlóan: $a_n u^n = -v(a_{n-1} u^{n-1} + \dots + a_0 v^{n-1})$, tehát $v \mid a_n u^n$, és $\operatorname{lnko}(v, u^n) = 1$ miatt $v \mid a_n$. $\blacksquare$
+:::
+
 ---
 
 ## 7. feladat
@@ -372,6 +501,26 @@ Mivel a $\mathbb{Z}_3$ testnek pontosan 3 eleme van, a $k \in \{0, 1, 2\}$ param
 - $f_3(0) = 0$, $f_3(1) = 2(1) + 2(1) = 4 \equiv 1 \pmod 3$, $f_3(2) = 2(8) + 2(2) = 16 + 4 = 20 \equiv 2 \pmod 3$.
 
 Tehát **pontosan 3** ilyen polinom létezik.
+
+::: elmelet
+**Elméleti háttér és bizonyítás — formális polinomok és polinomfüggvények véges, illetve végtelen testek felett.**
+
+Egy $K$ test feletti $f(x) = \sum_{i=0}^n a_i x^i \in K[x]$ **formális polinom** együtthatóinak $(a_0, a_1, \dots, a_n)$ sorozatával van definiálva: két formális polinom akkor és csak akkor egyenlő, ha minden azonos fokú együtthatójuk megegyezik. Ezzel szemben az $f$ által indukált $\tilde{f} \colon K \to K$, $c \mapsto f(c)$ leképezést **polinomfüggvénynek** nevezzük.
+
+**1. Tétel (Végtelen test / integritási tartomány felett):** *Ha $K$ **végtelen** test (pl. $\mathbb{Q}, \mathbb{R}, \mathbb{C}$), akkor két polinom pontosan akkor indukálja ugyanazt a függvényt ($\forall c \in K : f(c) = g(c)$), ha formális polinomként is azonosak ($f = g$).*
+*Bizonyítás:* Ha $f(c) = g(c)$ minden $c \in K$-ra, akkor a $h(x) = f(x) - g(x)$ polinomnak a végtelen $K$ test minden eleme gyöke. Egy $n \ge 0$ fokú nem nulla polinomnak azonban egy testben legfeljebb $n$ (véges sok!) gyöke lehet, így $h(x)$ csakis a nullapolinom lehet, tehát $f = g$. $\blacksquare$
+
+**2. Tétel (Véges $\mathbb{Z}_p$ test felett):** *Legyen $p$ prímszám. Ekkor a $\mathbb{Z}_p$ test felett:*
+1. *Két polinom, $f, g \in \mathbb{Z}_p[x]$ pontosan akkor indukálja ugyanazt a $\mathbb{Z}_p \to \mathbb{Z}_p$ függvényt ($\forall c \in \mathbb{Z}_p : f(c) = g(c)$), ha:*
+   $$(x^p - x) \mid \big(f(x) - g(x)\big) \qquad \text{a } \mathbb{Z}_p[x] \text{ gyűrűben}.$$
+2. *Minden $\phi \colon \mathbb{Z}_p \to \mathbb{Z}_p$ függvény (összesen $p^p$ darab) előáll **pontosan egy** legfeljebb $(p - 1)$-edfokú polinomfüggvényként!*
+
+*Bizonyítás:*
+1. A kis Fermat-tétel szerint a $\mathbb{Z}_p = \{0, 1, \dots, p-1\}$ test mind a $p$ darab eleme gyöke az $x^p - x$ polinomnak, így a Bézout-tétel többszöri alkalmazásával:
+   $$x^p - x = x(x - 1)(x - 2)\cdots(x - (p - 1)) \quad \text{a } \mathbb{Z}_p[x] \text{ gyűrűben}.$$
+   Egy $h(x) = f(x) - g(x)$ polinomnak pontosan akkor gyöke minden $c \in \mathbb{Z}_p$, ha mind a $p$ darab páronként relatív prím $(x - c)$ elsőfokú tényező osztja $h(x)$-et, ami pontosan akkor teljesül, ha a szorzatuk, $x^p - x$ osztja $h(x)$-et.
+2. Bármely $f(x) \in \mathbb{Z}_p[x]$ polinomot elosztva maradékosan a $p$-edfokú $(x^p - x)$ polinommal: $f(x) = (x^p - x)q(x) + r(x)$, ahol $\deg r \le p - 1$, és minden $c \in \mathbb{Z}_p$-re $f(c) = 0 \cdot q(c) + r(c) = r(c)$. Mivel a legfeljebb $(p-1)$-edfokú polinomok száma $p^p$ (mind a $p$ együttható $p$-féle lehet), és különböző $\le (p-1)$-edfokú polinomok különbsége nem lehet osztható a $p$-edfokú $(x^p - x)$-szel, ez a $p^p$ darab polinom bijektív módon megadja az összes $\mathbb{Z}_p \to \mathbb{Z}_p$ függvényt! $\blacksquare$
+:::
 
 ---
 
@@ -454,6 +603,31 @@ Az azonosság tehát minden $m, n \in \mathbb{Z}$ esetén érvényes.
   $$n(rs) = -(k(rs)) = -(r(ks)) = r(-(ks)) = r(ns).$$
 Ezzel mind az öt azonosságot igazoltuk. $\blacksquare$
 
+::: elmelet
+**Elméleti háttér és bizonyítás — elemi azonosságok gyűrűkben ($0 \cdot r = 0$, előjelszabályok) és a gyűrű karakterisztikája.**
+
+A 8. feladat megoldásában felhasználtuk a gyűrűaxiómák két alapvető következményét ($0_R \cdot r = 0_R$ és $(-a)b = -(ab) = a(-b)$). Íme a szigorú bizonyításuk pusztán a gyűrűaxiómákból:
+
+**1. Tétel (Nullával való szorzás és az előjelszabályok bármely $R$ gyűrűben):** *Minden $a, b \in R$ esetén:*
+1. $0_R \cdot a = a \cdot 0_R = 0_R$;
+2. $(-a)b = a(-b) = -(ab)$;
+3. $(-a)(-b) = ab$.
+
+**Bizonyítás:**
+1. A nullelem definíciója szerint $0_R + 0_R = 0_R$. Szorozzuk meg jobbról $a$-val, és használjuk a disztributivitást:
+   $$0_R \cdot a = (0_R + 0_R) \cdot a = 0_R \cdot a + 0_R \cdot a.$$
+   Adjuk hozzá mindkét oldalhoz a $(0_R \cdot a)$ elem additív inverzét, $-(0_R \cdot a)$-t:
+   $$0_R = 0_R \cdot a + 0_R = 0_R \cdot a.$$
+   (Az $a \cdot 0_R = 0_R$ bal oldali disztributivitással pontosan ugyanígy adódik.)
+2. Annak igazolásához, hogy $(-a)b$ az $ab$ elem additív inverze (ellentettje), azaz $(-a)b = -(ab)$, elég megmutatni, hogy összegük $0_R$:
+   $$ab + (-a)b = \big(a + (-a)\big)b = 0_R \cdot b = 0_R.$$
+   Az additív inverz egyértelműsége miatt $(-a)b = -(ab)$. Ugyanígy $ab + a(-b) = a(b + (-b)) = a \cdot 0_R = 0_R \implies a(-b) = -(ab)$.
+3. A 2. pontot kétszer alkalmazva: $(-a)(-b) = -\big(a(-b)\big) = -\big(-(ab)\big) = ab$. $\blacksquare$
+
+**2. A 8. feladat algebrai jelentése és a gyűrű karakterisztikája:**
+A 8. feladat öt azonossága azt fejezi ki, hogy bármely $R$ gyűrű természetes módon **$\mathbb{Z}$-modulus** (az egész számokkal való skalárszorzás teljesíti a vektortérszerű axiómákat). Ha $R$ egységelemes ($1_R \in R$), akkor minden $r \in R$ és $n \in \mathbb{Z}$ esetén $n r = (n \cdot 1_R) \cdot r$, és a $\phi \colon \mathbb{Z} \to R$, $n \mapsto n \cdot 1_R$ leképezés gyűrűhomomorfizmus. A legkisebb olyan $m \ge 1$ pozitív egész számot, amelyre $m \cdot 1_R = 0_R$, a gyűrű **karakterisztikájának** ($\operatorname{char} R$) nevezzük (ha nincs ilyen pozitív egész, akkor $\operatorname{char} R = 0$). Integritási tartomány (és így minden test) karakterisztikája mindig $0$ vagy egy $p$ prímszám!
+:::
+
 ---
 
 ## 9. feladat
@@ -505,6 +679,31 @@ Tehát $\varepsilon$ a szorzás kétoldali egységeleme.
 
 Mindezek alapján $(\mathcal{A}, +, *)$ **kommutatív, egységelemes gyűrű** (amelyet a szakirodalomban Dirichlet-gyűrűnek is neveznek), és szorzási egységeleme az $\varepsilon(n) = \begin{cases} 1, & n = 1 \\ 0, & n > 1 \end{cases}$ függvény. $\blacksquare$
 
+::: elmelet
+**Elméleti háttér és bizonyítás — a Dirichlet-gyűrű $(\mathcal{A}, +, *)$ mélyebb szerkezete: invertálható elemek és nullosztómentesség.**
+
+**1. Tétel (A Dirichlet-gyűrű egységcsoportja):** *Egy $f \in \mathcal{A}$ számelméleti függvénynek **pontosan akkor** létezik Dirichlet-konvolúciós inverze (azaz olyan $g = f^{-1} \in \mathcal{A}$, amelyre $f * g = \varepsilon$), ha:*
+$$f(1) \neq 0.$$
+
+**Bizonyítás:**
+- *Szükségesség ($\implies$):* Ha $f * g = \varepsilon$, akkor az $n = 1$ helyen $(f * g)(1) = f(1)g(1) = \varepsilon(1) = 1$, tehát $f(1) \neq 0$ és $g(1) = \frac{1}{f(1)}$.
+- *Elégségesség ($\impliedby$):* Tegyük fel, hogy $f(1) \neq 0$. Az $n$ szerinti erős teljes indukcióval (rekurzívan) definiáljuk és egyértelműen meghatározzuk $g(n)$ értékeit:
+  - $n = 1$-re: legyen $g(1) = \frac{1}{f(1)}$. Ekkor $(f * g)(1) = f(1)g(1) = 1 = \varepsilon(1)$.
+  - $n > 1$-re: tegyük fel, hogy minden $1 \le d < n$ értékre (így különösen $n$ minden $d < n$ valódi osztójára) már meghatároztuk $g(d)$-t. Az $(f * g)(n) = \varepsilon(n) = 0$ egyenletben válasszuk külön a $d = n$ tagot:
+    $$0 = \sum_{d \mid n} f\left(\frac{n}{d}\right) g(d) = f(1) g(n) + \sum_{\substack{d \mid n \\ d < n}} f\left(\frac{n}{d}\right) g(d).$$
+    Mivel $f(1) \neq 0$, ebből $g(n)$ egyértelműen kifejezhető a már ismert $g(d)$ ($d < n$) értékekből:
+    $$g(n) = -\frac{1}{f(1)} \sum_{\substack{d \mid n \\ d < n}} f\left(\frac{n}{d}\right) g(d). \quad \blacksquare$$
+*(Következmény: Minden multiplikatív függvényre $f(1) = 1 \neq 0$, így a multiplikatív függvények mind invertálhatók, és a Dirichlet-konvolúcióra nézve **Abel-csoportot** alkotnak! Például a konstans $\mathbf{1}(n) = 1$ függvény Dirichlet-inverze a Möbius-féle $\mu$ függvény: $\mathbf{1} * \mu = \varepsilon$.)*
+
+**2. Tétel (A Dirichlet-gyűrű integritási tartomány!):** *Az $(\mathcal{A}, +, *)$ gyűrű **nullosztómentes**.*
+*Bizonyítás:* Legyenek $f, g \in \mathcal{A}$ nem azonosan nulla függvények ($f \neq \mathbf{0},\ g \neq \mathbf{0}$). Mivel a pozitív egészek $\mathbb{N}^+$ halmaza jólrendezett, létezik egy legkisebb $n_0 \ge 1$ index, amelyre $f(n_0) \neq 0$ (tehát minden $1 \le a < n_0$-ra $f(a) = 0$), és egy legkisebb $m_0 \ge 1$ index, amelyre $g(m_0) \neq 0$ (minden $1 \le b < m_0$-ra $g(b) = 0$).
+Számítsuk ki az $(f * g)$ konvolúciót az $N = n_0 m_0$ helyen:
+$$(f * g)(n_0 m_0) = \sum_{a b = n_0 m_0} f(a) g(b).$$
+Ha egy $a b = n_0 m_0$ szorzatban $a < n_0$, akkor $f(a) = 0$; ha pedig $a > n_0$, akkor $b = \frac{n_0 m_0}{a} < m_0$, így $g(b) = 0$! Ezért a szummában az egyetlen nem nulla tag az $a = n_0, b = m_0$ választáshoz tartozik:
+$$(f * g)(n_0 m_0) = f(n_0) g(m_0) \neq 0 \qquad (\text{mivel } \mathbb{C} \text{ nullosztómentes}).$$
+Tehát $f * g \neq \mathbf{0}$, vagyis $(\mathcal{A}, +, *)$ valóban integritási tartomány! $\blacksquare$
+:::
+
 ---
 
 ## 10. feladat
@@ -547,6 +746,23 @@ $$x^4 - 1 = (x - 1)(x - 2)(x - 3)(x - 4) = (x + 4)(x + 3)(x + 2)(x + 1).$$
 Mivel mind a négy tényező elsőfokú, irreducibilisek $\mathbb{Z}_5[x]$-ben.
 (Megjegyzés: a kis Fermat-tétel szerint minden $c \in \mathbb{Z}_5 \setminus \{0\}$ elemre $c^4 \equiv 1 \pmod 5$, így a $\mathbb{Z}_5^\times$ mind a 4 eleme gyöke $x^4 - 1$-nek.)
 
+::: elmelet
+**Elméleti háttér és bizonyítás — az $x^{p-1} - 1$ polinom felbontása $\mathbb{Z}_p[x]$-ben és a Wilson-tétel algebrai bizonyítása.**
+
+**1. Tétel:** *Bármely $p$ prímszám esetén a $\mathbb{Z}_p[x]$ polinomgyűrűben az $x^{p-1} - 1$ polinom teljes egészében elsőfokú gyöktényezőkre bomlik:*
+$$x^{p-1} - 1 = (x - 1)(x - 2)\cdots(x - (p - 1)) \qquad \text{a } \mathbb{Z}_p[x] \text{ gyűrűben}.$$
+
+**Bizonyítás:**
+Mivel $p$ prím, $\mathbb{Z}_p$ test. A kis Fermat-tétel szerint a $\mathbb{Z}_p^\times = \{1, 2, \dots, p - 1\}$ multiplikatív csoport mind a $p - 1$ darab eleme gyöke a $(p - 1)$-edfokú, normált $f(x) = x^{p-1} - 1 \in \mathbb{Z}_p[x]$ polinomnak ($c^{p-1} = 1 \implies c^{p-1} - 1 = 0$ a $\mathbb{Z}_p$ testben).
+A Bézout-tétel egymás utáni $(p - 1)$-szeri alkalmazásával (mivel $\mathbb{Z}_p$ test, tehát integritási tartomány) az $1, 2, \dots, p - 1$ páronként különböző gyökökhöz tartozó $(x - 1)(x - 2)\cdots(x - (p - 1))$ szorzat osztja az $x^{p-1} - 1$ polinomot. Mivel mindkét polinom $(p - 1)$-edfokú és mindkettő főegyütthatója $1$, a két polinom megegyezik! $\blacksquare$
+*(A 10. feladat (c) részében $p = 5$-re pontosan ezt az $x^4 - 1 = (x - 1)(x - 2)(x - 3)(x - 4)$ felbontást kaptuk!)*
+
+**2. Következmény (A Wilson-tétel elegáns polinomos bizonyítása):**
+Helyettesítsünk $x = 0$-t a fenti $\mathbb{Z}_p[x]$-beli polinomazonosságba ($p > 2$ páratlan prím esetén $p - 1$ páros, így $(-1)^{p-1} = +1$):
+$$0^{p-1} - 1 = (-1)(-2)\cdots(-(p - 1)) \implies -1 = (-1)^{p-1} (p - 1)! = (p - 1)! \quad \text{a } \mathbb{Z}_p \text{ testben},$$
+vagyis **$(p - 1)! \equiv -1 \pmod p$**! ($p = 2$-re is igaz, mert $1! = 1 \equiv -1 \pmod 2$.) $\blacksquare$
+:::
+
 ---
 
 ## 11. feladat
@@ -566,6 +782,25 @@ $$(x - 1)^{27} = ((x - 1)^9)^3 = (x^9 - 1)^3 = (x^9)^3 - 1 = x^{27} - 1.$$
 Mivel $x - 1$ elsőfokú, a gyöktényezős alak:
 $$x^{27} - 1 = (x - 1)^{27} \qquad (\text{vagy } (x + 2)^{27}).$$
 A polinomnak egyetlen gyöke van a $\mathbb{Z}_3$ testben, az $x = 1$, mégpedig 27-szeres multiplicitással.
+
+::: elmelet
+**Elméleti háttér és bizonyítás — a Frobenius-endomorfizmus („frissdiák-álom” azonosság) $p$ karakterisztikájú gyűrűkben.**
+
+**1. Lemma (Binomiális együtthatók oszthatósága $p$-vel):** *Ha $p$ prímszám, akkor minden $1 \le k \le p - 1$ egészre:*
+$$p \;\Big|\; \binom{p}{k}.$$
+*Bizonyítás:* A binomiális együttható definíciója szerint $k!(p - k)! \binom{p}{k} = p! = p \cdot (p - 1)!$. Tehát a $p$ prímszám osztja a bal oldali $k!(p - k)! \binom{p}{k}$ szorzatot. Mivel azonban $1 \le k \le p - 1$ és $1 \le p - k \le p - 1$, a $k!$ és $(p - k)!$ faktoriálisok összes tényezője szigorúan kisebb a $p$ prímszámnál, így $\operatorname{lnko}(p, k!(p - k)!) = 1$. Az euklideszi lemma szerint ezért $p$-nek osztania kell a másik tényezőt: $p \mid \binom{p}{k}$. $\blacksquare$
+
+**2. Tétel (Frobenius-endomorfizmus):** *Legyen $p$ prímszám, és $R$ egy tetszőleges $p$ karakterisztikájú kommutatív gyűrű (azaz minden $r \in R$-re $p \cdot r = 0$; például $R = \mathbb{Z}_p$ vagy $R = \mathbb{Z}_p[x]$). Ekkor bármely $a, b \in R$ és $m \ge 1$ egész esetén:*
+$$(a + b)^p = a^p + b^p, \qquad (a - b)^p = a^p - b^p, \qquad \text{és általában} \qquad (a \pm b)^{p^m} = a^{p^m} \pm b^{p^m}.$$
+*(Vagyis az $F \colon R \to R$, $a \mapsto a^p$ Frobenius-leképezés gyűrűhomomorfizmus!)*
+
+**Bizonyítás:**
+Mivel $R$ kommutatív gyűrű, érvényes a binomiális tétel:
+$$(a + b)^p = a^p + \binom{p}{1} a^{p-1} b + \binom{p}{2} a^{p-2} b^2 + \dots + \binom{p}{p-1} a b^{p-1} + b^p.$$
+Az 1. Lemma szerint minden $1 \le k \le p - 1$ közbülső indexre $\binom{p}{k} = p \cdot c_k$ ($c_k \in \mathbb{Z}$) osztható $p$-vel. Mivel $R$ karakterisztikája $p$, a gyűrű minden elemének $p$-szerese $0_R$, így az összes közbülső tag kiesik:
+$$(a + b)^p = a^p + 0 + \dots + 0 + b^p = a^p + b^p.$$
+A kivonásra: $(a - b)^p = a^p + (-b)^p = a^p - b^p$ (mert $p > 2$ páratlan prímre $(-1)^p = -1$, $p = 2$-re pedig $-1 \equiv +1 \pmod 2$). Végül $m$ szerinti teljes indukcióval: $(a \pm b)^{p^{m+1}} = \big((a \pm b)^{p^m}\big)^p = (a^{p^m} \pm b^{p^m})^p = (a^{p^m})^p \pm (b^{p^m})^p = a^{p^{m+1}} \pm b^{p^{m+1}}$. $\blacksquare$
+:::
 
 ---
 
@@ -624,6 +859,39 @@ A „közvetlenül alkalmazható” kifejezés azt jelenti, hogy a polinomra mag
   - Alkalmazható például, ha $n$ négyzetmentes és $|n| > 1$ (pl. $n = 2, 3, 5, 6, 10, \dots$), vagy ha van egyszeres prímtényezője (pl. $n = 12 = 2^2 \cdot 3$-ra $p = 3$-mal).
   - Nem alkalmazható közvetlenül, ha $n = 0, \pm 1$, vagy ha minden prímosztója legalább a második hatványon szerepel (az úgynevezett négyzet-teljes vagy „powerful” számokra: $n = 4, 8, 9, 16, 27, 32, 36, \dots$).
 
+::: elmelet
+**Elméleti háttér és bizonyítás — a Gauss-lemma és a Schönemann–Eisenstein-féle irreducibilitási kritérium bizonyítása.**
+
+Egy nem nulla $f(x) = a_n x^n + \dots + a_0 \in \mathbb{Z}[x]$ polinomot **primitívnek** nevezünk, ha együtthatóinak legnagyobb közös osztója $1$: $\operatorname{lnko}(a_0, a_1, \dots, a_n) = 1$.
+
+**1. Tétel (Gauss-lemma):** *Két primitív egész együtthatós polinom szorzata is primitív. Következésképpen, ha egy $f \in \mathbb{Z}[x]$ polinom felbontható két alacsonyabb fokú racionális együtthatós polinom szorzatára $\mathbb{Q}[x]$-ben, akkor felbontható két alacsonyabb fokú **egész együtthatós** polinom szorzatára $\mathbb{Z}[x]$-ben is!*
+
+**Bizonyítás (modulo $p$ redukcióval):**
+Tegyük fel indirekt, hogy $g, h \in \mathbb{Z}[x]$ primitív polinomok, de az $f = g h$ szorzatuk nem primitív, azaz van olyan $p$ prímszám, amely $f$ minden együtthatóját osztja! Tekintsük a $\mathbb{Z}[x] \to \mathbb{Z}_p[x]$, $P(x) \mapsto \overline{P}(x)$ modulo $p$ redukciós gyűrűhomomorfizmust:
+$$\overline{g}(x) \cdot \overline{h}(x) = \overline{f}(x) = \overline{0} \qquad \text{a } \mathbb{Z}_p[x] \text{ gyűrűben}.$$
+Mivel $g$ és $h$ primitívek, $p$ nem oszthatja összes együtthatójukat, így $\overline{g} \neq \overline{0}$ és $\overline{h} \neq \overline{0}$. Mivel azonban $p$ prím, $\mathbb{Z}_p$ test, így a 4. feladat szerint $\mathbb{Z}_p[x]$ **nullosztómentes**! Két nem nulla polinom szorzata tehát nem lehet $\overline{0}$ — ellentmondás!
+Ha pedig $f \in \mathbb{Z}[x]$ felbomlik $\mathbb{Q}[x]$-ben, $f = G H$ ($G, H \in \mathbb{Q}[x]$), akkor a közös nevezőket és az együtthatók legnagyobb közös osztóját kiemelve $f = \frac{c}{d} g_0 h_0$, ahol $g_0, h_0 \in \mathbb{Z}[x]$ primitívek. A Gauss-lemma szerint $g_0 h_0$ is primitív, így $\frac{c}{d} = \pm \operatorname{lnko}(f \text{ együtthatói}) \in \mathbb{Z}$, tehát $f$ már $\mathbb{Z}[x]$-ben is felbomlik! $\blacksquare$
+
+**2. Tétel (Schönemann–Eisenstein-kritérium és teljes bizonyítása):**
+*Legyen $f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \in \mathbb{Z}[x]$ ($n \ge 1$). Ha létezik olyan $p$ prímszám, amelyre:*
+$$(1)\ \ p \nmid a_n, \qquad (2)\ \ p \mid a_i \text{ minden } 0 \le i \le n - 1 \text{ esetén}, \qquad (3)\ \ p^2 \nmid a_0,$$
+*akkor $f(x)$ irreducibilis a $\mathbb{Q}$ racionális számtest felett!*
+
+**Bizonyítás:**
+Tegyük fel indirekt, hogy $f(x)$ reducibilis $\mathbb{Q}[x]$-ben! A Gauss-lemma szerint ekkor $f(x)$ már $\mathbb{Z}[x]$-ben is felbomlik két alacsonyabb fokú, egész együtthatós polinom szorzatára:
+$$f(x) = g(x) h(x), \qquad \text{ahol} \qquad g(x) = \sum_{i=0}^r b_i x^i,\quad h(x) = \sum_{j=0}^s c_j x^j \in \mathbb{Z}[x], \qquad 1 \le r, s < n,\ r + s = n.$$
+1. Redukáljuk az $f(x) = g(x)h(x)$ egyenlőséget modulo $p$ a $\mathbb{Z}_p[x]$ polinomgyűrűben! A (2) feltétel szerint $a_0 \equiv a_1 \equiv \dots \equiv a_{n-1} \equiv 0 \pmod p$, így:
+   $$\overline{a_n} x^n = \overline{f}(x) = \overline{g}(x) \cdot \overline{h}(x) \qquad \text{a } \mathbb{Z}_p[x] \text{ gyűrűben},$$
+   ahol az (1) feltétel szerint $\overline{a_n} \neq \overline{0}$.
+2. Mivel $\mathbb{Z}_p$ test, a $\mathbb{Z}_p[x]$ polinomgyűrűben egyértelmű az irreducibilis tényezőkre való felbontás (Alaptétel), és az $\overline{a_n} x^n$ polinom egyetlen irreducibilis osztója az $x$. Ezért $\overline{g}(x)$ és $\overline{h}(x)$ is csak $x$ hatványa lehet (konstans szorzó erejéig):
+   $$\overline{g}(x) = \overline{b_r} x^r \qquad \text{és} \qquad \overline{h}(x) = \overline{c_s} x^s \qquad (\text{mivel } \deg \overline{g} \le r,\ \deg \overline{h} \le s \text{ és } \deg \overline{g} + \deg \overline{h} = n = r + s).$$
+3. Mivel $r \ge 1$ és $s \ge 1$, a fenti két egyenlőségből következik, hogy $\overline{g}$ és $\overline{h}$ konstans tagja is nulla modulo $p$:
+   $$\overline{b_0} = \overline{0} \implies p \mid b_0 \qquad \text{és} \qquad \overline{c_0} = \overline{0} \implies p \mid c_0.$$
+4. Ekkor azonban az $f(x) = g(x)h(x)$ konstans tagjára, $a_0 = b_0 c_0$-ra mindkét tényező osztható $p$-vel, így:
+   $$p^2 \mid b_0 c_0 = a_0,$$
+   ami **ellentmond** a (3) feltételnek ($p^2 \nmid a_0$)! Tehát $f(x)$ valóban irreducibilis $\mathbb{Q}$ felett. $\blacksquare$
+:::
+
 ---
 
 ## 13. feladat
@@ -659,6 +927,18 @@ Következésképpen az eredeti $f(x) = x^3 - 3x + 1$ polinom is **irreducibilis 
 
 *(Megjegyzés: az $x = y + 2$ eltolás is működik: $f(y + 2) = (y + 2)^3 - 3(y + 2) + 1 = y^3 + 6y^2 + 9y + 3$, amelyre szintén $p = 3$-mal alkalmazható az Eisenstein-kritérium.)*
 
+::: elmelet
+**Elméleti háttér és bizonyítás — miért őrzi meg a változóeltolás az irreducibilitást, és hogyan látható be az irreducibilitás a racionális gyökteszttel?**
+
+**1. Tétel (Lineáris változóhelyettesítés):** *Legyen $K$ test, és $a, c \in K$ ($a \neq 0$). Ekkor egy $f(x) \in K[x]$ polinom pontosan akkor irreducibilis $K$ felett, ha a $g(y) = f(a y + c) \in K[y]$ polinom irreducibilis $K$ felett.*
+*Bizonyítás:* Ha $f(x) = u(x) v(x)$ felbomlik két legalább elsőfokú polinom szorzatára, akkor $x = ay + c$ behelyettesítésével $g(y) = f(ay + c) = u(ay + c) v(ay + c)$ is felbomlik két ugyanolyan fokú polinom szorzatára (mivel $a \neq 0$, a fokszámok nem változnak). Megfordítva, ha $g(y) = U(y) V(y)$ felbomlik, akkor $y = a^{-1}(x - c)$ visszahelyettesítésével $f(x) = g(a^{-1}(x - c)) = U(a^{-1}(x - c)) V(a^{-1}(x - c))$ is felbomlik! $\blacksquare$
+
+**2. Alternatív bizonyítás az $f(x) = x^3 - 3x + 1$ irreducibilitására (eltolás nélkül, a 6. feladat és a racionális gyöktétel segítségével):**
+Mivel $\deg f = 3$, a 6. feladat szerint $f(x)$ pontosan akkor irreducibilis $\mathbb{Q}$ felett, ha nincs racionális gyöke! A racionális gyökök tétele szerint egy $u/v \in \mathbb{Q}$ ($\operatorname{lnko}(u,v)=1$) racionális gyökre $u \mid a_0 = 1$ és $v \mid a_3 = 1$, így az egyetlen lehetséges racionális gyökök $+1$ és $-1$. Behelyettesítve:
+$$f(1) = 1 - 3 + 1 = -1 \neq 0, \qquad f(-1) = -1 + 3 + 1 = 3 \neq 0.$$
+Mivel nincs racionális gyöke és harmadfokú, azonnal következik, hogy irreducibilis $\mathbb{Q}$ felett! *(További harmadik módszer: modulo $2$ redukálva $\overline{f}(x) = x^3 + x + 1 \in \mathbb{Z}_2[x]$, amelynek sem $0$, sem $1$ nem gyöke $\mathbb{Z}_2$-ben, így irreducibilis $\mathbb{Z}_2$ felett, tehát $\mathbb{Q}$ felett is!)*
+:::
+
 ---
 
 ## 14. feladat
@@ -689,6 +969,28 @@ Alkalmazzuk a Schönemann–Eisenstein-kritériumot a $p = 5$ prímszámmal:
 
 A kritérium feltételei maradéktalanul teljesülnek, így $g(y)$ irreducibilis $\mathbb{Q}$ felett.
 Mivel az $x \mapsto y + 1$ eltolás a $\mathbb{Q}[x]$ polinomgyűrű izomorfizmusa, az eredeti $f(x) = x^4 + x^3 + x^2 + x + 1$ polinom is **irreducibilis $\mathbb{Q}$ felett**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér és bizonyítás — a $p$-edik körosztási polinom irreducibilitása bármely $p$ prímszámra (Gauss tétele).**
+
+**Tétel:** *Bármely $p$ prímszám esetén a $p$-edik körosztási polinom:*
+$$\Phi_p(x) = \frac{x^p - 1}{x - 1} = x^{p-1} + x^{p-2} + \dots + x + 1$$
+*irreducibilis a racionális számok $\mathbb{Q}$ teste felett.*
+
+**Bizonyítás:**
+Alkalmazzuk az $x = y + 1$ változóeltolást a $\Phi_p(x) = \frac{x^p - 1}{x - 1}$ kifejezésben, és fejtsük ki $(y + 1)^p$-t a binomiális tétellel:
+$$\begin{aligned}
+g(y) = \Phi_p(y + 1) &= \frac{(y + 1)^p - 1}{(y + 1) - 1} = \frac{\left(y^p + \binom{p}{1} y^{p-1} + \binom{p}{2} y^{p-2} + \dots + \binom{p}{p-1} y + 1\right) - 1}{y} \\
+&= y^{p-1} + \binom{p}{1} y^{p-2} + \binom{p}{2} y^{p-3} + \dots + \binom{p}{p-2} y + \binom{p}{p-1}.
+\end{aligned}$$
+Ellenőrizzük a Schönemann–Eisenstein-kritérium három feltételét a $g(y)$ polinomra magával a $p$ prímszámmal:
+1. A főegyüttható $a_{p-1} = 1$, amely nem osztható $p$-vel ($p \nmid 1$).
+2. Az alacsonyabb fokú tagok együtthatói az $a_{p-1-k} = \binom{p}{k}$ ($1 \le k \le p - 1$) binomiális együtthatók. A 11. feladat elméleti hátterében bizonyítottuk, hogy prím $p$ esetén $p \mid \binom{p}{k}$ minden $1 \le k \le p - 1$-re!
+3. A konstans tag $a_0 = \binom{p}{p-1} = p$, amely nem osztható $p^2$-tel ($p^2 \nmid p$).
+
+Így a Schönemann–Eisenstein-kritérium szerint $g(y) = \Phi_p(y + 1)$, és vele együtt $\Phi_p(x)$ is irreducibilis $\mathbb{Q}$ felett! $\blacksquare$
+*(Vigyázat: ha $n$ összetett szám, akkor az $x^{n-1} + x^{n-2} + \dots + x + 1 = \frac{x^n - 1}{x - 1}$ polinom **sohasem** irreducibilis! Például $n = 4$-re $x^3 + x^2 + x + 1 = (x + 1)(x^2 + 1)$.)*
+:::
 
 ---
 
@@ -721,6 +1023,19 @@ Vizsgáljuk meg az egyes számköröket:
 | Gyűrű | $\mathbb{C}[x]$ | $\mathbb{R}[x]$ | $\mathbb{Q}[x]$ | $\mathbb{Z}[x]$ |
 |:---:|:---:|:---:|:---:|:---:|
 | $5x^2 \mid 4x^3$ | **Igaz** | **Igaz** | **Igaz** | **Nem igaz** |
+
+::: elmelet
+**Elméleti háttér és bizonyítás — polinomok oszthatósága az alapgyűrű függvényében.**
+
+**Tétel:** *Legyen $R$ integritási tartomány, és legyenek $a, b \in R \setminus \{0\}$, valamint $k, m \in \mathbb{N}$. Ekkor az $a x^k$ és $b x^m$ egytagú polinomokra (monomokra):*
+$$a x^k \mid b x^m \text{ az } R[x] \text{ gyűrűben} \quad \Longleftrightarrow \quad k \le m \quad \text{és} \quad a \mid b \text{ az } R \text{ gyűrűben}.$$
+
+**Bizonyítás:**
+- **($\implies$):** Ha létezik olyan $h(x) \in R[x]$ polinom, amelyre $(a x^k) h(x) = b x^m$, akkor a fokszámtétel szerint $k + \deg h = m \implies \deg h = m - k \ge 0$, tehát $k \le m$. Másrészt $(a x^k) h(x)$ minden együtthatója osztható $a$-val $R$-ben, így a jobb oldal $b$ együtthatójának is oszthatónak kell lennie $a$-val: $a \mid b$. (Pontosabban $h(x) = c x^{m-k}$ egytagú kell legyen, ahol $a c = b$.)
+- **($\impliedby$):** Ha $k \le m$ és létezik $c \in R$, amelyre $a c = b$, akkor a $h(x) = c x^{m-k} \in R[x]$ polinomra $(a x^k)(c x^{m-k}) = (ac) x^m = b x^m$, tehát $a x^k \mid b x^m$. $\blacksquare$
+
+*Következmény:* Ha az alapgyűrű **test** ($K = \mathbb{Q}, \mathbb{R}, \mathbb{C}, \mathbb{Z}_p$), akkor bármely $a \neq 0$ elem invertálható, így $a \mid b$ **mindig** teljesül ($c = a^{-1} b \in K$), tehát test felett $a x^k \mid b x^m \iff k \le m$. Ezzel szemben $\mathbb{Z}$-ben $5 \nmid 4$, ezért $\mathbb{Z}[x]$-ben $5x^2 \nmid 4x^3$.
+:::
 
 ---
 
@@ -767,6 +1082,35 @@ $$(2x^2 - x + 1)\left(\frac{1}{2}x^2 - \frac{5}{4}x - \frac{7}{8}\right) + \left
 $$= \left(x^4 - \frac{5}{2}x^3 - \frac{7}{4}x^2 - \frac{1}{2}x^3 + \frac{5}{4}x^2 + \frac{7}{8}x + \frac{1}{2}x^2 - \frac{5}{4}x - \frac{7}{8}\right) + \frac{11}{8}x - \frac{9}{8}$$
 $$= x^4 - 3x^3 + 0x^2 + \left(\frac{7}{8} - \frac{10}{8} + \frac{11}{8}\right)x + \left(-\frac{7}{8} - \frac{9}{8}\right) = x^4 - 3x^3 + x - 2. \quad \checkmark$$
 
+::: elmelet
+**Elméleti háttér és bizonyítás — a polinomok maradékos osztásának tétele (létezés és egyértelműség).**
+
+**Tétel (Maradékos osztás polinomgyűrűben):** *Legyen $R$ kommutatív, egységelemes gyűrű, és legyenek $f, g \in R[x]$ olyan polinomok, ahol $g \neq 0$, és **$g$ főegyütthatója invertálható elem (egység) $R$-ben** ($b_m \in R^\times$; test felett ez minden $g \neq 0$ polinomra automatikusan teljesül). Ekkor **létezik és egyértelmű** az olyan $q, r \in R[x]$ polinompár, amelyre:*
+$$f(x) = g(x) q(x) + r(x) \qquad \text{és} \qquad \deg r < \deg g \quad (\text{beleértve az } r = 0,\ \deg 0 = -\infty \text{ esetet is}).$$
+
+**Bizonyítás:**
+Legyen $g(x) = b_m x^m + b_{m-1} x^{m-1} + \dots + b_0$, ahol $m = \deg g \ge 0$ és $b_m \in R^\times$.
+1. **Létezés ($\deg f = n$ szerinti teljes indukcióval):**
+   - *1. eset ($\deg f < m$):* Ekkor $q(x) = 0$ és $r(x) = f(x)$ választással $f = g \cdot 0 + f$ és $\deg r = \deg f < m = \deg g$ azonnal teljesül.
+   - *2. eset ($n = \deg f \ge m$):* Tegyük fel indukcióval, hogy minden $n$-nél kisebb fokú polinomra létezik a felbontás. Legyen $f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0$ ($a_n \neq 0$).
+     Képezzük a maradékos osztás első lépésének megfelelően az alábbi $f_1(x)$ polinomot (kiküszöbölve az $a_n x^n$ főtagot!):
+     $$f_1(x) = f(x) - a_n b_m^{-1} x^{n-m} g(x).$$
+     Mivel $a_n b_m^{-1} x^{n-m} \cdot b_m x^m = a_n x^n$, a kivonáskor az $n$-edfokú főtag kiesik, így $\deg f_1 \le n - 1 < n$!
+     Az indukciós feltevés szerint $f_1(x)$-re már léteznek olyan $q_1, r \in R[x]$ polinomok, hogy $f_1(x) = g(x) q_1(x) + r(x)$ és $\deg r < \deg g$. Ekkor:
+     $$f(x) = a_n b_m^{-1} x^{n-m} g(x) + f_1(x) = g(x) \underbrace{\big(a_n b_m^{-1} x^{n-m} + q_1(x)\big)}_{q(x)} + r(x),$$
+     ami megadja a kívánt előállítást.
+2. **Egyértelműség:**
+   Tegyük fel, hogy két ilyen előállítás is létezik:
+   $$f(x) = g(x) q_1(x) + r_1(x) = g(x) q_2(x) + r_2(x), \qquad \text{ahol} \quad \deg r_1 < \deg g \text{ és } \deg r_2 < \deg g.$$
+   Rendezzük át az egyenlőséget:
+   $$g(x) \big(q_1(x) - q_2(x)\big) = r_2(x) - r_1(x).$$
+   Tegyük fel indirekt, hogy $q_1(x) - q_2(x) \neq 0$ (azaz $\deg(q_1 - q_2) \ge 0$). Mivel $g$ főegyütthatója $b_m \in R^\times$ egység (tehát nem nullosztó!), a 3. feladat elméleti hátterében bizonyított fokszámtétel szerint a bal oldal foka:
+   $$\deg\big(g(q_1 - q_2)\big) = \deg g + \deg(q_1 - q_2) \ge \deg g.$$
+   Ezzel szemben a jobb oldal foka:
+   $$\deg(r_2 - r_1) \le \max(\deg r_1, \deg r_2) < \deg g.$$
+   Ez ellentmondás ($\deg g \le \text{fok} < \deg g$)! Tehát $q_1(x) - q_2(x) = 0 \implies q_1 = q_2$, amiből $r_2 - r_1 = g \cdot 0 = 0 \implies r_1 = r_2$. $\blacksquare$
+:::
+
 ---
 
 ## 17. feladat
@@ -805,6 +1149,16 @@ Mivel $\deg(x) = 1 < \deg g = 2$, a maradékos osztás véget ért.
 $$g(x)q(x) + r(x) = (2x^2 + 1)(4x^2 + 4) + x = 8x^4 + 8x^2 + 4x^2 + 4 + x$$
 $$= 8x^4 + 12x^2 + x + 4 \equiv 3x^4 + 2x^2 + x + 4 \pmod 5 = f(x). \quad \checkmark$$
 
+::: elmelet
+**Elméleti háttér — polinomosztás véges $\mathbb{Z}_p$ testek felett.**
+
+A 16. feladat elméleti hátterében bizonyított maradékos osztási tétel bármely $K$ test felett — így a $\mathbb{Z}_p$ ($p$ prím) véges testek felett is — érvényes. A gyakorlati kivitelezésnél két fontos szabályra kell figyelni $\mathbb{Z}_p[x]$-ben:
+1. **A főegyütthatók elosztása = szorzás a multiplikatív inverzzel:**
+   Amikor az aktuális maradék $a_k x^k$ főtagját elosztjuk az osztó $b_m x^m$ főtagjával, az új hányadostag együtthatója $a_k \cdot b_m^{-1} \pmod p$ (ahol $b_m^{-1}$ az egyetlen olyan maradékosztály, amelyre $b_m \cdot b_m^{-1} \equiv 1 \pmod p$; kis prímekre fejben vagy a $b_m^{p-2} \bmod p$ kis Fermat-tétellel, nagyobb prímekre a bővített euklideszi algoritmussal számoljuk). Itt $\mathbb{Z}_5$-ben $2^{-1} = 3$, mert $2 \cdot 3 = 6 \equiv 1 \pmod 5$.
+2. **Negatív együtthatók átírása pozitív maradékokra:**
+   A kivonások során kapott negatív együtthatókat mindig redukálhatjuk a $\{0, 1, \dots, p-1\}$ reprezentánsokra (pl. $-2 \equiv 3 \pmod 5$).
+:::
+
 ---
 
 ## 18. feladat
@@ -840,6 +1194,21 @@ Behelyettesítve $\omega$-t a polinomosztás $f(x) = (x^2 - x + 1)q(x) + r(x)$ e
 $$f(\omega) = \omega^6 + \omega^3 + 1 = 1 + (-1) + 1 = 1.$$
 Másrészt $f(\omega) = 0 \cdot q(\omega) + r(\omega) = a\omega + b$.
 Tehát $a\omega + b = 1$ kell teljesüljön mindkét gyökre. Mivel $\omega \notin \mathbb{R}$, ez csak $a = 0, b = 1$ esetén állhat fenn, amiből $r(x) = 1$.
+
+::: elmelet
+**Elméleti háttér és bizonyítás — polinomkongruenciák modulo $g(x)$.**
+
+**Definíció és Tétel:** *Legyen $K$ test, és $g(x) \in K[x]$ egy rögzített nem nulla polinom ($\deg g = m \ge 1$). Azt mondjuk, hogy az $A(x), B(x) \in K[x]$ polinomok **kongruensek modulo $g(x)$**, jelben $A(x) \equiv B(x) \pmod{g(x)}$, ha $g(x) \mid \big(A(x) - B(x)\big)$. Ekkor:*
+1. A modulo $g(x)$ kongruencia ekvivalenciareláció $K[x]$-en, amely kompatibilis az összeadással, a kivonással, a szorzással és a hatványozással (azaz ha $A \equiv B \pmod g$, akkor bármely $P$ polinomba behelyettesítve $P(A) \equiv P(B) \pmod g$).
+2. Minden $f(x) \in K[x]$ polinomhoz **pontosan egy** olyan $r(x) \in K[x]$ polinom létezik, amelyre:
+   $$f(x) \equiv r(x) \pmod{g(x)} \qquad \text{és} \qquad \deg r < \deg g,$$
+   és ez az $r(x)$ nem más, mint az $f(x)$-nek a $g(x)$-szel való maradékos osztásakor kapott maradéka!
+
+**Bizonyítás a 2. pontra:**
+Ha $f(x) \equiv r(x) \pmod{g(x)}$ és $\deg r < \deg g$, akkor a kongruencia definíciója szerint $g(x) \mid (f(x) - r(x))$, vagyis létezik olyan $q(x) \in K[x]$ polinom, amelyre $f(x) - r(x) = g(x) q(x)$, azaz:
+$$f(x) = g(x) q(x) + r(x), \qquad \deg r < \deg g.$$
+A 16. feladat elméleti hátterében bizonyított maradékos osztási tétel szerint a $(q, r)$ pár egyértelmű, tehát bármilyen (kongruenciákkal, nevezetes szorzatokkal vagy hatványredukcióval) talált $\deg r < \deg g$ fokú $r(x) \equiv f(x) \pmod{g(x)}$ polinom garantáltan megegyezik a maradékos osztás maradékával! $\blacksquare$
+:::
 
 ---
 
@@ -893,6 +1262,24 @@ $$r_2(x) = 2x + 2.$$
 
 *(Ellenőrzés az $x = \pm 1$ gyökökkel: $f(1) = 1 + 2 - 3 + 4 = 4$, $r_2(1) = 2(1) + 2 = 4$; továbbá $f(-1) = 1 - 2 - 3 + 4 = 0$, $r_2(-1) = 2(-1) + 2 = 0$. Tökéletes egyezés.)*
 
+::: elmelet
+**Elméleti háttér és bizonyítás — kétpontos interpolációs képlet másodfokú osztóval való maradékos osztáshoz.**
+
+**Tétel:** *Legyen $K$ test (pl. $\mathbb{C}$ vagy $\mathbb{R}$), $f(x) \in K[x]$, és tegyük fel, hogy a másodfokú $g(x) = (x - \alpha)(x - \beta)$ osztónak két különböző gyöke van: $\alpha \neq \beta$ ($\alpha, \beta \in \mathbb{C}$). Ekkor az $f(x)$ polinomnak a $g(x)$-szel való maradékos osztásakor kapott $r(x) = ax + b$ ($\deg r \le 1$) maradékot egyértelműen meghatározza a két gyökben felvett helyettesítési érték:*
+$$r(\alpha) = f(\alpha) \qquad \text{és} \qquad r(\beta) = f(\beta),$$
+*ahonnan a maradék explicit képlete:*
+$$r(x) = \frac{f(\alpha) - f(\beta)}{\alpha - \beta} x + \frac{\alpha f(\beta) - \beta f(\alpha)}{\alpha - \beta}.$$
+
+**Bizonyítás:**
+Írjuk fel a maradékos osztást:
+$$f(x) = (x - \alpha)(x - \beta) q(x) + (a x + b).$$
+Behelyettesítve az $x = \alpha$, illetve $x = \beta$ gyököket, az első tag mindkét esetben $0$-vá válik:
+$$\begin{cases} a \alpha + b = f(\alpha) \\ a \beta + b = f(\beta) \end{cases}$$
+A két egyenletet kivonva egymásból: $a(\alpha - \beta) = f(\alpha) - f(\beta)$. Mivel $\alpha \neq \beta$, leoszthatunk $(\alpha - \beta)$-val:
+$$a = \frac{f(\alpha) - f(\beta)}{\alpha - \beta}, \qquad b = f(\alpha) - a\alpha = \frac{\alpha f(\beta) - \beta f(\alpha)}{\alpha - \beta}. \quad \blacksquare$$
+*(Például a (b) részben $g(x) = x^2 - 1 = (x - 1)(x + 1)$, $\alpha = 1, \beta = -1$: $f(1) = 4$ és $f(-1) = 0$, így $a = \frac{4 - 0}{1 - (-1)} = 2$ és $b = \frac{1\cdot 0 - (-1)\cdot 4}{2} = 2$, azaz $r_2(x) = 2x + 2$!)*
+:::
+
 ---
 
 ## 20. feladat
@@ -919,6 +1306,21 @@ $$f(1 + i) = 2(1 + i) - 3 = 2 + 2i - 3 = -1 + 2i.$$
 
 A keresett érték tehát:
 $$f(1 + i) = -1 + 2i.$$
+
+::: elmelet
+**Elméleti háttér és bizonyítás — komplex helyettesítési érték kiszámítása maradékos osztással (és a feladat megfordítása).**
+
+**1. Miért hasznos a maradékos osztás komplex számok behelyettesítéséhez?**
+Ha egy magas fokú valós együtthatós $f(x) \in \mathbb{R}[x]$ polinom értékét keressük egy $z_0 = u + v i \in \mathbb{C} \setminus \mathbb{R}$ ($v \neq 0$) komplex helyen, a $z_0^k$ hatványok közvetlen kiszámítása nagyon hosszadalmas lehet. Ehelyett képezzük azt a **valós együtthatós** másodfokú normált polinomot (a $z_0$ minimálpolinomját $\mathbb{R}$ felett), amelynek gyöke $z_0$ és $\overline{z_0}$:
+$$g(x) = (x - z_0)(x - \overline{z_0}) = (x - u)^2 + v^2 = x^2 - 2ux + (u^2 + v^2) \in \mathbb{R}[x].$$
+Elosztva $f(x)$-et $g(x)$-szel (csupán valós számokkal számolva!): $f(x) = g(x) q(x) + r(x)$, és mivel $g(z_0) = 0$, azonnal kapjuk, hogy **$f(z_0) = r(z_0)$**!
+
+**2. A feladat megfordítása (Tétel és bizonyítás):** *Ha $f(x) \in \mathbb{R}[x]$ valós együtthatós polinom, és ismerjük egyetlen nem valós $z_0 = u + vi$ ($v \neq 0$) komplex helyen felvett $f(z_0) = A + Bi$ értékét, abból egyértelműen meghatározható az $f(x)$-nek a $g(x) = (x - u)^2 + v^2$ polinommal való osztási $r(x) = ax + b \in \mathbb{R}[x]$ maradéka:*
+*Bizonyítás:* Mivel $f$ és $g$ valós együtthatósak, a maradékos osztás $q(x)$ hányadosa és $r(x) = ax + b$ maradéka is valós együtthatós ($a, b \in \mathbb{R}$). Behelyettesítve $x = u + vi$-t:
+$$A + Bi = f(u + vi) = r(u + vi) = a(u + vi) + b = (au + b) + (av)i.$$
+A valós és képzetes részek egyenlőségéből ($v \neq 0$ miatt):
+$$a = \frac{B}{v} \qquad \text{és} \qquad b = A - au = A - \frac{Bu}{v}. \quad \blacksquare$$
+:::
 
 ---
 
@@ -981,6 +1383,28 @@ A két polinom tehát **relatív prím** $\mathbb{Q}[x]$-ben.
 - $f(x) = x^4 - 4x^3 + 5x^2 - 4x + 4 = (x - 2)^2 (x^2 + 1)$, melynek komplex gyökei $2$ (kétszeres) és $\pm i$.
 - $g(x) = x^3 - 3x^2 + 4x - 2 = (x - 1)(x^2 - 2x + 2)$, melynek komplex gyökei $1$ és $1 \pm i$.
 A két polinomnak nincs közös gyöke a komplex számok testében, így $\mathbb{Q}[x]$-ben sincs közös osztójuk az egységeken (konstansokon) kívül. Tehát $\operatorname{lnko}(f, g) = 1$.
+
+::: elmelet
+**Elméleti háttér és bizonyítás — az euklideszi algoritmus helyessége és a Bézout-azonosság $K[x]$-ben.**
+
+**Definíció:** Legyen $K$ test, és $f, g \in K[x]$ (nem mindkettő $0$). Egy $d(x) \in K[x]$ polinomot az $f$ és $g$ **legnagyobb közös osztójának** nevezünk, ha:
+1. $d(x) \mid f(x)$ és $d(x) \mid g(x)$ (közös osztó);
+2. bármely $c(x) \in K[x]$ közös osztóra ($c \mid f$ és $c \mid g$) teljesül, hogy $c(x) \mid d(x)$.
+A legnagyobb közös osztó konstans szorzó ($K^\times$) erejéig egyértelmű; az egyetlen **normált** (1 főegyütthatójú) legnagyobb közös osztót **kitüntetett közös osztónak** nevezzük, és $\operatorname{lnko}(f, g)$-vel jelöljük.
+
+**Tétel (Az euklideszi algoritmus és a Bézout-azonosság $K[x]$-ben):**
+*Az $r_0 = f$, $r_1 = g$, és $r_{i-1} = q_{i+1} r_i + r_{i+1}$ ($\deg r_{i+1} < \deg r_i$) maradékos osztási sorozat véges sok lépésben véget ér ($r_{N+1} = 0$), és az utolsó nem nulla $r_N$ maradék főegyütthatójával leosztott (normált) alakja megadja $\operatorname{lnko}(f, g)$-t. Továbbá léteznek olyan $u(x), v(x) \in K[x]$ polinomok, amelyekre:*
+$$u(x) f(x) + v(x) g(x) = \operatorname{lnko}(f, g).$$
+
+**Bizonyítás:**
+1. *Véges lépésszám:* Mivel a maradékok fokszámai szigorúan monoton csökkenő nemnegatív egészek ($\deg g = \deg r_1 > \deg r_2 > \deg r_3 > \dots \ge 0$), legfeljebb $\deg g + 1$ lépés után szükségszerűen eljutunk az $r_{N+1} = 0$ nullapolinomhoz.
+2. *A közös osztók halmazának invarianciája:* Bármely $r_{i-1} = q_{i+1} r_i + r_{i+1}$ lépésben:
+   - ha $c \mid r_{i-1}$ és $c \mid r_i$, akkor $c \mid (r_{i-1} - q_{i+1} r_i) = r_{i+1}$;
+   - ha $c \mid r_i$ és $c \mid r_{i+1}$, akkor $c \mid (q_{i+1} r_i + r_{i+1}) = r_{i-1}$.
+   Tehát az $(r_{i-1}, r_i)$ pár közös osztóinak halmaza minden lépésben megegyezik az $(r_i, r_{i+1})$ pár közös osztóinak halmazával!
+   Indukcióval: $(f, g) = (r_0, r_1)$ közös osztói pontosan ugyanazok, mint az utolsó $(r_N, r_{N+1}) = (r_N, 0)$ pár közös osztói. Mivel a $0$ polinomnak minden polinom osztója, az $(r_N, 0)$ pár közös osztói pontosan $r_N$ osztói, így $r_N$ (és annak normált alakja) valóban a legnagyobb közös osztó!
+3. *Bézout-azonosság:* Az $r_2 = r_0 - q_2 r_1$ egyenletből kiindulva, majd $r_{i+1} = r_{i-1} - q_{i+1} r_i$ alapján indukcióval minden $r_i$ maradék (így $r_N$ is) felírható $u_i(x) f(x) + v_i(x) g(x)$ alakban. $\blacksquare$
+:::
 
 ---
 
@@ -1049,3 +1473,18 @@ x^{r_{k-1}} - 1 &= Q_{k+1}(x)(x^{r_k} - 1) + 0.
 Az utolsó nem nulla maradék a polinomok körében tehát:
 $$x^{r_k} - 1 = x^{\operatorname{lnko}(n, m)} - 1.$$
 Mivel ez a polinom normált (főegyütthatója 1), ez adja a kitüntetett legnagyobb közös osztót. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér és bizonyítás — körosztási polinomok és a számelméleti $\operatorname{lnko}(a^n - 1, a^m - 1) = a^{\operatorname{lnko}(n, m)} - 1$ tétel.**
+
+**1. Struktúraelméleti bizonyítás körosztási polinomokkal:**
+A komplex számok $\mathbb{C}$ teste felett az $x^n - 1$ polinom gyökei az $n$-edik egységgyökök ($e^{2\pi i k / n}$, $k = 0, 1, \dots, n-1$), amelyek mind egyszeres gyökök. Csoportosítva az egységgyököket a pontos multiplikatív $d$ rendjük szerint ($d \mid n$), kapjuk a kanonikus felbontást $\mathbb{Q}[x]$-ben (és $\mathbb{Z}[x]$-ben) irreducibilis **$d$-edik körosztási polinomok** ($\Phi_d(x)$) szorzatára:
+$$x^n - 1 = \prod_{d \mid n} \Phi_d(x), \qquad x^m - 1 = \prod_{d \mid m} \Phi_d(x).$$
+Mivel a $\Phi_d(x)$ körosztási polinomok páronként különböző normált irreducibilis polinomok $\mathbb{Q}[x]$-ben, a két szorzat legnagyobb közös osztója pontosan a közös irreducibilis tényezők szorzata, vagyis azoké a $d$-ké, amelyekre $d \mid n$ és $d \mid m$ (azaz $d \mid \operatorname{lnko}(n, m)$):
+$$\operatorname{lnko}(x^n - 1, x^m - 1) = \prod_{\substack{d \mid n \\ d \mid m}} \Phi_d(x) = \prod_{d \mid \operatorname{lnko}(n, m)} \Phi_d(x) = x^{\operatorname{lnko}(n, m)} - 1. \quad \blacksquare$$
+
+**2. Számelméleti következmény egész számokra:**
+A 22. feladatban felírt $x^m - 1 = x^r Q(x)(x^n - 1) + (x^r - 1)$ polinomazonosságban a $Q(x) = x^{n(q-1)} + x^{n(q-2)} + \dots + 1 \in \mathbb{Z}[x]$ hányadospolinom minden együtthatója **egész szám**!
+Ha tehát $x$ helyére bármely $a \ge 2$ egész számot helyettesítünk, az euklideszi algoritmus lépései az egész számok körében is érvényben maradnak ($\operatorname{lnko}(a^m - 1, a^n - 1) = \operatorname{lnko}(a^n - 1, a^r - 1)$, mivel $\operatorname{lnko}(a^n - 1, a^r) = 1$). Így azonnal adódik a híres számelméleti tétel:
+$$\operatorname{lnko}(a^n - 1, a^m - 1) = a^{\operatorname{lnko}(n, m)} - 1 \qquad (\text{minden } a \ge 2,\ n, m \ge 1 \text{ egészre}).$$
+:::
