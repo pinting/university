@@ -2,6 +2,22 @@
 
 ### Kombinatorika 1 normál · 2026.
 
+**Kuratowski tétele.** Egy véges gráf pontosan akkor nem síkbarajzolható, ha valamelyik részgráfja a $K_5$ vagy a $K_{3,3}$ *soros bővítése (felosztása)*. Soros bővítéskor minden élbe tetszőleges számú (akár nulla) új, másodfokú csúcsot hozunk létre.
+
+**Euler-féle poliédertétel.** Ha egy összefüggő síkgráfnak $n$ csúcsa, $e$ éle és $t$ tartománya van (a külsőt is beleszámítva), akkor $n - e + t = 2$.
+
+**Élszámbecslés.** Legyen $G$ egy $n \ge 3$ csúcsú, $e$ élű *egyszerű* síkgráf. Ekkor $e \le 3n - 6$.
+
+*Bizonyítás.* Az egyszerűség feltevése szerint $G$-ben nincs hurokél, és bármely két különböző csúcsot legfeljebb egy él köt össze. Egy élt **hídnak** nevezünk, ha törlése növeli a gráf összefüggő komponenseinek számát. Egy él pontosan akkor híd, ha egyetlen körön sem fekszik. Tegyük fel először, hogy $G$ összefüggő. Járjuk körbe mind a $t$ tartomány határát, a külsőét is. Minden él mindkét oldalát pontosan egyszer járjuk be. Ha az él híd, akkor ugyanannak a tartománynak a határán járjuk be oda és vissza. A határhosszak összege tehát $2e$.
+
+Minden tartomány határhossza legalább $3$; valóban, az $1$ hosszú határhoz hurokél, a két különböző élből álló $2$ hosszú határhoz párhuzamos élek kellenének, ezeket az egyszerűség kizárja. Ha a teljes határ egyetlen él oda-vissza bejárásából állna, mindkét végpontja elsőfokú volna (különben ott másik élen folytatódna a bejárás). Az összefüggőség miatt ekkor a gráf $K_2$ volna, holott $n \ge 3$.
+
+A $t$ tartomány határainak hosszát összeadva így $3t \le 2e$. Az Euler-formula szerint $t = e - n + 2$, tehát
+$$3(e - n + 2) = 3t \le 2e, \qquad \text{amiből} \qquad e \le 3n - 6.$$
+Ha több komponens van, rajzoljuk őket egymás mellé, majd a külső tartományban húzott új élekkel sorban kössük össze őket. Az így kapott összefüggő, egyszerű síkgráfnak is $n$ csúcsa van, és tartalmazza az eredeti gráf összes élét. Ezért az eredeti gráfban is $e \le 3n - 6$.
+
+---
+
 ## 106. feladat
 
 Egy térképen az országok összefüggő tartományok. Két ország akkor szomszédos, ha van közös határszakaszuk.
@@ -41,7 +57,74 @@ Ha mind az $5$ ország páronként szomszédos volna, akkor egy $K_5$ teljes gr�
 
 ## 107. feladat
 
-Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski tételével indokolj!
+Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski tételével indokolj! Az ábrákon csak a megjelölt pontok csúcsok.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  % a) Haziko K4 alappal
+  \begin{scope}[xshift=0cm]
+    \node[pt] (T) at (0, 1.95) {};
+    \node[pt] (UL) at (-0.65, 1.0) {};
+    \node[pt] (UR) at (0.65, 1.0) {};
+    \node[pt] (BL) at (-0.65, -0.2) {};
+    \node[pt] (BR) at (0.65, -0.2) {};
+    \draw (T) -- (UL) -- (UR) -- (T);
+    \draw (UL) -- (BL) -- (BR) -- (UR);
+    \draw (UL) -- (BR);
+    \draw (UR) -- (BL);
+    \node at (0, -0.85) {\textbf{a)}};
+  \end{scope}
+
+  % b) Hatszog + 3 foatlo (K3,3)
+  \begin{scope}[xshift=2.8cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+      \node[pt] (b\i) at (\ang:1.05) {};
+    }
+    \draw (b1) -- (b2) -- (b3) -- (b4) -- (b5) -- (b6) -- (b1);
+    \draw (b1) -- (b4); \draw (b2) -- (b5); \draw (b3) -- (b6);
+    \node at (0, -1.70) {\textbf{b)}};
+  \end{scope}
+
+  % c) Hatszog + fuggoleges + 2 vizszintes (hasab)
+  \begin{scope}[xshift=5.6cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+      \node[pt] (c\i) at (\ang:1.05) {};
+    }
+    \draw (c1) -- (c2) -- (c3) -- (c4) -- (c5) -- (c6) -- (c1);
+    \draw (c1) -- (c4); \draw (c6) -- (c2); \draw (c5) -- (c3);
+    \node at (0, -1.70) {\textbf{c)}};
+  \end{scope}
+
+  % d) Hetszog C_7^2
+  \begin{scope}[xshift=8.5cm, yshift=0.85cm]
+    \foreach \i in {0,...,6} {
+      \pgfmathsetmacro{\ang}{90 - \i * 360 / 7}
+      \node[pt] (d\i) at (\ang:1.05) {};
+    }
+    \draw (d0) -- (d1) -- (d2) -- (d3) -- (d4) -- (d5) -- (d6) -- (d0);
+    \draw (d0) -- (d2) -- (d4) -- (d6) -- (d1) -- (d3) -- (d5) -- (d0);
+    \node at (0, -1.70) {\textbf{d)}};
+  \end{scope}
+
+  % e) Petersen-graf
+  \begin{scope}[xshift=11.5cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+      \node[pt] (eo\i) at (\ang:1.05) {};
+      \node[pt] (ei\i) at (\ang:0.48) {};
+    }
+    \draw (eo1) -- (eo2) -- (eo3) -- (eo4) -- (eo5) -- (eo1);
+    \draw (ei1) -- (ei3) -- (ei5) -- (ei2) -- (ei4) -- (ei1);
+    \foreach \i in {1,...,5} {
+      \draw (eo\i) -- (ei\i);
+    }
+    \node at (0, -1.70) {\textbf{e)}};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Megoldás.**
 
@@ -145,6 +228,69 @@ Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski té
 ## 108. feladat
 
 Síkbarajzolhatók-e az alábbi gráfok? Ha igen, adj keresztezésmentes rajzot! Ha nem, bizonyítsd be!
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.9pt}
+]
+  % a) 8 csucs, 13 el
+  \begin{scope}[xshift=0cm]
+    \node[pt] (Lt) at (0, 2.0) {};
+    \node[pt] (Mt) at (1.15, 2.0) {};
+    \node[pt] (Rt) at (2.3, 2.0) {};
+    \node[pt] (Et) at (3.6, 2.0) {};
+    \node[pt] (Mm) at (1.15, 0.7) {};
+    \node[pt] (Lb) at (0, 0) {};
+    \node[pt] (Rb) at (2.3, 0) {};
+    \node[pt] (Eb) at (3.6, 0) {};
+    \draw (Lt) -- (Mt) -- (Rt);
+    \draw (Lb) -- (Rb) -- (Eb);
+    \draw (Lt) -- (Lb); \draw (Rt) -- (Rb); \draw (Et) -- (Eb);
+    \draw (Lt) -- (Mm); \draw (Lb) -- (Mt); \draw (Mt) -- (Eb);
+    \draw (Mm) -- (Rt); \draw (Mm) -- (Et); \draw (Rb) -- (Et);
+    \node at (1.8, -0.65) {\textbf{a)}};
+  \end{scope}
+
+  % b) Negyzet alapu antihasab (8 csucs, 16 el)
+  \begin{scope}[xshift=6.5cm, yshift=0.85cm]
+    \node[pt] (o1) at (90:1.3) {};
+    \node[pt] (o2) at (18:1.3) {};
+    \node[pt] (o3) at (-54:1.3) {};
+    \node[pt] (o4) at (-126:1.3) {};
+    \node[pt] (o5) at (162:1.3) {};
+    \node[pt] (i1) at (-0.52, 0.402) {};
+    \node[pt] (i2) at (-0.70, -0.25) {};
+    \node[pt] (i3) at (0.58, -0.25) {};
+    \draw (o1) -- (o2) -- (o3) -- (o4) -- (o5) -- (o1);
+    \draw (o5) -- (i1) -- (o2); \draw (o1) -- (i1) -- (i2);
+    \draw (o5) -- (i2) -- (o4); \draw (i2) -- (o3);
+    \draw (o1) -- (i3) -- (o2); \draw (o4) -- (i3) -- (o3);
+    \node at (0, -1.50) {\textbf{b)}};
+  \end{scope}
+
+  % c) 8 csucs, 17 el
+  \begin{scope}[xshift=9.2cm]
+    \node[pt] (Bl) at (0, 0) {};
+    \node[pt] (Bm) at (1.3, 0) {};
+    \node[pt] (Br) at (3.1, 0) {};
+    \node[pt] (Tr) at (2.6, 2.0) {};
+    \node[pt] (Tl) at (0.85, 2.0) {};
+    \node[pt] (Lu) at (0, 1.35) {};
+    \node[pt] (Ml) at (0.65, 0.70) {};
+    \node[pt] (Mr) at (1.55, 0.70) {};
+    \draw (Bl) -- (Bm) -- (Br) -- (Tr) -- (Tl) -- (Lu) -- (Bl);
+    \draw (Lu) -- (Ml) -- (Bl);
+    \draw (Bm) -- (Ml) -- (Mr) -- (Bm);
+    \draw (Mr) -- (Br);
+    \draw (Tl) -- (Ml) -- (Tr);
+    \draw (Tl) -- (Mr) -- (Tr);
+    \draw (Tl) -- (Br);
+    \node at (1.55, -0.65) {\textbf{c)}};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Megoldás.**
 
@@ -419,6 +565,79 @@ a) $C_n$ \qquad b) $K_4$ \qquad c) a kocka élhálózata \qquad d) az oktaéder 
 - **c) A kocka élhálózatának duálisa:** Az **oktaéder élhálózata**. (A kockának $8$ csúcsa, $12$ éle és $6$ négyzet alakú lapja van $\implies$ duálisának $6$ csúcsa, $12$ éle, $8$ háromszög lapja van és $4$-reguláris.)
 - **d) Az oktaéder élhálózatának duálisa:** A **kocka élhálózata** (a duális duálisa összefüggő síkgráfban izomorf az eredeti síkgráffal).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick},
+  dpt/.style={circle, draw=red!80!black, fill=red!65!black, inner sep=1.7pt}
+]
+  % a) Cn es dualisa
+  \begin{scope}[xshift=0cm]
+    \node[pt] (c1) at (-0.8, 0.8) {};
+    \node[pt] (c2) at (0.8, 0.8) {};
+    \node[pt] (c3) at (0.8, -0.8) {};
+    \node[pt] (c4) at (-0.8, -0.8) {};
+    \draw[thick] (c1) -- (c2) -- (c3) -- (c4) -- (c1);
+    \node[dpt] (din) at (0, 0) {};
+    \node[dpt] (dout) at (1.55, 0) {};
+    \draw[red!80!black, thick, dashed] (din) to[out=75, in=105] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=20, in=160] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=-20, in=-160] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=-75, in=-105] (dout);
+    \node at (0.35, -1.55) {\scriptsize \textbf{a)} $C_n$ és duálisa ($2$ csúcs, $n$ él)};
+  \end{scope}
+
+  % b) K4 on-dualis
+  \begin{scope}[xshift=4.6cm]
+    \node[pt] (k1) at (90:1.15) {};
+    \node[pt] (k2) at (210:1.15) {};
+    \node[pt] (k3) at (-30:1.15) {};
+    \node[pt] (k4) at (0, 0) {};
+    \draw[thick] (k1) -- (k2) -- (k3) -- (k1);
+    \draw[thick] (k4) -- (k1); \draw[thick] (k4) -- (k2); \draw[thick] (k4) -- (k3);
+    \node[dpt] (d1) at (30:0.45) {};
+    \node[dpt] (d2) at (150:0.45) {};
+    \node[dpt] (d3) at (-90:0.45) {};
+    \node[dpt] (d4) at (90:1.55) {};
+    \draw[red!80!black, thick, dashed] (d1) -- (d2) -- (d3) -- (d1);
+    \draw[red!80!black, thick, dashed] (d4) to[bend left=25] (d1);
+    \draw[red!80!black, thick, dashed] (d4) to[bend right=25] (d2);
+    \draw[red!80!black, thick, dashed] (d4) to[out=0, in=0, looseness=1.6] (d3);
+    \node at (0, -1.55) {\scriptsize \textbf{b)} $K_4^* \cong K_4$ (önduális)};
+  \end{scope}
+
+  % c-d) Kocka <-> Oktaeder
+  \begin{scope}[xshift=9.5cm]
+    \node[pt] (o1) at (-1.15, 1.15) {};
+    \node[pt] (o2) at (1.15, 1.15) {};
+    \node[pt] (o3) at (1.15, -1.15) {};
+    \node[pt] (o4) at (-1.15, -1.15) {};
+    \node[pt] (i1) at (-0.45, 0.45) {};
+    \node[pt] (i2) at (0.45, 0.45) {};
+    \node[pt] (i3) at (0.45, -0.45) {};
+    \node[pt] (i4) at (-0.45, -0.45) {};
+    \draw[thick] (o1) -- (o2) -- (o3) -- (o4) -- (o1);
+    \draw[thick] (i1) -- (i2) -- (i3) -- (i4) -- (i1);
+    \draw[thick] (o1) -- (i1); \draw[thick] (o2) -- (i2);
+    \draw[thick] (o3) -- (i3); \draw[thick] (o4) -- (i4);
+    \node[dpt] (fc) at (0, 0) {};
+    \node[dpt] (ft) at (0, 0.8) {};
+    \node[dpt] (fb) at (0, -0.8) {};
+    \node[dpt] (fl) at (-0.8, 0) {};
+    \node[dpt] (fr) at (0.8, 0) {};
+    \node[dpt] (fo) at (1.65, 0) {};
+    \draw[red!80!black, thick, dashed] (fc) -- (ft) -- (fr) -- (fb) -- (fl) -- (ft);
+    \draw[red!80!black, thick, dashed] (fc) -- (fr) -- (fo);
+    \draw[red!80!black, thick, dashed] (fc) -- (fb); \draw[red!80!black, thick, dashed] (fc) -- (fl);
+    \draw[red!80!black, thick, dashed] (ft) to[bend left=22] (fo);
+    \draw[red!80!black, thick, dashed] (fb) to[bend right=22] (fo);
+    \draw[red!80!black, thick, dashed] (fl) to[out=100, in=90, looseness=1.6] (fo);
+    \node at (0.2, -1.55) {\scriptsize \textbf{c–d)} Kocka $\leftrightarrow$ Oktaéder};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — összefüggő síkgráf duálisának paraméterei.** Ha $G$ összefüggő síkgráf $n$ csúccsal, $e$ éllel és $t$ tartománnyal, akkor duálisa $G^*$ is összefüggő síkgráf $n^* = t$ csúccsal, $e^* = e$ éllel és $t^* = n$ tartománnyal, továbbá $(G^*)^* \cong G$.
 :::
@@ -541,7 +760,13 @@ $$e(G) \ge \binom{k}{2} = \binom{\chi(G)}{2}. \ \blacksquare$$
 
 ## 120. feladat
 
-Határozd meg a következő gráfok kromatikus számát ($\chi$) és élkromatikus számát ($\chi'$)!
+Határozd meg a következő gráfok kromatikus számát és élkromatikus számát!
+
+a) a $K_n$ teljes gráf \qquad b) a $K_{n,m}$ teljes páros gráf \qquad c) a $C_n$ kör
+
+d) a Petersen-gráf \qquad e) egy $20$ csúcsú fa \qquad f) egy $C_n$ kör egy átlóval
+
+g) a $G$ gráf, ahol $V(G) = \{1, 2, \dots, 100\}$, és $ij \in E(G) \iff 0 < |i - j| \le 2$.
 
 **Megoldás.**
 
@@ -578,6 +803,55 @@ Határozd meg a következő gráfok kromatikus számát ($\chi$) és élkromatik
   - $\chi(G) = \mathbf{3}$: az $\{1, 2, 3\}$ csúcsok háromszöget alkotnak ($\chi \ge 3$), és a $c(i) = i \bmod 3$ ($3$-as maradék szerinti) színezés jó, mert $|i - j| \in \{1, 2\}$ sosem ad azonos $3$-as maradékot.
   - $\chi'(G) = \mathbf{4}$: minden belső csúcs ($3 \le i \le 98$) foka $4$, tehát $\Delta(G) = 4 \implies \chi' \ge 4$. Másrészt az $\{i, i+1\}$ éleket felváltva $1, 2, 1, 2, \dots$ színekkel színezve, az $\{i, i+2\}$ élek két útját (páratlanok és párosok) pedig felváltva $3, 4, 3, 4, \dots$ színekkel színezve szabályos $4$-élszínezést kapunk!
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  c1/.style={circle, draw=red!80!black, fill=red!20, inner sep=1.7pt, font=\tiny\bfseries},
+  c2/.style={circle, draw=blue!80!black, fill=blue!20, inner sep=1.7pt, font=\tiny\bfseries},
+  c3/.style={circle, draw=green!55!black, fill=green!20, inner sep=1.7pt, font=\tiny\bfseries}
+]
+  % d) Petersen 3-szinezese
+  \begin{scope}[xshift=0cm, yshift=0.7cm]
+    \node[c1] (o1) at (90:1.15) {1};
+    \node[c2] (o2) at (18:1.15) {2};
+    \node[c1] (o3) at (-54:1.15) {1};
+    \node[c2] (o4) at (-126:1.15) {2};
+    \node[c3] (o5) at (162:1.15) {3};
+    \node[c2] (i1) at (90:0.52) {2};
+    \node[c3] (i2) at (18:0.52) {3};
+    \node[c3] (i3) at (-54:0.52) {3};
+    \node[c1] (i4) at (-126:0.52) {1};
+    \node[c2] (i5) at (162:0.52) {2};
+    \draw[thick] (o1)--(o2)--(o3)--(o4)--(o5)--(o1);
+    \draw[thick] (i1)--(i3)--(i5)--(i2)--(i4)--(i1);
+    \foreach \k in {1,...,5} { \draw[thick] (o\k)--(i\k); }
+    \node at (0, -1.6) {\scriptsize \textbf{d)} Petersen: $\chi=3, \chi'=4$};
+  \end{scope}
+
+  % g) Tavolsag <= 2 graf
+  \begin{scope}[xshift=4.2cm, yshift=0.7cm]
+    \node[c1] (v1) at (0, 0) {1};
+    \node[c2] (v2) at (1.1, 0) {2};
+    \node[c3] (v3) at (2.2, 0) {3};
+    \node[c1] (v4) at (3.3, 0) {4};
+    \node[c2] (v5) at (4.4, 0) {5};
+    \node[c3] (v6) at (5.5, 0) {6};
+    \node[font=\small] at (6.3, 0) {$\dots$};
+    \draw[very thick, red!80!black] (v1) -- node[below, font=\tiny] {1} (v2);
+    \draw[very thick, blue!80!black] (v2) -- node[below, font=\tiny] {2} (v3);
+    \draw[very thick, red!80!black] (v3) -- node[below, font=\tiny] {1} (v4);
+    \draw[very thick, blue!80!black] (v4) -- node[below, font=\tiny] {2} (v5);
+    \draw[very thick, red!80!black] (v5) -- node[below, font=\tiny] {1} (v6);
+    \draw[thick, green!55!black] (v1) to[bend left=38] node[above, font=\tiny] {3} (v3);
+    \draw[thick, orange!85!black] (v3) to[bend left=38] node[above, font=\tiny] {4} (v5);
+    \draw[thick, green!55!black] (v2) to[bend right=38] node[below, font=\tiny] {3} (v4);
+    \draw[thick, orange!85!black] (v4) to[bend right=38] node[below, font=\tiny] {4} (v6);
+    \node at (3.0, -1.6) {\scriptsize \textbf{g)} $0 < |i-j| \le 2$: $\chi=3$ (csúcsok $\bmod 3$), $\chi'=4$ (élszínek $1..4$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — Vizing-osztályozás és páros gráfok.** A Vizing-tétel szerint minden egyszerű gráfra $\Delta(G) \le \chi'(G) \le \Delta(G) + 1$. Kőnig tétele garantálja, hogy a páros gráfok (mint a $K_{n,m}$, a páros $C_n$ és a fák) mind az alsó határon ($\chi' = \Delta$) vannak, míg a nem-bipartit Petersen-gráf és a páratlan $K_{2k+1}$, $C_{2k+1}$ esetek elérik a $\Delta + 1$ felső határt.
 :::
@@ -598,6 +872,52 @@ c) Mutass végtelen sok $n$-re olyan $n$ csúcsú, $n + 3$ élű, összefüggő 
   - a csúcsok száma $6 + (n - 6) = n$,
   - az élek száma $9 + (n - 6) = n + 3$,
   - a gráf összefüggő, és tartalmazza a $K_{3,3}$-at, tehát nem síkbarajzolható! $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.6pt, thick}
+]
+  % a) K3,3 + ut + 2 izolalt
+  \begin{scope}[xshift=0cm]
+    \foreach \i in {1,2,3} {
+      \node[pt] (a\i) at (\i*0.7-0.7, 1.0) {};
+      \node[pt] (b\i) at (\i*0.7-0.7, 0.0) {};
+    }
+    \foreach \i in {1,2,3} { \foreach \j in {1,2,3} { \draw (a\i)--(b\j); } }
+    \node[pt] (p1) at (2.1, 0.8) {}; \node[pt] (p2) at (2.8, 0.8) {}; \draw (p1)--(p2);
+    \node[pt] at (2.1, 0.1) {}; \node[pt] at (2.8, 0.1) {};
+    \node at (1.4, -0.65) {\scriptsize \textbf{a)} $K_{3,3} \cup P_{n-8} \cup 2K_1$ ($e=n$)};
+  \end{scope}
+
+  % b) Egykoros osszefuggo graf (sikbarajzolhato)
+  \begin{scope}[xshift=5.3cm, yshift=0.5cm]
+    \foreach \i/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+      \node[pt] (c\i) at (\ang:0.7) {};
+    }
+    \draw[very thick, blue!80!black] (c1)--(c2)--(c3)--(c4)--(c5)--(c1);
+    \node[pt] (t1) at (-0.9, 1.1) {}; \node[pt] (t2) at (0.9, 1.1) {};
+    \node[pt] (t3) at (1.4, 0.2) {}; \node[pt] (t4) at (1.4, -0.5) {};
+    \draw (c1)--(t1); \draw (c1)--(t2); \draw (c2)--(t3)--(t4);
+    \node at (0.2, -1.15) {\scriptsize \textbf{b)} Egyetlen kör + fák ($e=n$, síkgráf)};
+  \end{scope}
+
+  % c) K3,3 + farok (e = n+3)
+  \begin{scope}[xshift=9.2cm]
+    \foreach \i in {1,2,3} {
+      \node[pt] (ca\i) at (\i*0.7-0.7, 1.0) {};
+      \node[pt] (cb\i) at (\i*0.7-0.7, 0.0) {};
+    }
+    \foreach \i in {1,2,3} { \foreach \j in {1,2,3} { \draw (ca\i)--(cb\j); } }
+    \node[pt] (t1) at (2.1, 0.5) {};
+    \node[pt] (t2) at (2.8, 0.5) {};
+    \node[pt] (t3) at (3.5, 0.5) {};
+    \draw[thick] (ca3)--(t1)--(t2)--(t3);
+    \node at (1.75, -0.65) {\scriptsize \textbf{c)} $K_{3,3}$ + út-farok ($e=n+3$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — körmélység ($e - n + c$) és síkbarajzolhatóság.** Egy $n$ csúcsú összefüggő gráf esetén $e - n + 1$ a feszítőfán felüli élek száma (a körtér dimenziója). Mivel mind a $K_{3,3}$ ($9 - 6 + 1 = 4$), mind a $K_5$ ($10 - 5 + 1 = 6$) legalább $4$-dimenziós körtérrel bír, összefüggő nem síkbarajzolható gráfnak szükségképpen legalább $n + 3$ éle kell legyen! Ez mutatja, hogy a **c)** részben az $n + 3$ küszöb teljesen éles.
@@ -643,6 +963,27 @@ Tekintsük a síkbarajzolt $G$ gráf $G^*$ duális gráfját!
 
 **2. megoldás (közvetlen paritásérveléssel):**
 Mivel $G$ összefüggő és minden csúcsának foka páros, az élei felbonthatók véges sok zárt kör élhalmazára (Euler-körsétából induktív körleválasztással). Minden egyszerű kör sakktáblaszerűen $2$-színezi a síkot (a belseje sötét, külseje világos), több szuperponált kör színezését pedig minden pontban „összeadjuk” modulo $2$ (ahányszor páratlan sok kör belsejében van a tartomány, az legyen fekete, ahányszor páros sokban, az fehér). Egy $e$ élen átlépve pontosan azon egyetlen kör belsejéből lépünk ki vagy be, amelyik $e$-t tartalmazza, így az átlépett tartományok színe garantáltan megváltozik! $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  \fill[black!18] (-1.8, 0) -- (0, 1.3) -- (0, -1.3) -- cycle;
+  \fill[black!18] (1.8, 0) -- (0, 1.3) -- (0, -1.3) -- cycle;
+  \fill[white] (-0.7, 0) -- (0, 0.55) -- (0.7, 0) -- (0, -0.55) -- cycle;
+  \draw[very thick] (-1.8, 0) -- (0, 1.3) -- (1.8, 0) -- (0, -1.3) -- cycle;
+  \draw[very thick] (-0.7, 0) -- (0, 0.55) -- (0.7, 0) -- (0, -0.55) -- cycle;
+  \draw[very thick] (0, 1.3) -- (0, 0.55);
+  \draw[very thick] (0, -1.3) -- (0, -0.55);
+  \node[pt] at (-1.8, 0) {}; \node[pt] at (1.8, 0) {};
+  \node[pt] at (0, 1.3) {}; \node[pt] at (0, -1.3) {};
+  \node[pt] at (-0.7, 0) {}; \node[pt] at (0.7, 0) {};
+  \node[pt] at (0, 0.55) {}; \node[pt] at (0, -0.55) {};
+  \node at (0, -1.75) {\scriptsize Minden csúcs páros fokú ($2$ vagy $4$) $\implies$ a tartományok sakktáblaszerűen $2$-színezhetők};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — Euler-gráfok és tartomány-kétszínezés.** Míg tetszőleges síkgráf tartományainak (térképek országainak) színezéséhez $4$ szín kell, addig az Euler-síkgráfok (minden fokszám páros) duálisai mindig párosak, így már **2 szín** is elegendő a sakktáblaszerű tartományszínezéshez!

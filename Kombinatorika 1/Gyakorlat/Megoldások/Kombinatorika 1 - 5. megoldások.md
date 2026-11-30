@@ -227,6 +227,39 @@ $$\sum_{T'} 2^{\deg_{T'}(v^*) - 1} = (\underbrace{2}_{v^*} + \underbrace{1 + \do
 
 Adjuk meg az ábrán látható gráf egy minimális súlyú feszítőfáját! Hány különböző minimális súlyú feszítőfája van?
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.05,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.5pt},
+  w/.style={fill=white, inner sep=1pt, font=\small}
+]
+  \node[pt] (T) at (4, 3.2) {};
+  \node[pt] (L) at (1.3, 2.1) {};
+  \node[pt] (R) at (6.7, 2.1) {};
+  \node[pt] (M) at (2.9, 1.6) {};
+  \node[pt] (N) at (5.1, 1.6) {};
+  \node[pt] (BL) at (0.8, 0.3) {};
+  \node[pt] (BM) at (4, 0.3) {};
+  \node[pt] (BR) at (7.2, 0.3) {};
+  \draw (L) -- node[w] {1} (T);
+  \draw (M) -- node[w, pos=0.6] {1} (T);
+  \draw (L) -- node[w] {1} (M);
+  \draw (T) -- node[w, pos=0.45] {4} (N);
+  \draw (T) -- node[w] {4} (R);
+  \draw (M) -- node[w] {2} (N);
+  \draw (N) -- node[w] {4} (R);
+  \draw (L) -- node[w] {3} (BL);
+  \draw (M) -- node[w] {6} (BL);
+  \draw (M) -- node[w] {2} (BM);
+  \draw (N) -- node[w] {2} (BM);
+  \draw (N) -- node[w] {6} (BR);
+  \draw (R) -- node[w] {5} (BR);
+  \draw (BL) -- node[w] {6} (BM);
+  \draw (BM) -- node[w] {6} (BR);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 **Megoldás.**
 
 Nevezzük el a csúcsokat: $T$ a csúcs, $L$ és $R$ a bal, illetve jobb felső, $M$ és $N$ a két középső, $P$, $Q$, $S$ az alsó (bal, középső, jobb) csúcs. Az élek súly szerint:
@@ -360,6 +393,32 @@ A fának $n = 9 + 92 = 101$ csúcsa és $100$ éle van, így a fokszámok össze
 
 **A két fokszám csak $1$ és $12$ lehet** ($92$ levél, $9$ darab $12$ fokú csúcs). Ilyen fa létezik: vegyünk egy $9$ csúcsú utat; a két végpontjára $11$-$11$, a $7$ belső csúcsára $10$-$10$ levelet kötve minden útcsúcs foka $12$ lesz, a levelek száma $2 \cdot 11 + 7 \cdot 10 = 92$. (Általában is: $\sum d_i = 2(n - 1)$, $d_i \ge 1$ esetén mindig van ilyen fa.)
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  hub/.style={circle, draw=blue!80!black, fill=blue!15, inner sep=2pt, font=\scriptsize\bfseries},
+  leaf/.style={circle, draw=black, fill=black, inner sep=1.2pt}
+]
+  \node[hub, label=above:{\scriptsize $v_1 \ (d=12)$}] (v1) at (0, 0) {};
+  \node[hub, label=above:{\scriptsize $v_2 \ (d=12)$}] (v2) at (2.2, 0) {};
+  \node[font=\small] (dots) at (3.9, 0) {$\dots$};
+  \node[hub, label=above:{\scriptsize $v_8 \ (d=12)$}] (v8) at (5.6, 0) {};
+  \node[hub, label=above:{\scriptsize $v_9 \ (d=12)$}] (v9) at (7.8, 0) {};
+  \draw[very thick, blue!80!black] (v1) -- (v2) -- (dots) -- (v8) -- (v9);
+  \foreach \k/\dx in {1/-0.5, 2/-0.15, 3/0.2, 4/0.5} {
+    \node[leaf] (l1\k) at (\dx, -1.0) {}; \draw (v1) -- (l1\k);
+    \node[leaf] (l2\k) at (2.2+\dx, -1.0) {}; \draw (v2) -- (l2\k);
+    \node[leaf] (l8\k) at (5.6+\dx, -1.0) {}; \draw (v8) -- (l8\k);
+    \node[leaf] (l9\k) at (7.8+\dx, -1.0) {}; \draw (v9) -- (l9\k);
+  }
+  \node[font=\tiny] at (0, -1.35) {$11$ levél};
+  \node[font=\tiny] at (2.2, -1.35) {$10$ levél};
+  \node[font=\tiny] at (5.6, -1.35) {$10$ levél};
+  \node[font=\tiny] at (7.8, -1.35) {$11$ levél};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — fák fokszámsorozatai.** Egy $d_1, \dots, d_n$ ($n \ge 2$) sorozat pontosan akkor egy fa fokszámsorozata, ha minden $d_i \ge 1$ és $\sum d_i = 2(n - 1)$. A szükségesség a kézfogási lemmából és az élszámból ($n - 1$) jön; az elégségesség például Prüfer-kóddal: írjuk le az $i$ számot $d_i - 1$-szer, ez $\sum (d_i - 1) = n - 2$ hosszú sorozat, tehát egy fa kódja, amelyben $\deg(i) = d_i$. Itt a két feltétel egy lineáris diofantoszi egyenletet ad.
 :::
@@ -387,6 +446,28 @@ b) A minimális hálózatokat a fenti szerkezet szerint választjuk ki:
 
 **Összesen $10^{24} \cdot 3 \cdot 10^4 = 3 \cdot 10^{28}$ minimális költségű hálózat** van.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.4pt}
+]
+  \foreach \i/\x/\lbl in {1/0/1. sziget, 2/3.8/2. sziget (középső), 3/7.6/3. sziget} {
+    \draw[rounded corners=10pt, fill=green!8, draw=green!50!black, thick] (\x-1.2, -0.9) rectangle (\x+1.2, 0.9);
+    \node[font=\scriptsize\bfseries, green!40!black] at (\x, 1.18) {\lbl};
+    \node[font=\tiny] at (\x, -1.2) {$10$ város, $9$ busz ($10^8$ fa)};
+    \node[pt] (a\i) at (\x-0.6, 0.3) {};
+    \node[pt] (b\i) at (\x-0.1, -0.3) {};
+    \node[pt] (c\i) at (\x+0.5, 0.4) {};
+    \node[pt] (d\i) at (\x+0.7, -0.2) {};
+    \node[pt] (e\i) at (\x-0.7, -0.4) {};
+    \draw[thick] (e\i) -- (a\i) -- (b\i) -- (c\i) -- (d\i);
+  }
+  \draw[very thick, blue!80!black, dashed] (d1) to[bend left=18] node[above, font=\scriptsize] {hajó ($2\text{ M}$)} (a2);
+  \draw[very thick, blue!80!black, dashed] (d2) to[bend left=18] node[above, font=\scriptsize] {hajó ($2\text{ M}$)} (a3);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — minimális feszítőfa két súlyértékkel.** Ha az élsúlyok csak kétfélék, a minimális feszítőfa szerkezete közvetlenül leolvasható: a Kruskal-algoritmus először a könnyű élek gráfjának egy feszítő erdőjét építi fel (itt három $K_{10}$ feszítőfáit), majd a komponenseket a lehető legkevesebb nehéz éllel (komponensszám mínusz $1$) köti össze. A leszámlálásnál a két szint függetlenül választható; a komponensek összekötésének száma a „szuper-csúcsokon” vett fák száma, élenként a végpontok választásával súlyozva — ez az $n^{k-2} a_1 \cdots a_k$ képlet ($30^{1} \cdot 10^3 = 3 \cdot 10^4$).
 :::
@@ -407,6 +488,31 @@ Legyen $w$ a súlyfüggvény és $W = w(T_1) = w(T_2)$ a minimális feszítőfá
 $$W \le w(T_1 - e + f) = W - w(e) + w(f) \;\Rightarrow\; w(e) \le w(f),$$
 $$W \le w(T_2 - f + e) = W - w(f) + w(e) \;\Rightarrow\; w(f) \le w(e).$$
 Tehát $w(e) = w(f)$, és mindkét új fa súlya $W$: mindkettő minimális feszítőfa. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt, thick}
+]
+  \draw[rounded corners=12pt, fill=black!5, draw=black!50, thick] (-2.4, -1.1) rectangle (-0.5, 1.1);
+  \draw[rounded corners=12pt, fill=black!5, draw=black!50, thick] (0.5, -1.1) rectangle (2.4, 1.1);
+  \node[font=\small\bfseries] at (-1.45, 1.38) {$S$};
+  \node[font=\small\bfseries] at (1.45, 1.38) {$V \setminus S$};
+  \node[pt] (u1) at (-0.9, 0.55) {};
+  \node[pt] (v1) at (0.9, 0.55) {};
+  \node[pt] (u2) at (-0.9, -0.55) {};
+  \node[pt] (v2) at (0.9, -0.55) {};
+  \node[pt] (s1) at (-1.8, 0.0) {};
+  \node[pt] (s2) at (1.8, 0.0) {};
+  \draw[very thick, red!80!black] (u1) -- node[above, font=\scriptsize\bfseries] {$e \in T_1 \setminus T_2$} (v1);
+  \draw[very thick, blue!80!black] (u2) -- node[below, font=\scriptsize\bfseries] {$f \in T_2 \setminus T_1$} (v2);
+  \draw[thick, blue!80!black, dashed] (u1) -- (s1) -- (u2);
+  \draw[thick, blue!80!black, dashed] (v1) -- (s2) -- (v2);
+  \node[font=\tiny, blue!80!black] at (-1.65, -0.78) {$T_2$-beli út};
+  \node[font=\tiny, blue!80!black] at (1.65, -0.78) {$T_2$-beli út};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — vágások, körök és élcsere.** Egy fa egy élének elhagyása a csúcsokat két részre vágja, és a fa ennek az élnek a **fundamentális vágását** határozza meg; egy nem fabeli él hozzávétele pedig egyetlen **fundamentális kört** hoz létre. Egy kör és egy vágás mindig páros sok élben metszi egymást — ezért kellett lennie egy második átlépő élnek. Ez a „szimmetrikus báziscsere” tulajdonság (a matroidelmélet egyik alaptétele) mutatja, hogy bármely két minimális feszítőfa lépésenként, minimális feszítőfákon keresztül egymásba vihető, és hogy a minimális feszítőfák súlyainak multihalmaza mind ugyanaz.

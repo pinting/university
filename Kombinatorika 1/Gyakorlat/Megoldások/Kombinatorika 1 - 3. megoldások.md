@@ -79,6 +79,20 @@ c) $n = 1$: $F_1^2 = 1 = F_1 F_2$. Lépés: $F_n F_{n+1} + F_{n+1}^2 = F_{n+1}(F
 
 (A c) rész szemléletesen: az $F_1 \times F_1, F_2 \times F_2, \dots, F_n \times F_n$ négyzetek kirakják az $F_n \times F_{n+1}$-es téglalapot.) $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick, fill=blue!10] (0,0) rectangle (1,1) node[midway, font=\tiny] {$1^2$};
+  \draw[thick, fill=red!10] (1,0) rectangle (2,1) node[midway, font=\tiny] {$1^2$};
+  \draw[thick, fill=green!12] (0,1) rectangle (2,3) node[midway, font=\scriptsize] {$2^2$};
+  \draw[thick, fill=yellow!18] (2,0) rectangle (5,3) node[midway, font=\small] {$3^2$};
+  \draw[thick, fill=orange!15] (0,3) rectangle (5,8) node[midway] {$5^2$};
+  \draw[<->, >=Stealth] (0,-0.45) -- node[midway, below, font=\scriptsize] {$F_5 = 5$} (5,-0.45);
+  \draw[<->, >=Stealth] (5.45,0) -- node[midway, right, font=\scriptsize] {$F_6 = 8$} (5.45,8);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — indukció rekurzív sorozatokra.** Rekurzióval definiált sorozat azonosságait természetes módon indukcióval bizonyítjuk: az indukciós lépésben a rekurziót ($F_{n+2} = F_{n+1} + F_n$) használjuk arra, hogy az $(n+1)$-es állítást az $n$-es állításra (vagy több korábbira) vezessük vissza. Az a) rész (Cassini-azonosság) azért működik, mert az $F_n^2 - F_{n+1}F_{n-1}$ kifejezés egy lépésben előjelet vált.
 :::
@@ -188,6 +202,26 @@ Legyen $t_n$ a lefedések száma. Nézzük a tábla bal szélét:
 
 (Ha a bal felső mezőt vízszintes dominó fedi, a bal alsót is az kell.) Így $t_n = t_{n-1} + t_{n-2}$, $t_1 = 1$, $t_2 = 2$, tehát $t_n = F_{n+1}$.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.65]
+  % 1. eset: fuggoleges domino
+  \begin{scope}[xshift=0cm]
+    \draw[thick, fill=blue!18] (0,0) rectangle (1,2);
+    \draw[thick, fill=black!5] (1,0) rectangle (5,2) node[midway, font=\small] {$2 \times (n-1)$ ($t_{n-1}$)};
+    \draw[dashed, black!40] (1,1) -- (5,1);
+  \end{scope}
+  % 2. eset: ket vizszintes domino
+  \begin{scope}[xshift=6.5cm]
+    \draw[thick, fill=red!18] (0,1) rectangle (2,2);
+    \draw[thick, fill=red!18] (0,0) rectangle (2,1);
+    \draw[thick, fill=black!5] (2,0) rectangle (5,2) node[midway, font=\small] {$2 \times (n-2)$ ($t_{n-2}$)};
+    \draw[dashed, black!40] (2,1) -- (5,1);
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — csempézések rekurziója.** Egy szélső mező (itt a bal felső) lefedési módja szerint esetszétválasztás: minden eset a tábla egy kisebb, ugyanolyan típusú darabját hagyja szabadon. Fontos ellenőrizni, hogy az esetek **diszjunktak és teljesek** (vízszintes dominó a bal felső sarokban kikényszeríti a bal alsó vízszintes dominót). Így $t_n = t_{n-1} + t_{n-2}$, a Fibonacci-rekurzió.
 :::
@@ -210,7 +244,7 @@ Kis értékek: $n = 1$: $0$; $n = 2$: $2$ (1212, 2121); $n = 3$: $30$; $n = 4$: 
 
 ## 49. feladat
 
-Egy turista minden nap egyet vásárol az alábbi áruk közül: fagylalt (1 Ft), gyümölcslé (2 Ft), képeslap (2 Ft). Hányféleképpen költheti így el 150 forintot?
+Egy turista minden nap egyet vásárol az alábbi áruk közül: fagylalt (1 Ft), gyümölcslé (2 Ft), képeslap (2 Ft). Hányféleképpen költhet így el 150 forintot?
 
 **Megoldás.**
 
@@ -260,6 +294,29 @@ Legyen $T_n$ a konvex $n$-szög háromszögeléseinek száma, és $T_2 = 1$ (kon
 Ezeket egymástól függetlenül háromszögelhetjük. Így
 $$T_n = \sum_{k=2}^{n-1} T_k\, T_{n-k+1}, \qquad T_2 = 1.$$
 $T_3 = 1$, $T_4 = 2$, $T_5 = 5$, $T_6 = 14$, … Ez a Catalan-rekurzió ($C_0 = 1$, $C_{m+1} = \sum_{i=0}^m C_i C_{m-i}$), $T_n = C_{n-2}$-vel. A zárt képletet az 52. feladatnál igazoljuk.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  \node[pt, label=below left:{\scriptsize $1$}] (v1) at (-1.3, -1.2) {};
+  \node[pt, label=below right:{\scriptsize $n$}] (vn) at (1.3, -1.2) {};
+  \node[pt, label=left:{\scriptsize $2$}] (v2) at (-1.9, -0.1) {};
+  \node[pt, label=above left:{\scriptsize $3$}] (v3) at (-1.4, 1.0) {};
+  \node[pt, fill=red!20, label=above:{\scriptsize $k$}] (vk) at (0, 1.5) {};
+  \node[pt, label=above right:{\scriptsize $n-2$}] (vn2) at (1.4, 1.0) {};
+  \node[pt, label=right:{\scriptsize $n-1$}] (vn1) at (1.9, -0.1) {};
+  \fill[red!12] (v1.center) -- (vk.center) -- (vn.center) -- cycle;
+  \draw[thick] (v1) -- (v2) -- (v3) -- (vk) -- (vn2) -- (vn1) -- (vn);
+  \draw[very thick, red!80!black] (v1) -- (vn);
+  \draw[thick, red!80!black, dashed] (v1) -- (vk) -- (vn);
+  \node[font=\scriptsize] at (-1.05, 0.15) {$T_k$};
+  \node[font=\scriptsize] at (1.05, 0.15) {$T_{n-k+1}$};
+  \node[font=\scriptsize, red!75!black] at (0, -0.5) {$\triangle(1,k,n)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — Catalan-rekurzió háromszögelésekre.** Egy kitüntetett oldal (itt $1n$) pontosan egy háromszög oldala; e háromszög harmadik csúcsa szerint esetszétválasztunk, és a háromszög két független, kisebb részfeladatra bontja a sokszöget (szorzat). A $T_2 = 1$ konvenció kezeli a degenerált esetet. A kapott rekurzió a Catalan-számoké ($C_{m} = \sum_{i=0}^{m-1} C_iC_{m-1-i}$), így indukcióval $T_n = C_{n-2}$.

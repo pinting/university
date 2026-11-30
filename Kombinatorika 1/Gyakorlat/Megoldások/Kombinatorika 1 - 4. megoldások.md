@@ -234,6 +234,21 @@ a) Legyen $n \ge 2$. A fokszámok a $\{0, 1, \dots, n - 1\}$ halmazból kerülne
 
 **Nem egyszerű gráfra nem igaz.** Példa: csúcsok $a, b, c$, élek: $ab$ és két párhuzamos $bc$ él. Ekkor $\deg a = 1$, $\deg b = 3$, $\deg c = 2$.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  \node[v, label=below:{\scriptsize $\deg(a)=1$}] (a) at (0, 0) {$a$};
+  \node[v, label=below:{\scriptsize $\deg(b)=3$}] (b) at (2, 0) {$b$};
+  \node[v, label=below:{\scriptsize $\deg(c)=2$}] (c) at (4, 0) {$c$};
+  \draw[thick] (a) -- (b);
+  \draw[thick] (b) to[bend left=22] (c);
+  \draw[thick] (b) to[bend right=22] (c);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 b) $\sum_v \deg v = 2|E|$ páros. A páros fokú csúcsok összege páros, így a páratlan fokú csúcsok fokainak összege is páros. Ez csak úgy lehet, ha páros sok páratlan fokú csúcs van. $\blacksquare$
 
 c) (Egyszerű gráfokra, az izolált csúcsoktól eltekintve.) **Csillagok (egy csúcs, amely minden élnek végpontja) és a háromszög.**
@@ -289,6 +304,37 @@ Gráffal: 6 csúcs (emberek), él = ismeretség. Legyen $v$ egy ember; az 5 más
 
 (Ez az $R(3, 3) \le 6$ Ramsey-állítás. 5 emberre nem igaz: az ötszög és komplementere is háromszögmentes.)
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % Bal: v es 3 ismerose x, y, z
+  \begin{scope}[xshift=0cm]
+    \node[v, fill=yellow!20] (v) at (0, 0) {$v$};
+    \node[v] (x) at (2.2, 1.0) {$x$};
+    \node[v] (y) at (2.2, 0.0) {$y$};
+    \node[v] (z) at (2.2, -1.0) {$z$};
+    \draw[thick, blue!80!black] (v) -- (x);
+    \draw[thick, blue!80!black] (v) -- (y);
+    \draw[thick, blue!80!black] (v) -- (z);
+    \draw[dashed, red!80!black, thick] (x) -- (y) -- (z) -- (x);
+    \node at (1.1, -1.65) {\scriptsize $v$-nek $\ge 3$ szomszédja van: köztük vagy van él ($K_3$), vagy nincs ($\overline{K_3}$)};
+  \end{scope}
+
+  % Jobb: n=5 ellenpelda (C5)
+  \begin{scope}[xshift=6.8cm]
+    \foreach \i in {1,...,5} {
+      \node[v] (p\i) at ({90 + (\i-1)*72}:1.1) {};
+    }
+    \draw[thick, blue!80!black] (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p1);
+    \draw[dashed, red!75!black] (p1) -- (p3) -- (p5) -- (p2) -- (p4) -- (p1);
+    \node at (0, -1.65) {\scriptsize $n = 5$ ellenpélda: $C_5$ és $\overline{C_5}$ is $K_3$-mentes};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — Ramsey-típusú érvelés skatulyaelvvel.** Egy csúcs $5$ „élét” két osztályba soroljuk (ismeri / nem ismeri): a skatulyaelv szerint valamelyik osztályban legalább $\lceil 5/2 \rceil = 3$ van. Ezután a kapott hármason belüli kapcsolatokat vizsgáljuk: bármelyik eset jó. A szimmetria (gráf $\leftrightarrow$ komplementer) miatt elég az egyik esetet végiggondolni. Az élesség ellenpéldája ($C_5$) mutatja, hogy $6$ a legkisebb ilyen létszám.
 :::
@@ -304,6 +350,42 @@ b) Mutassuk meg, hogy ha egy véges egyszerű gráf minden pontjának foka legal
 a) Ha van hurokél vagy többszörös él, az már kör (1, ill. 2 hosszú). Különben vegyünk egy leghosszabb $P = v_0 v_1 \dots v_m$ utat; véges gráfban ilyen van. $v_0$-nak $v_1$-en kívül van még szomszédja, mert foka legalább 2. Ez a szomszéd az úton van (különben $P$ meghosszabbítható lenne), legyen $v_i$, $i \ge 2$. Ekkor $v_0 v_1 \dots v_i v_0$ kör. $\blacksquare$
 
 **Nem minden pont van körön.** Két háromszöget kössünk össze egy $w$ csúcson átmenő 2 hosszú úttal. Minden fok legalább 2, de $w$ nincs körön: mindkét éle elvágó él.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % Bal: leghosszabb ut visszakotese
+  \begin{scope}[xshift=0cm]
+    \node[v, fill=yellow!20] (v0) at (0, 0) {$v_0$};
+    \node[v] (v1) at (1.1, 0) {$v_1$};
+    \node[font=\small] (d1) at (2.0, 0) {$\dots$};
+    \node[v, fill=blue!15] (vi) at (2.9, 0) {$v_i$};
+    \node[font=\small] (d2) at (3.8, 0) {$\dots$};
+    \node[v] (vm) at (4.7, 0) {$v_m$};
+    \draw[thick] (v0) -- (v1) -- (d1) -- (vi) -- (d2) -- (vm);
+    \draw[very thick, blue!80!black] (v0) to[bend left=38] (vi);
+    \node at (2.35, -0.8) {\scriptsize Leghosszabb út: $v_0$ szomszédja ($v_i$, $i \ge k$) kört zár be};
+  \end{scope}
+
+  % Jobb: w nincs koron
+  \begin{scope}[xshift=8.2cm]
+    \node[v] (a1) at (-2.2, 0.7) {};
+    \node[v] (a2) at (-2.2, -0.7) {};
+    \node[v] (a3) at (-1.2, 0) {};
+    \node[v, fill=red!20] (w) at (0, 0) {$w$};
+    \node[v] (b3) at (1.2, 0) {};
+    \node[v] (b1) at (2.2, 0.7) {};
+    \node[v] (b2) at (2.2, -0.7) {};
+    \draw[thick] (a1) -- (a2) -- (a3) -- (a1);
+    \draw[thick] (b1) -- (b2) -- (b3) -- (b1);
+    \draw[very thick, red!80!black] (a3) -- (w) -- (b3);
+    \node at (0, -1.05) {\scriptsize Minden fok $\ge 2$, de $w$ egyetlen körön sincs rajta};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Végtelen gráfokra az állítás hamis:** a kétirányban végtelen út ($\mathbb{Z}$, szomszédos egészek összekötve) minden csúcsa másodfokú, de nincs benne kör.
 
@@ -341,6 +423,26 @@ Igazold, hogy ha $G$ összefüggő gráf, akkor $G$-ben bármely két leghosszab
 Tegyük fel, hogy $P$ és $Q$ két leghosszabb út (hosszuk $L$ él), amelyeknek nincs közös csúcsa. Az összefüggőség miatt van út $P$ egy csúcsából $Q$ egy csúcsába. Vegyük a legrövidebbet, $R$-t, a $p \in P$ és $q \in Q$ végpontokkal. Ennek belső csúcsai nincsenek $P \cup Q$-ban, és hossza legalább 1.
 
 $p$ két részre vágja $P$-t; a hosszabbik rész, $P'$ hossza legalább $L/2$. Ugyanígy $Q$-nak van legalább $L/2$ hosszú, $q$-ban végződő $Q'$ része. A $P' + R + Q'$ út hossza legalább $\frac L2 + 1 + \frac L2 = L + 1$, ellentmondás. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt}
+]
+  \draw[draw=black!35, thick] (0, 1.2) -- (1.8, 1.2);
+  \draw[very thick, blue!80!black] (1.8, 1.2) -- node[above, font=\scriptsize] {$P'$ ($\ge L/2$)} (4.5, 1.2);
+  \draw[draw=black!35, thick] (0, 0) -- (2.2, 0);
+  \draw[very thick, blue!80!black] (2.2, 0) -- node[below, font=\scriptsize] {$Q'$ ($\ge L/2$)} (4.5, 0);
+  \draw[very thick, red!80!black] (1.8, 1.2) -- node[left, font=\scriptsize] {$R$ ($\ge 1$)} (2.2, 0);
+  \node[pt] at (0, 1.2) {}; \node[pt] at (4.5, 1.2) {};
+  \node[pt] at (0, 0) {}; \node[pt] at (4.5, 0) {};
+  \node[pt, fill=red!25, label=above:{\scriptsize $p$}] at (1.8, 1.2) {};
+  \node[pt, fill=red!25, label=below:{\scriptsize $q$}] at (2.2, 0) {};
+  \node[left] at (-0.2, 1.2) {\small $P$:};
+  \node[left] at (-0.2, 0) {\small $Q$:};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Nem összefüggő gráfra nem igaz:** két diszjunkt él (2 komponens). Mindkettő leghosszabb út, és nincs közös csúcsuk.
 
@@ -405,6 +507,34 @@ Konkrét példa: egy $C_6$ kör, amelynek három (nem szomszédos) csúcsához e
 b) **Nincs:** a fokszámösszeg $33$ páratlan.
 
 c) **Van.** A komplementer fokai ($8 - d$): $1,1,1,2,2,2,3,3,3$. Ilyen gráf: két diszjunkt háromszög, az egyik háromszög csúcsaihoz egy-egy függő él a három maradék csúcsból. (Az egyik háromszög csúcsai 3-adfokúak, a másiké 2-odfokúak, a függő csúcsok 1-edfokúak.) Ennek komplementere a keresett gráf.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\scriptsize}
+]
+  % 1. haromszog + 3 fuggo el (fokok: 3,3,3 es 1,1,1)
+  \begin{scope}[xshift=0cm]
+    \node[v] (t1) at (90:0.9) {$3$};
+    \node[v] (t2) at (210:0.9) {$3$};
+    \node[v] (t3) at (330:0.9) {$3$};
+    \draw[thick] (t1) -- (t2) -- (t3) -- (t1);
+    \node[v] (l1) at (90:1.9) {$1$};
+    \node[v] (l2) at (210:1.9) {$1$};
+    \node[v] (l3) at (330:1.9) {$1$};
+    \draw[thick] (t1) -- (l1); \draw[thick] (t2) -- (l2); \draw[thick] (t3) -- (l3);
+  \end{scope}
+  % 2. haromszog (fokok: 2,2,2)
+  \begin{scope}[xshift=4.2cm]
+    \node[v] (s1) at (90:0.9) {$2$};
+    \node[v] (s2) at (210:0.9) {$2$};
+    \node[v] (s3) at (330:0.9) {$2$};
+    \draw[thick] (s1) -- (s2) -- (s3) -- (s1);
+  \end{scope}
+  \node at (2.1, -1.6) {\scriptsize A $\overline{G}$ komplementer gráf realizációja $(3,3,3,2,2,2,1,1,1)$ fokszámokkal};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 d) **Nincs:** 7 csúcs, két 6-odfokú csúcs mindenkivel szomszédos, így minden fok legalább 2. Az 1-es fok lehetetlen.
 
@@ -471,6 +601,19 @@ Tehát van közös szomszédjuk, azaz bármely két csúcs távolsága legfeljeb
 b) Ugyanaz a bizonyítás: két nem szomszédos $u, v$-re $|N(u)| + |N(v)| = \deg u + \deg v \ge n - 1 > n - 2$, így van közös szomszéd. $\blacksquare$
 
 **Nem egyszerű gráfra ez is hamis**, ugyanazzal a példával: a két hurkos csúcs nem szomszédos, fokszámösszegük $4 \ge 1$, és a gráf nem összefüggő. (A bizonyítás ott bukik el, hogy a fokszám nem egyezik a szomszédok számával.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  \node[v, label=below:{\scriptsize $\deg(u)=2$}] (u) at (0, 0) {$u$};
+  \node[v, label=below:{\scriptsize $\deg(v)=2$}] (v) at (2.6, 0) {$v$};
+  \draw[thick] (u) to[out=135, in=45, looseness=10] (u);
+  \draw[thick] (v) to[out=135, in=45, looseness=10] (v);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — közös szomszéd skatulyaelvvel.** Két nem szomszédos csúcs szomszédsága a maradék $n - 2$ csúcs között van. Ha a két szomszédság mérete együtt nagyobb $n - 2$-nél, a skatulyaelv szerint van közös elemük: a két csúcs távolsága $2$. Ha bármely két csúcs távolsága legfeljebb $2$, a gráf összefüggő. Egyszerű gráfban a fok egyenlő a szomszédok számával — hurok- és többszörös élekkel ez már nem igaz, ezért ott az érvelés megbukik.

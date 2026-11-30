@@ -473,6 +473,24 @@ b) Egy $7 \times 7$ méteres kertbe szeretnénk minél több ribizlibokrot ülte
 
 a) **9 fa.** Elhelyezés: a $3 \times 3$-as rács pontjai $0$, $5$, $10$ m koordinátákkal – bármely kettő távolsága legalább 5 m. Több nem fér el: osszuk a kertet $9$ darab $\frac{10}{3} \times \frac{10}{3}$-as négyzetre; egy ilyen (zárt) négyzet átmérője $\frac{10\sqrt2}{3} \approx 4{,}71 < 5$, tehát mindegyikbe legfeljebb egy fa kerülhet.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.85,
+  tree/.style={circle, draw=green!50!black, fill=green!35, inner sep=2.2pt, thick}
+]
+  \draw[step=1.1cm, dashed, black!50] (0,0) grid (3.3,3.3);
+  \draw[very thick] (0,0) rectangle (3.3,3.3);
+  \draw[<->, >=Stealth, red!75!black, thick] (0,0) -- node[midway, fill=white, inner sep=1pt, font=\tiny] {$\frac{10\sqrt{2}}{3} < 5$} (1.1,1.1);
+  \foreach \x in {0, 1.65, 3.3} {
+    \foreach \y in {0, 1.65, 3.3} {
+      \node[tree] at (\x, \y) {};
+    }
+  }
+  \node[below] at (1.65, -0.2) {\scriptsize $9$ darab $\frac{10}{3}\times\frac{10}{3}$-as rész (szaggatott) és a $9$ fa optimális elhelyezése ($5\text{ m}$-es rács)};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 b) **68 bokor** (a feladat szerint elég a válasz). A $8 \times 8 = 64$-es négyzetrácsnál jobb a háromszögrács: a sorok távolsága $\frac{\sqrt3}{2} \approx 0{,}866$ m, így $8 \cdot 0{,}866 \approx 6{,}93 \le 7$ miatt 9 sor fér el. A sorokban felváltva 8 bokor (a $0, 1, \dots, 7$ m helyeken) és 7 bokor (a $0{,}5;\ 1{,}5; \dots;\ 6{,}5$ m helyeken) áll. A szomszédos sorok bokrai pontosan 1 m-re vannak. Összesen $5 \cdot 8 + 4 \cdot 7 = 68$.
 
 ::: elmelet
@@ -526,6 +544,25 @@ Egy két méter oldalú, négyzet alakú céltáblába belelövünk 5 golyót. M
 Osszuk a $2 \times 2$-es céltáblát négy $1 \times 1$-es négyzetre. Az 5 lyuk közül a skatulya-elv szerint kettő ugyanabba a (zárt) kis négyzetbe esik, és ezek távolsága legfeljebb a kis négyzet átlója, $\sqrt2 \approx 1{,}414 \le 1{,}5$ m.
 
 **Erősebb állítás:** mindig van két lyuk legfeljebb $\sqrt2$ m távolságra, és ez **éles**: a négy sarok és a középpont esetén a legkisebb távolság pontosan $\sqrt2$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=red!80!black, fill=red!25, inner sep=2pt, thick}
+]
+  \draw[dashed, black!55] (1.3, 0) -- (1.3, 2.6);
+  \draw[dashed, black!55] (0, 1.3) -- (2.6, 1.3);
+  \draw[very thick] (0, 0) rectangle (2.6, 2.6);
+  \node[pt] (c1) at (0, 0) {};
+  \node[pt] (c2) at (2.6, 0) {};
+  \node[pt] (c3) at (2.6, 2.6) {};
+  \node[pt] (c4) at (0, 2.6) {};
+  \node[pt] (m) at (1.3, 1.3) {};
+  \draw[<->, >=Stealth, blue!75!black, thick] (c1) -- node[midway, below right, inner sep=1pt, font=\scriptsize] {$\sqrt{2}\text{ m}$} (m);
+  \node[below] at (1.3, -0.25) {\scriptsize $4$ darab $1\times 1\text{ m}$-es skatulya és az éles $5$ pontos elrendezés};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — skatulyaelv területfelosztással.** $5$ pont $4$ részre: valamelyik részbe kettő jut (skatulyaelv). Ha minden rész átmérője legfeljebb $d$, akkor ez a két pont legfeljebb $d$ távolságra van. Az állítás **élességét** egy konkrét ellenpélda mutatja (itt az öt pont, amelynél a minimális távolság pontosan $\sqrt2$), tehát $\sqrt2$-nél kisebb korlát nem bizonyítható.
@@ -659,6 +696,29 @@ Egy szabályos húszszög csúcsai mind kékre vagy pirosra vannak festve. A pir
 
 Egy körbe írt háromszög akkor és csak akkor derékszögű, ha egyik oldala a kör átmérője (Thalész-tétel és megfordítása). A szabályos 20-szög csúcsai 10 átellenes párt (átmérőt) alkotnak. A 11 kék csúcs a skatulya-elv szerint nem fér el úgy, hogy minden párból legfeljebb egy legyen kék: **van olyan átmérő, amelynek mindkét végpontja kék.** Ehhez bármely harmadik kék csúcsot (van még 9) hozzávéve a Thalész-tétel szerint derékszögű háromszöget kapunk. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  bluept/.style={circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt, thick},
+  redpt/.style={circle, draw=red!80!black, fill=red!25, inner sep=1.6pt}
+]
+  \draw[black!30] (0,0) circle (1.6cm);
+  \foreach \k in {0, 18, ..., 162} {
+    \draw[dashed, black!25] (\k:1.6) -- (\k+180:1.6);
+  }
+  \fill[blue!10] (18:1.6) -- (198:1.6) -- (108:1.6) -- cycle;
+  \draw[very thick, blue!80!black] (18:1.6) -- (198:1.6) -- (108:1.6) -- cycle;
+  \foreach \k in {18, 36, 54, 90, 108, 126, 162, 198, 234, 288, 324} {
+    \node[bluept] at (\k:1.6) {};
+  }
+  \foreach \k in {0, 72, 144, 180, 216, 252, 270, 306, 342} {
+    \node[redpt] at (\k:1.6) {};
+  }
+  \node[below] at (0, -1.85) {\scriptsize $10$ átmérő (skatulya): $11$ kék csúcsból legalább egy átmérő mindkét végpontja kék};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — Thalész-tétel és skatulyaelv.** Egy körbe írt háromszög pontosan akkor derékszögű, ha egyik oldala átmérő. Szabályos $2m$-szögben a csúcsok $m$ átellenes párba (átmérőbe) rendeződnek: ezek a skatulyák. $m$-nél több kék csúcsból valamelyik párba kettő jut — ez egy kék átmérő, és bármely további kék csúcs vele derékszögű háromszöget alkot.
 :::
@@ -743,6 +803,20 @@ b) $n = 1$: $F_1 = 1 = F_3 - 1$. Lépés: $(F_{n+2} - 1) + F_{n+1} = F_{n+3} - 1
 c) $n = 1$: $F_1^2 = 1 = F_1 F_2$. Lépés: $F_n F_{n+1} + F_{n+1}^2 = F_{n+1}(F_n + F_{n+1}) = F_{n+1}F_{n+2}$.
 
 (A c) rész szemléletesen: az $F_1 \times F_1, F_2 \times F_2, \dots, F_n \times F_n$ négyzetek kirakják az $F_n \times F_{n+1}$-es téglalapot.) $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick, fill=blue!10] (0,0) rectangle (1,1) node[midway, font=\tiny] {$1^2$};
+  \draw[thick, fill=red!10] (1,0) rectangle (2,1) node[midway, font=\tiny] {$1^2$};
+  \draw[thick, fill=green!12] (0,1) rectangle (2,3) node[midway, font=\scriptsize] {$2^2$};
+  \draw[thick, fill=yellow!18] (2,0) rectangle (5,3) node[midway, font=\small] {$3^2$};
+  \draw[thick, fill=orange!15] (0,3) rectangle (5,8) node[midway] {$5^2$};
+  \draw[<->, >=Stealth] (0,-0.45) -- node[midway, below, font=\scriptsize] {$F_5 = 5$} (5,-0.45);
+  \draw[<->, >=Stealth] (5.45,0) -- node[midway, right, font=\scriptsize] {$F_6 = 8$} (5.45,8);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — indukció rekurzív sorozatokra.** Rekurzióval definiált sorozat azonosságait természetes módon indukcióval bizonyítjuk: az indukciós lépésben a rekurziót ($F_{n+2} = F_{n+1} + F_n$) használjuk arra, hogy az $(n+1)$-es állítást az $n$-es állításra (vagy több korábbira) vezessük vissza. Az a) rész (Cassini-azonosság) azért működik, mert az $F_n^2 - F_{n+1}F_{n-1}$ kifejezés egy lépésben előjelet vált.
@@ -853,6 +927,26 @@ Legyen $t_n$ a lefedések száma. Nézzük a tábla bal szélét:
 
 (Ha a bal felső mezőt vízszintes dominó fedi, a bal alsót is az kell.) Így $t_n = t_{n-1} + t_{n-2}$, $t_1 = 1$, $t_2 = 2$, tehát $t_n = F_{n+1}$.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.65]
+  % 1. eset: fuggoleges domino
+  \begin{scope}[xshift=0cm]
+    \draw[thick, fill=blue!18] (0,0) rectangle (1,2);
+    \draw[thick, fill=black!5] (1,0) rectangle (5,2) node[midway, font=\small] {$2 \times (n-1)$ ($t_{n-1}$)};
+    \draw[dashed, black!40] (1,1) -- (5,1);
+  \end{scope}
+  % 2. eset: ket vizszintes domino
+  \begin{scope}[xshift=6.5cm]
+    \draw[thick, fill=red!18] (0,1) rectangle (2,2);
+    \draw[thick, fill=red!18] (0,0) rectangle (2,1);
+    \draw[thick, fill=black!5] (2,0) rectangle (5,2) node[midway, font=\small] {$2 \times (n-2)$ ($t_{n-2}$)};
+    \draw[dashed, black!40] (2,1) -- (5,1);
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — csempézések rekurziója.** Egy szélső mező (itt a bal felső) lefedési módja szerint esetszétválasztás: minden eset a tábla egy kisebb, ugyanolyan típusú darabját hagyja szabadon. Fontos ellenőrizni, hogy az esetek **diszjunktak és teljesek** (vízszintes dominó a bal felső sarokban kikényszeríti a bal alsó vízszintes dominót). Így $t_n = t_{n-1} + t_{n-2}$, a Fibonacci-rekurzió.
 :::
@@ -875,7 +969,7 @@ Kis értékek: $n = 1$: $0$; $n = 2$: $2$ (1212, 2121); $n = 3$: $30$; $n = 4$: 
 
 ## 49. feladat
 
-Egy turista minden nap egyet vásárol az alábbi áruk közül: fagylalt (1 Ft), gyümölcslé (2 Ft), képeslap (2 Ft). Hányféleképpen költheti így el 150 forintot?
+Egy turista minden nap egyet vásárol az alábbi áruk közül: fagylalt (1 Ft), gyümölcslé (2 Ft), képeslap (2 Ft). Hányféleképpen költhet így el 150 forintot?
 
 **Megoldás.**
 
@@ -925,6 +1019,29 @@ Legyen $T_n$ a konvex $n$-szög háromszögeléseinek száma, és $T_2 = 1$ (kon
 Ezeket egymástól függetlenül háromszögelhetjük. Így
 $$T_n = \sum_{k=2}^{n-1} T_k\, T_{n-k+1}, \qquad T_2 = 1.$$
 $T_3 = 1$, $T_4 = 2$, $T_5 = 5$, $T_6 = 14$, … Ez a Catalan-rekurzió ($C_0 = 1$, $C_{m+1} = \sum_{i=0}^m C_i C_{m-i}$), $T_n = C_{n-2}$-vel. A zárt képletet az 52. feladatnál igazoljuk.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  \node[pt, label=below left:{\scriptsize $1$}] (v1) at (-1.3, -1.2) {};
+  \node[pt, label=below right:{\scriptsize $n$}] (vn) at (1.3, -1.2) {};
+  \node[pt, label=left:{\scriptsize $2$}] (v2) at (-1.9, -0.1) {};
+  \node[pt, label=above left:{\scriptsize $3$}] (v3) at (-1.4, 1.0) {};
+  \node[pt, fill=red!20, label=above:{\scriptsize $k$}] (vk) at (0, 1.5) {};
+  \node[pt, label=above right:{\scriptsize $n-2$}] (vn2) at (1.4, 1.0) {};
+  \node[pt, label=right:{\scriptsize $n-1$}] (vn1) at (1.9, -0.1) {};
+  \fill[red!12] (v1.center) -- (vk.center) -- (vn.center) -- cycle;
+  \draw[thick] (v1) -- (v2) -- (v3) -- (vk) -- (vn2) -- (vn1) -- (vn);
+  \draw[very thick, red!80!black] (v1) -- (vn);
+  \draw[thick, red!80!black, dashed] (v1) -- (vk) -- (vn);
+  \node[font=\scriptsize] at (-1.05, 0.15) {$T_k$};
+  \node[font=\scriptsize] at (1.05, 0.15) {$T_{n-k+1}$};
+  \node[font=\scriptsize, red!75!black] at (0, -0.5) {$\triangle(1,k,n)$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — Catalan-rekurzió háromszögelésekre.** Egy kitüntetett oldal (itt $1n$) pontosan egy háromszög oldala; e háromszög harmadik csúcsa szerint esetszétválasztunk, és a háromszög két független, kisebb részfeladatra bontja a sokszöget (szorzat). A $T_2 = 1$ konvenció kezeli a degenerált esetet. A kapott rekurzió a Catalan-számoké ($C_{m} = \sum_{i=0}^{m-1} C_iC_{m-1-i}$), így indukcióval $T_n = C_{n-2}$.
@@ -1238,6 +1355,21 @@ a) Legyen $n \ge 2$. A fokszámok a $\{0, 1, \dots, n - 1\}$ halmazból kerülne
 
 **Nem egyszerű gráfra nem igaz.** Példa: csúcsok $a, b, c$, élek: $ab$ és két párhuzamos $bc$ él. Ekkor $\deg a = 1$, $\deg b = 3$, $\deg c = 2$.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  \node[v, label=below:{\scriptsize $\deg(a)=1$}] (a) at (0, 0) {$a$};
+  \node[v, label=below:{\scriptsize $\deg(b)=3$}] (b) at (2, 0) {$b$};
+  \node[v, label=below:{\scriptsize $\deg(c)=2$}] (c) at (4, 0) {$c$};
+  \draw[thick] (a) -- (b);
+  \draw[thick] (b) to[bend left=22] (c);
+  \draw[thick] (b) to[bend right=22] (c);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 b) $\sum_v \deg v = 2|E|$ páros. A páros fokú csúcsok összege páros, így a páratlan fokú csúcsok fokainak összege is páros. Ez csak úgy lehet, ha páros sok páratlan fokú csúcs van. $\blacksquare$
 
 c) (Egyszerű gráfokra, az izolált csúcsoktól eltekintve.) **Csillagok (egy csúcs, amely minden élnek végpontja) és a háromszög.**
@@ -1293,6 +1425,37 @@ Gráffal: 6 csúcs (emberek), él = ismeretség. Legyen $v$ egy ember; az 5 más
 
 (Ez az $R(3, 3) \le 6$ Ramsey-állítás. 5 emberre nem igaz: az ötszög és komplementere is háromszögmentes.)
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % Bal: v es 3 ismerose x, y, z
+  \begin{scope}[xshift=0cm]
+    \node[v, fill=yellow!20] (v) at (0, 0) {$v$};
+    \node[v] (x) at (2.2, 1.0) {$x$};
+    \node[v] (y) at (2.2, 0.0) {$y$};
+    \node[v] (z) at (2.2, -1.0) {$z$};
+    \draw[thick, blue!80!black] (v) -- (x);
+    \draw[thick, blue!80!black] (v) -- (y);
+    \draw[thick, blue!80!black] (v) -- (z);
+    \draw[dashed, red!80!black, thick] (x) -- (y) -- (z) -- (x);
+    \node at (1.1, -1.65) {\scriptsize $v$-nek $\ge 3$ szomszédja van: köztük vagy van él ($K_3$), vagy nincs ($\overline{K_3}$)};
+  \end{scope}
+
+  % Jobb: n=5 ellenpelda (C5)
+  \begin{scope}[xshift=6.8cm]
+    \foreach \i in {1,...,5} {
+      \node[v] (p\i) at ({90 + (\i-1)*72}:1.1) {};
+    }
+    \draw[thick, blue!80!black] (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p1);
+    \draw[dashed, red!75!black] (p1) -- (p3) -- (p5) -- (p2) -- (p4) -- (p1);
+    \node at (0, -1.65) {\scriptsize $n = 5$ ellenpélda: $C_5$ és $\overline{C_5}$ is $K_3$-mentes};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — Ramsey-típusú érvelés skatulyaelvvel.** Egy csúcs $5$ „élét” két osztályba soroljuk (ismeri / nem ismeri): a skatulyaelv szerint valamelyik osztályban legalább $\lceil 5/2 \rceil = 3$ van. Ezután a kapott hármason belüli kapcsolatokat vizsgáljuk: bármelyik eset jó. A szimmetria (gráf $\leftrightarrow$ komplementer) miatt elég az egyik esetet végiggondolni. Az élesség ellenpéldája ($C_5$) mutatja, hogy $6$ a legkisebb ilyen létszám.
 :::
@@ -1308,6 +1471,42 @@ b) Mutassuk meg, hogy ha egy véges egyszerű gráf minden pontjának foka legal
 a) Ha van hurokél vagy többszörös él, az már kör (1, ill. 2 hosszú). Különben vegyünk egy leghosszabb $P = v_0 v_1 \dots v_m$ utat; véges gráfban ilyen van. $v_0$-nak $v_1$-en kívül van még szomszédja, mert foka legalább 2. Ez a szomszéd az úton van (különben $P$ meghosszabbítható lenne), legyen $v_i$, $i \ge 2$. Ekkor $v_0 v_1 \dots v_i v_0$ kör. $\blacksquare$
 
 **Nem minden pont van körön.** Két háromszöget kössünk össze egy $w$ csúcson átmenő 2 hosszú úttal. Minden fok legalább 2, de $w$ nincs körön: mindkét éle elvágó él.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  % Bal: leghosszabb ut visszakotese
+  \begin{scope}[xshift=0cm]
+    \node[v, fill=yellow!20] (v0) at (0, 0) {$v_0$};
+    \node[v] (v1) at (1.1, 0) {$v_1$};
+    \node[font=\small] (d1) at (2.0, 0) {$\dots$};
+    \node[v, fill=blue!15] (vi) at (2.9, 0) {$v_i$};
+    \node[font=\small] (d2) at (3.8, 0) {$\dots$};
+    \node[v] (vm) at (4.7, 0) {$v_m$};
+    \draw[thick] (v0) -- (v1) -- (d1) -- (vi) -- (d2) -- (vm);
+    \draw[very thick, blue!80!black] (v0) to[bend left=38] (vi);
+    \node at (2.35, -0.8) {\scriptsize Leghosszabb út: $v_0$ szomszédja ($v_i$, $i \ge k$) kört zár be};
+  \end{scope}
+
+  % Jobb: w nincs koron
+  \begin{scope}[xshift=8.2cm]
+    \node[v] (a1) at (-2.2, 0.7) {};
+    \node[v] (a2) at (-2.2, -0.7) {};
+    \node[v] (a3) at (-1.2, 0) {};
+    \node[v, fill=red!20] (w) at (0, 0) {$w$};
+    \node[v] (b3) at (1.2, 0) {};
+    \node[v] (b1) at (2.2, 0.7) {};
+    \node[v] (b2) at (2.2, -0.7) {};
+    \draw[thick] (a1) -- (a2) -- (a3) -- (a1);
+    \draw[thick] (b1) -- (b2) -- (b3) -- (b1);
+    \draw[very thick, red!80!black] (a3) -- (w) -- (b3);
+    \node at (0, -1.05) {\scriptsize Minden fok $\ge 2$, de $w$ egyetlen körön sincs rajta};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Végtelen gráfokra az állítás hamis:** a kétirányban végtelen út ($\mathbb{Z}$, szomszédos egészek összekötve) minden csúcsa másodfokú, de nincs benne kör.
 
@@ -1345,6 +1544,26 @@ Igazold, hogy ha $G$ összefüggő gráf, akkor $G$-ben bármely két leghosszab
 Tegyük fel, hogy $P$ és $Q$ két leghosszabb út (hosszuk $L$ él), amelyeknek nincs közös csúcsa. Az összefüggőség miatt van út $P$ egy csúcsából $Q$ egy csúcsába. Vegyük a legrövidebbet, $R$-t, a $p \in P$ és $q \in Q$ végpontokkal. Ennek belső csúcsai nincsenek $P \cup Q$-ban, és hossza legalább 1.
 
 $p$ két részre vágja $P$-t; a hosszabbik rész, $P'$ hossza legalább $L/2$. Ugyanígy $Q$-nak van legalább $L/2$ hosszú, $q$-ban végződő $Q'$ része. A $P' + R + Q'$ út hossza legalább $\frac L2 + 1 + \frac L2 = L + 1$, ellentmondás. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt}
+]
+  \draw[draw=black!35, thick] (0, 1.2) -- (1.8, 1.2);
+  \draw[very thick, blue!80!black] (1.8, 1.2) -- node[above, font=\scriptsize] {$P'$ ($\ge L/2$)} (4.5, 1.2);
+  \draw[draw=black!35, thick] (0, 0) -- (2.2, 0);
+  \draw[very thick, blue!80!black] (2.2, 0) -- node[below, font=\scriptsize] {$Q'$ ($\ge L/2$)} (4.5, 0);
+  \draw[very thick, red!80!black] (1.8, 1.2) -- node[left, font=\scriptsize] {$R$ ($\ge 1$)} (2.2, 0);
+  \node[pt] at (0, 1.2) {}; \node[pt] at (4.5, 1.2) {};
+  \node[pt] at (0, 0) {}; \node[pt] at (4.5, 0) {};
+  \node[pt, fill=red!25, label=above:{\scriptsize $p$}] at (1.8, 1.2) {};
+  \node[pt, fill=red!25, label=below:{\scriptsize $q$}] at (2.2, 0) {};
+  \node[left] at (-0.2, 1.2) {\small $P$:};
+  \node[left] at (-0.2, 0) {\small $Q$:};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Nem összefüggő gráfra nem igaz:** két diszjunkt él (2 komponens). Mindkettő leghosszabb út, és nincs közös csúcsuk.
 
@@ -1409,6 +1628,34 @@ Konkrét példa: egy $C_6$ kör, amelynek három (nem szomszédos) csúcsához e
 b) **Nincs:** a fokszámösszeg $33$ páratlan.
 
 c) **Van.** A komplementer fokai ($8 - d$): $1,1,1,2,2,2,3,3,3$. Ilyen gráf: két diszjunkt háromszög, az egyik háromszög csúcsaihoz egy-egy függő él a három maradék csúcsból. (Az egyik háromszög csúcsai 3-adfokúak, a másiké 2-odfokúak, a függő csúcsok 1-edfokúak.) Ennek komplementere a keresett gráf.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\scriptsize}
+]
+  % 1. haromszog + 3 fuggo el (fokok: 3,3,3 es 1,1,1)
+  \begin{scope}[xshift=0cm]
+    \node[v] (t1) at (90:0.9) {$3$};
+    \node[v] (t2) at (210:0.9) {$3$};
+    \node[v] (t3) at (330:0.9) {$3$};
+    \draw[thick] (t1) -- (t2) -- (t3) -- (t1);
+    \node[v] (l1) at (90:1.9) {$1$};
+    \node[v] (l2) at (210:1.9) {$1$};
+    \node[v] (l3) at (330:1.9) {$1$};
+    \draw[thick] (t1) -- (l1); \draw[thick] (t2) -- (l2); \draw[thick] (t3) -- (l3);
+  \end{scope}
+  % 2. haromszog (fokok: 2,2,2)
+  \begin{scope}[xshift=4.2cm]
+    \node[v] (s1) at (90:0.9) {$2$};
+    \node[v] (s2) at (210:0.9) {$2$};
+    \node[v] (s3) at (330:0.9) {$2$};
+    \draw[thick] (s1) -- (s2) -- (s3) -- (s1);
+  \end{scope}
+  \node at (2.1, -1.6) {\scriptsize A $\overline{G}$ komplementer gráf realizációja $(3,3,3,2,2,2,1,1,1)$ fokszámokkal};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 d) **Nincs:** 7 csúcs, két 6-odfokú csúcs mindenkivel szomszédos, így minden fok legalább 2. Az 1-es fok lehetetlen.
 
@@ -1475,6 +1722,19 @@ Tehát van közös szomszédjuk, azaz bármely két csúcs távolsága legfeljeb
 b) Ugyanaz a bizonyítás: két nem szomszédos $u, v$-re $|N(u)| + |N(v)| = \deg u + \deg v \ge n - 1 > n - 2$, így van közös szomszéd. $\blacksquare$
 
 **Nem egyszerű gráfra ez is hamis**, ugyanazzal a példával: a két hurkos csúcs nem szomszédos, fokszámösszegük $4 \ge 1$, és a gráf nem összefüggő. (A bizonyítás ott bukik el, hogy a fokszám nem egyezik a szomszédok számával.)
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\small}
+]
+  \node[v, label=below:{\scriptsize $\deg(u)=2$}] (u) at (0, 0) {$u$};
+  \node[v, label=below:{\scriptsize $\deg(v)=2$}] (v) at (2.6, 0) {$v$};
+  \draw[thick] (u) to[out=135, in=45, looseness=10] (u);
+  \draw[thick] (v) to[out=135, in=45, looseness=10] (v);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — közös szomszéd skatulyaelvvel.** Két nem szomszédos csúcs szomszédsága a maradék $n - 2$ csúcs között van. Ha a két szomszédság mérete együtt nagyobb $n - 2$-nél, a skatulyaelv szerint van közös elemük: a két csúcs távolsága $2$. Ha bármely két csúcs távolsága legfeljebb $2$, a gráf összefüggő. Egyszerű gráfban a fok egyenlő a szomszédok számával — hurok- és többszörös élekkel ez már nem igaz, ezért ott az érvelés megbukik.
@@ -1782,6 +2042,39 @@ $$\sum_{T'} 2^{\deg_{T'}(v^*) - 1} = (\underbrace{2}_{v^*} + \underbrace{1 + \do
 
 Adjuk meg az ábrán látható gráf egy minimális súlyú feszítőfáját! Hány különböző minimális súlyú feszítőfája van?
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.05,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.5pt},
+  w/.style={fill=white, inner sep=1pt, font=\small}
+]
+  \node[pt] (T) at (4, 3.2) {};
+  \node[pt] (L) at (1.3, 2.1) {};
+  \node[pt] (R) at (6.7, 2.1) {};
+  \node[pt] (M) at (2.9, 1.6) {};
+  \node[pt] (N) at (5.1, 1.6) {};
+  \node[pt] (BL) at (0.8, 0.3) {};
+  \node[pt] (BM) at (4, 0.3) {};
+  \node[pt] (BR) at (7.2, 0.3) {};
+  \draw (L) -- node[w] {1} (T);
+  \draw (M) -- node[w, pos=0.6] {1} (T);
+  \draw (L) -- node[w] {1} (M);
+  \draw (T) -- node[w, pos=0.45] {4} (N);
+  \draw (T) -- node[w] {4} (R);
+  \draw (M) -- node[w] {2} (N);
+  \draw (N) -- node[w] {4} (R);
+  \draw (L) -- node[w] {3} (BL);
+  \draw (M) -- node[w] {6} (BL);
+  \draw (M) -- node[w] {2} (BM);
+  \draw (N) -- node[w] {2} (BM);
+  \draw (N) -- node[w] {6} (BR);
+  \draw (R) -- node[w] {5} (BR);
+  \draw (BL) -- node[w] {6} (BM);
+  \draw (BM) -- node[w] {6} (BR);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 **Megoldás.**
 
 Nevezzük el a csúcsokat: $T$ a csúcs, $L$ és $R$ a bal, illetve jobb felső, $M$ és $N$ a két középső, $P$, $Q$, $S$ az alsó (bal, középső, jobb) csúcs. Az élek súly szerint:
@@ -1915,6 +2208,32 @@ A fának $n = 9 + 92 = 101$ csúcsa és $100$ éle van, így a fokszámok össze
 
 **A két fokszám csak $1$ és $12$ lehet** ($92$ levél, $9$ darab $12$ fokú csúcs). Ilyen fa létezik: vegyünk egy $9$ csúcsú utat; a két végpontjára $11$-$11$, a $7$ belső csúcsára $10$-$10$ levelet kötve minden útcsúcs foka $12$ lesz, a levelek száma $2 \cdot 11 + 7 \cdot 10 = 92$. (Általában is: $\sum d_i = 2(n - 1)$, $d_i \ge 1$ esetén mindig van ilyen fa.)
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  hub/.style={circle, draw=blue!80!black, fill=blue!15, inner sep=2pt, font=\scriptsize\bfseries},
+  leaf/.style={circle, draw=black, fill=black, inner sep=1.2pt}
+]
+  \node[hub, label=above:{\scriptsize $v_1 \ (d=12)$}] (v1) at (0, 0) {};
+  \node[hub, label=above:{\scriptsize $v_2 \ (d=12)$}] (v2) at (2.2, 0) {};
+  \node[font=\small] (dots) at (3.9, 0) {$\dots$};
+  \node[hub, label=above:{\scriptsize $v_8 \ (d=12)$}] (v8) at (5.6, 0) {};
+  \node[hub, label=above:{\scriptsize $v_9 \ (d=12)$}] (v9) at (7.8, 0) {};
+  \draw[very thick, blue!80!black] (v1) -- (v2) -- (dots) -- (v8) -- (v9);
+  \foreach \k/\dx in {1/-0.5, 2/-0.15, 3/0.2, 4/0.5} {
+    \node[leaf] (l1\k) at (\dx, -1.0) {}; \draw (v1) -- (l1\k);
+    \node[leaf] (l2\k) at (2.2+\dx, -1.0) {}; \draw (v2) -- (l2\k);
+    \node[leaf] (l8\k) at (5.6+\dx, -1.0) {}; \draw (v8) -- (l8\k);
+    \node[leaf] (l9\k) at (7.8+\dx, -1.0) {}; \draw (v9) -- (l9\k);
+  }
+  \node[font=\tiny] at (0, -1.35) {$11$ levél};
+  \node[font=\tiny] at (2.2, -1.35) {$10$ levél};
+  \node[font=\tiny] at (5.6, -1.35) {$10$ levél};
+  \node[font=\tiny] at (7.8, -1.35) {$11$ levél};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — fák fokszámsorozatai.** Egy $d_1, \dots, d_n$ ($n \ge 2$) sorozat pontosan akkor egy fa fokszámsorozata, ha minden $d_i \ge 1$ és $\sum d_i = 2(n - 1)$. A szükségesség a kézfogási lemmából és az élszámból ($n - 1$) jön; az elégségesség például Prüfer-kóddal: írjuk le az $i$ számot $d_i - 1$-szer, ez $\sum (d_i - 1) = n - 2$ hosszú sorozat, tehát egy fa kódja, amelyben $\deg(i) = d_i$. Itt a két feltétel egy lineáris diofantoszi egyenletet ad.
 :::
@@ -1942,6 +2261,28 @@ b) A minimális hálózatokat a fenti szerkezet szerint választjuk ki:
 
 **Összesen $10^{24} \cdot 3 \cdot 10^4 = 3 \cdot 10^{28}$ minimális költségű hálózat** van.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.4pt}
+]
+  \foreach \i/\x/\lbl in {1/0/1. sziget, 2/3.8/2. sziget (középső), 3/7.6/3. sziget} {
+    \draw[rounded corners=10pt, fill=green!8, draw=green!50!black, thick] (\x-1.2, -0.9) rectangle (\x+1.2, 0.9);
+    \node[font=\scriptsize\bfseries, green!40!black] at (\x, 1.18) {\lbl};
+    \node[font=\tiny] at (\x, -1.2) {$10$ város, $9$ busz ($10^8$ fa)};
+    \node[pt] (a\i) at (\x-0.6, 0.3) {};
+    \node[pt] (b\i) at (\x-0.1, -0.3) {};
+    \node[pt] (c\i) at (\x+0.5, 0.4) {};
+    \node[pt] (d\i) at (\x+0.7, -0.2) {};
+    \node[pt] (e\i) at (\x-0.7, -0.4) {};
+    \draw[thick] (e\i) -- (a\i) -- (b\i) -- (c\i) -- (d\i);
+  }
+  \draw[very thick, blue!80!black, dashed] (d1) to[bend left=18] node[above, font=\scriptsize] {hajó ($2\text{ M}$)} (a2);
+  \draw[very thick, blue!80!black, dashed] (d2) to[bend left=18] node[above, font=\scriptsize] {hajó ($2\text{ M}$)} (a3);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — minimális feszítőfa két súlyértékkel.** Ha az élsúlyok csak kétfélék, a minimális feszítőfa szerkezete közvetlenül leolvasható: a Kruskal-algoritmus először a könnyű élek gráfjának egy feszítő erdőjét építi fel (itt három $K_{10}$ feszítőfáit), majd a komponenseket a lehető legkevesebb nehéz éllel (komponensszám mínusz $1$) köti össze. A leszámlálásnál a két szint függetlenül választható; a komponensek összekötésének száma a „szuper-csúcsokon” vett fák száma, élenként a végpontok választásával súlyozva — ez az $n^{k-2} a_1 \cdots a_k$ képlet ($30^{1} \cdot 10^3 = 3 \cdot 10^4$).
 :::
@@ -1962,6 +2303,31 @@ Legyen $w$ a súlyfüggvény és $W = w(T_1) = w(T_2)$ a minimális feszítőfá
 $$W \le w(T_1 - e + f) = W - w(e) + w(f) \;\Rightarrow\; w(e) \le w(f),$$
 $$W \le w(T_2 - f + e) = W - w(f) + w(e) \;\Rightarrow\; w(f) \le w(e).$$
 Tehát $w(e) = w(f)$, és mindkét új fa súlya $W$: mindkettő minimális feszítőfa. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt, thick}
+]
+  \draw[rounded corners=12pt, fill=black!5, draw=black!50, thick] (-2.4, -1.1) rectangle (-0.5, 1.1);
+  \draw[rounded corners=12pt, fill=black!5, draw=black!50, thick] (0.5, -1.1) rectangle (2.4, 1.1);
+  \node[font=\small\bfseries] at (-1.45, 1.38) {$S$};
+  \node[font=\small\bfseries] at (1.45, 1.38) {$V \setminus S$};
+  \node[pt] (u1) at (-0.9, 0.55) {};
+  \node[pt] (v1) at (0.9, 0.55) {};
+  \node[pt] (u2) at (-0.9, -0.55) {};
+  \node[pt] (v2) at (0.9, -0.55) {};
+  \node[pt] (s1) at (-1.8, 0.0) {};
+  \node[pt] (s2) at (1.8, 0.0) {};
+  \draw[very thick, red!80!black] (u1) -- node[above, font=\scriptsize\bfseries] {$e \in T_1 \setminus T_2$} (v1);
+  \draw[very thick, blue!80!black] (u2) -- node[below, font=\scriptsize\bfseries] {$f \in T_2 \setminus T_1$} (v2);
+  \draw[thick, blue!80!black, dashed] (u1) -- (s1) -- (u2);
+  \draw[thick, blue!80!black, dashed] (v1) -- (s2) -- (v2);
+  \node[font=\tiny, blue!80!black] at (-1.65, -0.78) {$T_2$-beli út};
+  \node[font=\tiny, blue!80!black] at (1.65, -0.78) {$T_2$-beli út};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — vágások, körök és élcsere.** Egy fa egy élének elhagyása a csúcsokat két részre vágja, és a fa ennek az élnek a **fundamentális vágását** határozza meg; egy nem fabeli él hozzávétele pedig egyetlen **fundamentális kört** hoz létre. Egy kör és egy vágás mindig páros sok élben metszi egymást — ezért kellett lennie egy második átlépő élnek. Ez a „szimmetrikus báziscsere” tulajdonság (a matroidelmélet egyik alaptétele) mutatja, hogy bármely két minimális feszítőfa lépésenként, minimális feszítőfákon keresztül egymásba vihető, és hogy a minimális feszítőfák súlyainak multihalmaza mind ugyanaz.
@@ -2233,6 +2599,10 @@ A 4 él mind különböző, tehát ez egy vonal. Hossza 4, végpontjai $\{1, 2\}
   $$\emptyset \to \{1\} \to \{1, 2\} \to \emptyset \to \{3\} \to \{2, 3\} \to \emptyset.$$
   Ez 6 hosszú zárt vonal, de nem kör, mert az $\emptyset$ csúcsot kétszer is érinti a bejárás során.
 
+::: elmelet
+**Elméleti háttér — séta, vonal, út és kör.** A négy alapfogalom szigorodó láncot alkot: **séta** (bármi ismétlődhet; ha van él az összefüggő komponensben, tetszőlegesen hosszú lehet) $\supset$ **vonal** (él nem ismétlődhet, csúcs igen) $\supset$ **út** (csúcs sem ismétlődhet, így hossza legfeljebb $n - 1$). Hasonlóan zárt esetben a **zárt vonal (körvonal)** több, közös csúcsban érintkező egyszerű kör összefűzésével (pl. nyolcas alakban két háromszögből) úgy is előállhat, hogy nem egyszerű **kör**.
+:::
+
 ---
 
 ## 90. feladat
@@ -2258,6 +2628,42 @@ Vizsgáljuk meg mindkét esetet:
    Ellenőrzés: a használt élek különbségei mod 6: $|3-1|=2$, $|5-3|=2$, $|2-5|=3$, $|6-2|=4 \equiv -2$, $|4-6|=2$, $|1-4|=3$. Egyik sem 1 mod 6, tehát mind élei $G$-nek!
 
 Mivel nincs más 6 csúcsú 3-reguláris egyszerű gráf, **minden 6 csúcsú 3-reguláris egyszerű gráfban van Hamilton-kör**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\scriptsize}
+]
+  % 1. eset: K3,3
+  \begin{scope}[xshift=0cm]
+    \node[v] (a1) at (0, 1.4) {$a_1$};
+    \node[v] (a2) at (1.3, 1.4) {$a_2$};
+    \node[v] (a3) at (2.6, 1.4) {$a_3$};
+    \node[v] (b1) at (0, 0) {$b_1$};
+    \node[v] (b2) at (1.3, 0) {$b_2$};
+    \node[v] (b3) at (2.6, 0) {$b_3$};
+    \foreach \i in {1,2,3} {
+      \foreach \j in {1,2,3} {
+        \draw[black!30] (a\i) -- (b\j);
+      }
+    }
+    \draw[very thick, blue!80!black] (a1) -- (b1) -- (a2) -- (b2) -- (a3) -- (b3) -- (a1);
+    \node at (1.3, -0.65) {\scriptsize 1. eset: $G \cong K_{3,3}$ ($\overline{G} \cong 2C_3$)};
+  \end{scope}
+
+  % 2. eset: C6 komplementere (haromszog hasab)
+  \begin{scope}[xshift=6.5cm, yshift=0.7cm]
+    \foreach \i in {1,...,6} {
+      \node[v] (c\i) at ({150 - (\i-1)*60}:1.15) {$\i$};
+    }
+    \draw[black!30] (c1) -- (c4); \draw[black!30] (c2) -- (c5); \draw[black!30] (c3) -- (c6);
+    \draw[very thick, blue!80!black] (c1) -- (c3) -- (c5) -- (c2) -- (c6) -- (c4) -- (c1);
+    \node at (0, -1.55) {\scriptsize 2. eset: $G \cong \overline{C_6}$ ($\overline{G} \cong C_6$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **b)** Olyan összefüggő, 3-reguláris egyszerű gráfot keresünk, amelyben nincs Hamilton-út.
 Alkalmazzuk a csúcstörlős szükséges feltételt: ha egy gráfban létezik Hamilton-út, akkor tetszőleges $S \subset V$ esetén $c(G - S) \le |S| + 1$.
@@ -2338,6 +2744,10 @@ Ha elhagyjuk az $S = \{w\}$ egyelemű csúcshalmazt, a $G - \{w\}$ gráf a háro
 $$c(G - \{w\}) = 3 > |\{w\}| + 1 = 2.$$
 A csúcstörlős kritérium miatt a gráfban **nem létezhet Hamilton-út**.
 
+::: elmelet
+**Elméleti háttér — komplementerrel való osztályozás és vágócsúcsos ellenpélda.** Kis csúcsszámú, magas fokszámú reguláris gráfokat a komplementerük ($\overline{d} = n - 1 - d$) alapján a legkönnyebb felsorolni: a $2$-reguláris gráfok egyszerűen diszjunkt körök uniói. A b) részben a $c(G - S) \le |S| + 1$ szükséges feltételt sértjük meg $|S| = 1$ vágócsúccsal ($c = 3$): a párosság miatt egy $3$-reguláris gráfból egyetlen éllel (híddal) leváló részgráf páratlan fokszámösszeget kapna az eredeti fokokból, ezért a $w$ csúcs elágazásait nem $1$ csúcson, hanem egy olyan $5$ csúcsú blokkon ($K_5$ mínusz két szomszédos és egy diszjunkt él) zárjuk le, amelyben egy csúcs foka $2$, négy csúcsé $3$.
+:::
+
 ---
 
 ## 91. feladat
@@ -2384,6 +2794,10 @@ Tehát a páratlan számok mind össze vannak kötve az összes többi páratlan
 A gráf két diszjunkt teljes gráf uniója: egy $K_{51}$ az $\{1, 3, 5, \dots, 101\}$ halmazon, és egy másik $K_{51}$ a $\{2, 4, 6, \dots, 102\}$ halmazon.
 Mivel mindkét komponensben van él ($51 \ge 2$), egyetlen séta sem járhatja be mindkét komponens éleit.
 A gráf nem összefüggő (két külön éllel rendelkező komponense van), így **sem zárt, sem nyílt Euler-vonal nincs**.
+
+::: elmelet
+**Elméleti háttér — Euler-tétel: összefüggőség és fokparitás.** Egy gráfban pontosan akkor van zárt, illetve nyílt Euler-vonal, ha (az izolált csúcsoktól eltekintve) **összefüggő**, és a páratlan fokú csúcsok száma **$0$**, illetve **$2$**. Mindkét feltételt külön ellenőrizni kell: a c) részben bár minden csúcs foka $50$ (páros!), a gráf két diszjunkt $K_{51}$ komponensre esik szét, ezért nincs Euler-vonal.
+:::
 
 ---
 
@@ -2433,7 +2847,7 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (R_top) -- (R_bot);
   \end{scope}
 
-  % 3. graf (ket K4 es also haromszog C csuccsal, TL_left - B_left osszekotessel)
+  % 3. graf (ket K4 es also haromszog egy kozos C csuccsal)
   \begin{scope}[xshift=8.5cm, yshift=0.3cm]
     \node[pt] (C) at (1.5, 1.0) {};
     % felso bal K4
@@ -2456,13 +2870,12 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (TR_mid) -- (C);
     \draw (TR_mid) -- (TR_top);
     \draw (TR_mid) -- (TR_right);
-    % also haromszog es javitas
+    % also haromszog
     \node[pt] (B_left) at (0.8, 0.0) {};
     \node[pt] (B_right) at (2.2, 0.0) {};
     \draw (C) -- (B_left);
     \draw (B_left) -- (B_right);
     \draw (B_right) -- (C);
-    \draw (TL_left) -- (B_left);
   \end{scope}
 
   % 4. graf (racs: kulso es belso 8-as negyzet + 4 kullo)
@@ -2527,14 +2940,10 @@ A bal oldali 3 csúcs a központi $C$ csúccsal egy $K_4$-et alkot, a jobb oldal
   $$L_1 - L_2 - L_3 - C - R_1 - R_2 - R_3.$$
   Ez 7 csúcsú út, tehát **van Hamilton-út**.
 
-**3. gráf (két $K_4$ és egy háromszög, 9 csúcs):**
-A gráfban a központi $C$ csúcshoz két diszjunkt $K_4$ és egy alsó háromszög csatlakozik.
-- **Hamilton-kör:** Töröljük az $S = \{C\}$ csúcsot ($|S| = 1$). A jobb oldali $K_4 \setminus \{C\}$ független komponensként leválik, így a megmaradó komponensek száma legalább 2: $c(G - \{C\}) \ge 2 > |\{C\}| = 1$. A csúcstörlős szükséges feltétel megsérülése miatt **nincs Hamilton-kör**.
-- **Hamilton-út vizsgálata:**
-  - *A javított ábra szerint ($TL_{left} - B_{left}$ összeköttetéssel):* A bal oldali $K_4$ alsó-bal csúcsa és az alsó háromszög bal csúcsa össze van kötve. Ekkor $S = \{C\}$ törlésével a bal oldal és az alsó rész egyetlen 5 csúcsú komponensben marad, a jobb $K_4$ pedig egy 3 csúcsú komponens lesz: $c(G - \{C\}) = 2 \le |S| + 1 = 2$. Ebben a gráfban **létezik Hamilton-út**:
-    $$TR_{top} - TR_{mid} - TR_{right} - C - B_{right} - B_{left} - TL_{left} - TL_{top} - TL_{mid}.$$
-    Ez mind a 9 csúcsot pontosan egyszer látogatja meg!
-  - *Az eredeti (szimmetrikus) feladat szerint (ahol a három blokk kizárólag a $C$ csúcsban érintkezik):* Ekkor $c(G - \{C\}) = 3 > 1 + 1 = 2$, így a csúcstörlős feltétel szerint **Hamilton-út sem létezik** (ezért szerepel a feladatlap jegyzetében a *„Nincs kör, nincs út”* válasz).
+**3. gráf (két $K_4$ és egy háromszög egyetlen közös csúccsal, 9 csúcs):**
+A gráfban a központi $C$ csúcshoz két diszjunkt $K_4$ és egy alsó háromszög ($K_3$) csatlakozik, amelyek kizárólag a $C$ csúcsban érintkeznek.
+- **Hamilton-kör:** Töröljük az $S = \{C\}$ csúcsot ($|S| = 1$). A megmaradó gráf $3$ komponensre esik szét: $c(G - \{C\}) = 3 > |\{C\}| = 1$. A csúcstörlős szükséges feltétel megsérülése miatt **nincs Hamilton-kör**.
+- **Hamilton-út:** Ugyanezen $S = \{C\}$ csúcs törlésével $c(G - \{C\}) = 3 > |\{C\}| + 1 = 2$, így a csúcstörlős szükséges feltétel szerint **nincs Hamilton-út sem**. (Szemléletesen: egy egyszerű út legfeljebb két blokkot tud összekötni a $C$ vágócsúcson való egyszeri áthaladással, a harmadik blokk csúcsai elérhetetlenek maradnak.)
 
 **4. gráf (17 csúcsú rács-szerű, koncentrikus körökből álló gráf):**
 A gráf csúcsai:
@@ -2561,6 +2970,12 @@ $$c(G - S) = 1 + 4 + 1 = 6.$$
 A Hamilton-út létezésének szükséges feltétele szerint $c(G - S) \le |S| + 1$ kellene legyen, de:
 $$6 > 4 + 1 = 5.$$
 Tehát a 4. gráfban **Hamilton-út sem létezik**.
+
+::: elmelet
+**Elméleti háttér — a Hamilton-kör és Hamilton-út kizárásának két fő eszköze.**
+1. **Csúcstörlős kritérium:** Ha létezik olyan $S \subset V$ vágóhalmaz, amelyet elhagyva $c(G - S) > |S|$, akkor nincs Hamilton-kör; ha $c(G - S) > |S| + 1$, akkor Hamilton-út sincs (hiszen egy körben, illetve útban $|S|$ csúcs törlése legfeljebb $|S|$, illetve $|S| + 1$ szakaszra vághatja szét a bejárást).
+2. **Páros gráfok színosztályai:** Páros gráfban minden séta felváltva lépked a két színosztály ($A$ és $B$) között, ezért Hamilton-körhöz $|A| = |B|$, Hamilton-úthoz pedig $\big||A| - |B|\big| \le 1$ szükséges.
+:::
 
 ---
 
@@ -2619,6 +3034,12 @@ A $C_5$ gráfban van Hamilton-kör (maga a kör), de minden csúcs foka $2$, ami
 
 **c)** Az Ore-tétel feltétele nem szükséges: tekintsük újra az $n \ge 5$ csúcsú $C_n$ kört (pl. $C_5$).
 Van benne Hamilton-kör, de bármely két nem szomszédos csúcs fokszámösszege $2 + 2 = 4 < 5 = n$. Tehát van Hamilton-kör anélkül, hogy az Ore-feltétel teljesülne.
+
+::: elmelet
+**Elméleti háttér — Dirac- és Ore-feltétel viszonya.** A három állítás szigorú következményláncot alkot ($n \ge 3$ egyszerű gráfokra):
+$$\text{Dirac-feltétel } \big(\forall v: d(v) \ge \tfrac{n}{2}\big) \implies \text{Ore-feltétel } \big(\forall uv \notin E: d(u) + d(v) \ge n\big) \implies \text{van Hamilton-kör}.$$
+Egyik nyíl sem fordítható meg: a b) rész gráfja teljesíti az Ore-feltételt, de van $< n/2$ fokú csúcsa (szomszédai mind nagy fokúak); a $C_5$ körben pedig van Hamilton-kör, de nem teljesíti az Ore-feltételt.
+:::
 
 ---
 
@@ -2681,6 +3102,10 @@ Ugyanakkor az $1 - 2 - 3 - 1$ zárt séta a gráf **összes élét** pontosan eg
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
+
+::: elmelet
+**Elméleti háttér — izolált csúcsok és az Euler-tétel pontos megfogalmazása.** Az Euler-vonal definíciója azt követeli meg, hogy a vonal a gráf **minden élét** pontosan egyszer tartalmazza (a csúcsok érintését nem írja elő). Ezért a szükséges és elégséges feltételben az összefüggőség pontosan azt jelenti, hogy **legfeljebb egy olyan komponens van, amely tartalmaz élt** (az izolált csúcsok nem akadályozzák az Euler-vonalat, viszont két külön éllel rendelkező komponens már igen).
+:::
 
 ---
 
@@ -2823,6 +3248,10 @@ Legyen $V = \{v, a_1, a_2, b_1, b_2\}$, és az élek a két háromszög élei: $
   $$a_1 - a_2 - v - b_1 - b_2.$$
   Ez mind az 5 csúcsot bejárja.
 - **Hamilton-kör nincs:** Ha töröljük a $v$ csúcsot, a gráf 2 komponensre esik ($c(G - \{v\}) = 2 > |\{v\}| = 1$), így a csúcstörlős feltétel miatt nem tartalmazhat Hamilton-kört.
+
+::: elmelet
+**Elméleti háttér — a csúcstörlős feltétel csak szükséges, de nem elégséges.** Bár a $c(G - S) \le |S|$ (Hamilton-körre), illetve $c(G - S) \le |S| + 1$ (Hamilton-útra) feltétel a leggyakoribb módszer a nemlétezés bizonyítására, vannak olyan gráfok (például a Petersen-gráf vagy a belsőleg „zsákutcát” tartalmazó $K_4 - e$ blokkokkal felépített gráfok), amelyek minden $S$-re teljesítik az egyenlőtlenséget, mégsem Hamilton-gráfok. Az Euler- és a Hamilton-tulajdonság egymástól független: a pillangógráf Euler-gráf (minden foka páros), de vágócsúcsa miatt nincs benne Hamilton-kör.
+:::
 
 ---
 
@@ -3023,7 +3452,7 @@ Euler tétele szerint egy összefüggő gráfban akkor és csak akkor létezik n
 
 1. Jelenleg $4$ páratlan fokú csúcs van, így legalább egy befalazás szükséges ($0$ nem elég).
 2. Egyetlen ajtó befalazásával két szomszédos csúcs fokszáma csökken $1$-gyel. Ha olyan ajtót választunk, amely két páratlan csúcsot köt össze, akkor mindkét érintett csúcs párossá válik, így a páratlan csúcsok száma $4 - 2 = 2$-re csökken.
-3. Befalazzuk a két felső belső terem közötti **$B_1 - B_3$ felső átjárót** (az ábrán a kék karikás és áthúzott ajtó):
+3. Befalazzuk a két felső belső terem közötti **$B_1 - B_3$ felső átjárót**:
    - $B_1$ és $B_3$ foka $3$-ról $2$-re csökken (**páros** lesz).
    - $B_2$ és $B_4$ foka változatlanul $3$ marad (**páratlan**).
    - A többi 10 terem foka változatlanul páros.
@@ -3053,8 +3482,8 @@ Egy zárt Euler-vonalat tartalmazó gráfban **egyetlen vágás sem lehet párat
 - Ha a két szárnyat összekötő átjárók közül pontosan 1-et falazunk be, a másik megmaradó átjáró híd lesz a két oldal között, amin zárt séta nem mehet át minden ajtón pontosan egyszer.
 - Ha mindkét összekötő átjáró ($B_1 - B_3$ és $B_2 - B_4$) megmarad, akkor a 4 belső terem ($B_1, B_2, B_3, B_4$) fokát kizárólag a saját szárnyuk felé néző ajtókkal lehet csökkenteni. Mivel mind a 4 teremhez külön, nem közös ajtók vezetnek a többi terem felől, mind a 4 terem paritásának megváltoztatásához legalább $1-1$ külön ajtót – összesen tehát legalább 4 ajtót – kell befalazni.
 
-#### Megvalósítás 4 ajtó befalazásával (az ábra piros X jelölései)
-Befalazzuk a 4 belső terem és a szomszédos nagy termek ($K_1, K_2$) közötti ajtókat (a fényképen a 4 piros X):
+#### Megvalósítás 4 ajtó befalazásával
+Befalazzuk a 4 belső terem és a szomszédos nagy termek ($K_1, K_2$) közötti ajtókat:
 1. $K_1 - B_1$
 2. $K_1 - B_2$
 3. $K_2 - B_3$
@@ -3069,6 +3498,10 @@ Ekkor a fokszámok:
 Mivel minden csúcs foka páros és a gráf összefüggő, létezik zárt Euler-séta.
 
 **Válasz: Legkevesebb 4 ajtót kell befalazni.**
+
+::: elmelet
+**Elméleti háttér — élkihagyás Euler-tulajdonsághoz: fokparitás és összefüggőség (vágások).** Egy él törlése két csúcs fokának paritását változtatja meg, ezért $2k$ páratlan fokú csúcs eltüntetéséhez legalább $k$ él törlése szükséges. A zárt Euler-vonalhoz azonban az is kell, hogy a megmaradó gráf **összefüggő** és **hídmentes** legyen (minden vágásban páros sok, tehát nemüres vágásban legalább $2$ él maradjon!). Itt a két szárny közötti $\{B_1B_3, B_2B_4\}$ kétélű vágás egyik élét sem szabad törölni zárt bejáráshoz, így a $4$ páratlan csúcs paritását $4$ külön él törlésével kell javítani.
+:::
 
 ---
 
@@ -3150,6 +3583,53 @@ Azonban $G - \{X, Y\}$-ban nincsenek élek $C_1$ és $C_2$ között:
 - Ha az egyik $C_1$-ben, a másik $C_2$-ben van, akkor nem létezhet köztük összefüggő út $G - \{X, Y\}$-ban.
 Mindegyik eset ellentmondásra vezet, így **nem létezhet olyan Hamilton-kör, amelyben $X$ és $Y$ szomszédos**. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  c1/.style={circle, draw=blue!80!black, fill=blue!12, inner sep=1.8pt, font=\scriptsize\bfseries},
+  c2/.style={circle, draw=red!80!black, fill=red!12, inner sep=1.8pt, font=\scriptsize\bfseries},
+  xy/.style={circle, draw=black, fill=yellow!25, inner sep=2pt, font=\scriptsize\bfseries}
+]
+  % C1 komponens (bal)
+  \node[c1] (A) at (-2.6, 1.3) {A};
+  \node[c1] (C) at (-1.5, 0.5) {C};
+  \node[c1] (E) at (-1.8, -0.9) {E};
+  \node[c1] (G) at (-3.4, -0.9) {G};
+  \node[c1] (I) at (-3.7, 0.5) {I};
+  \draw[blue!40] (A) -- (I); \draw[blue!40] (C) -- (G);
+  \draw[very thick, blue!80!black] (I) -- (G) -- (E) -- (C) -- (A);
+
+  % X es Y hidcsucsok (kozep)
+  \node[xy] (X) at (0, 0.9) {X};
+  \node[xy] (Y) at (0, -0.9) {Y};
+  \draw[dashed, black!45] (X) -- (Y);
+
+  % C2 komponens (jobb)
+  \node[c2] (J) at (1.5, 0.5) {J};
+  \node[c2] (H) at (2.6, 1.3) {H};
+  \node[c2] (B) at (3.7, 0.5) {B};
+  \node[c2] (D) at (3.4, -0.9) {D};
+  \node[c2] (F) at (1.8, -0.9) {F};
+  \draw[red!40] (J) -- (B); \draw[red!40] (F) -- (H);
+  \draw[very thick, red!80!black] (J) -- (H) -- (B) -- (D) -- (F);
+
+  % X, Y kapcsolatai es a Hamilton-kor atjaroi
+  \draw[very thick] (A) -- (X) -- (J);
+  \draw[very thick] (F) -- (Y) -- (I);
+  \draw[black!25] (E) -- (X); \draw[black!25] (D) -- (X);
+  \draw[black!25] (E) -- (Y); \draw[black!25] (J) -- (Y);
+
+  \node at (-2.6, -1.55) {\scriptsize $C_1 = \{A,C,E,G,I\}$};
+  \node at (2.6, -1.55) {\scriptsize $C_2 = \{B,D,F,H,J\}$};
+  \node at (0, -1.55) {\scriptsize $S = \{X,Y\}$ vágás};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — rejtett $2$-es csúcsvágás és tiltott él Hamilton-körben.** A szimmetrikus tízszögű rajzon nem azonnal látszik, hogy a külső $10$ csúcs valójában két egymástól teljesen független $5$-ös komponensre ($C_1$ és $C_2$, a páratlan és a páros sorszámú betűkre) esik szét, amelyeket kizárólag az $S = \{X, Y\}$ kételemű vágóhalmaz köt össze! Mivel egy Hamilton-körnek az egyik komponensből a másikba át kell mennie és vissza is kell térnie, az $X$ és $Y$ csúcsok mindkettőnek egy-egy $C_1$-beli és egy-egy $C_2$-beli élét kell használniuk a körben — így az $XY$ élre már nem marad szabad fokszám egyiküknél sem.
+:::
+
 ---
 
 ## 98. feladat
@@ -3174,6 +3654,10 @@ $$d(P) \ge 10 = \frac{20}{2} = \frac{n}{2},$$
 a **Dirac-tétel** feltétele teljesül!
 A Dirac-tétel értelmében a gráfban létezik Hamilton-kör.
 A Hamilton-kör mentén leültetve a személyeket az asztal köré, mindenki mindkét mellette ülő szomszédját ismerni fogja. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a Dirac-tétel közvetlen alkalmazása.** Ha $n \ge 3$ személy ismeretségi gráfjában mindenki legalább $n/2$ másik embert ismer ($\delta(G) \ge n/2$), akkor a Dirac-tétel azonnal garantálja a Hamilton-kör (vagyis a körasztal körüli jó leültetés) létezését.
+:::
 
 ---
 
@@ -3204,6 +3688,10 @@ Egy Hamilton-út $2n$ csúcsot tartalmaz, így $2n-1$ éle van. Felváltva láto
 Mivel két utat akkor tekintünk azonosnak, ha megegyezik az élhalmazuk, és egy irányítatlan utat pontosan a két végpontja felől indulva olvashatunk ki (az egyik $A$-ban, a másik $B$-ben kezdődik), minden élhalmaz pontosan 2 irányított sorozatnak felel meg.
 Ezért:
 $$\text{Hamilton-utak száma} = \frac{2 \cdot (n!)^2}{2} = (n!)^2.$$
+
+::: elmelet
+**Elméleti háttér — leszámlálás páros gráfokban és irányítatlan szimmetriák.** A $K_{n,n}$ gráfban minden út és kör szigorúan váltogatja az $A$ és $B$ osztályokat. Köröknél egy rögzített $a_1 \in A$ csúccsal indítva kiküszöböljük az $n$-szeres forgatási többszörözést, a két körüljárási irány miatt pedig $2$-vel osztunk: $\frac{(n-1)!\,n!}{2}$. Utaknál az egyik végpont $A$-ban, a másik $B$-ben van, így az $A$-ból $B$-be irányított utak száma $(n!)^2$, és minden irányítatlan út pontosan egyszer indul $A$-ból.
+:::
 
 ---
 
@@ -3240,6 +3728,54 @@ Ha a 12 levelet párokba állítjuk, és behúzunk közéjük 6 független élt 
 - A keletkező gráf egyszerű marad, mert két levél semmiképp sem volt szomszédos az $F$ fában (ha két levél szomszédos lenne egy fában, akkor a fának csak 2 csúcsa lenne, de itt $n = 17$).
 Így a keletkező egyszerű gráf minden csúcsa páros fokú és összefüggő, tehát van benne zárt Euler-vonal.
 A minimális élszám tehát **6**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  hub/.style={circle, draw=black, fill=blue!15, inner sep=2pt, font=\scriptsize},
+  leaf/.style={circle, draw=black, fill=white, inner sep=1.6pt}
+]
+  \node[hub] (v1) at (0, 0) {$4$};
+  \node[hub] (v2) at (1.5, 0) {$4$};
+  \node[hub] (v3) at (3.0, 0) {$4$};
+  \node[hub] (v4) at (4.5, 0) {$4$};
+  \node[hub] (v5) at (6.0, 0) {$4$};
+  \draw[thick] (v1) -- (v2) -- (v3) -- (v4) -- (v5);
+
+  % 12 level
+  \node[leaf] (l1) at (-0.9, 0.7) {};
+  \node[leaf] (l2) at (-0.9, -0.7) {};
+  \node[leaf] (l3) at (0, 1.0) {};
+  \node[leaf] (l4) at (1.5, 1.0) {};
+  \node[leaf] (l5) at (1.5, -1.0) {};
+  \node[leaf] (l6) at (3.0, 1.0) {};
+  \node[leaf] (l7) at (3.0, -1.0) {};
+  \node[leaf] (l8) at (4.5, 1.0) {};
+  \node[leaf] (l9) at (4.5, -1.0) {};
+  \node[leaf] (l10) at (6.0, 1.0) {};
+  \node[leaf] (l11) at (6.9, 0.7) {};
+  \node[leaf] (l12) at (6.9, -0.7) {};
+
+  \draw[thick] (v1) -- (l1); \draw[thick] (v1) -- (l2); \draw[thick] (v1) -- (l3);
+  \draw[thick] (v2) -- (l4); \draw[thick] (v2) -- (l5);
+  \draw[thick] (v3) -- (l6); \draw[thick] (v3) -- (l7);
+  \draw[thick] (v4) -- (l8); \draw[thick] (v4) -- (l9);
+  \draw[thick] (v5) -- (l10); \draw[thick] (v5) -- (l11); \draw[thick] (v5) -- (l12);
+
+  % 6 uj el a levelek kozott
+  \draw[very thick, red!80!black, dashed] (l1) -- (l2);
+  \draw[very thick, red!80!black, dashed] (l3) -- (l4);
+  \draw[very thick, red!80!black, dashed] (l6) -- (l8);
+  \draw[very thick, red!80!black, dashed] (l5) -- (l7);
+  \draw[very thick, red!80!black, dashed] (l9) to[bend right=18] (l12);
+  \draw[very thick, red!80!black, dashed] (l10) -- (l11);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — páratlan fokú csúcsok párosítása.** Egy összefüggő gráfban, amelyben $2m$ páratlan fokú csúcs van, egyetlen új él behúzása legfeljebb $2$ páratlan fokú csúcs paritását javítja meg, így legalább $m$ új élre van szükség a zárt Euler-vonalhoz. Fában ($n \ge 3$) a levelek között egyetlen él sem fut eredetileg (különben $K_2$ komponens volna), így a $2m$ levelet bármilyen $m$ darab diszjunkt éllel párba állítva egyszerű Euler-gráfot kapunk.
+:::
 
 ---
 
@@ -3293,6 +3829,10 @@ Tegyük fel indirekt, hogy $k > n/2$.
 Minden esetben ellentmondásra jutottunk, tehát feltevésünk hamis volt: $k \le n/2$.
 Így legalább $n - k \ge n/2$ csúcs fokszáma legalább $n/2$. $\blacksquare$
 
+::: elmelet
+**Elméleti háttér — az Ore-feltétel szerkezeti következményei.** Az Ore-feltétel ($d(u) + d(v) \ge n$ minden nem szomszédos párra) két erős tulajdonságot kényszerít ki: (1) bármely két nem szomszédos csúcsnak a maradék $n - 2$ csúcs között a skatulyaelv szerint legalább $n - (n - 2) = 2$ közös szomszédja van (tehát az átmérő $\le 2$); (2) az $< n/2$ fokú csúcsok halmaza szükségképpen klikket alkot (különben két nem szomszédos elemének fokszámösszege $< n$ volna), ezért nem lehet túl nagy.
+:::
+
 ---
 
 ## 102. feladat
@@ -3343,9 +3883,11 @@ Mivel $n = 100$ és minden csúcsra:
 $$d(i) \ge 53 \ge 50 = \frac{n}{2},$$
 a **Dirac-tétel** szerint a gráfban nemcsak Hamilton-út, hanem **Hamilton-kör is van**!
 
----
+::: elmelet
+**Elméleti háttér — a Hamilton-út vizsgálatának eszköztára számelméleti gráfokon.** A négy részfeladat a négy fő módszert szemlélteti: **a)** közvetlen természetes sorrend; **b)** periodikus blokkok ($5$-ös csoportok) belsejének lokális bejárása és összefűzése; **c)** elsőfokú csúcsok (az $> n/2$ prímek mind csak az $1$-gyel szomszédosak!) keresése, amiből egy egyszerű úton legfeljebb kettő szerepelhet; **d)** minimális fokszám becslése a nem-szomszédok leszámlálásával, majd a Dirac-tétel alkalmazása.
+:::
 
-## Házi feladat
+---
 
 ## 103. feladat (házi feladat)
 
@@ -3373,6 +3915,10 @@ Vizsgáljuk meg a csúcsokra illeszkedő élek színeit:
 - (A kezdő $v_0$ csúcsnál a befejező él $e_m$ kék, a kezdő él $e_1$ piros, így ott is 1 piros és 1 kék él keletkezik).
 
 Mivel minden csúcsot pontosan $k$-szor látogatunk meg, és minden látogatás pontosan 1 piros és 1 kék élet ad a csúcsnak, a bejárás végén minden csúcsra **pontosan $k$ darab piros él** és $k$ darab kék él fog illeszkedni. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — páros csúcsszámú $2k$-reguláris gráf felezése Euler-körrel.** Minden összefüggő, páros fokszámú és **páros élszámú** gráf élhalmaza két olyan részre osztható, amelyekben minden csúcs foka az eredeti fok fele: elég egy zárt Euler-vonal mentén felváltva két színnel színezni az éleket. (Páratlan élszámnál a kezdőpontban két azonos színű él találkozna — például a $K_3$ háromszög élei nem felezhetők.)
+:::
 
 ---
 
@@ -3478,6 +4024,41 @@ A Hamilton-útra vonatkozó feltétel szerint $c(G - S) \le |S| + 1$ kellene, de
 $$7 > 5 + 1 = 6.$$
 Ezért a $3 \times 5$-ös táblán **sem nyílt, sem zárt bejárás nem lehetséges**.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0]
+  % 3x5 sakktabla racs (5 oszlop: x=0..5, 3 sor: y=0..3)
+  \draw[step=1cm, gray!60, very thin] (0, 0) grid (5, 3);
+
+  % 4 sarok es 2 belso izolalt mezo: sarga
+  \foreach \x/\y in {0/0, 0/2, 4/0, 4/2, 1/1, 3/1} {
+    \fill[yellow!25] (\x, \y) rectangle ++(1, 1);
+  }
+  % S: 5 torolt feher mezo: piros
+  \foreach \x/\y in {1/2, 3/2, 2/1, 1/0, 3/0} {
+    \fill[red!20] (\x, \y) rectangle ++(1, 1);
+    \node[red!80!black, font=\bfseries] at (\x+0.5, \y+0.5) {$S$};
+  }
+
+  % 6 izolalt csucspont
+  \foreach \x/\y in {0.5/2.5, 4.5/2.5, 0.5/0.5, 4.5/0.5, 1.5/1.5, 3.5/1.5} {
+    \node[circle, draw=black, fill=yellow!60, inner sep=1.8pt] at (\x, \y) {};
+  }
+
+  % 4-es ciklus (kek): (1,3)-(2,1)-(3,3)-(2,5)
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m13) at (2.5, 2.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m21) at (0.5, 1.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m33) at (2.5, 0.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m25) at (4.5, 1.5) {};
+  \draw[very thick, blue!80!black] (m13) -- (m21) -- (m33) -- (m25) -- (m13);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — huszárgráfok: sakktábla-paritás és sarokmezők.** A huszár minden lépésben színt vált, így a huszárgráf páros: páratlan mezőszámú ($m \cdot n$ páratlan) táblán sosem létezik zárt huszárkör. A nyílt bejárás kizárásához a kis fokszámú sarokmezők szomszédait érdemes a törlendő $S$ halmazba választani, mert így a sarkok azonnal izolált komponensekké válnak.
+:::
+
 ---
 
 ## 105. feladat (házi feladat)
@@ -3533,9 +4114,29 @@ Ezért:
   Mivel $Q_n$ részgráfja $G$-nek, a $Q_n$-beli Hamilton-kör a $G$ gráfban is Hamilton-kör!
   *(Például $n=2$-re: $\emptyset - \{1\} - \{1, 2\} - \{2\} - \emptyset$; $n=3$-ra: $\emptyset - \{1\} - \{1, 2\} - \{2\} - \{2, 3\} - \{3\} - \{1, 3\} - \{1, 2, 3\} - \emptyset$).*
 
+::: elmelet
+**Elméleti háttér — részhalmaz-tartalmazási gráf és a Gray-kód.** Az $X \subsetneq Y$ párok száma a $\{1, 2, 3\}^n$ háromállapotú karakterisztikus vektorokból ($3^n - 2^n$) azonnal adódik. A Hamilton-kör létezését pedig a $Q_n$ hiperkockagráf részgráfként való megtalálása (az $1$ elemszámkülönbségű szomszédos részhalmazok élei, amelyek mentén a bináris Gray-kód végighalad) adja meg minden $n \ge 2$-re.
+:::
+
 # Kombinatorika 1 – 7. feladatsor – megoldások
 
 ### Kombinatorika 1 normál · 2026.
+
+**Kuratowski tétele.** Egy véges gráf pontosan akkor nem síkbarajzolható, ha valamelyik részgráfja a $K_5$ vagy a $K_{3,3}$ *soros bővítése (felosztása)*. Soros bővítéskor minden élbe tetszőleges számú (akár nulla) új, másodfokú csúcsot hozunk létre.
+
+**Euler-féle poliédertétel.** Ha egy összefüggő síkgráfnak $n$ csúcsa, $e$ éle és $t$ tartománya van (a külsőt is beleszámítva), akkor $n - e + t = 2$.
+
+**Élszámbecslés.** Legyen $G$ egy $n \ge 3$ csúcsú, $e$ élű *egyszerű* síkgráf. Ekkor $e \le 3n - 6$.
+
+*Bizonyítás.* Az egyszerűség feltevése szerint $G$-ben nincs hurokél, és bármely két különböző csúcsot legfeljebb egy él köt össze. Egy élt **hídnak** nevezünk, ha törlése növeli a gráf összefüggő komponenseinek számát. Egy él pontosan akkor híd, ha egyetlen körön sem fekszik. Tegyük fel először, hogy $G$ összefüggő. Járjuk körbe mind a $t$ tartomány határát, a külsőét is. Minden él mindkét oldalát pontosan egyszer járjuk be. Ha az él híd, akkor ugyanannak a tartománynak a határán járjuk be oda és vissza. A határhosszak összege tehát $2e$.
+
+Minden tartomány határhossza legalább $3$; valóban, az $1$ hosszú határhoz hurokél, a két különböző élből álló $2$ hosszú határhoz párhuzamos élek kellenének, ezeket az egyszerűség kizárja. Ha a teljes határ egyetlen él oda-vissza bejárásából állna, mindkét végpontja elsőfokú volna (különben ott másik élen folytatódna a bejárás). Az összefüggőség miatt ekkor a gráf $K_2$ volna, holott $n \ge 3$.
+
+A $t$ tartomány határainak hosszát összeadva így $3t \le 2e$. Az Euler-formula szerint $t = e - n + 2$, tehát
+$$3(e - n + 2) = 3t \le 2e, \qquad \text{amiből} \qquad e \le 3n - 6.$$
+Ha több komponens van, rajzoljuk őket egymás mellé, majd a külső tartományban húzott új élekkel sorban kössük össze őket. Az így kapott összefüggő, egyszerű síkgráfnak is $n$ csúcsa van, és tartalmazza az eredeti gráf összes élét. Ezért az eredeti gráfban is $e \le 3n - 6$.
+
+---
 
 ## 106. feladat
 
@@ -3576,7 +4177,74 @@ Ha mind az $5$ ország páronként szomszédos volna, akkor egy $K_5$ teljes gr�
 
 ## 107. feladat
 
-Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski tételével indokolj!
+Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski tételével indokolj! Az ábrákon csak a megjelölt pontok csúcsok.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  % a) Haziko K4 alappal
+  \begin{scope}[xshift=0cm]
+    \node[pt] (T) at (0, 1.95) {};
+    \node[pt] (UL) at (-0.65, 1.0) {};
+    \node[pt] (UR) at (0.65, 1.0) {};
+    \node[pt] (BL) at (-0.65, -0.2) {};
+    \node[pt] (BR) at (0.65, -0.2) {};
+    \draw (T) -- (UL) -- (UR) -- (T);
+    \draw (UL) -- (BL) -- (BR) -- (UR);
+    \draw (UL) -- (BR);
+    \draw (UR) -- (BL);
+    \node at (0, -0.85) {\textbf{a)}};
+  \end{scope}
+
+  % b) Hatszog + 3 foatlo (K3,3)
+  \begin{scope}[xshift=2.8cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+      \node[pt] (b\i) at (\ang:1.05) {};
+    }
+    \draw (b1) -- (b2) -- (b3) -- (b4) -- (b5) -- (b6) -- (b1);
+    \draw (b1) -- (b4); \draw (b2) -- (b5); \draw (b3) -- (b6);
+    \node at (0, -1.70) {\textbf{b)}};
+  \end{scope}
+
+  % c) Hatszog + fuggoleges + 2 vizszintes (hasab)
+  \begin{scope}[xshift=5.6cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+      \node[pt] (c\i) at (\ang:1.05) {};
+    }
+    \draw (c1) -- (c2) -- (c3) -- (c4) -- (c5) -- (c6) -- (c1);
+    \draw (c1) -- (c4); \draw (c6) -- (c2); \draw (c5) -- (c3);
+    \node at (0, -1.70) {\textbf{c)}};
+  \end{scope}
+
+  % d) Hetszog C_7^2
+  \begin{scope}[xshift=8.5cm, yshift=0.85cm]
+    \foreach \i in {0,...,6} {
+      \pgfmathsetmacro{\ang}{90 - \i * 360 / 7}
+      \node[pt] (d\i) at (\ang:1.05) {};
+    }
+    \draw (d0) -- (d1) -- (d2) -- (d3) -- (d4) -- (d5) -- (d6) -- (d0);
+    \draw (d0) -- (d2) -- (d4) -- (d6) -- (d1) -- (d3) -- (d5) -- (d0);
+    \node at (0, -1.70) {\textbf{d)}};
+  \end{scope}
+
+  % e) Petersen-graf
+  \begin{scope}[xshift=11.5cm, yshift=0.85cm]
+    \foreach \i/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+      \node[pt] (eo\i) at (\ang:1.05) {};
+      \node[pt] (ei\i) at (\ang:0.48) {};
+    }
+    \draw (eo1) -- (eo2) -- (eo3) -- (eo4) -- (eo5) -- (eo1);
+    \draw (ei1) -- (ei3) -- (ei5) -- (ei2) -- (ei4) -- (ei1);
+    \foreach \i in {1,...,5} {
+      \draw (eo\i) -- (ei\i);
+    }
+    \node at (0, -1.70) {\textbf{e)}};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Megoldás.**
 
@@ -3680,6 +4348,69 @@ Síkbarajzolhatók-e az alábbi gráfok? Nemleges válasz esetén Kuratowski té
 ## 108. feladat
 
 Síkbarajzolhatók-e az alábbi gráfok? Ha igen, adj keresztezésmentes rajzot! Ha nem, bizonyítsd be!
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=black, inner sep=1.9pt}
+]
+  % a) 8 csucs, 13 el
+  \begin{scope}[xshift=0cm]
+    \node[pt] (Lt) at (0, 2.0) {};
+    \node[pt] (Mt) at (1.15, 2.0) {};
+    \node[pt] (Rt) at (2.3, 2.0) {};
+    \node[pt] (Et) at (3.6, 2.0) {};
+    \node[pt] (Mm) at (1.15, 0.7) {};
+    \node[pt] (Lb) at (0, 0) {};
+    \node[pt] (Rb) at (2.3, 0) {};
+    \node[pt] (Eb) at (3.6, 0) {};
+    \draw (Lt) -- (Mt) -- (Rt);
+    \draw (Lb) -- (Rb) -- (Eb);
+    \draw (Lt) -- (Lb); \draw (Rt) -- (Rb); \draw (Et) -- (Eb);
+    \draw (Lt) -- (Mm); \draw (Lb) -- (Mt); \draw (Mt) -- (Eb);
+    \draw (Mm) -- (Rt); \draw (Mm) -- (Et); \draw (Rb) -- (Et);
+    \node at (1.8, -0.65) {\textbf{a)}};
+  \end{scope}
+
+  % b) Negyzet alapu antihasab (8 csucs, 16 el)
+  \begin{scope}[xshift=6.5cm, yshift=0.85cm]
+    \node[pt] (o1) at (90:1.3) {};
+    \node[pt] (o2) at (18:1.3) {};
+    \node[pt] (o3) at (-54:1.3) {};
+    \node[pt] (o4) at (-126:1.3) {};
+    \node[pt] (o5) at (162:1.3) {};
+    \node[pt] (i1) at (-0.52, 0.402) {};
+    \node[pt] (i2) at (-0.70, -0.25) {};
+    \node[pt] (i3) at (0.58, -0.25) {};
+    \draw (o1) -- (o2) -- (o3) -- (o4) -- (o5) -- (o1);
+    \draw (o5) -- (i1) -- (o2); \draw (o1) -- (i1) -- (i2);
+    \draw (o5) -- (i2) -- (o4); \draw (i2) -- (o3);
+    \draw (o1) -- (i3) -- (o2); \draw (o4) -- (i3) -- (o3);
+    \node at (0, -1.50) {\textbf{b)}};
+  \end{scope}
+
+  % c) 8 csucs, 17 el
+  \begin{scope}[xshift=9.2cm]
+    \node[pt] (Bl) at (0, 0) {};
+    \node[pt] (Bm) at (1.3, 0) {};
+    \node[pt] (Br) at (3.1, 0) {};
+    \node[pt] (Tr) at (2.6, 2.0) {};
+    \node[pt] (Tl) at (0.85, 2.0) {};
+    \node[pt] (Lu) at (0, 1.35) {};
+    \node[pt] (Ml) at (0.65, 0.70) {};
+    \node[pt] (Mr) at (1.55, 0.70) {};
+    \draw (Bl) -- (Bm) -- (Br) -- (Tr) -- (Tl) -- (Lu) -- (Bl);
+    \draw (Lu) -- (Ml) -- (Bl);
+    \draw (Bm) -- (Ml) -- (Mr) -- (Bm);
+    \draw (Mr) -- (Br);
+    \draw (Tl) -- (Ml) -- (Tr);
+    \draw (Tl) -- (Mr) -- (Tr);
+    \draw (Tl) -- (Br);
+    \node at (1.55, -0.65) {\textbf{c)}};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **Megoldás.**
 
@@ -3954,6 +4685,79 @@ a) $C_n$ \qquad b) $K_4$ \qquad c) a kocka élhálózata \qquad d) az oktaéder 
 - **c) A kocka élhálózatának duálisa:** Az **oktaéder élhálózata**. (A kockának $8$ csúcsa, $12$ éle és $6$ négyzet alakú lapja van $\implies$ duálisának $6$ csúcsa, $12$ éle, $8$ háromszög lapja van és $4$-reguláris.)
 - **d) Az oktaéder élhálózatának duálisa:** A **kocka élhálózata** (a duális duálisa összefüggő síkgráfban izomorf az eredeti síkgráffal).
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick},
+  dpt/.style={circle, draw=red!80!black, fill=red!65!black, inner sep=1.7pt}
+]
+  % a) Cn es dualisa
+  \begin{scope}[xshift=0cm]
+    \node[pt] (c1) at (-0.8, 0.8) {};
+    \node[pt] (c2) at (0.8, 0.8) {};
+    \node[pt] (c3) at (0.8, -0.8) {};
+    \node[pt] (c4) at (-0.8, -0.8) {};
+    \draw[thick] (c1) -- (c2) -- (c3) -- (c4) -- (c1);
+    \node[dpt] (din) at (0, 0) {};
+    \node[dpt] (dout) at (1.55, 0) {};
+    \draw[red!80!black, thick, dashed] (din) to[out=75, in=105] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=20, in=160] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=-20, in=-160] (dout);
+    \draw[red!80!black, thick, dashed] (din) to[out=-75, in=-105] (dout);
+    \node at (0.35, -1.55) {\scriptsize \textbf{a)} $C_n$ és duálisa ($2$ csúcs, $n$ él)};
+  \end{scope}
+
+  % b) K4 on-dualis
+  \begin{scope}[xshift=4.6cm]
+    \node[pt] (k1) at (90:1.15) {};
+    \node[pt] (k2) at (210:1.15) {};
+    \node[pt] (k3) at (-30:1.15) {};
+    \node[pt] (k4) at (0, 0) {};
+    \draw[thick] (k1) -- (k2) -- (k3) -- (k1);
+    \draw[thick] (k4) -- (k1); \draw[thick] (k4) -- (k2); \draw[thick] (k4) -- (k3);
+    \node[dpt] (d1) at (30:0.45) {};
+    \node[dpt] (d2) at (150:0.45) {};
+    \node[dpt] (d3) at (-90:0.45) {};
+    \node[dpt] (d4) at (90:1.55) {};
+    \draw[red!80!black, thick, dashed] (d1) -- (d2) -- (d3) -- (d1);
+    \draw[red!80!black, thick, dashed] (d4) to[bend left=25] (d1);
+    \draw[red!80!black, thick, dashed] (d4) to[bend right=25] (d2);
+    \draw[red!80!black, thick, dashed] (d4) to[out=0, in=0, looseness=1.6] (d3);
+    \node at (0, -1.55) {\scriptsize \textbf{b)} $K_4^* \cong K_4$ (önduális)};
+  \end{scope}
+
+  % c-d) Kocka <-> Oktaeder
+  \begin{scope}[xshift=9.5cm]
+    \node[pt] (o1) at (-1.15, 1.15) {};
+    \node[pt] (o2) at (1.15, 1.15) {};
+    \node[pt] (o3) at (1.15, -1.15) {};
+    \node[pt] (o4) at (-1.15, -1.15) {};
+    \node[pt] (i1) at (-0.45, 0.45) {};
+    \node[pt] (i2) at (0.45, 0.45) {};
+    \node[pt] (i3) at (0.45, -0.45) {};
+    \node[pt] (i4) at (-0.45, -0.45) {};
+    \draw[thick] (o1) -- (o2) -- (o3) -- (o4) -- (o1);
+    \draw[thick] (i1) -- (i2) -- (i3) -- (i4) -- (i1);
+    \draw[thick] (o1) -- (i1); \draw[thick] (o2) -- (i2);
+    \draw[thick] (o3) -- (i3); \draw[thick] (o4) -- (i4);
+    \node[dpt] (fc) at (0, 0) {};
+    \node[dpt] (ft) at (0, 0.8) {};
+    \node[dpt] (fb) at (0, -0.8) {};
+    \node[dpt] (fl) at (-0.8, 0) {};
+    \node[dpt] (fr) at (0.8, 0) {};
+    \node[dpt] (fo) at (1.65, 0) {};
+    \draw[red!80!black, thick, dashed] (fc) -- (ft) -- (fr) -- (fb) -- (fl) -- (ft);
+    \draw[red!80!black, thick, dashed] (fc) -- (fr) -- (fo);
+    \draw[red!80!black, thick, dashed] (fc) -- (fb); \draw[red!80!black, thick, dashed] (fc) -- (fl);
+    \draw[red!80!black, thick, dashed] (ft) to[bend left=22] (fo);
+    \draw[red!80!black, thick, dashed] (fb) to[bend right=22] (fo);
+    \draw[red!80!black, thick, dashed] (fl) to[out=100, in=90, looseness=1.6] (fo);
+    \node at (0.2, -1.55) {\scriptsize \textbf{c–d)} Kocka $\leftrightarrow$ Oktaéder};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — összefüggő síkgráf duálisának paraméterei.** Ha $G$ összefüggő síkgráf $n$ csúccsal, $e$ éllel és $t$ tartománnyal, akkor duálisa $G^*$ is összefüggő síkgráf $n^* = t$ csúccsal, $e^* = e$ éllel és $t^* = n$ tartománnyal, továbbá $(G^*)^* \cong G$.
 :::
@@ -4076,7 +4880,13 @@ $$e(G) \ge \binom{k}{2} = \binom{\chi(G)}{2}. \ \blacksquare$$
 
 ## 120. feladat
 
-Határozd meg a következő gráfok kromatikus számát ($\chi$) és élkromatikus számát ($\chi'$)!
+Határozd meg a következő gráfok kromatikus számát és élkromatikus számát!
+
+a) a $K_n$ teljes gráf \qquad b) a $K_{n,m}$ teljes páros gráf \qquad c) a $C_n$ kör
+
+d) a Petersen-gráf \qquad e) egy $20$ csúcsú fa \qquad f) egy $C_n$ kör egy átlóval
+
+g) a $G$ gráf, ahol $V(G) = \{1, 2, \dots, 100\}$, és $ij \in E(G) \iff 0 < |i - j| \le 2$.
 
 **Megoldás.**
 
@@ -4113,6 +4923,55 @@ Határozd meg a következő gráfok kromatikus számát ($\chi$) és élkromatik
   - $\chi(G) = \mathbf{3}$: az $\{1, 2, 3\}$ csúcsok háromszöget alkotnak ($\chi \ge 3$), és a $c(i) = i \bmod 3$ ($3$-as maradék szerinti) színezés jó, mert $|i - j| \in \{1, 2\}$ sosem ad azonos $3$-as maradékot.
   - $\chi'(G) = \mathbf{4}$: minden belső csúcs ($3 \le i \le 98$) foka $4$, tehát $\Delta(G) = 4 \implies \chi' \ge 4$. Másrészt az $\{i, i+1\}$ éleket felváltva $1, 2, 1, 2, \dots$ színekkel színezve, az $\{i, i+2\}$ élek két útját (páratlanok és párosok) pedig felváltva $3, 4, 3, 4, \dots$ színekkel színezve szabályos $4$-élszínezést kapunk!
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  c1/.style={circle, draw=red!80!black, fill=red!20, inner sep=1.7pt, font=\tiny\bfseries},
+  c2/.style={circle, draw=blue!80!black, fill=blue!20, inner sep=1.7pt, font=\tiny\bfseries},
+  c3/.style={circle, draw=green!55!black, fill=green!20, inner sep=1.7pt, font=\tiny\bfseries}
+]
+  % d) Petersen 3-szinezese
+  \begin{scope}[xshift=0cm, yshift=0.7cm]
+    \node[c1] (o1) at (90:1.15) {1};
+    \node[c2] (o2) at (18:1.15) {2};
+    \node[c1] (o3) at (-54:1.15) {1};
+    \node[c2] (o4) at (-126:1.15) {2};
+    \node[c3] (o5) at (162:1.15) {3};
+    \node[c2] (i1) at (90:0.52) {2};
+    \node[c3] (i2) at (18:0.52) {3};
+    \node[c3] (i3) at (-54:0.52) {3};
+    \node[c1] (i4) at (-126:0.52) {1};
+    \node[c2] (i5) at (162:0.52) {2};
+    \draw[thick] (o1)--(o2)--(o3)--(o4)--(o5)--(o1);
+    \draw[thick] (i1)--(i3)--(i5)--(i2)--(i4)--(i1);
+    \foreach \k in {1,...,5} { \draw[thick] (o\k)--(i\k); }
+    \node at (0, -1.6) {\scriptsize \textbf{d)} Petersen: $\chi=3, \chi'=4$};
+  \end{scope}
+
+  % g) Tavolsag <= 2 graf
+  \begin{scope}[xshift=4.2cm, yshift=0.7cm]
+    \node[c1] (v1) at (0, 0) {1};
+    \node[c2] (v2) at (1.1, 0) {2};
+    \node[c3] (v3) at (2.2, 0) {3};
+    \node[c1] (v4) at (3.3, 0) {4};
+    \node[c2] (v5) at (4.4, 0) {5};
+    \node[c3] (v6) at (5.5, 0) {6};
+    \node[font=\small] at (6.3, 0) {$\dots$};
+    \draw[very thick, red!80!black] (v1) -- node[below, font=\tiny] {1} (v2);
+    \draw[very thick, blue!80!black] (v2) -- node[below, font=\tiny] {2} (v3);
+    \draw[very thick, red!80!black] (v3) -- node[below, font=\tiny] {1} (v4);
+    \draw[very thick, blue!80!black] (v4) -- node[below, font=\tiny] {2} (v5);
+    \draw[very thick, red!80!black] (v5) -- node[below, font=\tiny] {1} (v6);
+    \draw[thick, green!55!black] (v1) to[bend left=38] node[above, font=\tiny] {3} (v3);
+    \draw[thick, orange!85!black] (v3) to[bend left=38] node[above, font=\tiny] {4} (v5);
+    \draw[thick, green!55!black] (v2) to[bend right=38] node[below, font=\tiny] {3} (v4);
+    \draw[thick, orange!85!black] (v4) to[bend right=38] node[below, font=\tiny] {4} (v6);
+    \node at (3.0, -1.6) {\scriptsize \textbf{g)} $0 < |i-j| \le 2$: $\chi=3$ (csúcsok $\bmod 3$), $\chi'=4$ (élszínek $1..4$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ::: elmelet
 **Elméleti háttér — Vizing-osztályozás és páros gráfok.** A Vizing-tétel szerint minden egyszerű gráfra $\Delta(G) \le \chi'(G) \le \Delta(G) + 1$. Kőnig tétele garantálja, hogy a páros gráfok (mint a $K_{n,m}$, a páros $C_n$ és a fák) mind az alsó határon ($\chi' = \Delta$) vannak, míg a nem-bipartit Petersen-gráf és a páratlan $K_{2k+1}$, $C_{2k+1}$ esetek elérik a $\Delta + 1$ felső határt.
 :::
@@ -4133,6 +4992,52 @@ c) Mutass végtelen sok $n$-re olyan $n$ csúcsú, $n + 3$ élű, összefüggő 
   - a csúcsok száma $6 + (n - 6) = n$,
   - az élek száma $9 + (n - 6) = n + 3$,
   - a gráf összefüggő, és tartalmazza a $K_{3,3}$-at, tehát nem síkbarajzolható! $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.6pt, thick}
+]
+  % a) K3,3 + ut + 2 izolalt
+  \begin{scope}[xshift=0cm]
+    \foreach \i in {1,2,3} {
+      \node[pt] (a\i) at (\i*0.7-0.7, 1.0) {};
+      \node[pt] (b\i) at (\i*0.7-0.7, 0.0) {};
+    }
+    \foreach \i in {1,2,3} { \foreach \j in {1,2,3} { \draw (a\i)--(b\j); } }
+    \node[pt] (p1) at (2.1, 0.8) {}; \node[pt] (p2) at (2.8, 0.8) {}; \draw (p1)--(p2);
+    \node[pt] at (2.1, 0.1) {}; \node[pt] at (2.8, 0.1) {};
+    \node at (1.4, -0.65) {\scriptsize \textbf{a)} $K_{3,3} \cup P_{n-8} \cup 2K_1$ ($e=n$)};
+  \end{scope}
+
+  % b) Egykoros osszefuggo graf (sikbarajzolhato)
+  \begin{scope}[xshift=5.3cm, yshift=0.5cm]
+    \foreach \i/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+      \node[pt] (c\i) at (\ang:0.7) {};
+    }
+    \draw[very thick, blue!80!black] (c1)--(c2)--(c3)--(c4)--(c5)--(c1);
+    \node[pt] (t1) at (-0.9, 1.1) {}; \node[pt] (t2) at (0.9, 1.1) {};
+    \node[pt] (t3) at (1.4, 0.2) {}; \node[pt] (t4) at (1.4, -0.5) {};
+    \draw (c1)--(t1); \draw (c1)--(t2); \draw (c2)--(t3)--(t4);
+    \node at (0.2, -1.15) {\scriptsize \textbf{b)} Egyetlen kör + fák ($e=n$, síkgráf)};
+  \end{scope}
+
+  % c) K3,3 + farok (e = n+3)
+  \begin{scope}[xshift=9.2cm]
+    \foreach \i in {1,2,3} {
+      \node[pt] (ca\i) at (\i*0.7-0.7, 1.0) {};
+      \node[pt] (cb\i) at (\i*0.7-0.7, 0.0) {};
+    }
+    \foreach \i in {1,2,3} { \foreach \j in {1,2,3} { \draw (ca\i)--(cb\j); } }
+    \node[pt] (t1) at (2.1, 0.5) {};
+    \node[pt] (t2) at (2.8, 0.5) {};
+    \node[pt] (t3) at (3.5, 0.5) {};
+    \draw[thick] (ca3)--(t1)--(t2)--(t3);
+    \node at (1.75, -0.65) {\scriptsize \textbf{c)} $K_{3,3}$ + út-farok ($e=n+3$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — körmélység ($e - n + c$) és síkbarajzolhatóság.** Egy $n$ csúcsú összefüggő gráf esetén $e - n + 1$ a feszítőfán felüli élek száma (a körtér dimenziója). Mivel mind a $K_{3,3}$ ($9 - 6 + 1 = 4$), mind a $K_5$ ($10 - 5 + 1 = 6$) legalább $4$-dimenziós körtérrel bír, összefüggő nem síkbarajzolható gráfnak szükségképpen legalább $n + 3$ éle kell legyen! Ez mutatja, hogy a **c)** részben az $n + 3$ küszöb teljesen éles.
@@ -4178,6 +5083,27 @@ Tekintsük a síkbarajzolt $G$ gráf $G^*$ duális gráfját!
 
 **2. megoldás (közvetlen paritásérveléssel):**
 Mivel $G$ összefüggő és minden csúcsának foka páros, az élei felbonthatók véges sok zárt kör élhalmazára (Euler-körsétából induktív körleválasztással). Minden egyszerű kör sakktáblaszerűen $2$-színezi a síkot (a belseje sötét, külseje világos), több szuperponált kör színezését pedig minden pontban „összeadjuk” modulo $2$ (ahányszor páratlan sok kör belsejében van a tartomány, az legyen fekete, ahányszor páros sokban, az fehér). Egy $e$ élen átlépve pontosan azon egyetlen kör belsejéből lépünk ki vagy be, amelyik $e$-t tartalmazza, így az átlépett tartományok színe garantáltan megváltozik! $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  \fill[black!18] (-1.8, 0) -- (0, 1.3) -- (0, -1.3) -- cycle;
+  \fill[black!18] (1.8, 0) -- (0, 1.3) -- (0, -1.3) -- cycle;
+  \fill[white] (-0.7, 0) -- (0, 0.55) -- (0.7, 0) -- (0, -0.55) -- cycle;
+  \draw[very thick] (-1.8, 0) -- (0, 1.3) -- (1.8, 0) -- (0, -1.3) -- cycle;
+  \draw[very thick] (-0.7, 0) -- (0, 0.55) -- (0.7, 0) -- (0, -0.55) -- cycle;
+  \draw[very thick] (0, 1.3) -- (0, 0.55);
+  \draw[very thick] (0, -1.3) -- (0, -0.55);
+  \node[pt] at (-1.8, 0) {}; \node[pt] at (1.8, 0) {};
+  \node[pt] at (0, 1.3) {}; \node[pt] at (0, -1.3) {};
+  \node[pt] at (-0.7, 0) {}; \node[pt] at (0.7, 0) {};
+  \node[pt] at (0, 0.55) {}; \node[pt] at (0, -0.55) {};
+  \node at (0, -1.75) {\scriptsize Minden csúcs páros fokú ($2$ vagy $4$) $\implies$ a tartományok sakktáblaszerűen $2$-színezhetők};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — Euler-gráfok és tartomány-kétszínezés.** Míg tetszőleges síkgráf tartományainak (térképek országainak) színezéséhez $4$ szín kell, addig az Euler-síkgráfok (minden fokszám páros) duálisai mindig párosak, így már **2 szín** is elegendő a sakktáblaszerű tartományszínezéshez!
@@ -4294,6 +5220,1006 @@ Egy egyszerű, $n$ csúcsú síkgráf valamennyi csúcsa egy közös tartomány 
 **Elméleti háttér — külsíkgráfok ($e \le 2n - 3$ és $3$-színezhetőség).** Az olyan síkgráfokat, amelyek lerajzolhatók úgy, hogy minden csúcs a külső tartomány határára essen, **külsíkgráfoknak** nevezzük. Ezeknél az élszám-korlát a síkgráfok $3n - 6$-jánál szigorúbb: $2n - 3$ (és mindig van bennük legfeljebb $2$-edfokú csúcs, ezért minden külsíkgráf $3$ színnel csúcsszínezhető). A $v_0$ segédcsúcs beillesztése a leggyorsabb bizonyítás, mert $e + n \le 3(n+1) - 6$ azonnal kiadja a felső határt!
 :::
 
+# Kombinatorika 1 – 8. feladatsor – megoldások
+
+### Kombinatorika 1 normál · 2026.
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Gráfparaméterek ($G = (V, E)$, $n = |V(G)|$):**
+  - $\chi(G)$ (**kromatikus szám**): a csúcsok jó színezéséhez szükséges színek minimális száma.
+  - $\chi'(G)$ (**élkromatikus szám**): az élek jó színezéséhez szükséges színek minimális száma.
+  - $\omega(G)$ (**klikkszám**): a legnagyobb teljes részgráf ($K_k$) csúcsainak száma.
+  - $\alpha(G)$ (**függetlenségi szám**): a páronként nem szomszédos (független) csúcsok maximális száma.
+  - $\tau(G)$ (**lefogó csúcsok minimális száma**): a legkisebb olyan $T \subseteq V$ halmaz mérete, amely a gráf minden éléből tartalmaz legalább egy végpontot.
+  - $\nu(G)$ (**párosítási szám / független élek maximális száma**): a páronként közös végpont nélküli élek (párosítás) maximális mérete.
+  - $\varrho(G)$ (**lefogó élek minimális száma**): a legkisebb olyan $F \subseteq E$ élhalmaz mérete, amely a gráf minden csúcsát lefedi (csak izolált csúcs nélküli gráfra értelmezett).
+- **Gallai-tételek:** Minden $n$ csúcsú gráfra $\alpha(G) + \tau(G) = n$, és ha $G$-ben nincs izolált csúcs, akkor $\nu(G) + \varrho(G) = n$.
+- **Kőnig-tétel:** Minden páros gráfban $\nu(G) = \tau(G)$ (és ha nincs izolált csúcs, $\alpha(G) = \varrho(G)$), továbbá $\chi'(G) = \Delta(G)$.
+- **Hall- és Frobenius-tétel:** Az $(A, B)$ osztályú páros gráfban pontosan akkor van $A$-t fedő párosítás, ha minden $X \subseteq A$-ra $|N(X)| \ge |X|$ (**Hall-feltétel**); teljes párosítás pedig pontosan akkor van, ha $|A| = |B|$ és teljesül a Hall-feltétel.
+- **Tutte-tétel:** Egy $G$ gráfban pontosan akkor van teljes párosítás, ha minden $X \subseteq V(G)$ csúcshalmazra a $G - X$ gráf páratlan csúcsszámú komponenseinek száma legfeljebb $|X|$, azaz $c_{\mathrm{ptl}}(X) \le |X|$.
+
+---
+
+## 127. feladat
+
+Legyen a $G$ gráf csúcshalmaza $\{1, 2, \dots, 88\}$. Az $i$ és $j$ csúcsok pontosan akkor szomszédosak, ha $0 < |i - j| \le 2$. Határozd meg a $\chi(G)$, $\chi'(G)$, $\omega(G)$, $\nu(G)$, $\tau(G)$, $\varrho(G)$ és $\alpha(G)$ gráfparaméterek értékét. Indokolj!
+
+**Megoldás.**
+
+A gráf csúcsainak száma $n = |V(G)| = 88$, és nincs benne izolált csúcs.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  c1/.style={circle, draw=red!80!black, fill=red!20, inner sep=1.8pt, font=\scriptsize\bfseries},
+  c2/.style={circle, draw=blue!80!black, fill=blue!18, inner sep=1.8pt, font=\scriptsize},
+  c3/.style={circle, draw=green!55!black, fill=green!18, inner sep=1.8pt, font=\scriptsize}
+]
+  \node[c1] (v1) at (0, 0) {1};
+  \node[c2] (v2) at (1.2, 0) {2};
+  \node[c3] (v3) at (2.4, 0) {3};
+  \node[c1] (v4) at (3.6, 0) {4};
+  \node[c2] (v5) at (4.8, 0) {5};
+  \node[c3] (v6) at (6.0, 0) {6};
+  \node[font=\small] (dots) at (7.1, 0) {$\dots$};
+  \node[c3] (v87) at (8.2, 0) {87};
+  \node[c1] (v88) at (9.4, 0) {88};
+
+  \draw[very thick, red!80!black] (v1) -- (v2);
+  \draw[thick, black!60] (v2) -- (v3);
+  \draw[very thick, red!80!black] (v3) -- (v4);
+  \draw[thick, black!60] (v4) -- (v5);
+  \draw[very thick, red!80!black] (v5) -- (v6);
+  \draw[very thick, red!80!black] (v87) -- (v88);
+
+  \draw[thick, black!55] (v1) to[bend left=35] (v3);
+  \draw[thick, black!55] (v3) to[bend left=35] (v5);
+  \draw[thick, black!55] (v2) to[bend right=35] (v4);
+  \draw[thick, black!55] (v4) to[bend right=35] (v6);
+
+  \draw[rounded corners=5pt, dashed, blue!70!black] (-0.4, -0.55) rectangle (2.8, 0.65);
+  \draw[rounded corners=5pt, dashed, blue!70!black] (3.2, -0.55) rectangle (6.4, 0.65);
+  \node[font=\tiny, blue!75!black] at (1.2, -0.82) {$K_3$ blokk};
+  \node[font=\tiny, blue!75!black] at (4.8, -0.82) {$K_3$ blokk};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+1. **Klikkszám ($\omega(G) = \mathbf{3}$):**
+   - Bármely három egymást követő szám (pl. $\{1, 2, 3\}$) páronként legfeljebb $2$ különbségű, így háromszöget ($K_3$) alkot $\implies \omega(G) \ge 3$.
+   - Ha kiválasztunk $4$ különböző csúcsot, $i_1 < i_2 < i_3 < i_4$, akkor $i_4 - i_1 \ge 3 > 2$, tehát $i_1$ és $i_4$ nem szomszédosak $\implies$ nincs $K_4$, vagyis $\omega(G) = \mathbf{3}$.
+
+2. **Kromatikus szám ($\chi(G) = \mathbf{3}$):**
+   - Mivel $\omega(G) = 3$, szükséges legalább $3$ szín: $\chi(G) \ge \omega(G) = 3$.
+   - A $c(i) = (i \bmod 3) \in \{0, 1, 2\}$ színezés szabályos $3$-színezés, mert ha $0 < |i - j| \le 2$, akkor $i - j$ nem osztható $3$-mal, így $c(i) \neq c(j)$. Tehát $\chi(G) = \mathbf{3}$.
+
+3. **Élkromatikus szám ($\chi'(G) = \mathbf{4}$):**
+   - Minden $3 \le i \le 86$ belső csúcsnak $4$ szomszédja van ($i-2, i-1, i+1, i+2$), így a maximális fokszám $\Delta(G) = 4 \implies \chi'(G) \ge \Delta(G) = 4$.
+   - Az élek $4$ színnel kiszínezhetők $3$ él-diszjunkt útra bontva:
+     - az $\{i, i+1\}$ ($i = 1, \dots, 87$) út éleit felváltva az $1$-es és $2$-es színnel,
+     - a páratlan csúcsok $\{1, 3\}, \{3, 5\}, \dots, \{85, 87\}$ útjának éleit felváltva a $3$-as és $4$-es színnel,
+     - a páros csúcsok $\{2, 4\}, \{4, 6\}, \dots, \{86, 88\}$ útjának éleit szintén felváltva a $3$-as és $4$-es színnel színezzük.
+     Így $\chi'(G) = \mathbf{4}$.
+
+4. **Párosítási szám ($\nu(G) = \mathbf{44}$):**
+   - Mivel $n = 88$, bármely párosítás legfeljebb $\lfloor 88/2 \rfloor = 44$ élt tartalmazhat ($\nu(G) \le 44$).
+   - Az $M = \{\{1, 2\}, \{3, 4\}, \dots, \{87, 88\}\}$ élhalmaz $44$ darab páronként csúcsdiszjunkt élből áll (teljes párosítás), így $\nu(G) = \mathbf{44}$.
+
+5. **Lefogó élek minimális száma ($\varrho(G) = \mathbf{44}$):**
+   - A második Gallai-tétel szerint $\nu(G) + \varrho(G) = n = 88$, ahonnan $\varrho(G) = 88 - 44 = \mathbf{44}$. (Ugyanaz a $44$ élű teljes párosítás minden csúcsot lefed, és egy él legfeljebb $2$ csúcsot fedhet, így $\varrho(G) \ge 88/2 = 44$.)
+
+6. **Függetlenségi szám ($\alpha(G) = \mathbf{30}$):**
+   - Osszuk a $\{1, 2, \dots, 88\}$ csúcshalmazt $29$ darab hármas blokkra és egyetlen maradék csúcsra ($88 = 29 \cdot 3 + 1$):
+     $$B_k = \{3k - 2, 3k - 1, 3k\} \quad (k = 1, \dots, 29), \qquad B_{30} = \{88\}.$$
+     Mivel minden $B_k$ ($1 \le k \le 29$) egy $K_3$ klikk, bármely független csúcshalmaz minden $B_k$-ból legfeljebb $1$ csúcsot tartalmazhat, és $B_{30}$-ból is legfeljebb $1$-et, így $\alpha(G) \le 29 + 1 = 30$.
+   - Másrészt az $I = \{1, 4, 7, \dots, 85, 88\} = \{3k + 1 : 0 \le k \le 29\}$ halmaz pontosan $30$ elemű, és bármely két elemének különbsége legalább $3 > 2$, tehát független! Így $\alpha(G) = \mathbf{30}$.
+
+7. **Lefogó csúcsok minimális száma ($\tau(G) = \mathbf{58}$):**
+   - Az első Gallai-tétel szerint $\alpha(G) + \tau(G) = n = 88$, ahonnan $\tau(G) = 88 - 30 = \mathbf{58}$. (Közvetlenül: a $29$ darab diszjunkt $B_k$ háromszög mindegyikének éleit csak legalább $2$-$2$ csúccsal lehet lefogni, így $\tau(G) \ge 29 \cdot 2 = 58$, és a $V(G) \setminus I$ halmaz $58$ csúcsa minden élt lefog.)
+
+**Összefoglalva:** $\chi(G) = 3$, $\chi'(G) = 4$, $\omega(G) = 3$, $\nu(G) = 44$, $\tau(G) = 58$, $\varrho(G) = 44$, $\alpha(G) = 30$.
+
+::: elmelet
+**Elméleti háttér — a hét gráfparaméter meghatározásának sémája.** Egy konkrét gráfnál minden paraméterhez érdemes **alsó és felső becslést** adni: $\omega$ és $\chi$ egymást szorítja ($\omega \le \chi$, és egy $k$-színezés $\chi \le k$-t ad); $\chi'$-t a $\Delta \le \chi'$ korlát és egy konkrét élszínezés; $\nu$-t és $\alpha$-t egy konkrét párosítás, illetve klikk-felbontás ($V = \bigsqcup B_k \implies \alpha \le \sum \alpha(G[B_k])$); végül $\tau = n - \alpha$ és $\varrho = n - \nu$ a két Gallai-tételből azonnal adódik.
+:::
+
+---
+
+## 128. feladat
+
+Határozd meg az $\alpha(\overline{C_n})$, $\nu(\overline{C_n})$, $\tau(\overline{C_n})$, $\varrho(\overline{C_n})$ értékeket. Itt $\overline{C_n}$ az $n$ hosszúságú kör komplementerét jelöli.
+
+**Megoldás.**
+
+Jelölje a $C_n$ kör csúcsait sorban $1, 2, \dots, n$ ($n \ge 3$).
+
+**Speciális eset ($n = 3$):** A $C_3 = K_3$ komplementere a $\overline{C_3} = \overline{K_3}$ üres gráf ($3$ izolált csúcs, $0$ él). Erre:
+$$\alpha(\overline{C_3}) = \mathbf{3}, \qquad \nu(\overline{C_3}) = \mathbf{0}, \qquad \tau(\overline{C_3}) = \mathbf{0}, \qquad \varrho(\overline{C_3}) \text{ \textbf{nem értelmezett} (izolált csúcsok miatt)}.$$
+
+**Általános eset ($n \ge 4$):** Ekkor $\overline{C_n}$ minden csúcsának foka $n - 3 \ge 1$, tehát nincs izolált csúcs.
+
+1. **$\alpha(\overline{C_n}) = \mathbf{2}$ ($n \ge 4$):**
+   Egy csúcshalmaz pontosan akkor független $\overline{C_n}$-ben, ha teljes részgráfot (klikket) feszít $C_n$-ben, vagyis $\alpha(\overline{C_n}) = \omega(C_n)$. Mivel $n \ge 4$ esetén a $C_n$ körben van él, de nincs háromszög ($K_3$), ezért $\omega(C_n) = 2$, így **$\alpha(\overline{C_n}) = 2$**.
+
+2. **$\tau(\overline{C_n}) = \mathbf{n - 2}$ ($n \ge 4$):**
+   Az első Gallai-tétel ($\alpha + \tau = n$) alapján:
+   $$\tau(\overline{C_n}) = n - \alpha(\overline{C_n}) = \mathbf{n - 2}.$$
+
+3. **$\nu(\overline{C_n}) = \mathbf{\lfloor n/2 \rfloor}$ ($n \ge 4$):**
+   - Bármely $n$ csúcsú gráfban $\nu \le \lfloor n/2 \rfloor$.
+   - Megmutatjuk, hogy $k = \lfloor n/2 \rfloor \ge 2$ darab független él (főátló) mindig kiválasztható $\overline{C_n}$-ben:
+     $$M = \big\{\{1, k+1\},\ \{2, k+2\},\ \dots,\ \{k, 2k\}\big\}.$$
+     Ez a $k = \lfloor n/2 \rfloor$ darab él páronként diszjunkt (az $1, 2, \dots, 2k$ csúcsokat fedi le), és mindegyikük valóban éle $\overline{C_n}$-nek, mert a két végpont távolsága a $C_n$ körön $\min(k, n - k) \ge 2$ (hiszen $n \ge 4 \implies k = \lfloor n/2 \rfloor \ge 2$ és $n - k = \lceil n/2 \rceil \ge 2$, tehát nem szomszédosak $C_n$-ben).
+     Ezért **$\nu(\overline{C_n}) = \lfloor n/2 \rfloor$**.
+
+4. **$\varrho(\overline{C_n}) = \mathbf{\lceil n/2 \rceil}$ ($n \ge 4$):**
+   Mivel $n \ge 4$-re nincs izolált csúcs, a második Gallai-tétel ($\nu + \varrho = n$) szerint:
+   $$\varrho(\overline{C_n}) = n - \nu(\overline{C_n}) = n - \lfloor n/2 \rfloor = \mathbf{\lceil n/2 \rceil}.$$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt, thick}
+]
+  % C4 komplementere (n=4)
+  \begin{scope}[xshift=0cm]
+    \foreach \i/\ang in {1/135, 2/45, 3/-45, 4/-135} {
+      \node[pt, label=\ang:{\scriptsize \i}] (a\i) at (\ang:1.05) {};
+    }
+    \draw[dashed, black!30] (a1)--(a2)--(a3)--(a4)--(a1);
+    \draw[very thick, red!80!black] (a1)--(a3);
+    \draw[very thick, red!80!black] (a2)--(a4);
+    \node at (0, -1.55) {\scriptsize $\overline{C_4} \cong 2K_2$: $\nu=2, \varrho=2$};
+  \end{scope}
+
+  % C5 komplementere (n=5)
+  \begin{scope}[xshift=4.3cm]
+    \foreach \i in {1,...,5} {
+      \pgfmathsetmacro{\ang}{90 - (\i-1)*72}
+      \node[pt, label=\ang:{\scriptsize \i}] (b\i) at (\ang:1.05) {};
+    }
+    \draw[thick, black!45] (b1)--(b3)--(b5)--(b2)--(b4)--(b1);
+    \draw[very thick, red!80!black] (b1)--(b3);
+    \draw[very thick, red!80!black] (b2)--(b4);
+    \node at (0, -1.55) {\scriptsize $\overline{C_5} \cong C_5$: $\nu=2, \varrho=3$};
+  \end{scope}
+
+  % C6 komplementere (n=6)
+  \begin{scope}[xshift=8.6cm]
+    \foreach \i in {1,...,6} {
+      \pgfmathsetmacro{\ang}{90 - (\i-1)*60}
+      \node[pt, label=\ang:{\scriptsize \i}] (c\i) at (\ang:1.05) {};
+    }
+    \draw[thick, black!35] (c1)--(c3)--(c5)--(c1);
+    \draw[thick, black!35] (c2)--(c4)--(c6)--(c2);
+    \draw[very thick, red!80!black] (c1)--(c4);
+    \draw[very thick, red!80!black] (c2)--(c5);
+    \draw[very thick, red!80!black] (c3)--(c6);
+    \node at (0, -1.55) {\scriptsize $\overline{C_6}$: $3$ főátló, $\nu=3, \varrho=3$};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — komplementer gráf paraméterei.** Komplementer gráfra mindig igaz, hogy $\alpha(\overline{G}) = \omega(G)$ (és $\omega(\overline{G}) = \alpha(G)$), így $\tau(\overline{G}) = n - \omega(G)$ azonnal számolható az eredeti gráfból. A párosítási számra ($\nu$) nincs egyszerű képlet a komplementerből, de $\overline{C_n}$-ben ($n \ge 4$) a szemközti ($\lfloor n/2 \rfloor$ lépésnyi távolságú) csúcspárok mindig független átlókat adnak.
+:::
+
+---
+
+## 129. feladat
+
+Döntsd el minden állításról, hogy az izolált csúcs nélküli egyszerű gráfok mindegyikére (M), csak némelyikére (N), vagy egyikére sem (S) igaz. Bizonyíts, vagy adj példát és ellenpéldát.
+
+| Állítás | Válasz | Állítás | Válasz |
+| :--- | :---: | :--- | :---: |
+| 1. $|V(G)| = 20, \ \nu(G) = 12$ | **S** | 5. $\alpha(G) \ge \nu(G)$ | **N** |
+| 2. $G \text{ páros} \Rightarrow \alpha(G) \ge \Delta(G)$ | **M** | 6. $\varrho(G) \ge \alpha(G)$ | **M** |
+| 3. $\alpha(G) \ge 2$ | **N** | 7. $\nu(G) = \tau(G)$ | **N** |
+| 4. $\varrho(G) \ge \tau(G)$ | **N** | 8. $G \text{ fa} \Rightarrow \nu(G) = 1$ | **N** |
+
+**Megoldás és indoklás.** *(Alapsokaság: izolált csúcs nélküli egyszerű gráfok, tehát $\delta(G) \ge 1$ és $n = |V(G)| \ge 2$.)*
+
+1. **$|V(G)| = 20, \ \nu(G) = 12$ — S (egyikére sem igaz):**
+   Egy $\nu(G)$ élből álló párosítás élei páronként csúcsdiszjunktak, így összesen $2\nu(G)$ különböző csúcsot fednek le. Ezért minden gráfban $2\nu(G) \le |V(G)|$, azaz $|V(G)| = 20$ esetén $\nu(G) \le 10 < 12$.
+
+2. **$G \text{ páros} \Rightarrow \alpha(G) \ge \Delta(G)$ — M (mindegyikére igaz):**
+   Ha $G$ nem páros, az implikáció előtagja hamis, így az állítás igaz. Ha $G = (A, B, E)$ páros gráf, legyen $v \in V(G)$ egy maximális fokú csúcs ($d(v) = \Delta(G)$). Mivel $G$ egyszerű és páros, $v$ összes szomszédja ($N(v)$, amelynek mérete $\Delta(G)$) a másik színosztályban helyezkedik el, így $N(v)$ független csúcshalmaz! Következésképpen $\alpha(G) \ge |N(v)| = \Delta(G)$. $\blacksquare$
+
+3. **$\alpha(G) \ge 2$ — N (csak némelyikére igaz):**
+   - *Példa (igaz):* $G = P_3$ ($3$ csúcsú út): két végpontja nem szomszédos, így $\alpha(P_3) = 2 \ge 2$.
+   - *Ellenpélda (hamis):* $G = K_2$ (vagy bármely $K_n$, $n \ge 2$): nincs izolált csúcsa, és bármely két csúcs szomszédos, így $\alpha(K_n) = 1 < 2$.
+
+4. **$\varrho(G) \ge \tau(G)$ — N (csak némelyikére igaz):**
+   - *Példa (igaz):* $G = K_{1,3}$ csillaggráf: $\varrho(K_{1,3}) = 3 \ge 1 = \tau(K_{1,3})$ (vagy $G = K_2$: $\varrho = 1 \ge 1 = \tau$).
+   - *Ellenpélda (hamis):* $G = K_4$ teljes gráf ($n = 4$): egyetlen csúcs sem szomszédos önmagával, de minden pár között van él, így $\alpha(K_4) = 1 \implies \tau(K_4) = 4 - 1 = 3$; ugyanakkor két diszjunkt él lefedi mind a $4$ csúcsot, így $\nu(K_4) = 2 \implies \varrho(K_4) = 4 - 2 = 2 < 3 = \tau(K_4)$.
+
+5. **$\alpha(G) \ge \nu(G)$ — N (csak némelyikére igaz):**
+   *(Megjegyzés: a két Gallai-tételből $\alpha + \tau = n = \nu + \varrho \implies \alpha - \nu = \varrho - \tau$, tehát ez az állítás minden izolált csúcs nélküli gráfra pontosan akkor igaz, amikor az előző 4. állítás!)*
+   - *Példa (igaz):* $G = K_{1,3}$ csillaggráf: $\alpha(K_{1,3}) = 3 \ge 1 = \nu(K_{1,3})$.
+   - *Ellenpélda (hamis):* $G = K_4$: $\alpha(K_4) = 1 < 2 = \nu(K_4)$.
+
+6. **$\varrho(G) \ge \alpha(G)$ — M (mindegyikére igaz):**
+   Legyen $U$ egy maximális független csúcshalmaz ($|U| = \alpha(G)$) és $F$ egy minimális lefogó élhalmaz ($|F| = \varrho(G)$). Az $F$ élhalmaz minden $u \in U$ csúcsot lefed, de mivel $U$-n belül egyetlen él sem fut, $F$ minden éle legfeljebb egyetlen $U$-beli csúcsra illeszkedhet. Így $U$ lefedéséhez legalább $|U|$ külön él kell: $|F| \ge |U|$, azaz $\varrho(G) \ge \alpha(G)$. $\blacksquare$
+
+7. **$\nu(G) = \tau(G)$ — N (csak némelyikére igaz):**
+   - *Példa (igaz):* Bármely páros gráf (Kőnig tétele), pl. $G = K_2$ ($\nu = \tau = 1$) vagy $G = C_4$ ($\nu = \tau = 2$).
+   - *Ellenpélda (hamis):* $G = K_3$ háromszög: $\nu(K_3) = 1$, de egyetlen csúcs csak $2$ élt fog le, a szemközti élt nem, így $\tau(K_3) = 2 \neq 1$.
+
+8. **$G \text{ fa} \Rightarrow \nu(G) = 1$ — N (csak némelyikére igaz):**
+   - *Példa (igaz):* $G = K_{1,3}$ csillagfa: fa, és minden éle a középpontban találkozik, így $\nu(K_{1,3}) = 1$.
+   - *Ellenpélda (hamis):* $G = P_4$ ($4$ csúcsú út: $1 - 2 - 3 - 4$): fa, nincs izolált csúcsa, de a $\{1, 2\}$ és $\{3, 4\}$ élek függetlenek, így $\nu(P_4) = 2 \neq 1$.
+
+::: elmelet
+**Elméleti háttér — paraméter-egyenlőtlenségek és a Gallai-kapcsolat.** Az általánosan mindig igaz alapegyenlőtlenségek: $\nu \le \tau$, $\alpha \le \varrho$, $2\nu \le n \le 2\varrho$. A Gallai-tételek ($\alpha + \tau = n = \nu + \varrho$) miatt bármely két paraméter összehasonlítása átírható a párjukra: például $\alpha \ge \nu \iff \varrho \ge \tau$. Ez az egyenlőtlenség a „ritka, csillagszerű” gráfokra teljesül, a „sűrű, klikkszerű” gráfokra ($K_n$, $n \ge 4$) viszont megfordul!
+:::
+
+---
+
+## 130. feladat
+
+Bizonyítsuk be, hogy tetszőleges egyszerű gráfra fennáll a $|V(G)| \le \chi(G) \cdot \alpha(G)$ egyenlőtlenség!
+
+**Megoldás.**
+
+Legyen $k = \chi(G)$, és tekintsük a $G$ gráf csúcsainak egy szabályos $k$-színezését. Ez a színezés a $V(G)$ csúcshalmazt $k$ darab páronként diszjunkt színosztályra bontja:
+$$V(G) = V_1 \sqcup V_2 \sqcup \dots \sqcup V_k.$$
+Mivel a színezés szabályos, azonos színű csúcsok között nem futhat él, vagyis minden egyes $V_i$ ($i = 1, \dots, k$) színosztály **független csúcshalmaz** $G$-ben.
+A függetlenségi szám definíciója szerint egyetlen független csúcshalmaz mérete sem haladhatja meg $\alpha(G)$-t, azaz minden $i = 1, \dots, k$-ra:
+$$|V_i| \le \alpha(G).$$
+Összeadva ezt a $k = \chi(G)$ darab színosztályra:
+$$|V(G)| = \sum_{i=1}^{\chi(G)} |V_i| \le \sum_{i=1}^{\chi(G)} \alpha(G) = \chi(G) \cdot \alpha(G). \ \blacksquare$$
+
+::: elmelet
+**Elméleti háttér — színosztályok mint független halmazok.** Egy gráf jó $k$-színezése nem más, mint a csúcshalmaz particionálása $k$ darab független részhalmazra. Ebből azonnal következik a $\chi(G) \ge \left\lceil \frac{|V(G)|}{\alpha(G)} \right\rceil$ alsó korlát a kromatikus számra, amely akkor a legerősebb, amikor a gráfban kicsi a maximális független halmaz (pl. páratlan köröknél $\alpha(C_{2m+1}) = m \implies \chi \ge \lceil \frac{2m+1}{m} \rceil = 3$).
+:::
+
+---
+
+## 131. feladat
+
+Bizonyítsuk be, hogy ha $G$-ben nincs izolált csúcs, akkor $|V(G)| \le (\Delta(G) + 1)\tau(G)$.
+
+**Megoldás.**
+
+*(Az állítás egyszerű gráfokra vonatkozik, ahol egy csúcs szomszédainak száma megegyezik a fokszámával.)*
+
+Legyen $T \subseteq V(G)$ egy minimális méretű lefogó csúcshalmaz, azaz $|T| = \tau(G)$.
+Vizsgáljuk a $T$-n kívüli csúcsok halmazát, $V(G) \setminus T$-t:
+- Mivel $G$-ben nincs izolált csúcs, minden $u \in V(G) \setminus T$ csúcsra illeszkedik legalább egy $uv \in E(G)$ él.
+- Mivel $T$ lefogja a gráf összes élét és $u \notin T$, az $uv$ él másik végpontjának szükségképpen $T$-ben kell lennie: $v \in T$.
+- Ez azt jelenti, hogy $V(G) \setminus T$ minden egyes csúcsa szomszédos **legalább egy** $T$-beli csúccsal, vagyis:
+  $$V(G) \setminus T \subseteq \bigcup_{v \in T} N(v).$$
+
+Mivel bármely $v \in T$ csúcsnak legfeljebb $d(v) \le \Delta(G)$ szomszédja van, a $T$-beli csúcsok összesen legfeljebb $|T| \cdot \Delta(G)$ szomszéddal rendelkezhetnek:
+$$|V(G) \setminus T| \le \sum_{v \in T} |N(v)| \le |T| \cdot \Delta(G) = \Delta(G)\tau(G).$$
+Hozzáadva a $T$-beli csúcsok $|T| = \tau(G)$ számát:
+$$|V(G)| = |T| + |V(G) \setminus T| \le \tau(G) + \Delta(G)\tau(G) = (\Delta(G) + 1)\tau(G). \ \blacksquare$$
+
+*(Másik, nagyon rövid bizonyítás az élszámon keresztül: a $T$-beli $\tau(G)$ csúcs mindegyike legfeljebb $\Delta(G)$ élt fog le, így $|E(G)| \le \Delta(G)\tau(G)$. Másrészt nincs izolált csúcs, tehát minden $u \notin T$ csúcsból indul legalább egy él, amelynek másik vége $T$-ben van, így $|V(G) \setminus T| \le |E(G)| \le \Delta(G)\tau(G)$, amiből $|V(G)| = |T| + |V(G) \setminus T| \le (\Delta(G)+1)\tau(G)$.)*
+
+::: elmelet
+**Elméleti háttér — lefogó halmazok kapacitáskorlátja.** Egyetlen csúcs legfeljebb $\Delta(G)$ élt és rajtuk keresztül önmagával együtt legfeljebb $\Delta(G) + 1$ nem-izolált csúcsot tud „elintézni”. Az egyenlőség ($\tau$ darab diszjunkt $\Delta$-ágú csillag, $G = \tau \cdot K_{1,\Delta}$) pontosan akkor áll fenn, ha a lefogó csúcsok hatáskörei nem fedik át egymást.
+:::
+
+---
+
+## 132. feladat
+
+A független élhalmazt *párosításnak* is nevezzük. Egy $P$ párosítás *fed* egy $X$ csúcshalmazt, ha minden $X$-beli csúcsra illeszkedik $P$-beli él. A párosítás *teljes*, ha az egész csúcshalmazt fedi. Van-e teljes párosítás az alábbi gráfokban?
+
+a) $K_n$, \qquad b) $C_n$, \qquad c) $K_{m,n}$, \qquad d) Petersen-gráf.
+
+Itt $K_{m,n}$ az $m$ és $n$ osztályméretű teljes páros gráfot jelöli.
+
+**Megoldás.**
+
+- **a) $K_n$ teljes gráf:**
+  - **Ha $n$ páros:** **Van** teljes párosítás (a csúcsokat tetszőlegesen $\frac{n}{2}$ diszjunkt párba osztva mindegyik pár között van él).
+  - **Ha $n$ páratlan:** **Nincs** teljes párosítás (minden párosítás páros sok, $2|P|$ csúcsot fed le, így páratlan sok csúcsú gráfban sosem létezik teljes párosítás).
+
+- **b) $C_n$ kör ($n \ge 3$):**
+  - **Ha $n$ páros:** **Van** teljes párosítás (a kör mentén felváltva minden második élt kiválasztva $\frac{n}{2}$ független élt kapunk, amelyek minden csúcsot lefednek).
+  - **Ha $n$ páratlan:** **Nincs** teljes párosítás (páratlan csúcsszám miatt).
+
+- **c) $K_{m,n}$ teljes páros gráf ($m, n \ge 1$):**
+  - **Ha $m = n$:** **Van** teljes párosítás (az $A = \{a_1, \dots, a_n\}$ és $B = \{b_1, \dots, b_n\}$ osztályok között az $\{\{a_1, b_1\}, \dots, \{a_n, b_n\}\}$ élhalmaz teljes párosítás).
+  - **Ha $m \neq n$:** **Nincs** teljes párosítás (minden él egy $A$-beli és egy $B$-beli csúcsot köt össze, ezért bármely $P$ párosítás ugyanannyi csúcsot fed le $A$-ban, mint $B$-ben; ha $|A| \neq |B|$, a nagyobb osztályból legalább $|m - n| > 0$ csúcs fedetlen marad).
+
+- **d) Petersen-gráf ($10$ csúcs):**
+  - **Van** teljes párosítás! A külső ötszög ($o_1, \dots, o_5$) és a belső ötágú csillag ($i_1, \dots, i_5$) megfelelő csúcsait összekötő **$5$ darab küllő** ($\{o_1, i_1\}, \{o_2, i_2\}, \{o_3, i_3\}, \{o_4, i_4\}, \{o_5, i_5\}$) páronként csúcsdiszjunkt, és mind a $10$ csúcsot lefedi.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  % a) K4
+  \begin{scope}[xshift=0cm]
+    \node[pt] (k1) at (-0.8, 0.8) {}; \node[pt] (k2) at (0.8, 0.8) {};
+    \node[pt] (k3) at (0.8, -0.8) {}; \node[pt] (k4) at (-0.8, -0.8) {};
+    \draw[black!30] (k1)--(k2)--(k3)--(k4)--(k1); \draw[black!30] (k1)--(k3); \draw[black!30] (k2)--(k4);
+    \draw[very thick, red!80!black] (k1)--(k2);
+    \draw[very thick, red!80!black] (k4)--(k3);
+    \node at (0, -1.45) {\scriptsize \textbf{a)} $K_4$ ($n$ páros)};
+  \end{scope}
+
+  % b) C6
+  \begin{scope}[xshift=3.4cm]
+    \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+      \node[pt] (c\i) at (\ang:0.95) {};
+    }
+    \draw[black!30] (c1)--(c2)--(c3)--(c4)--(c5)--(c6)--(c1);
+    \draw[very thick, red!80!black] (c1)--(c2);
+    \draw[very thick, red!80!black] (c3)--(c4);
+    \draw[very thick, red!80!black] (c5)--(c6);
+    \node at (0, -1.45) {\scriptsize \textbf{b)} $C_6$ ($n$ páros)};
+  \end{scope}
+
+  % c) K3,3
+  \begin{scope}[xshift=6.8cm]
+    \foreach \i in {1,2,3} {
+      \node[pt] (a\i) at (\i*0.8-1.6, 0.8) {};
+      \node[pt] (b\i) at (\i*0.8-1.6, -0.8) {};
+    }
+    \foreach \i in {1,2,3} { \foreach \j in {1,2,3} { \draw[black!25] (a\i)--(b\j); } }
+    \foreach \i in {1,2,3} { \draw[very thick, red!80!black] (a\i)--(b\i); }
+    \node at (0, -1.45) {\scriptsize \textbf{c)} $K_{3,3}$ ($m=n$)};
+  \end{scope}
+
+  % d) Petersen
+  \begin{scope}[xshift=10.4cm]
+    \foreach \i/\ang in {1/90, 2/18, 3/-54, 4/-126, 5/162} {
+      \node[pt] (po\i) at (\ang:1.0) {};
+      \node[pt] (pi\i) at (\ang:0.45) {};
+    }
+    \draw[black!30] (po1)--(po2)--(po3)--(po4)--(po5)--(po1);
+    \draw[black!30] (pi1)--(pi3)--(pi5)--(pi2)--(pi4)--(pi1);
+    \foreach \i in {1,...,5} { \draw[very thick, red!80!black] (po\i)--(pi\i); }
+    \node at (0, -1.45) {\scriptsize \textbf{d)} Petersen ($5$ küllő)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — a teljes párosítás legelemibb szükséges feltételei.** Teljes párosítás csak **páros csúcsszámú** gráfban létezhet ($\nu = n/2$), páros gráfban pedig az is szükséges, hogy a két színosztály **azonos méretű** legyen ($|A| = |B|$). Érdekesség, hogy a Petersen-gráfban nincs Hamilton-kör és nem $3$-élszínezhető, mégis van benne teljes párosítás (sőt, Petersen tétele szerint minden hídmentes $3$-reguláris gráfban van teljes párosítás!).
+:::
+
+---
+
+## 133. feladat
+
+Egy munkahelyen 8 állásra hatan jelentkeztek. A táblázat mutatja, melyik jelentkező mely állásokra jöhet szóba. Ha minden állásra legfeljebb egy ember kell, maximum hányat tudnak hatuk közül foglalkoztatni?
+
+| Jelentkező | A | B | C | D | E | F |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Állások sorszáma | $1, 2, 3, 4, 5, 6$ | $2, 5, 8$ | $2, 5$ | $2, 8$ | $2, 8$ | $1, 2, 3, 4, 7$ |
+
+**Megoldás.**
+
+Ábrázoljuk a feladatot egy $G = (\mathcal{A}, \mathcal{B}, E)$ páros gráffal, ahol $\mathcal{A} = \{A, B, C, D, E, F\}$ a $6$ jelentkező halmaza, $\mathcal{B} = \{1, 2, \dots, 8\}$ a $8$ állás halmaza, és az élek a megpályázható állásokat jelzik. A kérdés a maximális párosítás mérete: $\nu(G)$.
+
+1. **Felső becslés ($6$ ember nem foglalkoztatható, $\nu(G) \le 5$):**
+   Tekintsük a $B, C, D, E$ jelentkezőkből álló $4$ fős részhalmazt:
+   $$X = \{B, C, D, E\} \subseteq \mathcal{A}, \qquad |X| = 4.$$
+   Ők négyen együttesen kizárólag a $2$-es, $5$-ös és $8$-as állásokra jöhetnek szóba:
+   $$N(X) = \{2, 5, 8\} \cup \{2, 5\} \cup \{2, 8\} \cup \{2, 8\} = \{2, 5, 8\}, \qquad |N(X)| = 3.$$
+   Mivel $|N(X)| = 3 < 4 = |X|$, a **Hall-feltétel megsérül** (az $X$ halmaz hiánya $d(X) = |X| - |N(X)| = 4 - 3 = 1$). A $4$ embernek összesen csak $3$ állás felel meg, így közülük legfeljebb $3$-at tudnak alkalmazni. Következésképpen a $6$ jelentkezőből legfeljebb **$6 - 1 = 5$ főt** lehet foglalkoztatni.
+
+2. **Konstrukció ($5$ fő foglalkoztatható, $\nu(G) = 5$):**
+   Megadunk egy $5$ élű párosítást (pl. $E$-t szabadon hagyva):
+   $$A \to 1, \qquad B \to 5, \qquad C \to 2, \qquad D \to 8, \qquad F \to 7.$$
+   Mind az $5$ kijelölt állás különböző és szerepel az adott jelentkező listáján.
+
+**Válasz:** Maximum **$5$ jelentkezőt** tudnak foglalkoztatni.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.92,
+  app/.style={circle, draw=black, fill=white, inner sep=1.8pt, font=\scriptsize\bfseries},
+  appX/.style={circle, draw=red!80!black, fill=red!15, inner sep=1.8pt, font=\scriptsize\bfseries},
+  job/.style={circle, draw=black, fill=white, inner sep=1.8pt, font=\scriptsize},
+  jobN/.style={circle, draw=blue!80!black, fill=blue!15, inner sep=1.8pt, font=\scriptsize\bfseries}
+]
+  \node[app] (A) at (0, 1.8) {A};
+  \node[appX] (B) at (1.4, 1.8) {B};
+  \node[appX] (C) at (2.8, 1.8) {C};
+  \node[appX] (D) at (4.2, 1.8) {D};
+  \node[appX] (E) at (5.6, 1.8) {E};
+  \node[app] (F) at (7.0, 1.8) {F};
+
+  \node[job] (j1) at (0, 0) {1};
+  \node[jobN] (j2) at (1, 0) {2};
+  \node[job] (j3) at (2, 0) {3};
+  \node[job] (j4) at (3, 0) {4};
+  \node[jobN] (j5) at (4, 0) {5};
+  \node[job] (j6) at (5, 0) {6};
+  \node[job] (j7) at (6, 0) {7};
+  \node[jobN] (j8) at (7, 0) {8};
+
+  \foreach \j in {2,3,4,5,6} { \draw[black!22] (A)--(j\j); }
+  \draw[black!22] (B)--(j2); \draw[black!22] (B)--(j8);
+  \draw[black!22] (C)--(j5);
+  \draw[black!22] (D)--(j2);
+  \draw[black!22] (E)--(j2); \draw[black!22] (E)--(j8);
+  \foreach \j in {1,2,3,4} { \draw[black!22] (F)--(j\j); }
+
+  % 5 elu parositas
+  \draw[very thick, green!55!black] (A)--(j1);
+  \draw[very thick, green!55!black] (B)--(j5);
+  \draw[very thick, green!55!black] (C)--(j2);
+  \draw[very thick, green!55!black] (D)--(j8);
+  \draw[very thick, green!55!black] (F)--(j7);
+
+  \draw[rounded corners=5pt, dashed, red!75!black] (1.0, 1.42) rectangle (6.0, 2.22);
+  \node[red!75!black, font=\scriptsize] at (3.5, 2.48) {$X = \{B, C, D, E\}$ ($|X|=4$, de $|N(X)| = |\{2,5,8\}| = 3$)};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — deficites Hall-tétel munkahelyi hozzárendelésre.** A deficites Hall-tétel szerint $\nu(G) = |\mathcal{A}| - \max_{X \subseteq \mathcal{A}}(|X| - |N(X)|)$. Ezért annak igazolására, hogy legfeljebb $|\mathcal{A}| - d$ jelentkező vehető fel, nem kell az összes lehetséges esetet végigpróbálni: elég **egyetlen** olyan $X$ szűk keresztmetszetet (tanúsítványt) felmutatni, amelyre $|X| - |N(X)| = d$, majd megadni egy $|\mathcal{A}| - d$ méretű konkrét beosztást!
+:::
+
+---
+
+## 134. feladat
+
+Mutasd meg, hogy egy izolált csúcsot nem tartalmazó, $\mathcal{A}, \mathcal{B}$ osztályú páros gráfban van $\mathcal{A}$-t fedő párosítás, ha az alábbi feltételek egyike teljesül.
+
+a) $G$ egyszerű, és az $\mathcal{A}$-beli csúcsok fokai mind különbözők.
+
+b) $d(a) = r$ minden $a \in \mathcal{A}$ és $d(b) = s$ minden $b \in \mathcal{B}$ esetén, továbbá $r \ge s$.
+
+c) $d(a) \ge d(b)$ minden $a \in \mathcal{A}$ és $b \in \mathcal{B}$ esetén.
+
+Milyen tulajdonság adódik a fentiekből egy reguláris páros gráfra?
+
+**Megoldás.**
+
+Mindhárom részben azt igazoljuk, hogy tetszőleges nemüres $X \subseteq \mathcal{A}$ részhalmazra teljesül a **Hall-feltétel**: $|N(X)| \ge |X|$ (az $X = \emptyset$ esetre $0 \ge 0$ triviális). Mivel nincs izolált csúcs, minden csúcs foka legalább $1$.
+
+**a)** Legyen $X \subseteq \mathcal{A}$ egy tetszőleges $k = |X| \ge 1$ elemű részhalmaz.
+- Mivel $X$ mind a $k$ csúcsának foka pozitív egész szám ($\ge 1$), és a feltétel szerint az $\mathcal{A}$-beli csúcsok fokszámai **páronként különbözők**, az $X$-beli $k$ darab különböző pozitív egész fokszám közül a legnagyobb értékűnek legalább $k$-nak kell lennie! (Hiszen $k$ különböző pozitív egész szám közül a legnagyobb legalább $1, 2, \dots, k$ maximuma, ami $k$.)
+- Legyen $a^* \in X$ az a csúcs, amelyre $d(a^*) = \max_{a \in X} d(a) \ge k$.
+- Mivel $G$ **egyszerű** gráf, az $a^*$ csúcsnak pontosan $d(a^*)$ darab különböző szomszédja van $\mathcal{B}$-ben, és ezek mindegyike benne van $N(X)$-ben:
+  $$|N(X)| \ge |N(a^*)| = d(a^*) \ge k = |X|.$$
+Tehát a Hall-feltétel teljesül, így a Hall-tétel szerint van $\mathcal{A}$-t fedő párosítás. $\blacksquare$
+
+**b)** *(Ez a **c)** rész speciális esete is, de közvetlenül egyetlen fokszámlálással adódik.)*
+Legyen $X \subseteq \mathcal{A}$, és számoljuk össze az $X$ és $N(X)$ között futó élek $e(X, N(X))$ számát:
+- $X$ minden csúcsából pontosan $r$ él indul, és ezek mind $N(X)$-be érkeznek, így $e(X, N(X)) = r|X|$.
+- Másrészt ez az $e(X, N(X))$ él mind $N(X)$ valamely csúcsára illeszkedik, és $N(X)$ minden csúcsára összesen $s$ él illeszkedik az egész gráfban (amelyek egy része esetleg $\mathcal{A} \setminus X$-ből érkezik), így $e(X, N(X)) \le s|N(X)|$.
+A kettőt összevetve ($r \ge s \ge 1$ miatt):
+$$r|X| = e(X, N(X)) \le s|N(X)| \implies |N(X)| \ge \frac{r}{s}|X| \ge |X|.$$
+A Hall-tétel szerint tehát van $\mathcal{A}$-t fedő párosítás. $\blacksquare$
+
+**c)** Legyen $X \subseteq \mathcal{A}$ nemüres. Jelölje $r_0 = \min_{a \in X} d(a)$ az $X$-beli csúcsok legkisebb fokszámát, $s_0 = \max_{b \in N(X)} d(b)$ pedig az $N(X)$-beli csúcsok legnagyobb fokszámát.
+A feladat feltétele szerint minden $a \in \mathcal{A}$ és $b \in \mathcal{B}$ párra $d(a) \ge d(b)$, így speciálisan a szélsőértékekre is fennáll:
+$$r_0 \ge s_0 \ge 1.$$
+Becsüljük meg alulról és felülről az $X$ és $N(X)$ között futó élek $e(X, N(X))$ számát:
+$$r_0 |X| \le \sum_{a \in X} d(a) = e(X, N(X)) \le \sum_{b \in N(X)} d(b) \le s_0 |N(X)| \le r_0 |N(X)|.$$
+Mivel $r_0 \ge 1$, átosztva $r_0$-lal kapjuk, hogy $|N(X)| \ge |X|$. A Hall-tétel szerint tehát van $\mathcal{A}$-t fedő párosítás. $\blacksquare$
+
+**Következmény reguláris páros gráfra:**
+Ha $G$ egy $r$-reguláris ($r \ge 1$) páros gráf, akkor minden csúcs foka $r$, így a **b)** (és a **c)**) feltétel $r = s$ választással teljesül, továbbá $r|\mathcal{A}| = |E| = r|\mathcal{B}| \implies |\mathcal{A}| = |\mathcal{B}|$. Egy $|\mathcal{A}| = |\mathcal{B}|$ osztályméretű páros gráfban minden $\mathcal{A}$-t fedő párosítás $\mathcal{B}$-t is fedi, tehát **minden $r$-reguláris ($r \ge 1$) páros gráfban van teljes párosítás**!
+
+::: elmelet
+**Elméleti háttér — a Hall-feltétel igazolása kettős élszámlálással.** Amikor egy páros gráfban a fokszámokra van feltételünk, a Hall-feltételt ($|N(X)| \ge |X|$) szinte mindig az $X$ és $N(X)$ közötti $e(X, N(X))$ élek kétoldali becslésével igazoljuk: $\min_{X} d(a) \cdot |X| \le e(X, N(X)) \le \max_{N(X)} d(b) \cdot |N(X)|$. Figyeljük meg, hogy a **b)** és **c)** bizonyítás többszörös élek esetén is változtatás nélkül érvényes, míg az **a)** részben lényeges volt az egyszerűség ($|N(a^*)| = d(a^*)$).
+:::
+
+---
+
+## 135. feladat
+
+a) Legyen $G$ tetszőleges páros gráf. Mutasd meg, hogy $G$-hez hozzáadhatunk csúcsokat és éleket úgy, hogy a kapott gráf páros maradjon, és minden csúcs foka $\Delta(G)$ legyen!
+
+b) Egy páros gráfban minden csúcs foka legfeljebb $\Delta$. Bizonyítsd be, hogy az élek $\Delta$ színnel színezhetők. (Többszörös élek is lehetnek.)
+
+**Megoldás.**
+
+**a)** Legyen $G = (A, B, E)$ páros gráf, és jelölje $\Delta = \Delta(G)$ a maximális fokszámát.
+
+- **1. konstrukció (ha többszörös élek megengedettek — ez a b) részhez már elegendő):**
+  1. Ha $|A| \neq |B|$, egészítsük ki a kisebb elemszámú osztályt $\big||A| - |B|\big|$ darab új, izolált csúccsal, hogy a két osztály mérete megegyezzen: $|A'| = |B'| = m$.
+  2. Minden $v \in A' \cup B'$ csúcshoz tekintsük a $\Delta - d(v) \ge 0$ „hiányzó fokszámot”. Mivel a két osztályban a jelenlegi fokszámok összege egyaránt $|E|$, a hiányzó fokszámok összege is megegyezik a két oldalon:
+     $$\sum_{a \in A'} (\Delta - d(a)) = m\Delta - |E| = \sum_{b \in B'} (\Delta - d(b)).$$
+  3. Amíg ez a közös hiányösszeg pozitív, biztosan van egy $a \in A'$ és egy $b \in B'$ csúcs, amelyek foka $< \Delta$. Húzzunk be egy új $ab$ élet közéjük! Ezzel a gráf páros marad, mindkét oldalon $1$-gyel csökken a hiányösszeg, és egyetlen fokszám sem lépi túl $\Delta$-t. Véges sok ($m\Delta - |E|$) él behúzása után minden csúcs foka pontosan $\Delta$ lesz!
+
+- **2. konstrukció (ha $G$ egyszerű, és a bővített gráfnak is egyszerűnek kell maradnia):**
+  Ha $G$ még nem $\Delta$-reguláris, készítsünk $G$-ből egy vele izomorf, diszjunkt $G' = (A', B', E')$ másolatot, és helyezzük el fordított állásban $G$ mellé úgy, hogy az új páros gráf két osztálya $\mathcal{A} = A \cup B'$ és $\mathcal{B} = B \cup A'$ legyen.
+  Minden olyan $v \in V(G)$ csúcsra, amelynek foka $d_G(v) < \Delta$, kössük össze egyetlen új éllel a $v$ csúcsot a saját $v'$ másolatával! (Mivel $v \in A \implies v' \in A' \subseteq \mathcal{B}$, illetve $v \in B \implies v' \in B' \subseteq \mathcal{A}$, minden új él $\mathcal{A}$ és $\mathcal{B}$ között fut, és korábban nem volt él $G$ és $G'$ között, így a gráf **egyszerű és páros** marad!)
+  Ebben az új gráfban a maximális fokszám változatlanul $\Delta$, de a minimális fokszám $1$-gyel nőtt! Az eljárást $\Delta - \delta(G)$ alkalommal megismételve egyszerű, $\Delta$-reguláris páros gráfot kapunk. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick}
+]
+  \draw[rounded corners=6pt, draw=black!50, fill=blue!5] (-0.5, 1.3) rectangle (1.7, 2.1);
+  \draw[rounded corners=6pt, draw=black!50, fill=red!5] (-0.5, -0.3) rectangle (1.7, 0.5);
+  \node[font=\scriptsize\bfseries] at (-0.9, 1.7) {$A$};
+  \node[font=\scriptsize\bfseries] at (-0.9, 0.1) {$B$};
+  \node[pt] (a1) at (0.1, 1.7) {}; \node[pt] (a2) at (1.1, 1.7) {};
+  \node[pt] (b1) at (0.1, 0.1) {}; \node[pt] (b2) at (1.1, 0.1) {};
+  \draw[thick] (a1)--(b1); \draw[thick] (a1)--(b2);
+
+  \draw[rounded corners=6pt, draw=black!50, fill=red!5] (3.3, 1.3) rectangle (5.5, 2.1);
+  \draw[rounded corners=6pt, draw=black!50, fill=blue!5] (3.3, -0.3) rectangle (5.5, 0.5);
+  \node[font=\scriptsize\bfseries] at (5.9, 1.7) {$B'$};
+  \node[font=\scriptsize\bfseries] at (5.9, 0.1) {$A'$};
+  \node[pt] (bp1) at (3.9, 1.7) {}; \node[pt] (bp2) at (4.9, 1.7) {};
+  \node[pt] (ap1) at (3.9, 0.1) {}; \node[pt] (ap2) at (4.9, 0.1) {};
+  \draw[thick] (ap1)--(bp1); \draw[thick] (ap1)--(bp2);
+
+  % Hianyzo fokszamu csucsok osszekotese a masolatukkal
+  \draw[very thick, blue!80!black, dashed] (a2) -- (ap2);
+  \draw[very thick, red!80!black, dashed] (b1) -- (bp1);
+  \draw[very thick, red!80!black, dashed] (b2) -- (bp2);
+  \node at (2.5, -0.8) {\scriptsize Tükrözött duplázás: a $<\Delta$ fokú csúcsokat összekötjük a másolatukkal ($\delta$ nő $1$-gyel)};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+**b)** *(Kőnig élszínezési tétele: $\chi'(G) \le \Delta$ páros gráfokra.)*
+1. Az **a)** rész (1. konstrukciója) szerint a $G$ páros (multi)gráfhoz hozzávehetünk új csúcsokat és éleket úgy, hogy egy $\Delta$-reguláris $H$ páros (multi)gráfot kapjunk, amelynek $G$ részgráfja ($E(G) \subseteq E(H)$).
+2. Teljes indukcióval $\Delta$ szerint belátjuk, hogy a $\Delta$-reguláris $H$ páros multigráf élei kiszínezhetők $\Delta$ színnel ($\Delta = 0$-ra nincs él, igaz):
+   - Ha $\Delta \ge 1$, akkor a **134. b)** feladat szerint (amely többszörös élekre is érvényes!) a $\Delta$-reguláris $H$ páros gráfban létezik egy $M_1$ **teljes párosítás**.
+   - Színezzük $M_1$ összes élét az $1$-es színnel, majd hagyjuk el $M_1$ éleit $H$-ból!
+   - Mivel $M_1$ minden csúcsra pontosan egy élt illeszt, a visszamaradó $H - M_1$ gráf egy $(\Delta - 1)$-reguláris páros multigráf, amelynek élei az indukciós feltevés szerint kiszínezhetők a maradék $\Delta - 1$ színnel ($2, 3, \dots, \Delta$).
+3. A $H$ gráf így kapott jó $\Delta$-élszínezését az $E(G) \subseteq E(H)$ élhalmazra megszorítva a $G$ gráf egy szabályos $\Delta$-élszínezését kapjuk! $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — regularizálás és Kőnig élszínezési tétele.** Egy páros gráfban azért nem tudunk közvetlenül teljes párosításokat leválasztani az élszínezéshez, mert a kisebb fokú csúcsok miatt nem feltétlenül van teljes párosítás. A **regularizálási trükk** (a gráf kiegészítése $\Delta$-reguláris páros gráffá) azonban egy csapásra alkalmazhatóvá teszi a Frobenius-tételt: a bővített gráf élhalmaza $\Delta$ darab diszjunkt teljes párosításra bomlik, és a felesleges segédéleket a színezés végén egyszerűen elhagyjuk.
+:::
+
+---
+
+## 136. feladat
+
+Egy $G = (S, T, E)$ páros gráfban az $X \subseteq S$ és az $Y \subseteq T$ halmaz külön-külön fedhető egy párosítással. Bizonyítsuk be, hogy ekkor $X \cup Y$ is fedhető egy párosítással. (A párosítás tetszőleges méretű lehet.)
+
+**Megoldás.**
+
+*(Mendelsohn–Dulmage-tétel.)* Legyen $M_1$ egy olyan párosítás $G$-ben, amely lefedi $X$-et, és $M_2$ egy olyan párosítás $G$-ben, amely lefedi $Y$-t.
+Tekintsük a két párosítás uniója által alkotott $H = (S \cup T, M_1 \cup M_2)$ részgráfot (ahol a közös $M_1 \cap M_2$-beli éleket egyszeresen, vagy akár kétszeres élként tekintjük).
+Mivel minden csúcsra legfeljebb egy $M_1$-beli és legfeljebb egy $M_2$-beli él illeszkedik, $H$-ban minden csúcs foka legfeljebb $2$:
+$$d_H(v) \le 2 \qquad (\forall v \in S \cup T).$$
+Ezért $H$ összefüggő komponensei kizárólag az alábbi típusúak lehetnek; megmutatjuk, hogy **minden egyes $K$ komponensben** választható olyan $M_K \subseteq E(K)$ párosítás (vagy $M_1 \cap E(K)$, vagy $M_2 \cap E(K)$), amely a komponensbe eső összes $(X \cup Y) \cap V(K)$ csúcsot lefedi:
+
+1. **Izolált csúcs ($d_H(v) = 0$):** Sem $M_1$, sem $M_2$ nem fedi, így $v \notin X \cup Y$.
+2. **Közös él ($e \in M_1 \cap M_2$):** Mindkét végpontját lefedi; válasszuk $e$-t!
+3. **Alternáló kör (felváltva $M_1$- és $M_2$-beli élekből álló páros hosszú kör):** A kör minden csúcsát mind $M_1$, mind $M_2$ lefedi; válasszuk például a kör $M_1$-beli éleit!
+4. **Alternáló út ($P$, amelynek élei felváltva $M_1 \setminus M_2$- és $M_2 \setminus M_1$-beliek):**
+   - **a) Ha $P$ páratlan hosszúságú (páros sok csúcsú):** Ekkor $P$ első és utolsó éle ugyanabból a párosításból (mondjuk $M_i$-ből, $i \in \{1, 2\}$) származik, és $M_i \cap E(P)$ az út **összes** csúcsát (a két végpontot és az összes belső csúcsot is!) lefedi. Válasszuk $M_i \cap E(P)$-t!
+   - **b) Ha $P$ páros hosszúságú (páratlan sok csúcsú):** Mivel $G$ **páros gráf**, egy páros lépésszámú út kezdő- és végpontja **ugyanabban a színosztályban** van (vagy mindkettő $S$-ben, vagy mindkettő $T$-ben)!
+     - *Ha $P$ mindkét végpontja $S$-ben van:* Ekkor $P$ minden $T$-beli csúcsa **belső csúcsa** az útnak, így őket $M_1 \cap E(P)$ és $M_2 \cap E(P)$ is lefedi! Speciálisan $M_1 \cap E(P)$ lefedi $P \cap T$ minden csúcsát (köztük $Y \cap V(P)$-t), és mivel $M_1$ eredetileg lefedte $X$-et, $M_1 \cap E(P)$ lefedi $X \cap V(P)$-t is! Válasszuk tehát **$M_1 \cap E(P)$**-t!
+     - *Ha $P$ mindkét végpontja $T$-ben van:* Szimmetrikusan, ekkor $P$ minden $S$-beli csúcsa belső csúcs, így **$M_2 \cap E(P)$** lefedi $P \cap S$ összes csúcsát (köztük $X \cap V(P)$-t), és $M_2$ miatt lefedi $Y \cap V(P)$-t is! Válasszuk tehát **$M_2 \cap E(P)$**-t!
+
+A komponensenként kiválasztott párosítások uniója, $M = \bigcup_K M_K$, párosítás $G$-ben, és lefedi $X \cup Y$-t. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  snode/.style={circle, draw=blue!80!black, fill=blue!15, inner sep=1.8pt, font=\scriptsize\bfseries},
+  tnode/.style={circle, draw=red!80!black, fill=red!15, inner sep=1.8pt, font=\scriptsize\bfseries}
+]
+  % Paros hosszusagu alternalo ut: mindket vegpont S-ben
+  \begin{scope}[xshift=0cm]
+    \node[snode, label=above:{\scriptsize $s_1 \in X$}] (s1) at (0, 1.4) {};
+    \node[tnode, label=below:{\scriptsize $t_1$}] (t1) at (1.0, 0) {};
+    \node[snode, label=above:{\scriptsize $s_2$}] (s2) at (2.0, 1.4) {};
+    \node[tnode, label=below:{\scriptsize $t_2$}] (t2) at (3.0, 0) {};
+    \node[snode, label=above:{\scriptsize $s_3 \notin X$}] (s3) at (4.0, 1.4) {};
+    \draw[very thick, blue!80!black] (s1)-- node[left, font=\tiny] {$M_1$} (t1);
+    \draw[thick, red!80!black, dashed] (t1)-- node[right, font=\tiny] {$M_2$} (s2);
+    \draw[very thick, blue!80!black] (s2)-- node[left, font=\tiny] {$M_1$} (t2);
+    \draw[thick, red!80!black, dashed] (t2)-- node[right, font=\tiny] {$M_2$} (s3);
+    \node at (2.0, -0.75) {\scriptsize Mindkét végpont $S$-ben: $M_1$ (folytonos) minden $T$-beli csúcsot és $X$-et is fedi};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — két párosítás uniójának komponensbontása.** Két párosítás ($M_1$ és $M_2$) együttes vizsgálatánál mindig az $M_1 \cup M_2$ (vagy $M_1 \triangle M_2$) gráfot tekintjük: mivel $\Delta \le 2$, ez diszjunkt alternáló utakra és páros körökre esik szét. A tétel kulcsa, hogy páros gráfban egy páros hosszú út két végpontja azonos osztályba esik, így az egyik végpont biztosan nem tartozik a másik osztály fedendő halmazába!
+:::
+
+---
+
+## 137. feladat
+
+Lehet-e teljes párosítás a $G$ gráfban, ha van benne
+
+a) olyan csúcs, amelyet törölve három, egyenként háromcsúcsú komponenst kapunk?
+
+b) olyan csúcs, amelyet törölve három, egyenként 42 csúcsú komponenst kapunk?
+
+c) olyan csúcs, amelyet törölve egy két-, egy három- és egy négycsúcsú komponens keletkezik?
+
+d) két csúcs, amelyek törlése után a komponensek mérete 3, 5, 8 és 11?
+
+Milyen általános megfigyelést tudsz ezek alapján tenni?
+
+**Megoldás.**
+
+Jelölje $X$ a törölt csúcsok halmazát, és alkalmazzuk a teljes párosítás létezésének szükséges feltételeit (a csúcsszám párosságát és a Tutte-feltételt: $c_{\mathrm{ptl}}(X) \le |X|$):
+
+- **a) Nem lehet!**
+  Itt $|X| = 1$, és a törlés után $3$ darab páratlan ($3$ csúcsú) komponens keletkezik:
+  $$c_{\mathrm{ptl}}(X) = 3 > 1 = |X|.$$
+  (Szemléletesen: mindhárom $3$ csúcsú komponensből legalább $1$-$1$ csúcsot kívülre, azaz $X$-be kellene párosítani, de $X$-ben csak $1$ csúcs van.)
+
+- **b) Nem lehet!**
+  A gráf összes csúcsainak száma:
+  $$|V(G)| = 1 + 3 \cdot 42 = 127,$$
+  ami **páratlan** szám! Páratlan csúcsszámú gráfban nem létezhet teljes párosítás. (A Tutte-tételben ez az $X = \emptyset$ esetnek felel meg: $c_{\mathrm{ptl}}(\emptyset) \ge 1 > 0 = |\emptyset|$.)
+
+- **c) Igen, lehet!**
+  Itt $|X| = 1$, az összes csúcsszám $|V(G)| = 1 + 2 + 3 + 4 = 10$ (páros), és a komponensek ($2, 3, 4$) közül csak egyetlenegy páratlan ($3$ csúcsú), így $c_{\mathrm{ptl}}(X) = 1 \le 1 = |X|$.
+  *Konkrét példa:* Legyen a $2$ csúcsú komponens egy $\{a_1, a_2\}$ él, a $4$ csúcsú komponens két élből álló $b_1 - b_2 - b_3 - b_4$ út, a $3$ csúcsú komponens egy $c_1 - c_2 - c_3$ út, és a törölt $x$ csúcs legyen összekötve $a_1$-gyel, $b_1$-gyel és $c_1$-gyel. Ekkor $x$ törlése után valóban $2, 3, 4$ méretű komponensek maradnak, és az $\{\{a_1, a_2\}, \{b_1, b_2\}, \{b_3, b_4\}, \{c_2, c_3\}, \{c_1, x\}\}$ élhalmaz teljes párosítás!
+
+- **d) Nem lehet!**
+  Itt $|X| = 2$, és a keletkező komponensek ($3, 5, 8, 11$) közül háromnak ($3, 5, 11$) is páratlan a mérete, így:
+  $$c_{\mathrm{ptl}}(X) = 3 > 2 = |X|$$
+  (ráadásul az összes csúcsszám $2 + 3 + 5 + 8 + 11 = 29$ is páratlan!).
+
+**Általános megfigyelés:**
+Ahhoz, hogy egy $X$ csúcshalmaz törlése után kapott $m_1, m_2, \dots, m_k$ komponensméretek mellett létezhessen teljes párosítás $G$-ben, szükséges (és megfelelő komponens- és összekötő élek választásával elégséges is), hogy egyszerre teljesüljön:
+1. **A páratlan komponensek száma legfeljebb $|X|$ legyen** ($c_{\mathrm{ptl}}(X) \le |X|$, Tutte-feltétel);
+2. **A gráf teljes csúcsszáma, $|X| + \sum_{i=1}^k m_i$ páros legyen** (azaz a páratlan komponensek száma ugyanolyan paritású legyen, mint $|X|$: $c_{\mathrm{ptl}}(X) \equiv |X| \pmod 2$).
+
+::: elmelet
+**Elméleti háttér — a Tutte-feltétel és a paritási kongruencia.** Mivel $|V(G)| = |X| + \sum |C_i| \equiv |X| + c_{\mathrm{ptl}}(X) \pmod 2$, egy páros csúcsszámú gráfban bármely $X$ halmazra $|X|$ és $c_{\mathrm{ptl}}(X)$ **azonos paritású**. Ezért a b) részben az $|X| = 1$ (páratlan) és $c_{\mathrm{ptl}}(X) = 0$ (páros) ellentmondása azonnal jelzi, hogy az egész gráf csúcsszáma páratlan!
+:::
+
+---
+
+## 138. feladat
+
+Mutasd meg, hogy egy 3-reguláris, Hamilton-kört tartalmazó egyszerű gráf élhalmaza előáll három diszjunkt teljes párosítás uniójaként!
+
+**Megoldás.**
+
+Legyen $G = (V, E)$ egy $n$ csúcsú, $3$-reguláris egyszerű gráf, és legyen $C$ egy Hamilton-kör $G$-ben.
+1. **A csúcsszám ($n$) páros:**
+   A kézfogási lemma szerint $3n = \sum_{v \in V} d(v) = 2|E|$, ami csak úgy lehetséges, ha $n$ páros szám ($n = 2k$).
+2. **A Hamilton-kör felbontása két teljes párosításra:**
+   Mivel a $C = (v_1, e_1, v_2, e_2, \dots, v_{2k}, e_{2k}, v_1)$ Hamilton-kör páros hosszúságú ($2k$ élből áll), az élei felváltva két diszjunkt teljes párosításra bomlanak:
+   $$M_1 = \{e_1, e_3, \dots, e_{2k-1}\}, \qquad M_2 = \{e_2, e_4, \dots, e_{2k}\}.$$
+   Mind $M_1$, mind $M_2$ pontosan $k = n/2$ darab páronként diszjunkt élből áll, tehát mindkettő teljes párosítás.
+3. **A maradék élek ($M_3$) vizsgálata:**
+   Hagyjuk el $G$-ből a $C$ Hamilton-kör éleit: legyen $M_3 = E(G) \setminus E(C)$.
+   Mivel $G$-ben minden csúcs foka $3$, a $C$ körben pedig minden csúcs foka $2$, a visszamaradó $(V, M_3)$ feszítő részgráfban **minden csúcs foka pontosan $3 - 2 = 1$**!
+   Egy olyan feszítő részgráf, amelyben minden csúcs foka $1$, pontosan $n/2$ darab páronként csúcsdiszjunkt élből áll, vagyis **$M_3$ is teljes párosítás**.
+
+Tehát $E(G) = M_1 \sqcup M_2 \sqcup M_3$ három diszjunkt teljes párosítás uniója. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt, thick}
+]
+  \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[pt] (v\i) at (\ang:1.15) {};
+  }
+  \draw[very thick, red!80!black] (v1)--(v2);
+  \draw[very thick, red!80!black] (v3)--(v4);
+  \draw[very thick, red!80!black] (v5)--(v6);
+  \draw[very thick, blue!80!black] (v2)--(v3);
+  \draw[very thick, blue!80!black] (v4)--(v5);
+  \draw[very thick, blue!80!black] (v6)--(v1);
+  \draw[very thick, green!55!black, dashed] (v1)--(v4);
+  \draw[very thick, green!55!black, dashed] (v2)--(v6);
+  \draw[very thick, green!55!black, dashed] (v3)--(v5);
+  \node at (0, -1.65) {\scriptsize A Hamilton-kör két teljes párosításra (piros $M_1$, kék $M_2$), a húrok a harmadikra (zöld $M_3$) bomlanak};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — $1$-faktorizáció és $\chi'(G) = 3$ Hamilton-gráfokban.** Egy $3$-reguláris gráf élhalmazának felbontása $3$ diszjunkt teljes párosításra ($1$-faktorra) pontosan azt jelenti, hogy $\chi'(G) = 3$ (minden színosztály egy teljes párosítás). A tétel megfordítása miatt ha egy $3$-reguláris gráfnak $\chi'(G) = 4$ (mint a Petersen-gráfnak), akkor biztosan **nincs benne Hamilton-kör**!
+:::
+
+---
+
+## 139. feladat
+
+Legyen $G = (V, E)$ tetszőleges gráf, $P$ pedig egy párosítás $G$-ben. Mutasd meg, hogy ha van $P$-nél nagyobb párosítás, akkor van javító út $P$-re nézve.
+
+**Megoldás.**
+
+*(Berge-tétel.)* Legyen $Q$ egy olyan párosítás $G$-ben, amelyre $|Q| > |P|$.
+Tekintsük a két párosítás szimmetrikus differenciájából álló $H = (V, P \triangle Q)$ részgráfot, ahol
+$$P \triangle Q = (P \setminus Q) \cup (Q \setminus P).$$
+Mivel minden csúcsra legfeljebb egy $P$-beli és legfeljebb egy $Q$-beli él illeszkedik, $H$-ban minden csúcs foka legfeljebb $2$ ($d_H(v) \le 2$). Ezért $H$ összefüggő komponensei csak az alábbiak lehetnek:
+1. **Izolált csúcsok** ($0$ él);
+2. **Alternáló körök:** olyan páros hosszúságú körök, amelyekben a $P \setminus Q$-beli és a $Q \setminus P$-beli élek váltakoznak — minden ilyen körben **ugyanannyi** $Q \setminus P$-beli él van, mint $P \setminus Q$-beli;
+3. **Alternáló utak:** olyan egyszerű utak, amelyekben a $P \setminus Q$-beli és a $Q \setminus P$-beli élek váltakoznak.
+
+Mivel $|Q| > |P|$, a közös $|P \cap Q|$ éleket mindkettőből elhagyva $|Q \setminus P| > |P \setminus Q|$ adódik, vagyis $H$-ban szigorúan több a $Q \setminus P$-beli él, mint a $P \setminus Q$-beli.
+Mivel a körkomponensekben a kétféle él száma egyenlő, szükségképpen létezik $H$-nak **legalább egy olyan $W$ útkomponense**, amelyben több a $Q \setminus P$-beli él, mint a $P \setminus Q$-beli!
+
+Egy alternáló úton a kétféle él váltakozik, így $Q \setminus P$-beli élből pontosan akkor van több, ha az út **mindkét szélső éle $Q \setminus P$-beli**.
+Vizsgáljuk meg ennek a $W$ útnak a két végpontját ($u$-t és $v$-t):
+- Mivel $W$ egy teljes összefüggő komponense $H$-nak, és a végpontjaiba $Q \setminus P$-beli él fut be, $u$-ra és $v$-re nem illeszkedhet $P \setminus Q$-beli él (különben az út tovább folytatódna $H$-ban).
+- $u$-ra és $v$-re $P \cap Q$-beli él sem illeszkedhet (mert már illeszkedik rájuk egy $Q \setminus P$-beli él, és $Q$ párosítás lévén egy csúcsra csak egy $Q$-beli él illeszkedhet).
+- Tehát **$u$ és $v$ egyaránt fedetlenek a $P$ párosításban**, a köztük vezető $W$ egyszerű út élei pedig felváltva $P$-n kívüliek és $P$-beliek.
+
+Ez a $W$ út tehát definíció szerint egy **javító út $P$-re nézve**. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.8pt, thick},
+  endpt/.style={circle, draw=red!80!black, fill=red!20, inner sep=2.2pt, thick}
+]
+  \node[endpt, label=below:{\scriptsize $u$ ($P$-fedetlen)}] (v0) at (0, 0) {};
+  \node[pt] (v1) at (1.5, 0) {};
+  \node[pt] (v2) at (3.0, 0) {};
+  \node[pt] (v3) at (4.5, 0) {};
+  \node[pt] (v4) at (6.0, 0) {};
+  \node[endpt, label=below:{\scriptsize $v$ ($P$-fedetlen)}] (v5) at (7.5, 0) {};
+  \draw[very thick, blue!80!black] (v0) -- node[above, font=\scriptsize] {$Q \setminus P$} (v1);
+  \draw[very thick, red!80!black, dashed] (v1) -- node[above, font=\scriptsize] {$P \setminus Q$} (v2);
+  \draw[very thick, blue!80!black] (v2) -- node[above, font=\scriptsize] {$Q \setminus P$} (v3);
+  \draw[very thick, red!80!black, dashed] (v3) -- node[above, font=\scriptsize] {$P \setminus Q$} (v4);
+  \draw[very thick, blue!80!black] (v4) -- node[above, font=\scriptsize] {$Q \setminus P$} (v5);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — Berge tétele és a szimmetrikus differencia.** Berge tétele kimondja, hogy egy $P$ párosítás tetszőleges (nem feltétlenül páros!) gráfban pontosan akkor maximális ($|P| = \nu(G)$), ha nincs hozzá javító út. A bizonyítás a $P \triangle Q$ szimmetrikus differencia komponensbontására épül: mivel $|Q| - |P|$ a komponensenkénti különbségek összege, és egy komponensben a különbség legfeljebb $+1$ lehet (éppen a javító utakon), $|Q| > |P|$ esetén legalább $|Q| - |P|$ darab csúcsdiszjunkt javító út található $P$-hez!
+:::
+
+---
+
+## 140. feladat
+
+Vegyük $K_3$-at. Bármely csúcsát elhagyva két szomszédos csúcs marad, így nem keletkezik páratlan komponens. Bármely két csúcsát elhagyva csak egy csúcs marad. Így Tutte tétele szerint van $K_3$-ban teljes párosítás. Hol a hiba ebben az okoskodásban?
+
+**Megoldás.**
+
+A hiba az, hogy a Tutte-tétel feltételét ($c_{\mathrm{ptl}}(X) \le |X|$) **minden** $X \subseteq V(G)$ részhalmazra ellenőrizni kell — **beleértve az $X = \emptyset$ üres halmazt is**!
+
+Az okoskodás csak az $|X| = 1$ és $|X| = 2$ eseteket vizsgálta (és $|X| = 3$-ra is $0 \le 3$ teljesül), de kifelejtette az **$X = \emptyset$** ($|X| = 0$) esetet:
+Ha egyetlen csúcsot sem hagyunk el a $K_3$-ból, akkor a megmaradó $K_3 - \emptyset = K_3$ gráf egyetlen, $3$ csúcsú (tehát **páratlan** csúcsszámú!) összefüggő komponensből áll, így:
+$$c_{\mathrm{ptl}}(\emptyset) = 1 > 0 = |\emptyset|.$$
+A Tutte-feltétel tehát $X = \emptyset$-ra megsérül, összhangban azzal, hogy a $3$ csúcsú $K_3$-ban nincs teljes párosítás.
+
+::: elmelet
+**Elméleti háttér — az $X = \emptyset$ eset szerepe a Tutte-tételben.** A Tutte-tétel szövegében azért nem kell külön kikötni, hogy a gráf csúcsszáma (és minden komponensének csúcsszáma) páros legyen, mert ezt az **$X = \emptyset$** választás automatikusan tartalmazza: $c_{\mathrm{ptl}}(\emptyset) \le |\emptyset| = 0$ pontosan azt jelenti, hogy magának a $G$ gráfnak egyetlen páratlan csúcsszámú komponense sincs!
+:::
+
+---
+
+## 141. feladat
+
+*(Deficites Tutte-tétel.)* Tegyük föl, hogy a $G = (V, E)$ gráfból tetszőleges $X$ csúcshalmazt törölve legfeljebb $|X| + d$ páratlan csúcsszámú komponens keletkezik. Igazold, hogy ekkor van $G$-ben olyan párosítás, amely legfeljebb $d$ csúcsot nem fed.
+
+**Megoldás.**
+
+*(Berge–Tutte-tétel.)* Legyen $n = |V(G)|$.
+Először vegyük észre, hogy tetszőleges $X \subseteq V$ esetén a páratlan komponensek száma és $|X|$ különbsége mindig $n$-nel azonos paritású:
+$$n = |X| + \sum_{C \text{ komp.}} |V(C)| \equiv |X| + c_{\mathrm{ptl}}(X) \pmod 2 \implies c_{\mathrm{ptl}}(X) - |X| \equiv n \pmod 2.$$
+- Ha $d$ és $n$ különböző paritású ($d \not\equiv n \pmod 2$), akkor mivel minden $X$-re $c_{\mathrm{ptl}}(X) - |X| \le d$ és a két oldal paritása eltér, valójában minden $X$-re $c_{\mathrm{ptl}}(X) - |X| \le d - 1$ is teljesül! (Továbbá $X = \emptyset$-ra $0 \le c_{\mathrm{ptl}}(\emptyset) \le d$ miatt $d \ge 1$.) Így $d$ helyett $d - 1$-gyel számolva feltehetjük, hogy **$n + d$ páros szám** ($d \equiv n \pmod 2$).
+
+**Segédgráf konstrukciója:**
+Bővítsük ki a $G$ gráfot egy $d$ elemű új $W = \{w_1, \dots, w_d\}$ csúcshalmazzal ($V \cap W = \emptyset$), és kössük össze $W$ minden egyes csúcsát $V \cup W$ összes többi csúcsával! Jelölje a kapott $n + d$ csúcsú gráfot $G'$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.92,
+  pt/.style={circle, draw=black, fill=white, inner sep=1.7pt, thick},
+  wpt/.style={circle, draw=blue!80!black, fill=blue!20, inner sep=1.9pt, thick}
+]
+  \draw[rounded corners=10pt, draw=blue!75!black, fill=blue!6, thick] (0, 1.5) rectangle (4.0, 2.3);
+  \node[blue!80!black, font=\small\bfseries] at (-1.1, 1.9) {$W$ ($d$ csúcs)};
+  \node[wpt] (w1) at (0.8, 1.9) {};
+  \node[wpt] (w2) at (2.0, 1.9) {};
+  \node[wpt] (w3) at (3.2, 1.9) {};
+  \draw[blue!70!black] (w1)--(w2)--(w3);
+
+  \draw[rounded corners=10pt, draw=black!60, fill=black!4, thick] (-0.5, -0.5) rectangle (4.5, 0.7);
+  \node[font=\small\bfseries] at (-1.1, 0.1) {$G$ ($n$ csúcs)};
+  \node[pt] (v1) at (0.3, 0.1) {};
+  \node[pt] (v2) at (1.4, 0.1) {};
+  \node[pt] (v3) at (2.6, 0.1) {};
+  \node[pt] (v4) at (3.7, 0.1) {};
+  \draw[very thick, red!80!black] (v1)--(v2);
+  \draw[very thick, red!80!black] (v3)--(w2);
+  \draw[very thick, red!80!black] (v4)--(w3);
+  \foreach \w in {1,2,3} {
+    \foreach \v in {1,2,3,4} {
+      \draw[black!18] (w\w)--(v\v);
+    }
+  }
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+Ellenőrizzük, hogy $G'$ teljesíti a **Tutte-feltételt**, azaz minden $Y \subseteq V(G')$ csúcshalmazra $c_{\mathrm{ptl}}^{G'}(Y) \le |Y|$:
+1. **Ha $Y = \emptyset$:**
+   - Ha $d = 0$, akkor a feladat feltétele szerint $c_{\mathrm{ptl}}^G(\emptyset) \le 0$.
+   - Ha $d \ge 1$, akkor $W$ minden csúcsa össze van kötve $G'$ összes csúcsával, így $G'$ összefüggő, és csúcsszáma $n + d$ **páros**, tehát $c_{\mathrm{ptl}}^{G'}(\emptyset) = 0 = |\emptyset|$.
+2. **Ha $Y \neq \emptyset$ és $W \not\subseteq Y$:**
+   Ekkor van legalább egy olyan $w \in W \setminus Y$ segédcsúcs, amely megmarad $G' - Y$-ban. Mivel $w$ a $G' - Y$ gráf minden más csúcsával szomszédos, $G' - Y$ **összefüggő** (egyetlen komponensből áll), így:
+   $$c_{\mathrm{ptl}}^{G'}(Y) \le 1 \le |Y|.$$
+3. **Ha $W \subseteq Y$:**
+   Ekkor $Y = X \cup W$, ahol $X = Y \cap V \subseteq V$ és $|Y| = |X| + d$. Mivel $W$ összes csúcsát töröltük, a megmaradó gráf pontosan $G' - Y = G - X$, így a feladat feltétele szerint:
+   $$c_{\mathrm{ptl}}^{G'}(Y) = c_{\mathrm{ptl}}^G(X) \le |X| + d = |Y|.$$
+
+A **Tutte-tétel** értelmében tehát $G'$-ben létezik egy $M'$ **teljes párosítás**, amely $G'$ minden csúcsát — így $V(G)$ mind az $n$ csúcsát is — lefedi!
+Hagyjuk el $M'$-ből a $W$ csúcsaira illeszkedő éleket, és legyen $M = M' \cap E(G)$ a $G$-ben maradó párosítás. Mivel $|W| = d$, az $M'$ párosításnak **legfeljebb $d$ éle** köthetett össze egy $V$-beli csúcsot egy $W$-beli csúccsal, így $V(G)$ csúcsai közül **legfeljebb $d$ csúcs marad fedetlen** az $M$ párosításban! $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a deficites tételek visszavezetése univerzális segédcsúcsokkal.** Pontosan ugyanúgy, ahogy a deficites Hall-tételt a rendes Hall-tételre vezettük vissza $d$ darab, minden $A$-beli csúccsal összekötött új $B$-beli segédcsúcs felvételével, a deficites Tutte-tétel (a Berge–Tutte-képlet: $n - 2\nu(G) = \max_{X \subseteq V}(c_{\mathrm{ptl}}(X) - |X|)$) is egyetlen lépésben adódik a Tutte-tételből $d$ darab mindenkivel összekötött univerzális segédcsúcs hozzáadásával!
+:::
+
+---
+
+## 142. feladat
+
+Egy $15 \times 15$-ös mátrix minden sorában és oszlopában nyolc 1-es és hét 0 szerepel.
+
+a) Bizonyítsuk be, hogy van a determinánsának nemnulla kifejtési tagja.
+
+b) Mutasd meg, hogy a mátrix felbontható permutációmátrixok összegére. (A permutációmátrix minden sorában és oszlopában pontosan egy 1-es van, a többi elem 0.)
+
+**Megoldás.**
+
+Rendeljünk az $A = (a_{ij})_{15 \times 15}$ mátrixhoz egy $G = (S, O, E)$ páros gráfot:
+- az egyik osztály a $15$ sor: $S = \{s_1, s_2, \dots, s_{15}\}$,
+- a másik osztály a $15$ oszlop: $O = \{o_1, o_2, \dots, o_{15}\}$,
+- és $s_i o_j \in E(G) \iff a_{ij} = 1$.
+
+Mivel minden sorban és minden oszlopban pontosan nyolc $1$-es áll, $G$ egy **$8$-reguláris egyszerű páros gráf**.
+
+**a)** A determináns kifejtési tagjai $\pm \prod_{i=1}^{15} a_{i, \sigma(i)}$ alakúak, ahol $\sigma$ az $\{1, \dots, 15\}$ egy permutációja. Egy kifejtési tag pontosan akkor nemnulla (értéke $\pm 1$), ha minden $i$-re $a_{i, \sigma(i)} = 1$, vagyis ha az
+$$M = \big\{\{s_1, o_{\sigma(1)}\},\ \{s_2, o_{\sigma(2)}\},\ \dots,\ \{s_{15}, o_{\sigma(15)}\}\big\}$$
+élhalmaz egy **teljes párosítás** $G$-ben!
+A **134. feladat** szerint minden $r$-reguláris ($r \ge 1$) páros gráfban — így a $8$-reguláris $G$ gráfban is — létezik teljes párosítás. Ez a teljes párosítás kijelöl egy $\sigma$ permutációt, amelyhez tartozó kifejtési tag $\pm 1 \neq 0$. $\blacksquare$
+
+**b)** Egy $P$ permutációmátrixhoz tartozó páros gráf éppen egy $15$ élből álló teljes párosítás $S$ és $O$ között.
+A **135. b)** feladatban látott eljárással (Kőnig élszínezési tétele) a $8$-reguláris $G$ páros gráf élhalmaza egymás után leválasztott teljes párosításokkal felbontható **$8$ darab páronként éldiszjunkt teljes párosításra**:
+$$E(G) = M_1 \sqcup M_2 \sqcup \dots \sqcup M_8.$$
+(Minden $M_k$ teljes párosítás elhagyása után a fokszámok minden csúcsban $1$-gyel csökkennek, így egy $(8-k)$-reguláris páros gráf marad, amelyben a 134. feladat szerint újra van teljes párosítás.)
+Ha $P_k$ jelöli az $M_k$ teljes párosításnak megfelelő permutációmátrixot ($k = 1, \dots, 8$), akkor:
+$$A = P_1 + P_2 + \dots + P_8,$$
+tehát a mátrix felbontható $8$ darab permutációmátrix összegére. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — párosítási mátrixok és a Birkhoff–von Neumann-tétel.** Egy $N \times N$-es $0$–$1$ mátrix és egy $(N, N)$ osztályméretű egyszerű páros gráf ugyanannak az objektumnak két nyelve: a sor- és oszlopösszegek a fokszámok, a permutációmátrixok pedig a teljes párosítások. Az, hogy minden $r$-reguláris $0$–$1$ mátrix felbomlik $r$ darab permutációmátrix összegére, a híres Birkhoff–von Neumann-tétel (minden kétszeresen sztochasztikus mátrix permutációmátrixok konvex kombinációja) diszkrét alapesete.
+:::
+
+---
+
+## 143. feladat
+
+Bizonyítsd be, hogy tetszőleges $n$ csúcsú $G$ egyszerű gráfra
+
+a) $\chi(G) \cdot \chi(\overline{G}) \ge n$, \qquad b) $\chi(G) + \chi(\overline{G}) \le n + 1$.
+
+**Megoldás.**
+
+*(Nordhaus–Gaddum-egyenlőtlenségek.)*
+
+**a) $\chi(G) \cdot \chi(\overline{G}) \ge n$:**
+- A **130. feladat** szerint minden egyszerű gráfra:
+  $$n = |V(G)| \le \chi(G) \cdot \alpha(G).$$
+- Másrészt egy $G$-beli független csúcshalmaz a $\overline{G}$ komplementer gráfban teljes részgráfot (klikket) alkot, így $\alpha(G) = \omega(\overline{G})$ (lásd 145. a)).
+- Egy klikk csúcsai páronként szomszédosak, ezért $\overline{G}$ bármely jó színezésében különböző színeket kell kapniuk, tehát $\omega(\overline{G}) \le \chi(\overline{G})$ (lásd 145. d)).
+A három egyenlőtlenséget összekapcsolva:
+$$n \le \chi(G) \cdot \alpha(G) = \chi(G) \cdot \omega(\overline{G}) \le \chi(G) \cdot \chi(\overline{G}). \ \blacksquare$$
+
+*(Alternatív, közvetlen bizonyítás szorzat-színezéssel: legyen $c_1 \colon V \to \{1, \dots, \chi(G)\}$ a $G$ egy jó színezése, $c_2 \colon V \to \{1, \dots, \chi(\overline{G})\}$ pedig $\overline{G}$ egy jó színezése. Ekkor a $v \mapsto (c_1(v), c_2(v))$ leképezés injektív — hiszen bármely két különböző $u, v$ csúcs vagy $G$-ben, vagy $\overline{G}$-ben szomszédos, így vagy $c_1(u) \neq c_1(v)$, vagy $c_2(u) \neq c_2(v)$ —, ezért a csúcsok $n$ száma legfeljebb a színpárok $\chi(G)\chi(\overline{G})$ száma!)*
+
+**b) $\chi(G) + \chi(\overline{G}) \le n + 1$:**
+Teljes indukcióval bizonyítjuk a csúcsok $n$ számára.
+- *Alapeset ($n = 1$):* $\chi(K_1) + \chi(\overline{K_1}) = 1 + 1 = 2 \le 1 + 1$, igaz.
+- *Indukciós lépés ($n - 1 \to n$, ahol $n \ge 2$):*
+  Válasszunk ki egy tetszőleges $v \in V(G)$ csúcsot, és hagyjuk el a gráfból! Mivel $\overline{G - v} = \overline{G} - v$, az $(n - 1)$ csúcsú $G - v$ gráfra az indukciós feltevés szerint:
+  $$\chi(G - v) + \chi(\overline{G} - v) \le (n - 1) + 1 = n.$$
+  A $v$ csúcs visszavételekor mind $G - v$, mind $\overline{G} - v$ kromatikus száma legfeljebb $1$-gyel nőhet (hiszen $v$-nek adhatunk egyetlen új színt):
+  $$\chi(G) \le \chi(G - v) + 1 \qquad \text{és} \qquad \chi(\overline{G}) \le \chi(\overline{G} - v) + 1.$$
+  - **1. eset:** Ha $\chi(G - v) + \chi(\overline{G} - v) \le n - 1$, akkor még ha mindkét kromatikus szám $1$-gyel nő is:
+    $$\chi(G) + \chi(\overline{G}) \le \chi(G - v) + \chi(\overline{G} - v) + 2 \le (n - 1) + 2 = n + 1.$$
+  - **2. eset:** Ha $\chi(G - v) + \chi(\overline{G} - v) = n$, megmutatjuk, hogy **nem nőhet meg mindkét kromatikus szám $1$-gyel**!
+    - Ahhoz, hogy $\chi(G) = \chi(G - v) + 1$ legyen, a $v$ csúcsnak $G$-ben szomszédosnak kell lennie a $G - v$ egy optimális színezésének *minden* színosztályával, amihez $d_G(v) \ge \chi(G - v)$ szükséges (különben valamelyik meglévő szín kimaradna $v$ szomszédai közül, és azzal $v$ beszínezhető volna új szín nélkül!).
+    - Ugyanígy ahhoz, hogy $\chi(\overline{G}) = \chi(\overline{G} - v) + 1$ legyen, $d_{\overline{G}}(v) \ge \chi(\overline{G} - v)$ szükséges.
+    - Csakhogy egy $n$ csúcsú egyszerű gráfban $v$ fokszámainak összege $G$-ben és $\overline{G}$-ben pontosan $n - 1$:
+      $$d_G(v) + d_{\overline{G}}(v) = n - 1 < n = \chi(G - v) + \chi(\overline{G} - v),$$
+      így a $d_G(v) \ge \chi(G - v)$ és $d_{\overline{G}}(v) \ge \chi(\overline{G} - v)$ egyenlőtlenségek **nem teljesülhetnek egyszerre**!
+    - Tehát a két kromatikus szám közül legalább az egyik nem nő meg $v$ visszavételekor, amiből:
+      $$\chi(G) + \chi(\overline{G}) \le \chi(G - v) + \chi(\overline{G} - v) + 1 = n + 1. \ \blacksquare$$
+
+::: elmelet
+**Elméleti háttér — Nordhaus–Gaddum-tételek.** Egy gráf és komplementere között az élek megoszlanak ($e(G) + e(\overline{G}) = \binom{n}{2}$, $d_G(v) + d_{\overline{G}}(v) = n - 1$), ezért nem lehet mindkettőnek egyszerre túl nagy vagy túl kicsi a kromatikus száma. Mindkét korlát éles: $G = K_n$ és $\overline{G} = \overline{K_n}$ esetén $\chi(G) = n$ és $\chi(\overline{G}) = 1$, így $\chi(G)\cdot\chi(\overline{G}) = n$ és $\chi(G) + \chi(\overline{G}) = n + 1$ is egyenlőséggel teljesül!
+:::
+
+---
+
+## 144. feladat (házi feladat)
+
+Egy $G$ gráfból töröltünk 5 csúcsot. A kapott gráf két $K_5$, három $C_4$, egy $K_{2,3}$ és három $C_7$ diszjunkt uniója. Igaz-e, hogy a gráfban van teljes párosítás?
+
+**Megoldás.**
+
+**Nem igaz (nincs benne teljes párosítás).**
+
+Jelölje $X$ a törölt $5$ csúcsból álló halmazt ($|X| = 5$). Vizsgáljuk meg a $G - X$ gráf összefüggő komponenseit és azok csúcsszámainak paritását:
+- $2$ darab $K_5$: egyenként $5$ csúcsú (**páratlan**), ez **$2$** páratlan komponens;
+- $3$ darab $C_4$: egyenként $4$ csúcsú (páros), ez $0$ páratlan komponens;
+- $1$ darab $K_{2,3}$: összesen $2 + 3 = 5$ csúcsú (**páratlan**), ez **$1$** páratlan komponens;
+- $3$ darab $C_7$: egyenként $7$ csúcsú (**páratlan**), ez **$3$** páratlan komponens.
+
+A $G - X$ gráf páratlan csúcsszámú komponenseinek száma tehát:
+$$c_{\mathrm{ptl}}(X) = 2 + 1 + 3 = \mathbf{6}.$$
+Mivel
+$$c_{\mathrm{ptl}}(X) = 6 > 5 = |X|,$$
+a **Tutte-tétel** szükséges feltétele megsérül (sőt, a gráf összes csúcsainak száma $|V(G)| = 5 + 2\cdot 5 + 3\cdot 4 + 5 + 3\cdot 7 = 53$, ami páratlan!), így a gráfban **nem létezhet teljes párosítás**. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — összefüggő komponensek csúcsszáma.** Vigyázzunk a $K_{2,3}$ jelölésre: a teljes páros gráf csúcsainak száma a két osztály méretének összege ($2 + 3 = 5$), tehát páratlan csúcsszámú komponens!
+:::
+
+---
+
+## 145. feladat (házi feladat)
+
+Bizonyítsd be, hogy bármely egyszerű $G$ gráfra teljesülnek az alábbi állítások. A c) részben tegyük fel, hogy $G$-ben nincs izolált csúcs.
+
+a) $\omega(G) = \alpha(\overline{G})$, \qquad b) $\nu(G) \le \tau(G)$, \qquad c) $\alpha(G) \le \varrho(G)$, \qquad d) $\omega(G) \le \chi(G)$.
+
+**Megoldás.**
+
+- **a) $\omega(G) = \alpha(\overline{G})$:**
+  A komplementer gráf definíciója szerint két különböző csúcs pontosan akkor van összekötve $G$-ben, ha nincs összekötve $\overline{G}$-ben. Ezért egy $U \subseteq V(G)$ csúcshalmaz pontosan akkor alkot **teljes részgráfot (klikket) $G$-ben**, ha semelyik két eleme között nincs él $\overline{G}$-ben, vagyis ha $U$ **független csúcshalmaz $\overline{G}$-ben**. Mivel $G$ klikkjei és $\overline{G}$ független csúcshalmazai pontosan ugyanazok a részhalmazok, a maximális méretük is megegyezik: $\omega(G) = \alpha(\overline{G})$. $\blacksquare$
+
+- **b) $\nu(G) \le \tau(G)$:**
+  Legyen $M \subseteq E(G)$ egy maximális méretű párosítás ($|M| = \nu(G)$), és legyen $T \subseteq V(G)$ egy minimális méretű lefogó csúcshalmaz ($|T| = \tau(G)$).
+  Mivel $T$ a gráf minden élét lefogja, $M$ minden egyes élének legalább az egyik végpontja $T$-ben van. Mivel $M$ élei páronként csúcsdiszjunktak (függetlenek), egyetlen $T$-beli csúcs is **legfeljebb egy** $M$-beli élre illeszkedhet. Ezért az $|M|$ darab független él lefogásához $T$-nek legalább $|M|$ különböző csúcsot kell tartalmaznia:
+  $$\nu(G) = |M| \le |T| = \tau(G). \ \blacksquare$$
+
+- **c) $\alpha(G) \le \varrho(G)$ (ha nincs izolált csúcs):**
+  Legyen $U \subseteq V(G)$ egy maximális méretű független csúcshalmaz ($|U| = \alpha(G)$), és legyen $F \subseteq E(G)$ egy minimális méretű lefogó élhalmaz ($|F| = \varrho(G)$).
+  Mivel $F$ a gráf minden csúcsát lefedi, $U$ minden egyes csúcsára illeszkedik legalább egy $F$-beli él. Mivel $U$ független csúcshalmaz, semelyik két $U$-beli csúcs között nem fut él, így egyetlen $F$-beli él is **legfeljebb egy** $U$-beli csúcsot fedhet le. Ezért az $|U|$ darab független csúcs lefedéséhez $F$-nek legalább $|U|$ különböző élt kell tartalmaznia:
+  $$\alpha(G) = |U| \le |F| = \varrho(G). \ \blacksquare$$
+
+- **d) $\omega(G) \le \chi(G)$:**
+  Legyen $K \subseteq V(G)$ egy maximális méretű klikk ($|K| = \omega(G)$), és tekintsük $G$ egy optimális, $\chi(G)$ színt használó jó csúcsszínezését.
+  Mivel $K$ bármely két különböző csúcsa szomszédos $G$-ben, a jó színezésben $K$ összes csúcsának **páronként különböző színt** kell kapnia. Ehhez tehát legalább $|K|$ különböző szín szükséges:
+  $$\omega(G) = |K| \le \chi(G). \ \blacksquare$$
+
+::: elmelet
+**Elméleti háttér — gyenge dualitás (független vs. lefogó struktúrák).** A **b)**, **c)** és **d)** egyenlőtlenségek mind ugyanannak a skatulyaelves dualitásnak a megnyilvánulásai: ha van $k$ darab egymástól „független” objektum (diszjunkt élek, nem szomszédos csúcsok, páronként szomszédos klikkcsúcsok), és olyan halmazt keresünk, amely mindegyiket lefedi/kiszínezi, akkor a függetlenség miatt egyetlen lefogó elem (csúcs, él, színosztály) legfeljebb egyetlen független elemet képes kiszolgálni, így mindig $\text{max független} \le \text{min lefogó}$.
+:::
+
+---
+
+## 146. feladat (házi feladat)
+
+Mutasd meg, hogy egy $n$ csúcsú $G$ páros gráfban akkor és csak akkor van teljes párosítás, ha $\alpha(G) = n/2$.
+
+**Megoldás.**
+
+Kapcsoljuk össze az **első Gallai-tételt** és a **Kőnig-tételt**:
+1. Az első Gallai-tétel szerint bármely $n$ csúcsú gráfban:
+   $$\alpha(G) + \tau(G) = n.$$
+2. Mivel $G$ **páros gráf**, Kőnig tétele szerint a maximális párosítás mérete megegyezik a lefogó csúcsok minimális számával:
+   $$\nu(G) = \tau(G).$$
+3. A két összefüggésből minden $n$ csúcsú páros gráfra:
+   $$\alpha(G) + \nu(G) = n \iff \nu(G) = n - \alpha(G).$$
+
+Egy $n$ csúcsú gráfban definíció szerint pontosan akkor van teljes párosítás (amely mind az $n$ csúcsot lefedi), ha $\nu(G) = \frac{n}{2}$. A fenti azonosság alapján:
+$$\text{van teljes párosítás } \iff \nu(G) = \frac{n}{2} \iff n - \alpha(G) = \frac{n}{2} \iff \alpha(G) = \frac{n}{2}. \ \blacksquare$$
+
+::: elmelet
+**Elméleti háttér — az $\alpha(G) + \nu(G) = n$ azonosság páros gráfokban.** Tetszőleges gráfban $\nu \le \tau = n - \alpha$, így általában csak $\alpha(G) + \nu(G) \le n$ igaz (például $K_3$-ban $\alpha = 1, \nu = 1$, összegük $2 < 3$). Páros gráfokban viszont Kőnig $\nu = \tau$ tétele miatt mindig $\alpha(G) + \nu(G) = n$ teljesül, így a teljes párosítás ($\nu = n/2$) létezése egyenértékű azzal, hogy nincs $n/2$-nél nagyobb független csúcshalmaz ($\alpha = n/2$).
+:::
+
 # Kombinatorika 1 – Gyakorló feladatsor: Lineáris rekurziók – megoldások
 
 ### Kombinatorika 1 normál · Gyakorló feladatsor megoldásai
@@ -4301,9 +6227,12 @@ Egy egyszerű, $n$ csúcsú síkgráf valamennyi csúcsa egy közös tartomány 
 ## 1. feladat
 
 Oldd meg az alábbi rekurziókat!
-a) $a_1 = 2, a_2 = 7, a_n = 2a_{n-1} + 3a_{n-2}$ ($n > 2$);
-b) $a_1 = 2, a_2 = 6, a_n = 2a_{n-1} - 2a_{n-2}$ ($n > 2$);
-c) $a_1 = 1, a_2 = 3, a_n = 10a_{n-1} - 25a_{n-2}$ ($n > 2$).
+
+a) $a_1 = 2$, $a_2 = 7$, $n > 2$-re $a_n = 2a_{n-1} + 3a_{n-2}$;
+
+b) $a_1 = 2$, $a_2 = 6$, $n > 2$-re $a_n = 2a_{n-1} - 2a_{n-2}$; *(Különböző komplex gyökök esetén ugyanúgy kell eljárni, mint különböző valós gyökök esetén, a végeredmény valós lesz.)*
+
+c) $a_1 = 1$, $a_2 = 3$, $n > 2$-re pedig $a_n = 10a_{n-1} - 25a_{n-2}$.
 
 **Megoldás.**
 
@@ -4358,11 +6287,17 @@ $$a_n = \left(\frac{7}{25} - \frac{2}{25}n\right) 5^n = \mathbf{(7 - 2n)5^{n-2}}
 
 ## 2. feladat
 
-Jelölje $a_n$ az alábbi objektumok számát ($a_1, a_2$, rekurzió $a_n$-re, valamint $a_0$):
-a) $n$ betűs $\{a, b, c\}$-szavak $bb$ nélkül;
-b) $\{1, \dots, n\}$ részhalmazai két szomszédos szám nélkül;
-c) $n$ euró elköltése $1$ eurós fagyi / $1$ eurós képeslap / $2$ eurós buszjeggyel;
-d) $n$ betűs $\{a, b, c\}$-szavak $bc$ nélkül.
+Jelölje $a_n$ azt, hogy
+
+a) hány $n$ betűs szó készíthető az $a, b$ és $c$ betűkből, ha nincs két $b$ egymás mellett;
+
+b) az $\{1, 2, \dots, n\}$ halmaznak hány olyan részhalmaza van, amiben nincs két szomszédos szám;
+
+c) hányféleképpen költhet el egy turista $n$ eurót, ha minden nap egyet vásárol az alábbiak közül: fagyi ($1$ euró), képeslap ($1$ euró), buszjegy ($2$ euró);
+
+d) hány $n$ betűs szó készíthető az $a, b$ és $c$ betűkből, ha nincs benne $bc$ ($cb$ lehet).
+
+Mennyi $a_1, a_2$? Írj fel rekurziót $a_n$-re! Mennyi $a_0$?
 
 **Megoldás.**
 
@@ -4476,7 +6411,26 @@ $$\mathbf{a_0 = 1, \quad a_1 = 0, \quad a_2 = 6, \quad a_3 = 0, \qquad a_n = 6a_
 
 ## 1. feladat
 
-Egy bűvész cilinderében $3$ nyúl és $5$ galamb van. Eddig kihúzott $5$ állatot ($A$: két nyúl, $B$: két galamb, $C$: két egyforma fajta, $D$: van galamb).
+Egy bűvész cilinderében $3$ nyúl és $5$ galamb van. A cilinderből véletlenszerűen varázsolja elő az állatokat. Eddig kihúzott $5$ állatot. A következő állítások közül melyik igaz biztosan a kihúzott állatokra?
+
+- $A$: Van közöttük két nyúl.
+- $B$: Van közöttük két galamb.
+- $C$: Van közöttük két egyforma fajta állat.
+- $D$: Van közöttük galamb.
+
+a) Mit mondhatunk a cilinderben maradt $3$ állatról?
+
+b) Legkevesebb hány állatot kell kihúzni, hogy az $A$ állítás biztosan igaz legyen?
+
+c) Legkevesebb hány állatot kell kihúzni, hogy a $B$ állítás biztosan igaz legyen?
+
+d) Legkevesebb hány állatot kell kihúzni, hogy a $C$ állítás biztosan igaz legyen?
+
+e) Legkevesebb hány állatot kell kihúzni, hogy a $D$ állítás biztosan igaz legyen?
+
+f) Legkevesebb hány állatot kell kihúzni, hogy az $A$ és $B$ állítás biztosan igaz legyen?
+
+g) Legkevesebb hány állatot kell kihúzni, hogy az $A$ vagy $D$ állítás biztosan igaz legyen?
 
 **Megoldás.**
 
@@ -4498,7 +6452,7 @@ Mivel legfeljebb $3$ nyúl van összesen, $5$ kihúzott állat között legaláb
 
 ## 2. feladat
 
-$33$ tanuló közül $15$ angolt, $13$ németet és $5$ franciát tanul. Melyik csoportban van biztosan két azonos hónapban született tanuló?
+Az osztály $33$ tanulója közül idegen nyelvként $15$ angolt tanul, $13$ németet és $5$ franciát. Melyik idegen nyelvi csoportról mondhatjuk el, hogy biztosan van a csoportban legalább két olyan tanuló, akik ugyanabban a hónapban születtek?
 
 **Megoldás.**
 
@@ -4513,7 +6467,7 @@ Az évben $12$ hónap ($12$ skatulya) van. Ahhoz, hogy biztosan legyen két azon
 
 ## 3. feladat
 
-$33$ tanuló magyardolgozatát $1$–$5$ jegyekkel értékelték. Mutassuk meg, hogy van köztük $7$ tanuló ugyanolyan jeggyel!
+Egy osztály $33$ tanulója megírta a magyardolgozatot, amelyet az $1$–$5$ jegyekkel értékeltek. Mutassuk meg, hogy van köztük $7$ olyan tanuló, akik ugyanolyan jegyet kaptak.
 
 **Megoldás.**
 
@@ -4524,7 +6478,13 @@ Ha mindegyik érdemjegyből legfeljebb $6$ darab volna, akkor összesen legfelje
 
 ## 4. feladat
 
-Egy iskolában $52$ tanár és $745$ diák ($20$ osztály) van. Melyik állítás igaz?
+Egy iskolában van $52$ tanár, illetve $745$ diák, akik $20$ osztályba járnak. A következő állítások közül melyik igaz rájuk?
+
+- $A$: Biztosan van két olyan diák, akiknek ugyanazon a napon van a születésnapjuk.
+- $B$: Biztosan van olyan osztály, amelybe legalább $38$ tanuló jár.
+- $C$: Biztosan van olyan diák, amelyik ugyanazon a napon született, mint valamelyik tanár.
+- $D$: Az év minden napján valamelyik diáknak születésnapja van.
+- $E$: Biztosan van olyan hónapja az évnek, amikor legalább $5$ tanárnak van születésnapja.
 
 **Megoldás.**
 
@@ -4540,7 +6500,15 @@ Egy iskolában $52$ tanár és $745$ diák ($20$ osztály) van. Melyik állítá
 
 ## 5. feladat
 
-Dobozban $14$ piros, $17$ kék és $21$ zöld golyó van. Legkevesebb hány húzással garantálható:
+Egy dobozban háromféle golyó van: $14$ piros, $17$ kék és $21$ zöld. Legkevesebb hány golyót kell visszatevés nélkül véletlenszerűen kihúzni, hogy a kihúzott golyók között legyen:
+
+a) legalább kettő azonos színű;
+
+b) mindhárom színből legalább egy;
+
+c) legalább két zöld;
+
+d) legalább két piros?
 
 **Megoldás.**
 
@@ -4553,7 +6521,12 @@ Dobozban $14$ piros, $17$ kék és $21$ zöld golyó van. Legkevesebb hány húz
 
 ## 6. feladat
 
-$4$ piros, $7$ kék és $11$ zöld golyóból kivettünk $5$-öt. Melyek igazak biztosan a *maradt* golyókra?
+Egy dobozban háromféle golyó van: $4$ piros, $7$ kék és $11$ zöld. Visszatevés nélkül, véletlenszerűen kivettünk $5$ golyót. A következő állítások közül melyek igazak biztosan a dobozban maradt golyókra?
+
+- $A$: Nincsen köztük piros golyó.
+- $B$: Mindhárom színből maradt.
+- $C$: Maradt kék golyó.
+- $D$: Legalább kétféle színű golyó maradt.
 
 **Megoldás.**
 
@@ -4569,7 +6542,9 @@ $4$ piros, $7$ kék és $11$ zöld golyóból kivettünk $5$-öt. Melyek igazak 
 
 ## 7. feladat
 
-a) $5$ pár különböző kesztyű; b) $5$ pár egyforma kesztyű (bal és jobb különböző).
+a) Gabi fiókjában nagy összevisszaságban $5$ pár különböző kesztyű van (a balkezes kesztyű különbözik a jobbkezestől). Legkevesebb hány kesztyűt kell odafigyelés nélkül kirántania, hogy a kivett kesztyűk között biztosan legyen egy összeillő pár?
+
+b) Zsuzsi fiókjában nagy összevisszaságban $5$ pár egyforma kesztyű van (a balkezes kesztyű különbözik a jobbkezestől). Legkevesebb hány kesztyűt kell odafigyelés nélkül kirántania, hogy a kivett kesztyűk között biztosan legyen egy összeillő pár?
 
 **Megoldás.**
 
@@ -4584,7 +6559,7 @@ a) $5$ pár különböző kesztyű; b) $5$ pár egyforma kesztyű (bal és jobb 
 
 ## 8. feladat
 
-$4$ fajta almából egyenlő mennyiségű, összesen $100$ darab ($25$-$25$-$25$-$25$).
+Egy ládában négyfajta alma van, minden fajtából egyenlő mennyiségű, összesen $100$ darab. Hány almát kell bekötött szemmel kivenni, hogy valamelyik fajtából legalább $10$ alma biztosan legyen? Hány almát kell bekötött szemmel kivenni, hogy mindegyik fajtából legalább $1$ alma biztosan legyen?
 
 **Megoldás.**
 
@@ -4595,7 +6570,11 @@ $4$ fajta almából egyenlő mennyiségű, összesen $100$ darab ($25$-$25$-$25$
 
 ## 9. feladat
 
-$12$ piros és $12$ kék zokni.
+Egy sötét szobában egy fiókban $12$ piros és $12$ kék zokni van.
+
+a) Legkevesebb hány zoknit kell kivennem a fiókból ahhoz, hogy biztosan legyen legalább két azonos színű zokni köztük?
+
+b) Legkevesebb hány zoknit kell kivennem, hogy biztosan legyen köztük két piros zokni?
 
 **Megoldás.**
 
@@ -4606,7 +6585,7 @@ $12$ piros és $12$ kék zokni.
 
 ## 10. feladat
 
-Valahány kék ($k$) és piros ($p$) zokni van a fiókban ($k, p \ge 1$, hogy kihúzható legyen két különböző színű is, és legalább az egyik $\ge 2$, hogy kihúzható legyen két egyforma színű is).
+Tegyük fel, hogy valahány kék és valahány piros zokni van egy fiókban, és tudjuk, hogy legalább annyi zoknit kell kivennem ahhoz, hogy biztosan legyen egy pár egyforma színű zoknim, mint amennyit ahhoz kell minimálisan kivenni, hogy biztosan legyen két különböző színű zoknim. Hány zokni van a fiókban?
 
 **Megoldás.**
 
@@ -4625,7 +6604,7 @@ Mivel egy egyforma színű pár létezéséhez $\max(k, p) \ge 2$ szükséges, e
 
 ## 11. feladat
 
-$1$ db „$1$”, $2$ db „$2$”, $\dots$, $30$ db „$30$” lemez. Legkevesebb hány húzás biztosít legalább $10$ egyforma lemezt?
+Egy lemezre írjunk „$1$”-t, két lemezre „$2$”-t, háromra „$3$”-t, és így tovább, harmincra „$30$”-at. Tegyük a lemezeket egy dobozba, ebből húzunk véletlenszerűen lemezeket anélkül, hogy visszatennénk. Legkevesebb hány lemezt kell kihúzni ahhoz, hogy biztosan legyen legalább $10$ lemez, amelyre ugyanaz a szám van írva?
 
 **Megoldás.**
 
@@ -4640,7 +6619,7 @@ $$234 + 1 = \mathbf{235} \text{ lemez}.$$
 
 ## 12. feladat
 
-$100$ ember (szőke vagy barna) $4$ teremben. Melyik a legnagyobb $n$, amelyre biztosan van $n$ egyszínű hajú egy teremben?
+Egy bálon $100$ ember vesz részt, mindegyikük vagy szőke, vagy barna hajú. Tetszőlegesen helyezkednek el négy teremben. Keressük azt a legnagyobb $n$-t, amelyre biztosan találunk olyan termet, amelyben van $n$ ember, akiknek egyforma a hajszíne.
 
 **Megoldás.**
 
@@ -4655,7 +6634,7 @@ Másrészt $n = 14$ már nem garantálható: minden terembe betehetünk $13$ sz�
 
 ## 13. feladat
 
-$6\text{ dm}$ oldalú négyzetben $10$ lövés $\implies$ két lövés távolsága $\le 3\text{ dm}$.
+Egy $6\text{ dm}$ oldalú, négyzet alakú céltáblára $10$ lövés érkezik. Mutassuk meg, hogy biztosan van két lövés, amelyek távolsága legfeljebb $3\text{ dm}$.
 
 **Megoldás.**
 
@@ -4669,7 +6648,7 @@ tehát e két lövés távolsága biztosan legfeljebb $3\text{ dm}$! $\blacksqua
 
 ## 14. feladat
 
-$40\text{ cm}$ oldalú szabályos hatszögben $7$ lövés $\implies$ kettő távolsága $\le 40\text{ cm}$.
+Egy $40\text{ cm}$ oldalú, szabályos hatszög alakú céltáblára $7$ lövés érkezik. Mutassuk meg, hogy van közöttük legalább két olyan, amelyek egymástól mért távolsága nem nagyobb $40\text{ cm}$-nél.
 
 **Megoldás.**
 
@@ -4677,11 +6656,37 @@ Osszuk fel a szabályos hatszöget a három főátlójával $6$ darab, egyenkén
 
 Mivel $7 > 6$ lövésünk van, a skatulyaelv alapján legalább két lövés ugyanabba a kis szabályos háromszögbe (vagy annak határára) esik. Egy $40\text{ cm}$ oldalú szabályos háromszög két pontjának távolsága legfeljebb az oldala hossza, vagyis $40\text{ cm}$. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88]
+  % 13. feladat: 3x3 negyzet (6 dm)
+  \begin{scope}[xshift=0cm]
+    \fill[blue!10] (0,0) rectangle (0.9,0.9);
+    \draw[step=0.9cm, dashed, black!55] (0,0) grid (2.7,2.7);
+    \draw[very thick] (0,0) rectangle (2.7,2.7);
+    \draw[<->, >=Stealth, red!80!black, thick] (0,0) -- node[midway, fill=white, inner sep=0.8pt, font=\tiny] {$2\sqrt{2} < 3$} (0.9,0.9);
+    \node at (1.35, -0.45) {\scriptsize \textbf{13.} $9$ db $2\times 2\text{ dm}$-es négyzet};
+  \end{scope}
+
+  % 14. feladat: szabalyos hatszog 6 szabalyos haromszogre bontva
+  \begin{scope}[xshift=6.0cm, yshift=1.35cm]
+    \fill[green!12] (0,0) -- (0:1.35) -- (60:1.35) -- cycle;
+    \foreach \ang in {0, 60, ..., 300} {
+      \draw[very thick] (\ang:1.35) -- (\ang+60:1.35);
+      \draw[dashed, black!60, thick] (0,0) -- (\ang:1.35);
+    }
+    \node[font=\tiny] at (30:0.8) {$\le 40\text{ cm}$};
+    \node at (0, -1.8) {\scriptsize \textbf{14.} $6$ db $40\text{ cm}$ oldalú szabályos háromszög};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ---
 
 ## 15. feladat
 
-Egységnégyzetben $30$ pont $\implies$ található $4$, amely $0{,}25$ sugarú körlappal lefedhető.
+Az $1$ egység oldalú négyzetbe helyezzünk el $30$ pontot. Igaz-e, hogy mindig található a pontok között $4$ olyan, hogy ezek egy $0{,}25$ sugarú körlappal lefedhetők? (A körlap egy része kívül lehet a négyzeten.)
 
 **Megoldás.**
 
@@ -4697,7 +6702,7 @@ Ezért a kis négyzet középpontja köré írt $0{,}25$ sugarú körlap az egé
 
 ## 16. feladat
 
-Síkon $18$ egyenes, nincs párhuzamos pár $\implies$ kettő szöge $\le 10^\circ$.
+Adott a síkon $18$ egyenes úgy, hogy nincs köztük két párhuzamos. Igaz-e, hogy mindig van köztük kettő, amelyek által bezárt szög legfeljebb $10^\circ$?
 
 **Megoldás.**
 
@@ -4709,7 +6714,7 @@ A $18$ egyenes az $O$ körüli félsíkot ($180^\circ$-ot) $18$ szomszédos szö
 
 ## 17*. feladat
 
-Egy téglalapot $13$ egyenes metsz úgy, hogy mindegyik $1 : 5$ arányú két négyszögre bontja. Van $4$ egy pontban metsző egyenes.
+Egy téglalapot $13$ egyenes metsz úgy, hogy mindegyik egyenes két olyan négyszögre bontja a téglalapot, amelyek területének aránya $1 : 5$. Mutassuk meg, hogy ekkor van $4$ olyan egyenes, amelyek egy pontban metszik egymást.
 
 **Megoldás.**
 
@@ -4750,7 +6755,7 @@ Ez a $4$ pont alkotja a skatulyákat; mivel $13 > 4 \cdot 3 = 12$, a skatulyaelv
 
 ## 18. feladat
 
-$5\text{ m} \times 6\text{ m} \times 3\text{ m}$-es teremben $100$ légy $\implies$ kettő távolsága $< 2\text{ m}$.
+Egy $5\text{ m} \times 6\text{ m} \times 3\text{ m}$-es teremben $100$ légy röpköd. Igaz-e, hogy mindig van köztük kettő, melyek egymástól való távolsága $2\text{ m}$-nél kisebb?
 
 **Megoldás.**
 
@@ -4764,7 +6769,7 @@ Tehát biztosan van két légy $2\text{ m}$-nél közelebb egymáshoz! $\blacksq
 
 ## 19. feladat
 
-$4$ egység élű kockában $2001$ pont $\implies$ van $32$ pont, melyek bármely zárt törött vonala $\le 32\sqrt{3}$.
+Egy $4$ egység élhosszúságú kocka belsejében véletlenszerűen választunk $2001$ pontot. Mutassuk meg, hogy ezek közül kiválaszthatunk $32$ pontot úgy, hogy akármilyen sorrendben kötjük össze a $32$ pontot zárt törött vonalat alkotva, a törött vonal hossza nem lehet nagyobb, mint $32 \cdot \sqrt{3}$.
 
 **Megoldás.**
 
@@ -4777,7 +6782,7 @@ Válasszunk ki ebbe az egy egységkockába eső pontok közül $32$-t. Az egysé
 
 ## 20. feladat
 
-$10$-tagú társaságban van-e mindig két azonos kézfogásszámú ember?
+Egy $10$-tagú társaságban néhányan kezet fogtak egymással. Egyszer mindenkit megkérdeztek, hogy hány emberrel fogott kezet. Van-e mindig két olyan ember, akik ugyanannyi emberrel fogtak kezet a társaságban?
 
 **Megoldás.**
 
@@ -4787,7 +6792,7 @@ $10$-tagú társaságban van-e mindig két azonos kézfogásszámú ember?
 
 ## 21. feladat
 
-$8$ csapatos körmérkőzéses bajnokság közben mindegyik csapat különböző számú meccset játszott. Helyes-e?
+Egy bajnokságban $8$ csapat játszik, mindenki mindenkivel egyszer játszik. A bajnokság közben megszámolták, hogy kinek hány meccse volt addig, és megállapították, hogy mindegyik csapat különböző számú meccset játszott. Helyes volt-e ez a megállapítás?
 
 **Megoldás.**
 
@@ -4797,7 +6802,7 @@ $8$ csapatos körmérkőzéses bajnokság közben mindegyik csapat különböző
 
 ## 22. feladat
 
-Legkevesebb hány egész számot kell felírni, hogy kettő különbsége osztható legyen $8$-cal?
+Legkevesebb hány egész számot kell felírni, hogy biztosan legyen köztük kettő, amelyek különbsége osztható $8$-cal?
 
 **Megoldás.**
 
@@ -4807,9 +6812,11 @@ Két egész szám különbsége pontosan akkor osztható $8$-cal, ha ugyanaz a $
 
 ## 23. feladat
 
-a) $15$ egymás utáni egész $\implies$ van kettő, összege osztható $15$-tel?
-b) $15$ pozitív egész $\implies$ van kettő, összege osztható $15$-tel?
-c) Max hány egész szám írható fel, hogy semelyik kettő összege és különbsége se osztható $15$-tel?
+a) Igaz-e, hogy ha felírtunk $15$ egymás utáni egész számot, akkor biztosan van köztük kettő, amelyek összege osztható $15$-tel?
+
+b) Igaz-e, hogy ha felírunk $15$ pozitív egész számot, akkor biztosan van köztük kettő, amelyek összege osztható $15$-tel?
+
+c) Legfeljebb hány egész számot írhatunk fel úgy, hogy semelyik kettő összege és semelyik kettő különbsége sem osztható $15$-tel?
 
 **Megoldás.**
 
@@ -4822,7 +6829,7 @@ c) Max hány egész szám írható fel, hogy semelyik kettő összege és külö
 
 ## 24. feladat
 
-Az $1 - 2 - 3 - \dots - 2001$ kifejezésnek vannak azonos eredményű zárójelezései.
+Az $1 - 2 - 3 - 4 - 5 - 6 - 7 - \dots - 2001$ kifejezésben zárójelpárok alkalmas elhelyezésével jelölhetjük ki a műveletek elvégzésének sorrendjét. Bizonyítsuk be, hogy vannak olyan zárójelezések, melyek ugyanazt az eredményt adják.
 
 **Megoldás.**
 
@@ -4837,7 +6844,7 @@ Mivel $2^{999} > 2^{22} = 4\,194\,304 > 4\,006\,003$, a skatulyaelv szerint bizt
 
 ## 25. feladat
 
-Öt pozitív egészből mindig kiválasztható néhány, amelyek összege osztható $5$-tel? Milyen szám írható az $5$ helyett?
+Igaz-e, hogy tetszőleges öt pozitív egész szám közül mindig ki lehet választani néhányat (egyet, kettőt, hármat, négyet vagy ötöt) úgy, hogy a kiválasztott számok összege osztható $5$-tel? Milyen számot írhatunk az $5$ helyett?
 
 **Megoldás.**
 
@@ -4853,7 +6860,7 @@ $$S_1 = a_1, \quad S_2 = a_1 + a_2, \quad \dots, \quad S_n = a_1 + a_2 + \dots +
 
 ## 26. feladat
 
-Két játékos felváltva ír pozitív egész számokat egy papírra. Az nyer, aki az ellenfél száma után talál néhány leírt számot, melyek összege osztható $5$-tel. Kinek van nyerő stratégiája, és legfeljebb hány lépésben ér véget a játék?
+Két játékos felváltva ír pozitív egész számokat egy papírra. Az a játékos nyer, amelyik az ellenfél száma után talál a leírt számok között néhányat, amelyek összege osztható $5$-tel. Játsszunk! Kinek van nyerő stratégiája, és legfeljebb hány lépésben ér véget a játék, ha a játékosok figyelmesek, és jól számolnak?
 
 **Megoldás.**
 
@@ -4910,7 +6917,7 @@ csupa $1$-esből és $0$-ból álló pozitív egész szám, és osztható $17$-t
 
 ## 29. feladat
 
-*(Az [1. ZH (2023), 4. feladat]-ban megoldott $d = 10$-es probléma folytatása:)* Az $\{1, 2, \dots, 100\}$ számokból kihúzunk $55$-öt. Vizsgáljuk meg a két szám közötti különbséget $11$-re és $12$-re is!
+*(Az [1. ZH (2023), 4. feladat]-ban szereplő $10$-es különbségű probléma továbbgondolása:)* Az első $100$ pozitív egész számot ráírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk $55$ számot. Az említett feladatban láttuk, hogy biztosan lesz köztük két szám, amelyek különbsége éppen $10$. Vizsgáljuk a problémát $10$ helyett **$11$-re**, majd **$12$-re** is!
 
 **Megoldás.**
 
@@ -4945,6 +6952,12 @@ csupa $1$-esből és $0$-ból álló pozitív egész szám, és osztható $17$-t
 ## 1. feladat (az eredeti lap 2. feladata)
 
 A $G$ egyszerű, élsúlyozott gráfban legyen $T_1$ és $T_2$ két különböző minimális feszítőfa. Bizonyítsd be, hogy minden $k$ pozitív egészre ugyanannyi $k$ súlyú él szerepel $T_1$-ben, mint $T_2$-ben.
+
+*Megjegyzés:* A gyakorlaton megbeszélt feladatok állításait bizonyítás nélkül szabadon felhasználhatod. Azt is szabadon felhasználhatod, hogy a Kruskal-algoritmus minimális feszítőfát határoz meg, és hogy minden minimális feszítőfa megkapható a Kruskal-algoritmussal, az azonos súlyú élek megfelelő sorrendű választásával. (Ezek csak lehetőségek, nincs rájuk feltétlenül szükség.)
+
+**Példa egy rossz megoldásra:** A Kruskal-algoritmus megadja a minimális összsúlyt. Mivel $T_1$ és $T_2$ is minimális feszítőfa, összsúlyuk ugyanannyi. Mindkét fának $|V(G)| - 1$ éle van, tehát ugyanannyi élsúlyt adunk össze. Ha valamelyik $k$ súly különböző számban fordulna elő a két fában, akkor az összeadandók nem egyeznének meg, ezért az összegük sem lehetne azonos. Ez ellentmond annak, hogy a két minimális feszítőfa összsúlya egyenlő. Tehát minden $k$ súlyú élből ugyanannyi van a két fában.
+
+*Ez nem jó megoldás*, nem nehéz ugyanis olyan $G$ gráfot konstruálni, melyben van $2 + 2 + 2$ és $1 + 2 + 3$ élsúlyú feszítőfa is. Az összeg és az összeadandók száma tehát általában nem határozza meg a súlyok eloszlását. A feladat pont azt megmutatni, hogy minimális súlyú feszítőfánál viszont egyértelmű a súlyok eloszlása (tehát a bekezdés eleji $G$ gráfban a $6$ súlyú feszítőfák nem minimális súlyúak).
 
 **Megoldás.**
 

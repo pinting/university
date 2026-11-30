@@ -4,7 +4,26 @@
 
 ## 1. feladat
 
-Egy bűvész cilinderében $3$ nyúl és $5$ galamb van. Eddig kihúzott $5$ állatot ($A$: két nyúl, $B$: két galamb, $C$: két egyforma fajta, $D$: van galamb).
+Egy bűvész cilinderében $3$ nyúl és $5$ galamb van. A cilinderből véletlenszerűen varázsolja elő az állatokat. Eddig kihúzott $5$ állatot. A következő állítások közül melyik igaz biztosan a kihúzott állatokra?
+
+- $A$: Van közöttük két nyúl.
+- $B$: Van közöttük két galamb.
+- $C$: Van közöttük két egyforma fajta állat.
+- $D$: Van közöttük galamb.
+
+a) Mit mondhatunk a cilinderben maradt $3$ állatról?
+
+b) Legkevesebb hány állatot kell kihúzni, hogy az $A$ állítás biztosan igaz legyen?
+
+c) Legkevesebb hány állatot kell kihúzni, hogy a $B$ állítás biztosan igaz legyen?
+
+d) Legkevesebb hány állatot kell kihúzni, hogy a $C$ állítás biztosan igaz legyen?
+
+e) Legkevesebb hány állatot kell kihúzni, hogy a $D$ állítás biztosan igaz legyen?
+
+f) Legkevesebb hány állatot kell kihúzni, hogy az $A$ és $B$ állítás biztosan igaz legyen?
+
+g) Legkevesebb hány állatot kell kihúzni, hogy az $A$ vagy $D$ állítás biztosan igaz legyen?
 
 **Megoldás.**
 
@@ -26,7 +45,7 @@ Mivel legfeljebb $3$ nyúl van összesen, $5$ kihúzott állat között legaláb
 
 ## 2. feladat
 
-$33$ tanuló közül $15$ angolt, $13$ németet és $5$ franciát tanul. Melyik csoportban van biztosan két azonos hónapban született tanuló?
+Az osztály $33$ tanulója közül idegen nyelvként $15$ angolt tanul, $13$ németet és $5$ franciát. Melyik idegen nyelvi csoportról mondhatjuk el, hogy biztosan van a csoportban legalább két olyan tanuló, akik ugyanabban a hónapban születtek?
 
 **Megoldás.**
 
@@ -41,7 +60,7 @@ Az évben $12$ hónap ($12$ skatulya) van. Ahhoz, hogy biztosan legyen két azon
 
 ## 3. feladat
 
-$33$ tanuló magyardolgozatát $1$–$5$ jegyekkel értékelték. Mutassuk meg, hogy van köztük $7$ tanuló ugyanolyan jeggyel!
+Egy osztály $33$ tanulója megírta a magyardolgozatot, amelyet az $1$–$5$ jegyekkel értékeltek. Mutassuk meg, hogy van köztük $7$ olyan tanuló, akik ugyanolyan jegyet kaptak.
 
 **Megoldás.**
 
@@ -52,7 +71,13 @@ Ha mindegyik érdemjegyből legfeljebb $6$ darab volna, akkor összesen legfelje
 
 ## 4. feladat
 
-Egy iskolában $52$ tanár és $745$ diák ($20$ osztály) van. Melyik állítás igaz?
+Egy iskolában van $52$ tanár, illetve $745$ diák, akik $20$ osztályba járnak. A következő állítások közül melyik igaz rájuk?
+
+- $A$: Biztosan van két olyan diák, akiknek ugyanazon a napon van a születésnapjuk.
+- $B$: Biztosan van olyan osztály, amelybe legalább $38$ tanuló jár.
+- $C$: Biztosan van olyan diák, amelyik ugyanazon a napon született, mint valamelyik tanár.
+- $D$: Az év minden napján valamelyik diáknak születésnapja van.
+- $E$: Biztosan van olyan hónapja az évnek, amikor legalább $5$ tanárnak van születésnapja.
 
 **Megoldás.**
 
@@ -68,7 +93,15 @@ Egy iskolában $52$ tanár és $745$ diák ($20$ osztály) van. Melyik állítá
 
 ## 5. feladat
 
-Dobozban $14$ piros, $17$ kék és $21$ zöld golyó van. Legkevesebb hány húzással garantálható:
+Egy dobozban háromféle golyó van: $14$ piros, $17$ kék és $21$ zöld. Legkevesebb hány golyót kell visszatevés nélkül véletlenszerűen kihúzni, hogy a kihúzott golyók között legyen:
+
+a) legalább kettő azonos színű;
+
+b) mindhárom színből legalább egy;
+
+c) legalább két zöld;
+
+d) legalább két piros?
 
 **Megoldás.**
 
@@ -81,7 +114,12 @@ Dobozban $14$ piros, $17$ kék és $21$ zöld golyó van. Legkevesebb hány húz
 
 ## 6. feladat
 
-$4$ piros, $7$ kék és $11$ zöld golyóból kivettünk $5$-öt. Melyek igazak biztosan a *maradt* golyókra?
+Egy dobozban háromféle golyó van: $4$ piros, $7$ kék és $11$ zöld. Visszatevés nélkül, véletlenszerűen kivettünk $5$ golyót. A következő állítások közül melyek igazak biztosan a dobozban maradt golyókra?
+
+- $A$: Nincsen köztük piros golyó.
+- $B$: Mindhárom színből maradt.
+- $C$: Maradt kék golyó.
+- $D$: Legalább kétféle színű golyó maradt.
 
 **Megoldás.**
 
@@ -97,7 +135,9 @@ $4$ piros, $7$ kék és $11$ zöld golyóból kivettünk $5$-öt. Melyek igazak 
 
 ## 7. feladat
 
-a) $5$ pár különböző kesztyű; b) $5$ pár egyforma kesztyű (bal és jobb különböző).
+a) Gabi fiókjában nagy összevisszaságban $5$ pár különböző kesztyű van (a balkezes kesztyű különbözik a jobbkezestől). Legkevesebb hány kesztyűt kell odafigyelés nélkül kirántania, hogy a kivett kesztyűk között biztosan legyen egy összeillő pár?
+
+b) Zsuzsi fiókjában nagy összevisszaságban $5$ pár egyforma kesztyű van (a balkezes kesztyű különbözik a jobbkezestől). Legkevesebb hány kesztyűt kell odafigyelés nélkül kirántania, hogy a kivett kesztyűk között biztosan legyen egy összeillő pár?
 
 **Megoldás.**
 
@@ -112,7 +152,7 @@ a) $5$ pár különböző kesztyű; b) $5$ pár egyforma kesztyű (bal és jobb 
 
 ## 8. feladat
 
-$4$ fajta almából egyenlő mennyiségű, összesen $100$ darab ($25$-$25$-$25$-$25$).
+Egy ládában négyfajta alma van, minden fajtából egyenlő mennyiségű, összesen $100$ darab. Hány almát kell bekötött szemmel kivenni, hogy valamelyik fajtából legalább $10$ alma biztosan legyen? Hány almát kell bekötött szemmel kivenni, hogy mindegyik fajtából legalább $1$ alma biztosan legyen?
 
 **Megoldás.**
 
@@ -123,7 +163,11 @@ $4$ fajta almából egyenlő mennyiségű, összesen $100$ darab ($25$-$25$-$25$
 
 ## 9. feladat
 
-$12$ piros és $12$ kék zokni.
+Egy sötét szobában egy fiókban $12$ piros és $12$ kék zokni van.
+
+a) Legkevesebb hány zoknit kell kivennem a fiókból ahhoz, hogy biztosan legyen legalább két azonos színű zokni köztük?
+
+b) Legkevesebb hány zoknit kell kivennem, hogy biztosan legyen köztük két piros zokni?
 
 **Megoldás.**
 
@@ -134,7 +178,7 @@ $12$ piros és $12$ kék zokni.
 
 ## 10. feladat
 
-Valahány kék ($k$) és piros ($p$) zokni van a fiókban ($k, p \ge 1$, hogy kihúzható legyen két különböző színű is, és legalább az egyik $\ge 2$, hogy kihúzható legyen két egyforma színű is).
+Tegyük fel, hogy valahány kék és valahány piros zokni van egy fiókban, és tudjuk, hogy legalább annyi zoknit kell kivennem ahhoz, hogy biztosan legyen egy pár egyforma színű zoknim, mint amennyit ahhoz kell minimálisan kivenni, hogy biztosan legyen két különböző színű zoknim. Hány zokni van a fiókban?
 
 **Megoldás.**
 
@@ -153,7 +197,7 @@ Mivel egy egyforma színű pár létezéséhez $\max(k, p) \ge 2$ szükséges, e
 
 ## 11. feladat
 
-$1$ db „$1$”, $2$ db „$2$”, $\dots$, $30$ db „$30$” lemez. Legkevesebb hány húzás biztosít legalább $10$ egyforma lemezt?
+Egy lemezre írjunk „$1$”-t, két lemezre „$2$”-t, háromra „$3$”-t, és így tovább, harmincra „$30$”-at. Tegyük a lemezeket egy dobozba, ebből húzunk véletlenszerűen lemezeket anélkül, hogy visszatennénk. Legkevesebb hány lemezt kell kihúzni ahhoz, hogy biztosan legyen legalább $10$ lemez, amelyre ugyanaz a szám van írva?
 
 **Megoldás.**
 
@@ -168,7 +212,7 @@ $$234 + 1 = \mathbf{235} \text{ lemez}.$$
 
 ## 12. feladat
 
-$100$ ember (szőke vagy barna) $4$ teremben. Melyik a legnagyobb $n$, amelyre biztosan van $n$ egyszínű hajú egy teremben?
+Egy bálon $100$ ember vesz részt, mindegyikük vagy szőke, vagy barna hajú. Tetszőlegesen helyezkednek el négy teremben. Keressük azt a legnagyobb $n$-t, amelyre biztosan találunk olyan termet, amelyben van $n$ ember, akiknek egyforma a hajszíne.
 
 **Megoldás.**
 
@@ -183,7 +227,7 @@ Másrészt $n = 14$ már nem garantálható: minden terembe betehetünk $13$ sz�
 
 ## 13. feladat
 
-$6\text{ dm}$ oldalú négyzetben $10$ lövés $\implies$ két lövés távolsága $\le 3\text{ dm}$.
+Egy $6\text{ dm}$ oldalú, négyzet alakú céltáblára $10$ lövés érkezik. Mutassuk meg, hogy biztosan van két lövés, amelyek távolsága legfeljebb $3\text{ dm}$.
 
 **Megoldás.**
 
@@ -197,7 +241,7 @@ tehát e két lövés távolsága biztosan legfeljebb $3\text{ dm}$! $\blacksqua
 
 ## 14. feladat
 
-$40\text{ cm}$ oldalú szabályos hatszögben $7$ lövés $\implies$ kettő távolsága $\le 40\text{ cm}$.
+Egy $40\text{ cm}$ oldalú, szabályos hatszög alakú céltáblára $7$ lövés érkezik. Mutassuk meg, hogy van közöttük legalább két olyan, amelyek egymástól mért távolsága nem nagyobb $40\text{ cm}$-nél.
 
 **Megoldás.**
 
@@ -205,11 +249,37 @@ Osszuk fel a szabályos hatszöget a három főátlójával $6$ darab, egyenkén
 
 Mivel $7 > 6$ lövésünk van, a skatulyaelv alapján legalább két lövés ugyanabba a kis szabályos háromszögbe (vagy annak határára) esik. Egy $40\text{ cm}$ oldalú szabályos háromszög két pontjának távolsága legfeljebb az oldala hossza, vagyis $40\text{ cm}$. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.88]
+  % 13. feladat: 3x3 negyzet (6 dm)
+  \begin{scope}[xshift=0cm]
+    \fill[blue!10] (0,0) rectangle (0.9,0.9);
+    \draw[step=0.9cm, dashed, black!55] (0,0) grid (2.7,2.7);
+    \draw[very thick] (0,0) rectangle (2.7,2.7);
+    \draw[<->, >=Stealth, red!80!black, thick] (0,0) -- node[midway, fill=white, inner sep=0.8pt, font=\tiny] {$2\sqrt{2} < 3$} (0.9,0.9);
+    \node at (1.35, -0.45) {\scriptsize \textbf{13.} $9$ db $2\times 2\text{ dm}$-es négyzet};
+  \end{scope}
+
+  % 14. feladat: szabalyos hatszog 6 szabalyos haromszogre bontva
+  \begin{scope}[xshift=6.0cm, yshift=1.35cm]
+    \fill[green!12] (0,0) -- (0:1.35) -- (60:1.35) -- cycle;
+    \foreach \ang in {0, 60, ..., 300} {
+      \draw[very thick] (\ang:1.35) -- (\ang+60:1.35);
+      \draw[dashed, black!60, thick] (0,0) -- (\ang:1.35);
+    }
+    \node[font=\tiny] at (30:0.8) {$\le 40\text{ cm}$};
+    \node at (0, -1.8) {\scriptsize \textbf{14.} $6$ db $40\text{ cm}$ oldalú szabályos háromszög};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 ---
 
 ## 15. feladat
 
-Egységnégyzetben $30$ pont $\implies$ található $4$, amely $0{,}25$ sugarú körlappal lefedhető.
+Az $1$ egység oldalú négyzetbe helyezzünk el $30$ pontot. Igaz-e, hogy mindig található a pontok között $4$ olyan, hogy ezek egy $0{,}25$ sugarú körlappal lefedhetők? (A körlap egy része kívül lehet a négyzeten.)
 
 **Megoldás.**
 
@@ -225,7 +295,7 @@ Ezért a kis négyzet középpontja köré írt $0{,}25$ sugarú körlap az egé
 
 ## 16. feladat
 
-Síkon $18$ egyenes, nincs párhuzamos pár $\implies$ kettő szöge $\le 10^\circ$.
+Adott a síkon $18$ egyenes úgy, hogy nincs köztük két párhuzamos. Igaz-e, hogy mindig van köztük kettő, amelyek által bezárt szög legfeljebb $10^\circ$?
 
 **Megoldás.**
 
@@ -237,7 +307,7 @@ A $18$ egyenes az $O$ körüli félsíkot ($180^\circ$-ot) $18$ szomszédos szö
 
 ## 17*. feladat
 
-Egy téglalapot $13$ egyenes metsz úgy, hogy mindegyik $1 : 5$ arányú két négyszögre bontja. Van $4$ egy pontban metsző egyenes.
+Egy téglalapot $13$ egyenes metsz úgy, hogy mindegyik egyenes két olyan négyszögre bontja a téglalapot, amelyek területének aránya $1 : 5$. Mutassuk meg, hogy ekkor van $4$ olyan egyenes, amelyek egy pontban metszik egymást.
 
 **Megoldás.**
 
@@ -278,7 +348,7 @@ Ez a $4$ pont alkotja a skatulyákat; mivel $13 > 4 \cdot 3 = 12$, a skatulyaelv
 
 ## 18. feladat
 
-$5\text{ m} \times 6\text{ m} \times 3\text{ m}$-es teremben $100$ légy $\implies$ kettő távolsága $< 2\text{ m}$.
+Egy $5\text{ m} \times 6\text{ m} \times 3\text{ m}$-es teremben $100$ légy röpköd. Igaz-e, hogy mindig van köztük kettő, melyek egymástól való távolsága $2\text{ m}$-nél kisebb?
 
 **Megoldás.**
 
@@ -292,7 +362,7 @@ Tehát biztosan van két légy $2\text{ m}$-nél közelebb egymáshoz! $\blacksq
 
 ## 19. feladat
 
-$4$ egység élű kockában $2001$ pont $\implies$ van $32$ pont, melyek bármely zárt törött vonala $\le 32\sqrt{3}$.
+Egy $4$ egység élhosszúságú kocka belsejében véletlenszerűen választunk $2001$ pontot. Mutassuk meg, hogy ezek közül kiválaszthatunk $32$ pontot úgy, hogy akármilyen sorrendben kötjük össze a $32$ pontot zárt törött vonalat alkotva, a törött vonal hossza nem lehet nagyobb, mint $32 \cdot \sqrt{3}$.
 
 **Megoldás.**
 
@@ -305,7 +375,7 @@ Válasszunk ki ebbe az egy egységkockába eső pontok közül $32$-t. Az egysé
 
 ## 20. feladat
 
-$10$-tagú társaságban van-e mindig két azonos kézfogásszámú ember?
+Egy $10$-tagú társaságban néhányan kezet fogtak egymással. Egyszer mindenkit megkérdeztek, hogy hány emberrel fogott kezet. Van-e mindig két olyan ember, akik ugyanannyi emberrel fogtak kezet a társaságban?
 
 **Megoldás.**
 
@@ -315,7 +385,7 @@ $10$-tagú társaságban van-e mindig két azonos kézfogásszámú ember?
 
 ## 21. feladat
 
-$8$ csapatos körmérkőzéses bajnokság közben mindegyik csapat különböző számú meccset játszott. Helyes-e?
+Egy bajnokságban $8$ csapat játszik, mindenki mindenkivel egyszer játszik. A bajnokság közben megszámolták, hogy kinek hány meccse volt addig, és megállapították, hogy mindegyik csapat különböző számú meccset játszott. Helyes volt-e ez a megállapítás?
 
 **Megoldás.**
 
@@ -325,7 +395,7 @@ $8$ csapatos körmérkőzéses bajnokság közben mindegyik csapat különböző
 
 ## 22. feladat
 
-Legkevesebb hány egész számot kell felírni, hogy kettő különbsége osztható legyen $8$-cal?
+Legkevesebb hány egész számot kell felírni, hogy biztosan legyen köztük kettő, amelyek különbsége osztható $8$-cal?
 
 **Megoldás.**
 
@@ -335,9 +405,11 @@ Két egész szám különbsége pontosan akkor osztható $8$-cal, ha ugyanaz a $
 
 ## 23. feladat
 
-a) $15$ egymás utáni egész $\implies$ van kettő, összege osztható $15$-tel?
-b) $15$ pozitív egész $\implies$ van kettő, összege osztható $15$-tel?
-c) Max hány egész szám írható fel, hogy semelyik kettő összege és különbsége se osztható $15$-tel?
+a) Igaz-e, hogy ha felírtunk $15$ egymás utáni egész számot, akkor biztosan van köztük kettő, amelyek összege osztható $15$-tel?
+
+b) Igaz-e, hogy ha felírunk $15$ pozitív egész számot, akkor biztosan van köztük kettő, amelyek összege osztható $15$-tel?
+
+c) Legfeljebb hány egész számot írhatunk fel úgy, hogy semelyik kettő összege és semelyik kettő különbsége sem osztható $15$-tel?
 
 **Megoldás.**
 
@@ -350,7 +422,7 @@ c) Max hány egész szám írható fel, hogy semelyik kettő összege és külö
 
 ## 24. feladat
 
-Az $1 - 2 - 3 - \dots - 2001$ kifejezésnek vannak azonos eredményű zárójelezései.
+Az $1 - 2 - 3 - 4 - 5 - 6 - 7 - \dots - 2001$ kifejezésben zárójelpárok alkalmas elhelyezésével jelölhetjük ki a műveletek elvégzésének sorrendjét. Bizonyítsuk be, hogy vannak olyan zárójelezések, melyek ugyanazt az eredményt adják.
 
 **Megoldás.**
 
@@ -365,7 +437,7 @@ Mivel $2^{999} > 2^{22} = 4\,194\,304 > 4\,006\,003$, a skatulyaelv szerint bizt
 
 ## 25. feladat
 
-Öt pozitív egészből mindig kiválasztható néhány, amelyek összege osztható $5$-tel? Milyen szám írható az $5$ helyett?
+Igaz-e, hogy tetszőleges öt pozitív egész szám közül mindig ki lehet választani néhányat (egyet, kettőt, hármat, négyet vagy ötöt) úgy, hogy a kiválasztott számok összege osztható $5$-tel? Milyen számot írhatunk az $5$ helyett?
 
 **Megoldás.**
 
@@ -381,7 +453,7 @@ $$S_1 = a_1, \quad S_2 = a_1 + a_2, \quad \dots, \quad S_n = a_1 + a_2 + \dots +
 
 ## 26. feladat
 
-Két játékos felváltva ír pozitív egész számokat egy papírra. Az nyer, aki az ellenfél száma után talál néhány leírt számot, melyek összege osztható $5$-tel. Kinek van nyerő stratégiája, és legfeljebb hány lépésben ér véget a játék?
+Két játékos felváltva ír pozitív egész számokat egy papírra. Az a játékos nyer, amelyik az ellenfél száma után talál a leírt számok között néhányat, amelyek összege osztható $5$-tel. Játsszunk! Kinek van nyerő stratégiája, és legfeljebb hány lépésben ér véget a játék, ha a játékosok figyelmesek, és jól számolnak?
 
 **Megoldás.**
 
@@ -438,7 +510,7 @@ csupa $1$-esből és $0$-ból álló pozitív egész szám, és osztható $17$-t
 
 ## 29. feladat
 
-*(Az [1. ZH (2023), 4. feladat]-ban megoldott $d = 10$-es probléma folytatása:)* Az $\{1, 2, \dots, 100\}$ számokból kihúzunk $55$-öt. Vizsgáljuk meg a két szám közötti különbséget $11$-re és $12$-re is!
+*(Az [1. ZH (2023), 4. feladat]-ban szereplő $10$-es különbségű probléma továbbgondolása:)* Az első $100$ pozitív egész számot ráírtuk egy-egy cédulára, és beletettük egy kalapba. Bekötött szemmel, visszatevés nélkül kihúzunk $55$ számot. Az említett feladatban láttuk, hogy biztosan lesz köztük két szám, amelyek különbsége éppen $10$. Vizsgáljuk a problémát $10$ helyett **$11$-re**, majd **$12$-re** is!
 
 **Megoldás.**
 

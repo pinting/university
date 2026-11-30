@@ -136,6 +136,10 @@ A 4 él mind különböző, tehát ez egy vonal. Hossza 4, végpontjai $\{1, 2\}
   $$\emptyset \to \{1\} \to \{1, 2\} \to \emptyset \to \{3\} \to \{2, 3\} \to \emptyset.$$
   Ez 6 hosszú zárt vonal, de nem kör, mert az $\emptyset$ csúcsot kétszer is érinti a bejárás során.
 
+::: elmelet
+**Elméleti háttér — séta, vonal, út és kör.** A négy alapfogalom szigorodó láncot alkot: **séta** (bármi ismétlődhet; ha van él az összefüggő komponensben, tetszőlegesen hosszú lehet) $\supset$ **vonal** (él nem ismétlődhet, csúcs igen) $\supset$ **út** (csúcs sem ismétlődhet, így hossza legfeljebb $n - 1$). Hasonlóan zárt esetben a **zárt vonal (körvonal)** több, közös csúcsban érintkező egyszerű kör összefűzésével (pl. nyolcas alakban két háromszögből) úgy is előállhat, hogy nem egyszerű **kör**.
+:::
+
 ---
 
 ## 90. feladat
@@ -161,6 +165,42 @@ Vizsgáljuk meg mindkét esetet:
    Ellenőrzés: a használt élek különbségei mod 6: $|3-1|=2$, $|5-3|=2$, $|2-5|=3$, $|6-2|=4 \equiv -2$, $|4-6|=2$, $|1-4|=3$. Egyik sem 1 mod 6, tehát mind élei $G$-nek!
 
 Mivel nincs más 6 csúcsú 3-reguláris egyszerű gráf, **minden 6 csúcsú 3-reguláris egyszerű gráfban van Hamilton-kör**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  scale=0.95,
+  v/.style={circle, draw=black, fill=white, inner sep=2pt, font=\scriptsize}
+]
+  % 1. eset: K3,3
+  \begin{scope}[xshift=0cm]
+    \node[v] (a1) at (0, 1.4) {$a_1$};
+    \node[v] (a2) at (1.3, 1.4) {$a_2$};
+    \node[v] (a3) at (2.6, 1.4) {$a_3$};
+    \node[v] (b1) at (0, 0) {$b_1$};
+    \node[v] (b2) at (1.3, 0) {$b_2$};
+    \node[v] (b3) at (2.6, 0) {$b_3$};
+    \foreach \i in {1,2,3} {
+      \foreach \j in {1,2,3} {
+        \draw[black!30] (a\i) -- (b\j);
+      }
+    }
+    \draw[very thick, blue!80!black] (a1) -- (b1) -- (a2) -- (b2) -- (a3) -- (b3) -- (a1);
+    \node at (1.3, -0.65) {\scriptsize 1. eset: $G \cong K_{3,3}$ ($\overline{G} \cong 2C_3$)};
+  \end{scope}
+
+  % 2. eset: C6 komplementere (haromszog hasab)
+  \begin{scope}[xshift=6.5cm, yshift=0.7cm]
+    \foreach \i in {1,...,6} {
+      \node[v] (c\i) at ({150 - (\i-1)*60}:1.15) {$\i$};
+    }
+    \draw[black!30] (c1) -- (c4); \draw[black!30] (c2) -- (c5); \draw[black!30] (c3) -- (c6);
+    \draw[very thick, blue!80!black] (c1) -- (c3) -- (c5) -- (c2) -- (c6) -- (c4) -- (c1);
+    \node at (0, -1.55) {\scriptsize 2. eset: $G \cong \overline{C_6}$ ($\overline{G} \cong C_6$)};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 **b)** Olyan összefüggő, 3-reguláris egyszerű gráfot keresünk, amelyben nincs Hamilton-út.
 Alkalmazzuk a csúcstörlős szükséges feltételt: ha egy gráfban létezik Hamilton-út, akkor tetszőleges $S \subset V$ esetén $c(G - S) \le |S| + 1$.
@@ -241,6 +281,10 @@ Ha elhagyjuk az $S = \{w\}$ egyelemű csúcshalmazt, a $G - \{w\}$ gráf a háro
 $$c(G - \{w\}) = 3 > |\{w\}| + 1 = 2.$$
 A csúcstörlős kritérium miatt a gráfban **nem létezhet Hamilton-út**.
 
+::: elmelet
+**Elméleti háttér — komplementerrel való osztályozás és vágócsúcsos ellenpélda.** Kis csúcsszámú, magas fokszámú reguláris gráfokat a komplementerük ($\overline{d} = n - 1 - d$) alapján a legkönnyebb felsorolni: a $2$-reguláris gráfok egyszerűen diszjunkt körök uniói. A b) részben a $c(G - S) \le |S| + 1$ szükséges feltételt sértjük meg $|S| = 1$ vágócsúccsal ($c = 3$): a párosság miatt egy $3$-reguláris gráfból egyetlen éllel (híddal) leváló részgráf páratlan fokszámösszeget kapna az eredeti fokokból, ezért a $w$ csúcs elágazásait nem $1$ csúcson, hanem egy olyan $5$ csúcsú blokkon ($K_5$ mínusz két szomszédos és egy diszjunkt él) zárjuk le, amelyben egy csúcs foka $2$, négy csúcsé $3$.
+:::
+
 ---
 
 ## 91. feladat
@@ -287,6 +331,10 @@ Tehát a páratlan számok mind össze vannak kötve az összes többi páratlan
 A gráf két diszjunkt teljes gráf uniója: egy $K_{51}$ az $\{1, 3, 5, \dots, 101\}$ halmazon, és egy másik $K_{51}$ a $\{2, 4, 6, \dots, 102\}$ halmazon.
 Mivel mindkét komponensben van él ($51 \ge 2$), egyetlen séta sem járhatja be mindkét komponens éleit.
 A gráf nem összefüggő (két külön éllel rendelkező komponense van), így **sem zárt, sem nyílt Euler-vonal nincs**.
+
+::: elmelet
+**Elméleti háttér — Euler-tétel: összefüggőség és fokparitás.** Egy gráfban pontosan akkor van zárt, illetve nyílt Euler-vonal, ha (az izolált csúcsoktól eltekintve) **összefüggő**, és a páratlan fokú csúcsok száma **$0$**, illetve **$2$**. Mindkét feltételt külön ellenőrizni kell: a c) részben bár minden csúcs foka $50$ (páros!), a gráf két diszjunkt $K_{51}$ komponensre esik szét, ezért nincs Euler-vonal.
+:::
 
 ---
 
@@ -336,7 +384,7 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (R_top) -- (R_bot);
   \end{scope}
 
-  % 3. graf (ket K4 es also haromszog C csuccsal, TL_left - B_left osszekotessel)
+  % 3. graf (ket K4 es also haromszog egy kozos C csuccsal)
   \begin{scope}[xshift=8.5cm, yshift=0.3cm]
     \node[pt] (C) at (1.5, 1.0) {};
     % felso bal K4
@@ -359,13 +407,12 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (TR_mid) -- (C);
     \draw (TR_mid) -- (TR_top);
     \draw (TR_mid) -- (TR_right);
-    % also haromszog es javitas
+    % also haromszog
     \node[pt] (B_left) at (0.8, 0.0) {};
     \node[pt] (B_right) at (2.2, 0.0) {};
     \draw (C) -- (B_left);
     \draw (B_left) -- (B_right);
     \draw (B_right) -- (C);
-    \draw (TL_left) -- (B_left);
   \end{scope}
 
   % 4. graf (racs: kulso es belso 8-as negyzet + 4 kullo)
@@ -430,14 +477,10 @@ A bal oldali 3 csúcs a központi $C$ csúccsal egy $K_4$-et alkot, a jobb oldal
   $$L_1 - L_2 - L_3 - C - R_1 - R_2 - R_3.$$
   Ez 7 csúcsú út, tehát **van Hamilton-út**.
 
-**3. gráf (két $K_4$ és egy háromszög, 9 csúcs):**
-A gráfban a központi $C$ csúcshoz két diszjunkt $K_4$ és egy alsó háromszög csatlakozik.
-- **Hamilton-kör:** Töröljük az $S = \{C\}$ csúcsot ($|S| = 1$). A jobb oldali $K_4 \setminus \{C\}$ független komponensként leválik, így a megmaradó komponensek száma legalább 2: $c(G - \{C\}) \ge 2 > |\{C\}| = 1$. A csúcstörlős szükséges feltétel megsérülése miatt **nincs Hamilton-kör**.
-- **Hamilton-út vizsgálata:**
-  - *A javított ábra szerint ($TL_{left} - B_{left}$ összeköttetéssel):* A bal oldali $K_4$ alsó-bal csúcsa és az alsó háromszög bal csúcsa össze van kötve. Ekkor $S = \{C\}$ törlésével a bal oldal és az alsó rész egyetlen 5 csúcsú komponensben marad, a jobb $K_4$ pedig egy 3 csúcsú komponens lesz: $c(G - \{C\}) = 2 \le |S| + 1 = 2$. Ebben a gráfban **létezik Hamilton-út**:
-    $$TR_{top} - TR_{mid} - TR_{right} - C - B_{right} - B_{left} - TL_{left} - TL_{top} - TL_{mid}.$$
-    Ez mind a 9 csúcsot pontosan egyszer látogatja meg!
-  - *Az eredeti (szimmetrikus) feladat szerint (ahol a három blokk kizárólag a $C$ csúcsban érintkezik):* Ekkor $c(G - \{C\}) = 3 > 1 + 1 = 2$, így a csúcstörlős feltétel szerint **Hamilton-út sem létezik** (ezért szerepel a feladatlap jegyzetében a *„Nincs kör, nincs út”* válasz).
+**3. gráf (két $K_4$ és egy háromszög egyetlen közös csúccsal, 9 csúcs):**
+A gráfban a központi $C$ csúcshoz két diszjunkt $K_4$ és egy alsó háromszög ($K_3$) csatlakozik, amelyek kizárólag a $C$ csúcsban érintkeznek.
+- **Hamilton-kör:** Töröljük az $S = \{C\}$ csúcsot ($|S| = 1$). A megmaradó gráf $3$ komponensre esik szét: $c(G - \{C\}) = 3 > |\{C\}| = 1$. A csúcstörlős szükséges feltétel megsérülése miatt **nincs Hamilton-kör**.
+- **Hamilton-út:** Ugyanezen $S = \{C\}$ csúcs törlésével $c(G - \{C\}) = 3 > |\{C\}| + 1 = 2$, így a csúcstörlős szükséges feltétel szerint **nincs Hamilton-út sem**. (Szemléletesen: egy egyszerű út legfeljebb két blokkot tud összekötni a $C$ vágócsúcson való egyszeri áthaladással, a harmadik blokk csúcsai elérhetetlenek maradnak.)
 
 **4. gráf (17 csúcsú rács-szerű, koncentrikus körökből álló gráf):**
 A gráf csúcsai:
@@ -464,6 +507,12 @@ $$c(G - S) = 1 + 4 + 1 = 6.$$
 A Hamilton-út létezésének szükséges feltétele szerint $c(G - S) \le |S| + 1$ kellene legyen, de:
 $$6 > 4 + 1 = 5.$$
 Tehát a 4. gráfban **Hamilton-út sem létezik**.
+
+::: elmelet
+**Elméleti háttér — a Hamilton-kör és Hamilton-út kizárásának két fő eszköze.**
+1. **Csúcstörlős kritérium:** Ha létezik olyan $S \subset V$ vágóhalmaz, amelyet elhagyva $c(G - S) > |S|$, akkor nincs Hamilton-kör; ha $c(G - S) > |S| + 1$, akkor Hamilton-út sincs (hiszen egy körben, illetve útban $|S|$ csúcs törlése legfeljebb $|S|$, illetve $|S| + 1$ szakaszra vághatja szét a bejárást).
+2. **Páros gráfok színosztályai:** Páros gráfban minden séta felváltva lépked a két színosztály ($A$ és $B$) között, ezért Hamilton-körhöz $|A| = |B|$, Hamilton-úthoz pedig $\big||A| - |B|\big| \le 1$ szükséges.
+:::
 
 ---
 
@@ -522,6 +571,12 @@ A $C_5$ gráfban van Hamilton-kör (maga a kör), de minden csúcs foka $2$, ami
 
 **c)** Az Ore-tétel feltétele nem szükséges: tekintsük újra az $n \ge 5$ csúcsú $C_n$ kört (pl. $C_5$).
 Van benne Hamilton-kör, de bármely két nem szomszédos csúcs fokszámösszege $2 + 2 = 4 < 5 = n$. Tehát van Hamilton-kör anélkül, hogy az Ore-feltétel teljesülne.
+
+::: elmelet
+**Elméleti háttér — Dirac- és Ore-feltétel viszonya.** A három állítás szigorú következményláncot alkot ($n \ge 3$ egyszerű gráfokra):
+$$\text{Dirac-feltétel } \big(\forall v: d(v) \ge \tfrac{n}{2}\big) \implies \text{Ore-feltétel } \big(\forall uv \notin E: d(u) + d(v) \ge n\big) \implies \text{van Hamilton-kör}.$$
+Egyik nyíl sem fordítható meg: a b) rész gráfja teljesíti az Ore-feltételt, de van $< n/2$ fokú csúcsa (szomszédai mind nagy fokúak); a $C_5$ körben pedig van Hamilton-kör, de nem teljesíti az Ore-feltételt.
+:::
 
 ---
 
@@ -584,6 +639,10 @@ Ugyanakkor az $1 - 2 - 3 - 1$ zárt séta a gráf **összes élét** pontosan eg
 \end{tikzpicture}
 \end{adjustbox}
 \end{center}
+
+::: elmelet
+**Elméleti háttér — izolált csúcsok és az Euler-tétel pontos megfogalmazása.** Az Euler-vonal definíciója azt követeli meg, hogy a vonal a gráf **minden élét** pontosan egyszer tartalmazza (a csúcsok érintését nem írja elő). Ezért a szükséges és elégséges feltételben az összefüggőség pontosan azt jelenti, hogy **legfeljebb egy olyan komponens van, amely tartalmaz élt** (az izolált csúcsok nem akadályozzák az Euler-vonalat, viszont két külön éllel rendelkező komponens már igen).
+:::
 
 ---
 
@@ -726,6 +785,10 @@ Legyen $V = \{v, a_1, a_2, b_1, b_2\}$, és az élek a két háromszög élei: $
   $$a_1 - a_2 - v - b_1 - b_2.$$
   Ez mind az 5 csúcsot bejárja.
 - **Hamilton-kör nincs:** Ha töröljük a $v$ csúcsot, a gráf 2 komponensre esik ($c(G - \{v\}) = 2 > |\{v\}| = 1$), így a csúcstörlős feltétel miatt nem tartalmazhat Hamilton-kört.
+
+::: elmelet
+**Elméleti háttér — a csúcstörlős feltétel csak szükséges, de nem elégséges.** Bár a $c(G - S) \le |S|$ (Hamilton-körre), illetve $c(G - S) \le |S| + 1$ (Hamilton-útra) feltétel a leggyakoribb módszer a nemlétezés bizonyítására, vannak olyan gráfok (például a Petersen-gráf vagy a belsőleg „zsákutcát” tartalmazó $K_4 - e$ blokkokkal felépített gráfok), amelyek minden $S$-re teljesítik az egyenlőtlenséget, mégsem Hamilton-gráfok. Az Euler- és a Hamilton-tulajdonság egymástól független: a pillangógráf Euler-gráf (minden foka páros), de vágócsúcsa miatt nincs benne Hamilton-kör.
+:::
 
 ---
 
@@ -926,7 +989,7 @@ Euler tétele szerint egy összefüggő gráfban akkor és csak akkor létezik n
 
 1. Jelenleg $4$ páratlan fokú csúcs van, így legalább egy befalazás szükséges ($0$ nem elég).
 2. Egyetlen ajtó befalazásával két szomszédos csúcs fokszáma csökken $1$-gyel. Ha olyan ajtót választunk, amely két páratlan csúcsot köt össze, akkor mindkét érintett csúcs párossá válik, így a páratlan csúcsok száma $4 - 2 = 2$-re csökken.
-3. Befalazzuk a két felső belső terem közötti **$B_1 - B_3$ felső átjárót** (az ábrán a kék karikás és áthúzott ajtó):
+3. Befalazzuk a két felső belső terem közötti **$B_1 - B_3$ felső átjárót**:
    - $B_1$ és $B_3$ foka $3$-ról $2$-re csökken (**páros** lesz).
    - $B_2$ és $B_4$ foka változatlanul $3$ marad (**páratlan**).
    - A többi 10 terem foka változatlanul páros.
@@ -956,8 +1019,8 @@ Egy zárt Euler-vonalat tartalmazó gráfban **egyetlen vágás sem lehet párat
 - Ha a két szárnyat összekötő átjárók közül pontosan 1-et falazunk be, a másik megmaradó átjáró híd lesz a két oldal között, amin zárt séta nem mehet át minden ajtón pontosan egyszer.
 - Ha mindkét összekötő átjáró ($B_1 - B_3$ és $B_2 - B_4$) megmarad, akkor a 4 belső terem ($B_1, B_2, B_3, B_4$) fokát kizárólag a saját szárnyuk felé néző ajtókkal lehet csökkenteni. Mivel mind a 4 teremhez külön, nem közös ajtók vezetnek a többi terem felől, mind a 4 terem paritásának megváltoztatásához legalább $1-1$ külön ajtót – összesen tehát legalább 4 ajtót – kell befalazni.
 
-#### Megvalósítás 4 ajtó befalazásával (az ábra piros X jelölései)
-Befalazzuk a 4 belső terem és a szomszédos nagy termek ($K_1, K_2$) közötti ajtókat (a fényképen a 4 piros X):
+#### Megvalósítás 4 ajtó befalazásával
+Befalazzuk a 4 belső terem és a szomszédos nagy termek ($K_1, K_2$) közötti ajtókat:
 1. $K_1 - B_1$
 2. $K_1 - B_2$
 3. $K_2 - B_3$
@@ -972,6 +1035,10 @@ Ekkor a fokszámok:
 Mivel minden csúcs foka páros és a gráf összefüggő, létezik zárt Euler-séta.
 
 **Válasz: Legkevesebb 4 ajtót kell befalazni.**
+
+::: elmelet
+**Elméleti háttér — élkihagyás Euler-tulajdonsághoz: fokparitás és összefüggőség (vágások).** Egy él törlése két csúcs fokának paritását változtatja meg, ezért $2k$ páratlan fokú csúcs eltüntetéséhez legalább $k$ él törlése szükséges. A zárt Euler-vonalhoz azonban az is kell, hogy a megmaradó gráf **összefüggő** és **hídmentes** legyen (minden vágásban páros sok, tehát nemüres vágásban legalább $2$ él maradjon!). Itt a két szárny közötti $\{B_1B_3, B_2B_4\}$ kétélű vágás egyik élét sem szabad törölni zárt bejáráshoz, így a $4$ páratlan csúcs paritását $4$ külön él törlésével kell javítani.
+:::
 
 ---
 
@@ -1053,6 +1120,53 @@ Azonban $G - \{X, Y\}$-ban nincsenek élek $C_1$ és $C_2$ között:
 - Ha az egyik $C_1$-ben, a másik $C_2$-ben van, akkor nem létezhet köztük összefüggő út $G - \{X, Y\}$-ban.
 Mindegyik eset ellentmondásra vezet, így **nem létezhet olyan Hamilton-kör, amelyben $X$ és $Y$ szomszédos**. $\blacksquare$
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  c1/.style={circle, draw=blue!80!black, fill=blue!12, inner sep=1.8pt, font=\scriptsize\bfseries},
+  c2/.style={circle, draw=red!80!black, fill=red!12, inner sep=1.8pt, font=\scriptsize\bfseries},
+  xy/.style={circle, draw=black, fill=yellow!25, inner sep=2pt, font=\scriptsize\bfseries}
+]
+  % C1 komponens (bal)
+  \node[c1] (A) at (-2.6, 1.3) {A};
+  \node[c1] (C) at (-1.5, 0.5) {C};
+  \node[c1] (E) at (-1.8, -0.9) {E};
+  \node[c1] (G) at (-3.4, -0.9) {G};
+  \node[c1] (I) at (-3.7, 0.5) {I};
+  \draw[blue!40] (A) -- (I); \draw[blue!40] (C) -- (G);
+  \draw[very thick, blue!80!black] (I) -- (G) -- (E) -- (C) -- (A);
+
+  % X es Y hidcsucsok (kozep)
+  \node[xy] (X) at (0, 0.9) {X};
+  \node[xy] (Y) at (0, -0.9) {Y};
+  \draw[dashed, black!45] (X) -- (Y);
+
+  % C2 komponens (jobb)
+  \node[c2] (J) at (1.5, 0.5) {J};
+  \node[c2] (H) at (2.6, 1.3) {H};
+  \node[c2] (B) at (3.7, 0.5) {B};
+  \node[c2] (D) at (3.4, -0.9) {D};
+  \node[c2] (F) at (1.8, -0.9) {F};
+  \draw[red!40] (J) -- (B); \draw[red!40] (F) -- (H);
+  \draw[very thick, red!80!black] (J) -- (H) -- (B) -- (D) -- (F);
+
+  % X, Y kapcsolatai es a Hamilton-kor atjaroi
+  \draw[very thick] (A) -- (X) -- (J);
+  \draw[very thick] (F) -- (Y) -- (I);
+  \draw[black!25] (E) -- (X); \draw[black!25] (D) -- (X);
+  \draw[black!25] (E) -- (Y); \draw[black!25] (J) -- (Y);
+
+  \node at (-2.6, -1.55) {\scriptsize $C_1 = \{A,C,E,G,I\}$};
+  \node at (2.6, -1.55) {\scriptsize $C_2 = \{B,D,F,H,J\}$};
+  \node at (0, -1.55) {\scriptsize $S = \{X,Y\}$ vágás};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — rejtett $2$-es csúcsvágás és tiltott él Hamilton-körben.** A szimmetrikus tízszögű rajzon nem azonnal látszik, hogy a külső $10$ csúcs valójában két egymástól teljesen független $5$-ös komponensre ($C_1$ és $C_2$, a páratlan és a páros sorszámú betűkre) esik szét, amelyeket kizárólag az $S = \{X, Y\}$ kételemű vágóhalmaz köt össze! Mivel egy Hamilton-körnek az egyik komponensből a másikba át kell mennie és vissza is kell térnie, az $X$ és $Y$ csúcsok mindkettőnek egy-egy $C_1$-beli és egy-egy $C_2$-beli élét kell használniuk a körben — így az $XY$ élre már nem marad szabad fokszám egyiküknél sem.
+:::
+
 ---
 
 ## 98. feladat
@@ -1077,6 +1191,10 @@ $$d(P) \ge 10 = \frac{20}{2} = \frac{n}{2},$$
 a **Dirac-tétel** feltétele teljesül!
 A Dirac-tétel értelmében a gráfban létezik Hamilton-kör.
 A Hamilton-kör mentén leültetve a személyeket az asztal köré, mindenki mindkét mellette ülő szomszédját ismerni fogja. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — a Dirac-tétel közvetlen alkalmazása.** Ha $n \ge 3$ személy ismeretségi gráfjában mindenki legalább $n/2$ másik embert ismer ($\delta(G) \ge n/2$), akkor a Dirac-tétel azonnal garantálja a Hamilton-kör (vagyis a körasztal körüli jó leültetés) létezését.
+:::
 
 ---
 
@@ -1107,6 +1225,10 @@ Egy Hamilton-út $2n$ csúcsot tartalmaz, így $2n-1$ éle van. Felváltva láto
 Mivel két utat akkor tekintünk azonosnak, ha megegyezik az élhalmazuk, és egy irányítatlan utat pontosan a két végpontja felől indulva olvashatunk ki (az egyik $A$-ban, a másik $B$-ben kezdődik), minden élhalmaz pontosan 2 irányított sorozatnak felel meg.
 Ezért:
 $$\text{Hamilton-utak száma} = \frac{2 \cdot (n!)^2}{2} = (n!)^2.$$
+
+::: elmelet
+**Elméleti háttér — leszámlálás páros gráfokban és irányítatlan szimmetriák.** A $K_{n,n}$ gráfban minden út és kör szigorúan váltogatja az $A$ és $B$ osztályokat. Köröknél egy rögzített $a_1 \in A$ csúccsal indítva kiküszöböljük az $n$-szeres forgatási többszörözést, a két körüljárási irány miatt pedig $2$-vel osztunk: $\frac{(n-1)!\,n!}{2}$. Utaknál az egyik végpont $A$-ban, a másik $B$-ben van, így az $A$-ból $B$-be irányított utak száma $(n!)^2$, és minden irányítatlan út pontosan egyszer indul $A$-ból.
+:::
 
 ---
 
@@ -1143,6 +1265,54 @@ Ha a 12 levelet párokba állítjuk, és behúzunk közéjük 6 független élt 
 - A keletkező gráf egyszerű marad, mert két levél semmiképp sem volt szomszédos az $F$ fában (ha két levél szomszédos lenne egy fában, akkor a fának csak 2 csúcsa lenne, de itt $n = 17$).
 Így a keletkező egyszerű gráf minden csúcsa páros fokú és összefüggő, tehát van benne zárt Euler-vonal.
 A minimális élszám tehát **6**.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  hub/.style={circle, draw=black, fill=blue!15, inner sep=2pt, font=\scriptsize},
+  leaf/.style={circle, draw=black, fill=white, inner sep=1.6pt}
+]
+  \node[hub] (v1) at (0, 0) {$4$};
+  \node[hub] (v2) at (1.5, 0) {$4$};
+  \node[hub] (v3) at (3.0, 0) {$4$};
+  \node[hub] (v4) at (4.5, 0) {$4$};
+  \node[hub] (v5) at (6.0, 0) {$4$};
+  \draw[thick] (v1) -- (v2) -- (v3) -- (v4) -- (v5);
+
+  % 12 level
+  \node[leaf] (l1) at (-0.9, 0.7) {};
+  \node[leaf] (l2) at (-0.9, -0.7) {};
+  \node[leaf] (l3) at (0, 1.0) {};
+  \node[leaf] (l4) at (1.5, 1.0) {};
+  \node[leaf] (l5) at (1.5, -1.0) {};
+  \node[leaf] (l6) at (3.0, 1.0) {};
+  \node[leaf] (l7) at (3.0, -1.0) {};
+  \node[leaf] (l8) at (4.5, 1.0) {};
+  \node[leaf] (l9) at (4.5, -1.0) {};
+  \node[leaf] (l10) at (6.0, 1.0) {};
+  \node[leaf] (l11) at (6.9, 0.7) {};
+  \node[leaf] (l12) at (6.9, -0.7) {};
+
+  \draw[thick] (v1) -- (l1); \draw[thick] (v1) -- (l2); \draw[thick] (v1) -- (l3);
+  \draw[thick] (v2) -- (l4); \draw[thick] (v2) -- (l5);
+  \draw[thick] (v3) -- (l6); \draw[thick] (v3) -- (l7);
+  \draw[thick] (v4) -- (l8); \draw[thick] (v4) -- (l9);
+  \draw[thick] (v5) -- (l10); \draw[thick] (v5) -- (l11); \draw[thick] (v5) -- (l12);
+
+  % 6 uj el a levelek kozott
+  \draw[very thick, red!80!black, dashed] (l1) -- (l2);
+  \draw[very thick, red!80!black, dashed] (l3) -- (l4);
+  \draw[very thick, red!80!black, dashed] (l6) -- (l8);
+  \draw[very thick, red!80!black, dashed] (l5) -- (l7);
+  \draw[very thick, red!80!black, dashed] (l9) to[bend right=18] (l12);
+  \draw[very thick, red!80!black, dashed] (l10) -- (l11);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — páratlan fokú csúcsok párosítása.** Egy összefüggő gráfban, amelyben $2m$ páratlan fokú csúcs van, egyetlen új él behúzása legfeljebb $2$ páratlan fokú csúcs paritását javítja meg, így legalább $m$ új élre van szükség a zárt Euler-vonalhoz. Fában ($n \ge 3$) a levelek között egyetlen él sem fut eredetileg (különben $K_2$ komponens volna), így a $2m$ levelet bármilyen $m$ darab diszjunkt éllel párba állítva egyszerű Euler-gráfot kapunk.
+:::
 
 ---
 
@@ -1196,6 +1366,10 @@ Tegyük fel indirekt, hogy $k > n/2$.
 Minden esetben ellentmondásra jutottunk, tehát feltevésünk hamis volt: $k \le n/2$.
 Így legalább $n - k \ge n/2$ csúcs fokszáma legalább $n/2$. $\blacksquare$
 
+::: elmelet
+**Elméleti háttér — az Ore-feltétel szerkezeti következményei.** Az Ore-feltétel ($d(u) + d(v) \ge n$ minden nem szomszédos párra) két erős tulajdonságot kényszerít ki: (1) bármely két nem szomszédos csúcsnak a maradék $n - 2$ csúcs között a skatulyaelv szerint legalább $n - (n - 2) = 2$ közös szomszédja van (tehát az átmérő $\le 2$); (2) az $< n/2$ fokú csúcsok halmaza szükségképpen klikket alkot (különben két nem szomszédos elemének fokszámösszege $< n$ volna), ezért nem lehet túl nagy.
+:::
+
 ---
 
 ## 102. feladat
@@ -1246,9 +1420,11 @@ Mivel $n = 100$ és minden csúcsra:
 $$d(i) \ge 53 \ge 50 = \frac{n}{2},$$
 a **Dirac-tétel** szerint a gráfban nemcsak Hamilton-út, hanem **Hamilton-kör is van**!
 
----
+::: elmelet
+**Elméleti háttér — a Hamilton-út vizsgálatának eszköztára számelméleti gráfokon.** A négy részfeladat a négy fő módszert szemlélteti: **a)** közvetlen természetes sorrend; **b)** periodikus blokkok ($5$-ös csoportok) belsejének lokális bejárása és összefűzése; **c)** elsőfokú csúcsok (az $> n/2$ prímek mind csak az $1$-gyel szomszédosak!) keresése, amiből egy egyszerű úton legfeljebb kettő szerepelhet; **d)** minimális fokszám becslése a nem-szomszédok leszámlálásával, majd a Dirac-tétel alkalmazása.
+:::
 
-## Házi feladat
+---
 
 ## 103. feladat (házi feladat)
 
@@ -1276,6 +1452,10 @@ Vizsgáljuk meg a csúcsokra illeszkedő élek színeit:
 - (A kezdő $v_0$ csúcsnál a befejező él $e_m$ kék, a kezdő él $e_1$ piros, így ott is 1 piros és 1 kék él keletkezik).
 
 Mivel minden csúcsot pontosan $k$-szor látogatunk meg, és minden látogatás pontosan 1 piros és 1 kék élet ad a csúcsnak, a bejárás végén minden csúcsra **pontosan $k$ darab piros él** és $k$ darab kék él fog illeszkedni. $\blacksquare$
+
+::: elmelet
+**Elméleti háttér — páros csúcsszámú $2k$-reguláris gráf felezése Euler-körrel.** Minden összefüggő, páros fokszámú és **páros élszámú** gráf élhalmaza két olyan részre osztható, amelyekben minden csúcs foka az eredeti fok fele: elég egy zárt Euler-vonal mentén felváltva két színnel színezni az éleket. (Páratlan élszámnál a kezdőpontban két azonos színű él találkozna — például a $K_3$ háromszög élei nem felezhetők.)
+:::
 
 ---
 
@@ -1381,6 +1561,41 @@ A Hamilton-útra vonatkozó feltétel szerint $c(G - S) \le |S| + 1$ kellene, de
 $$7 > 5 + 1 = 6.$$
 Ezért a $3 \times 5$-ös táblán **sem nyílt, sem zárt bejárás nem lehetséges**.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=1.0]
+  % 3x5 sakktabla racs (5 oszlop: x=0..5, 3 sor: y=0..3)
+  \draw[step=1cm, gray!60, very thin] (0, 0) grid (5, 3);
+
+  % 4 sarok es 2 belso izolalt mezo: sarga
+  \foreach \x/\y in {0/0, 0/2, 4/0, 4/2, 1/1, 3/1} {
+    \fill[yellow!25] (\x, \y) rectangle ++(1, 1);
+  }
+  % S: 5 torolt feher mezo: piros
+  \foreach \x/\y in {1/2, 3/2, 2/1, 1/0, 3/0} {
+    \fill[red!20] (\x, \y) rectangle ++(1, 1);
+    \node[red!80!black, font=\bfseries] at (\x+0.5, \y+0.5) {$S$};
+  }
+
+  % 6 izolalt csucspont
+  \foreach \x/\y in {0.5/2.5, 4.5/2.5, 0.5/0.5, 4.5/0.5, 1.5/1.5, 3.5/1.5} {
+    \node[circle, draw=black, fill=yellow!60, inner sep=1.8pt] at (\x, \y) {};
+  }
+
+  % 4-es ciklus (kek): (1,3)-(2,1)-(3,3)-(2,5)
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m13) at (2.5, 2.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m21) at (0.5, 1.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m33) at (2.5, 0.5) {};
+  \node[circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt] (m25) at (4.5, 1.5) {};
+  \draw[very thick, blue!80!black] (m13) -- (m21) -- (m33) -- (m25) -- (m13);
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+::: elmelet
+**Elméleti háttér — huszárgráfok: sakktábla-paritás és sarokmezők.** A huszár minden lépésben színt vált, így a huszárgráf páros: páratlan mezőszámú ($m \cdot n$ páratlan) táblán sosem létezik zárt huszárkör. A nyílt bejárás kizárásához a kis fokszámú sarokmezők szomszédait érdemes a törlendő $S$ halmazba választani, mert így a sarkok azonnal izolált komponensekké válnak.
+:::
+
 ---
 
 ## 105. feladat (házi feladat)
@@ -1435,3 +1650,7 @@ Ezért:
   Ismert tétel, hogy a $Q_n$ hiperkockában minden $n \ge 2$ esetén létezik Hamilton-kör (ezt adja meg a bináris Gray-kód).
   Mivel $Q_n$ részgráfja $G$-nek, a $Q_n$-beli Hamilton-kör a $G$ gráfban is Hamilton-kör!
   *(Például $n=2$-re: $\emptyset - \{1\} - \{1, 2\} - \{2\} - \emptyset$; $n=3$-ra: $\emptyset - \{1\} - \{1, 2\} - \{2\} - \{2, 3\} - \{3\} - \{1, 3\} - \{1, 2, 3\} - \emptyset$).*
+
+::: elmelet
+**Elméleti háttér — részhalmaz-tartalmazási gráf és a Gray-kód.** Az $X \subsetneq Y$ párok száma a $\{1, 2, 3\}^n$ háromállapotú karakterisztikus vektorokból ($3^n - 2^n$) azonnal adódik. A Hamilton-kör létezését pedig a $Q_n$ hiperkockagráf részgráfként való megtalálása (az $1$ elemszámkülönbségű szomszédos részhalmazok élei, amelyek mentén a bináris Gray-kód végighalad) adja meg minden $n \ge 2$-re.
+:::

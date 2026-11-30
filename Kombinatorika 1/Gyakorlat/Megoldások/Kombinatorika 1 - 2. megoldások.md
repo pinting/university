@@ -90,6 +90,24 @@ b) Egy $7 \times 7$ méteres kertbe szeretnénk minél több ribizlibokrot ülte
 
 a) **9 fa.** Elhelyezés: a $3 \times 3$-as rács pontjai $0$, $5$, $10$ m koordinátákkal – bármely kettő távolsága legalább 5 m. Több nem fér el: osszuk a kertet $9$ darab $\frac{10}{3} \times \frac{10}{3}$-as négyzetre; egy ilyen (zárt) négyzet átmérője $\frac{10\sqrt2}{3} \approx 4{,}71 < 5$, tehát mindegyikbe legfeljebb egy fa kerülhet.
 
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.85,
+  tree/.style={circle, draw=green!50!black, fill=green!35, inner sep=2.2pt, thick}
+]
+  \draw[step=1.1cm, dashed, black!50] (0,0) grid (3.3,3.3);
+  \draw[very thick] (0,0) rectangle (3.3,3.3);
+  \draw[<->, >=Stealth, red!75!black, thick] (0,0) -- node[midway, fill=white, inner sep=1pt, font=\tiny] {$\frac{10\sqrt{2}}{3} < 5$} (1.1,1.1);
+  \foreach \x in {0, 1.65, 3.3} {
+    \foreach \y in {0, 1.65, 3.3} {
+      \node[tree] at (\x, \y) {};
+    }
+  }
+  \node[below] at (1.65, -0.2) {\scriptsize $9$ darab $\frac{10}{3}\times\frac{10}{3}$-as rész (szaggatott) és a $9$ fa optimális elhelyezése ($5\text{ m}$-es rács)};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
 b) **68 bokor** (a feladat szerint elég a válasz). A $8 \times 8 = 64$-es négyzetrácsnál jobb a háromszögrács: a sorok távolsága $\frac{\sqrt3}{2} \approx 0{,}866$ m, így $8 \cdot 0{,}866 \approx 6{,}93 \le 7$ miatt 9 sor fér el. A sorokban felváltva 8 bokor (a $0, 1, \dots, 7$ m helyeken) és 7 bokor (a $0{,}5;\ 1{,}5; \dots;\ 6{,}5$ m helyeken) áll. A szomszédos sorok bokrai pontosan 1 m-re vannak. Összesen $5 \cdot 8 + 4 \cdot 7 = 68$.
 
 ::: elmelet
@@ -143,6 +161,25 @@ Egy két méter oldalú, négyzet alakú céltáblába belelövünk 5 golyót. M
 Osszuk a $2 \times 2$-es céltáblát négy $1 \times 1$-es négyzetre. Az 5 lyuk közül a skatulya-elv szerint kettő ugyanabba a (zárt) kis négyzetbe esik, és ezek távolsága legfeljebb a kis négyzet átlója, $\sqrt2 \approx 1{,}414 \le 1{,}5$ m.
 
 **Erősebb állítás:** mindig van két lyuk legfeljebb $\sqrt2$ m távolságra, és ez **éles**: a négy sarok és a középpont esetén a legkisebb távolság pontosan $\sqrt2$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.9,
+  pt/.style={circle, draw=red!80!black, fill=red!25, inner sep=2pt, thick}
+]
+  \draw[dashed, black!55] (1.3, 0) -- (1.3, 2.6);
+  \draw[dashed, black!55] (0, 1.3) -- (2.6, 1.3);
+  \draw[very thick] (0, 0) rectangle (2.6, 2.6);
+  \node[pt] (c1) at (0, 0) {};
+  \node[pt] (c2) at (2.6, 0) {};
+  \node[pt] (c3) at (2.6, 2.6) {};
+  \node[pt] (c4) at (0, 2.6) {};
+  \node[pt] (m) at (1.3, 1.3) {};
+  \draw[<->, >=Stealth, blue!75!black, thick] (c1) -- node[midway, below right, inner sep=1pt, font=\scriptsize] {$\sqrt{2}\text{ m}$} (m);
+  \node[below] at (1.3, -0.25) {\scriptsize $4$ darab $1\times 1\text{ m}$-es skatulya és az éles $5$ pontos elrendezés};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — skatulyaelv területfelosztással.** $5$ pont $4$ részre: valamelyik részbe kettő jut (skatulyaelv). Ha minden rész átmérője legfeljebb $d$, akkor ez a két pont legfeljebb $d$ távolságra van. Az állítás **élességét** egy konkrét ellenpélda mutatja (itt az öt pont, amelynél a minimális távolság pontosan $\sqrt2$), tehát $\sqrt2$-nél kisebb korlát nem bizonyítható.
@@ -275,6 +312,29 @@ Egy szabályos húszszög csúcsai mind kékre vagy pirosra vannak festve. A pir
 **Megoldás.**
 
 Egy körbe írt háromszög akkor és csak akkor derékszögű, ha egyik oldala a kör átmérője (Thalész-tétel és megfordítása). A szabályos 20-szög csúcsai 10 átellenes párt (átmérőt) alkotnak. A 11 kék csúcs a skatulya-elv szerint nem fér el úgy, hogy minden párból legfeljebb egy legyen kék: **van olyan átmérő, amelynek mindkét végpontja kék.** Ehhez bármely harmadik kék csúcsot (van még 9) hozzávéve a Thalész-tétel szerint derékszögű háromszöget kapunk. $\blacksquare$
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=0.95,
+  bluept/.style={circle, draw=blue!80!black, fill=blue!30, inner sep=1.8pt, thick},
+  redpt/.style={circle, draw=red!80!black, fill=red!25, inner sep=1.6pt}
+]
+  \draw[black!30] (0,0) circle (1.6cm);
+  \foreach \k in {0, 18, ..., 162} {
+    \draw[dashed, black!25] (\k:1.6) -- (\k+180:1.6);
+  }
+  \fill[blue!10] (18:1.6) -- (198:1.6) -- (108:1.6) -- cycle;
+  \draw[very thick, blue!80!black] (18:1.6) -- (198:1.6) -- (108:1.6) -- cycle;
+  \foreach \k in {18, 36, 54, 90, 108, 126, 162, 198, 234, 288, 324} {
+    \node[bluept] at (\k:1.6) {};
+  }
+  \foreach \k in {0, 72, 144, 180, 216, 252, 270, 306, 342} {
+    \node[redpt] at (\k:1.6) {};
+  }
+  \node[below] at (0, -1.85) {\scriptsize $10$ átmérő (skatulya): $11$ kék csúcsból legalább egy átmérő mindkét végpontja kék};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
 
 ::: elmelet
 **Elméleti háttér — Thalész-tétel és skatulyaelv.** Egy körbe írt háromszög pontosan akkor derékszögű, ha egyik oldala átmérő. Szabályos $2m$-szögben a csúcsok $m$ átellenes párba (átmérőbe) rendeződnek: ezek a skatulyák. $m$-nél több kék csúcsból valamelyik párba kettő jut — ez egy kék átmérő, és bármely további kék csúcs vele derékszögű háromszöget alkot.

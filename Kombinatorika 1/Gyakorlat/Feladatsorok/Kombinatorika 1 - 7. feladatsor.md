@@ -238,8 +238,6 @@ A $K_{7,7}$ teljes páros gráf élhalmazát két részre osztottuk. Lehetséges
 
 Igazold, hogy ha egy összefüggő, síkbarajzolt gráfban minden fokszám páros, akkor a tartományai kiszínezhetők sakktáblaszerűen két színnel úgy, hogy az élben szomszédos tartományok színe különböző legyen!
 
-## Házi feladat
-
 ## 124. feladat (házi feladat)
 
 A $K_4$, $K_7$, $K_{4,5}$ és $K_{7,2}$ gráfok közül melyek síkbarajzolhatók?

@@ -78,7 +78,7 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (R_top) -- (R_bot);
   \end{scope}
 
-  % 3. graf (ket K4 es also haromszog C csuccsal, TL_left - B_left osszekotessel)
+  % 3. graf (ket K4 es also haromszog egy kozos C csuccsal)
   \begin{scope}[xshift=8.5cm, yshift=0.3cm]
     \node[pt] (C) at (1.5, 1.0) {};
     % felso bal K4
@@ -101,13 +101,12 @@ Van-e Hamilton-kör az alábbi gráfokban? És Hamilton-út?
     \draw (TR_mid) -- (C);
     \draw (TR_mid) -- (TR_top);
     \draw (TR_mid) -- (TR_right);
-    % also haromszog es javitas
+    % also haromszog
     \node[pt] (B_left) at (0.8, 0.0) {};
     \node[pt] (B_right) at (2.2, 0.0) {};
     \draw (C) -- (B_left);
     \draw (B_left) -- (B_right);
     \draw (B_right) -- (C);
-    \draw (TL_left) -- (B_left);
   \end{scope}
 
   % 4. graf (racs: kulso es belso 8-as negyzet + 4 kullo)
@@ -336,8 +335,6 @@ c) $i \mid j \text{ vagy } j \mid i$;
 d) $|i - j| > 23$.
 
 Négy különböző gráfról van szó.
-
-## Házi feladat
 
 ## 103. feladat (házi feladat)
 
