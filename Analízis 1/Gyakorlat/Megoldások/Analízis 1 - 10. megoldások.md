@@ -141,7 +141,7 @@ $$f(c - 0) = \sup_{a \le x < c} f(x) \le f(c) \le \inf_{c < x \le b} f(x) = f(c 
 1. $f \in C[a, b]$ (folytonos);
 2. $f$ Darboux-tulajdonságú;
 3. $R(f) = [f(a), f(b)]$ (az értékkészlet a teljes intervallum).
-(Ezzel szemben általános, nem monoton függvényre a Bolzano-tétel szerint $(1) \implies (2)$ igaz, de $(2) \not\implies (1)$, ld. 110. feladat.)
+(Ezzel szemben általános, nem monoton függvényre a Bolzano-tétel szerint $(1) \implies (2)$ igaz, de $(2) \;\not\Longrightarrow\; (1)$, ld. 110. feladat.)
 :::
 
 ## 103. feladat

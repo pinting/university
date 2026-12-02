@@ -8,8 +8,7 @@
 Install the required dependencies then build the project.
 
 ```bash
-sudo pacman -S --needed \
-  make \
+sudo pacman -S \
   pandoc-cli \
   texlive-basic \
   texlive-latex \
@@ -19,7 +18,7 @@ sudo pacman -S --needed \
   texlive-pictures \
   texlive-fontsrecommended \
   texlive-fontsextra \
-  texlive-mathscience \
+  texlive-science \
   gnu-free-fonts
 
 make

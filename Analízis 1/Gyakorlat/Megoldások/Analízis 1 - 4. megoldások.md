@@ -425,17 +425,17 @@ Mindegyik állításnál megvizsgáljuk mindkét irányt: következik-e az $a_n 
 - **($\implies$):** Ha $a_n \to a$ és adott $\varepsilon > 0$, akkor $\varepsilon^2 > 0$ is pozitív! Alkalmazzuk az $a_n \to a$ definíciót az $\tilde{\varepsilon} = \varepsilon^2 > 0$ hibakorlátra: van olyan $N$, hogy $\forall n \ge N$-re $|a_n - a| < \varepsilon^2$.
 - **($\impliedby$):** Ha (b) teljesül, akkor adott $\varepsilon' > 0$-hoz alkalmazzuk (b)-t az $\varepsilon = \sqrt{\varepsilon'} > 0$ választással: kapunk egy $n_\varepsilon$-t, amelytől kezdve $|a_n - a| < (\sqrt{\varepsilon'})^2 = \varepsilon'$. Tehát $a_n \to a$.
 
-### (c) $|a_n - a| < 1 + \varepsilon$: **Gyengébb** ($a_n \to a \implies \text{(c)}$, de $\text{(c)} \not\implies a_n \to a$)
+### (c) $|a_n - a| < 1 + \varepsilon$: **Gyengébb** ($a_n \to a \implies \text{(c)}$, de $\text{(c)} \;\not\Longrightarrow\; a_n \to a$)
 - **($\implies$):** Ha $a_n \to a$, akkor adott $\varepsilon > 0$-hoz egy indextől kezdve $|a_n - a| < \varepsilon < 1 + \varepsilon$, így (c) teljesül.
-- **($\not\impliedby$):** Tekintsük az $a_n = a + \frac{(-1)^n}{2}$ sorozatot! Itt minden $n$-re $|a_n - a| = \frac{1}{2} < 1 < 1 + \varepsilon$ (bármely $\varepsilon > 0$-ra jó az $n_\varepsilon = 1$), tehát (c) teljesül; mégis $a_n$ divergens ($a + \frac{1}{2}$ és $a - \frac{1}{2}$ között ugrál), így $a_n \not\to a$. *(Valójában (c) pontosan azzal ekvivalens, hogy $\limsup_{n\to\infty} |a_n - a| \le 1$.)*
+- **($\not\Longleftarrow$):** Tekintsük az $a_n = a + \frac{(-1)^n}{2}$ sorozatot! Itt minden $n$-re $|a_n - a| = \frac{1}{2} < 1 < 1 + \varepsilon$ (bármely $\varepsilon > 0$-ra jó az $n_\varepsilon = 1$), tehát (c) teljesül; mégis $a_n$ divergens ($a + \frac{1}{2}$ és $a - \frac{1}{2}$ között ugrál), így $a_n \not\to a$. *(Valójában (c) pontosan azzal ekvivalens, hogy $\limsup_{n\to\infty} |a_n - a| \le 1$.)*
 
 ### (d) $|a_n - a| \le \sqrt{\varepsilon}$: **Ekvivalens** ($a_n \to a \iff \text{(d)}$)
 - **($\implies$):** Ha $a_n \to a$ és $\varepsilon > 0$, akkor $\sqrt{\varepsilon} > 0$, tehát az $a_n \to a$ definíciót $\tilde{\varepsilon} = \sqrt{\varepsilon}$-ra alkalmazva létezik $N$, amelytől $|a_n - a| < \sqrt{\varepsilon} \implies |a_n - a| \le \sqrt{\varepsilon}$.
 - **($\impliedby$):** Adott $\varepsilon' > 0$-hoz válasszuk az $\varepsilon = \frac{(\varepsilon')^2}{4} > 0$ értéket! A (d) feltétel szerint egy indextől kezdve $|a_n - a| \le \sqrt{\frac{(\varepsilon')^2}{4}} = \frac{\varepsilon'}{2} < \varepsilon'$. Tehát $a_n \to a$.
 
-### (e) $|a_n - a| < \varepsilon - 1$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(e)} \implies a_n \to a$ üresen igaz, de $a_n \to a \not\implies \text{(e)}$)
+### (e) $|a_n - a| < \varepsilon - 1$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(e)} \implies a_n \to a$ üresen igaz, de $a_n \to a \;\not\Longrightarrow\; \text{(e)}$)
 - Válasszuk például az $\varepsilon = 1 > 0$ értéket (vagy bármely $0 < \varepsilon \le 1$-et)! Ekkor $\varepsilon - 1 \le 0$. Mivel minden valós számra $|a_n - a| \ge 0$, az $|a_n - a| < \varepsilon - 1 \le 0$ egyenlőtlenség **soha** nem teljesülhet!
-- Tehát (e) **egyetlen sorozatra sem igaz** (még a konstans $a_n = a$-ra sem!). Logikailag hamis állításból bármi következik ($\text{(e)} \implies a_n \to a$ triviálisan igaz, mert a feltétel hamis), míg $a_n \to a \not\implies \text{(e)}$.
+- Tehát (e) **egyetlen sorozatra sem igaz** (még a konstans $a_n = a$-ra sem!). Logikailag hamis állításból bármi következik ($\text{(e)} \implies a_n \to a$ triviálisan igaz, mert a feltétel hamis), míg $a_n \to a \;\not\Longrightarrow\; \text{(e)}$.
 
 ### (f) $|a_n - a| < \frac{1}{\varepsilon}$: **Ekvivalens** ($a_n \to a \iff \text{(f)}$)
 - **($\implies$):** Ha $a_n \to a$, akkor bármely $\varepsilon > 0$-hoz a $\tilde{\varepsilon} = \frac{1}{\varepsilon} > 0$ szintén pozitív, így a definíció szerint létezik $N$, amelytől $|a_n - a| < \frac{1}{\varepsilon}$.
@@ -443,12 +443,12 @@ Mindegyik állításnál megvizsgáljuk mindkét irányt: következik-e az $a_n 
   $$|a_n - a| < \frac{1}{1 / \varepsilon'} = \varepsilon'.$$
   *(A kulcs: mivel az állítás **minden** $\varepsilon > 0$-ra szól, a nagyon nagy $\varepsilon$-ok adják a nagyon kicsi $\frac{1}{\varepsilon}$ hibakorlátokat!)*
 
-### (g) $|a_n - \varepsilon| \le 10$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(g)} \implies a_n \to a$ üresen igaz, de $a_n \to a \not\implies \text{(g)}$)
+### (g) $|a_n - \varepsilon| \le 10$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(g)} \implies a_n \to a$ üresen igaz, de $a_n \to a \;\not\Longrightarrow\; \text{(g)}$)
 - Figyeljük meg, hogy ebben az állításban $\varepsilon$ nem a hibakorlát, hanem a **célpont** szerepében áll, és az állítás $a$-tól független!
 - Vegyük egyszer $\varepsilon = 1$-re: egy $N_1$ indextől kezdve $|a_n - 1| \le 10 \implies a_n \le 11$.
 - Vegyük másodszor $\varepsilon = 100$-ra: egy $N_2$ indextől kezdve $|a_n - 100| \le 10 \implies a_n \ge 90$.
 - Ekkor minden $n \ge \max\{N_1, N_2\}$ indexre egyszerre kellene teljesülnie $a_n \le 11$-nek és $a_n \ge 90$-nek, ami **lehetetlen**!
-- Tehát (g) szintén **egyetlen sorozatra sem teljesül**, így $a_n \to a \not\implies \text{(g)}$, míg formálisan (üresen) $\text{(g)} \implies a_n \to a$ igaz. $\blacksquare$
+- Tehát (g) szintén **egyetlen sorozatra sem teljesül**, így $a_n \to a \;\not\Longrightarrow\; \text{(g)}$, míg formálisan (üresen) $\text{(g)} \implies a_n \to a$ igaz. $\blacksquare$
 
 ::: elmelet
 **Elméleti háttér — az általános $g(\varepsilon)$-teszt a határérték-definíció variációira.**
