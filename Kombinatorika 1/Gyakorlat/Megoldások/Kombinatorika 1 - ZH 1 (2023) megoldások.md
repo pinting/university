@@ -2,7 +2,15 @@
 
 ### Kombinatorika 1 normál · 2023. október 21.
 
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fibonacci-sorozat és Zeckendorf-felbontás.** $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$; a mohó algoritmus $F_2 = 1$-től induló különböző (sőt nem szomszédos) Fibonacci-számok összegére bont minden pozitív egészet.
+- **Ismétléses permutáció és rések módszere.** Tiltott szomszédos blokkokat összevonással és komplementer elvvel, általános nem-szomszédságot a többi betű közti résekbe helyezéssel számolunk.
+- **Logikai szita (részletesen korlátos változókra).** Ha több változón van felső korlát, a túlcsorduló változók halmazain alkalmazzuk a szitaformulát.
+- **Skatulyaelv maradékosztály-láncokon és párosított paritás.** Párhuzamosan párosítható számláncokon a párok képezik a skatulyákat; páratlan számú és értékű paritásvektoroknál a $2^4 = 16$ osztály kényszerít ismétlődést.
+- **Kettős leszámlálás, irányított gráfok és komplementer-érvelés.** Félkifokos/kifok-összeg ($\sum d^+ = \sum d^-$), komplementer gráf élszámkorlátai ($|E(\overline{G})| \le n - 2 \implies G$ összefüggő) és háromszög-kényszer ($\lfloor n^2/4 \rfloor$ felett van $K_3$).
+
+---
 
 ## 1. feladat
 
@@ -16,12 +24,12 @@ $$f_1 = F_2 = 1, \quad f_2 = F_3 = 2, \quad f_3 = F_4 = 3, \quad f_4 = F_5 = 5, 
 
 Az állítást $N$ szerinti teljes indukcióval igazoljuk:
 - **Bázis:** $N = 1 = F_2$, kész.
-- **Indukciós lépés:** Tegyük fel, hogy minden $k < N$ pozitív egész szám felírható különböző Fibonacci-számok összegeként.
-  Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot, amelyre $F_m \le N$.
+- **Indukciós lépés:** Tegyük fel, hogy minden $k < N$ pozitív egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
+  Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amelyre $F_m \le N$.
   - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám.
-  - Ha $N > F_m$, képezzük az $N' = N - F_m$ maradékot ($1 \le N' < N$).
-    Az indukciós feltevés szerint $N'$ felírható különböző Fibonacci-számok összegeként:
-    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } i_1 < i_2 < \dots < i_r.$$
+  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így az $N' = N - F_m$ maradékra $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
+    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
+    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
     Mivel $F_m$ a maximális Fibonacci-szám $\le N$, a rákövetkező $F_{m+1} > N$. A Fibonacci-rekurzió miatt:
     $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
     Mivel $N' < F_{m-1}$, a felbontásában szereplő minden tagra $F_{i_j} \le N' < F_{m-1} < F_m$.
@@ -32,6 +40,8 @@ Ezzel $N = F_m + F_{i_1} + \dots + F_{i_r}$ csupa különböző Fibonacci-szám 
 ::: elmelet
 **Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-sorozat rekurziója ($F_{m+1} - F_m = F_{m-1}$) biztosítja, hogy a mohó algoritmussal levont legnagyobb tag után maradó rész szigorúan kisebb, mint az azt megelőző Fibonacci-szám. Ez garantálja, hogy a felhasznált számok mind különbözők, sőt nem szomszédosak a Fibonacci-sorozatban (Zeckendorf-tétel).
 :::
+
+---
 
 ## 2. feladat
 
@@ -64,6 +74,8 @@ $$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000
 **Elméleti háttér — szomszédsági feltételek permutációkban.** Tiltott szomszédságoknál a közvetlen egymás mellettiséget blokk-képzéssel (szuperbetű) és komplementer leszámlálással számoljuk. Ha semelyik két elem nem lehet szomszédos, a többi elemet helyezzük le előbb, és a köztük lévő résekbe választunk helyet kombinációval.
 :::
 
+---
+
 ## 3. feladat
 
 Hány olyan egymilliónál kisebb pozitív egész szám van, melyben a számjegyek összege 25?
@@ -85,6 +97,8 @@ $$N = \binom{30}{5} - \binom{6}{1}\binom{20}{5} + \binom{6}{2}\binom{10}{5} = 14
 ::: elmelet
 **Elméleti háttér — korlátozott diofantikus egyenletek szitával.** Ha $x_1 + \dots + x_n = K$ egyenletet oldunk meg $0 \le x_i \le 9$ feltétellel, az $x_i \ge 10$ tulajdonságok szitálásával kapjuk meg a megoldást.
 :::
+
+---
 
 ## 4. feladat
 
@@ -121,6 +135,8 @@ Mivel minden skatulya egyetlen 10 különbségű számpárból áll, ez a két s
 **Elméleti háttér — skatulyaelv particionálással.** Ha azt akarjuk igazolni, hogy egy részhalmazban biztosan van egy tiltott relációt (itt $|x - y| = 10$) teljesítő pár, az alaphalmazt olyan diszjunkt párokra bontjuk, melyek mindegyike teljesíti a relációt. Ha a kiválasztott elemek száma meghaladja a párok számát, a skatulyaelv miatt legalább egy teljes pár bekerül a kiválasztottak közé.
 :::
 
+---
+
 ## 5. feladat
 
 Hozd zárt alakra a következő kifejezést és igazold az egyenlőséget a kettős leszámlálás módszerével:
@@ -147,6 +163,8 @@ $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksqu
 ::: elmelet
 **Elméleti háttér — beágyazott részhalmazok kettős leszámlálása.** A kettős leszámlálás lényege a kiválasztási lépések sorrendjének felcserélése: az elnökség kijelölése a bizottság előtt lényegesen egyszerűbb, közvetlen szorzatalakot ad.
 :::
+
+---
 
 ## 6. feladat
 
@@ -190,6 +208,8 @@ $$6n = \frac{n(n-1)}{2} \implies 12 = n - 1 \implies n = 13.$$
 ::: elmelet
 **Elméleti háttér — fokszámösszeg irányított gráfban.** Irányított gráfban az élek száma a kimenő fokok és a bejövő fokok összegeként is megkapható. A skatulyaelv miatt $n$ darab különböző, legfeljebb $n-1$ értékű nemnegatív egész összege szükségszerűen $\binom{n}{2}$.
 :::
+
+---
 
 ## 7. feladat
 

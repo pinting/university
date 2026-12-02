@@ -2,11 +2,13 @@
 
 ### Kombinatorika 1 normál · 2026.
 
-**Kuratowski tétele.** Egy véges gráf pontosan akkor nem síkbarajzolható, ha valamelyik részgráfja a $K_5$ vagy a $K_{3,3}$ *soros bővítése (felosztása)*. Soros bővítéskor minden élbe tetszőleges számú (akár nulla) új, másodfokú csúcsot hozunk létre.
+Alapfogalmak és tételek a feladatsorhoz:
 
-**Euler-féle poliédertétel.** Ha egy összefüggő síkgráfnak $n$ csúcsa, $e$ éle és $t$ tartománya van (a külsőt is beleszámítva), akkor $n - e + t = 2$.
+- **Kuratowski tétele.** Egy véges gráf pontosan akkor nem síkbarajzolható, ha valamelyik részgráfja a $K_5$ vagy a $K_{3,3}$ *soros bővítése (felosztása)*. Soros bővítéskor minden élbe tetszőleges számú (akár nulla) új, másodfokú csúcsot hozunk létre.
 
-**Élszámbecslés.** Legyen $G$ egy $n \ge 3$ csúcsú, $e$ élű *egyszerű* síkgráf. Ekkor $e \le 3n - 6$.
+- **Euler-féle poliédertétel.** Ha egy összefüggő síkgráfnak $n$ csúcsa, $e$ éle és $t$ tartománya van (a külsőt is beleszámítva), akkor $n - e + t = 2$.
+
+- **Élszámbecslés.** Legyen $G$ egy $n \ge 3$ csúcsú, $e$ élű *egyszerű* síkgráf. Ekkor $e \le 3n - 6$. (Ha $G$ ráadásul háromszögmentes, azaz minden tartomány határhossza legalább $4$, akkor $e \le 2n - 4$.)
 
 *Bizonyítás.* Az egyszerűség feltevése szerint $G$-ben nincs hurokél, és bármely két különböző csúcsot legfeljebb egy él köt össze. Egy élt **hídnak** nevezünk, ha törlése növeli a gráf összefüggő komponenseinek számát. Egy él pontosan akkor híd, ha egyetlen körön sem fekszik. Tegyük fel először, hogy $G$ összefüggő. Járjuk körbe mind a $t$ tartomány határát, a külsőét is. Minden él mindkét oldalát pontosan egyszer járjuk be. Ha az él híd, akkor ugyanannak a tartománynak a határán járjuk be oda és vissza. A határhosszak összege tehát $2e$.
 
@@ -526,7 +528,7 @@ Egy hurokélmentes gráf maximális fokszáma $d$. Bizonyítsd be, hogy a csúcs
 Alkalmazzuk a mohó színezési eljárást (vagy teljes indukciót a $n$ csúcsszámra).
 
 Soroljuk fel a gráf csúcsait tetszőleges sorrendben: $v_1, v_2, \dots, v_n$, és rendeljünk hozzájuk sorban színeket az $\{1, 2, \dots, d + 1\}$ színpalettáról.
-Amikor a $v_k$ csúcshoz érünk ($1 \le k \le n$), $v_k$-nak az egész gráfban legfeljebb $d$ szomszédja van (mivel hurokél nincs, párhuzamos élek pedig egyetlen szomszédnak felelnek meg vagy legfeljebb $d$ szomszédhoz vezethetnek). Ezért a már korábban ($v_1, \dots, v_{k-1}$) kiszínezett szomszédai összesen legfeljebb $d$ különböző színt viselhetnek.
+Amikor a $v_k$ csúcshoz érünk ($1 \le k \le n$), $v_k$-nak az egész gráfban legfeljebb $d$ fokszáma van (egyszerű vagy többszörös élű, hurokmentes gráfban legfeljebb $d$ szomszédja lehet, mert hurokél nincs, a párhuzamos élek pedig ugyanabba a szomszédba futnak, tehát még csökkentik is a különböző szomszédok számát). Ezért a már korábban ($v_1, \dots, v_{k-1}$) kiszínezett szomszédai összesen legfeljebb $d$ különböző színt viselhetnek.
 
 Mivel rendelkezésünkre áll $d + 1$ különböző szín, mindig marad legalább $(d + 1) - d = 1$ szabad szín, amellyel $v_k$-t szabályosan ki tudjuk színezni. Az eljárás végén minden csúcs jó színezést kap legfeljebb $d + 1$ színnel, azaz $\chi(G) \le d + 1$. $\blacksquare$
 
@@ -795,9 +797,12 @@ g) a $G$ gráf, ahol $V(G) = \{1, 2, \dots, 100\}$, és $ij \in E(G) \iff 0 < |i
   - $\chi'(T) = \mathbf{\Delta(T)}$ (a fa maximális fokszáma; értékét a fa alakja szabja meg $2 \le \Delta(T) \le 19$ között).
 
 - **f) $C_n$ kör egy átlóval ($n \ge 4$):**
-  - Legyen $u$ és $v$ az átló két végpontja; ezek a kört két diszjunkt útra vágják, amelyek hossza $p \ge 2$ és $q \ge 2$ ($p + q = n$).
-  - $\chi(G)$: ha $n$ páratlan (vagy ha $n$ páros, de $p$ és $q$ **páratlan**, így az átló által létrehozott két kör páratlan), akkor $\chi = \mathbf{3}$; ha pedig $p$ és $q$ **páros** (pl. $C_4$ főátlóval? Vigyázat: $C_4$ átlója két háromszöget ad, mert $p=2, q=2 \implies p+1=3$ páratlan! Viszont $C_6$ szemközti átlója $p=3, q=3 \implies$ két $4$-es kör, páros!), vagyis **ha $p$ és $q$ egyaránt páratlan ($\ge 3$)**, akkor két páros kör keletkezik, tehát $G$ páros és $\chi = \mathbf{2}$, különben $\chi = \mathbf{3}$.
-  - $\chi'(G) = \mathbf{3}$ mindig ($n \ge 4$)! Valóban: $\Delta(G) = 3 \implies \chi' \ge 3$; és a $3$-élszínezés mindig konstruálható: színezzük az $u-v$ átlót $3$-as színnel; az első $p$ élű $u-v$ utat színezzük $\{1, 2\}$-vel felváltva $u$-nál $1$-gyel indulva (így $v$-nél $c_1 \in \{1, 2\}$-vel ér véget); a második $q \ge 2$ élű $u-v$ utat $u$-nál $2$-vel indítjuk, $v$-nél pedig $c_2 = 3 - c_1$-gyel fejezzük be ($q$ párosnál egyszerű `2, 1, 2, 1, ...`; $q \ge 3$ páratlannál `2, 3, 1, 2, 1, ...` ha `1` kell a végére, ill. `2, 1, 3, 2, ...` ha `2`), elkerülve a $3$-ast az $u$ és $v$ végpontokban!
+  - Legyen $u$ és $v$ az átló két végpontja; ezek a kört két belsőpont-diszjunkt útra vágják, amelyek hossza $p \ge 2$ és $q \ge 2$ ($p + q = n$). Az átlóval együtt két kör jön létre a gráfban, amelyek hossza $p + 1$ és $q + 1$.
+  - $\chi(G)$: Ha $p$ és $q$ **egyaránt páratlan** ($p, q \ge 3$, ami csak páros $n \ge 6$ esetén fordulhat elő), akkor $p + 1$ és $q + 1$ egyaránt páros, az eredeti $C_n$ kör is páros, és minden kör hosszának paritása e két alapciklus összegéből adódva páros, tehát $G$ páros gráf és $\chi = \mathbf{2}$. Minden más esetben — így ha $n$ páratlan, vagy ha $n$ páros és $p, q$ egyaránt páros (például $C_4$-nél $p = q = 2$, ami két háromszögre bont) — legalább az egyik keletkező kör páratlan, tehát $\chi = \mathbf{3}$.
+  - $\chi'(G) = \mathbf{3}$ mindig ($n \ge 4$)! Valóban: $\Delta(G) = 3 \implies \chi' \ge 3$, és a $3$-élszínezés minden $(p, q)$ párra konstruálható a következőképpen. Színezzük az $u-v$ átlót a `3`-as színnel (így sem $u$-ban, sem $v$-ben egyik út sem indulhat `3`-assal):
+    1. *Ha $p$ és $q$ is páros ($p, q \ge 2$):* az első utat színezzük felváltva `1, 2, 1, 2, ..., 1, 2`-vel ($u$-nál `1`, $v$-nél `2`), a másodikat pedig `2, 1, 2, 1, ..., 2, 1`-gyel ($u$-nál `2`, $v$-nél `1`).
+    2. *Ha $p$ és $q$ is páratlan ($p, q \ge 3$):* az első utat színezzük `1, 2, 1, ..., 2, 1`-gyel ($u$-nál és $v$-nél is `1`). A második utat ($q \ge 3$ páratlan) $u$-nál és $v$-nél is `2`-vel kell befejeznünk: $q = 3$-ra `2, 3, 2`, általános páratlan $q \ge 5$-re pedig `2, 3, 2` után $(1, 2)$ párokkal folytatjuk (pl. `2, 3, 2, 1, 2`). A `3`-as szín sosem érintkezik $u$-val vagy $v$-vel.
+    3. *Ha $p$ és $q$ különböző paritású ($n$ páratlan):* az szimmetria miatt feltehető, hogy $q \ge 2$ a páros és $p \ge 3$ a páratlan út. A páros $q$ utat színezzük `2, 1, ..., 2, 1`-gyel ($u$-nál `2`, $v$-nél `1`). A páratlan $p \ge 3$ útnak így $u$-nál `1`-gyel kell indulnia és $v$-nél `2`-vel kell végződnie: $p = 3$-ra `1, 3, 2`, általános páratlan $p \ge 5$-re pedig `1, 3, 2` után `(1, 2)` párokkal folytatjuk (pl. `1, 3, 2, 1, 2`), így itt sem kerül `3`-as szín $u$-hoz vagy $v$-hez!
 
 - **g) $V(G) = \{1, \dots, 100\}$, $ij \in E(G) \iff 0 < |i - j| \le 2$:**
   - $\chi(G) = \mathbf{3}$: az $\{1, 2, 3\}$ csúcsok háromszöget alkotnak ($\chi \ge 3$), és a $c(i) = i \bmod 3$ ($3$-as maradék szerinti) színezés jó, mert $|i - j| \in \{1, 2\}$ sosem ad azonos $3$-as maradékot.

@@ -2,7 +2,14 @@
 
 ### Kombinatorika 1 normál · 2024.
 
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fák fokszámsorozata és irányított fokszámösszeg.** Egy $n$ csúcsú fa élszáma $n-1$, így $\sum \deg(v) = 2(n-1)$; irányított gráfban $\sum d^+(v) = \sum d^-(v) = |E|$.
+- **Körök, komplementer gráf és háromszög-létezés.** Maximális útból kiinduló élek három kört hoznak létre, melyek közül legalább egy páros; ha $|E(G)| \ge \binom{n-1}{2} + 1$, akkor $|E(\overline{G})| \le n - 2$, ami garantálja $G$ összefüggőségét, $n \ge 5$-re pedig Turán/Mantel-érték felett egy $K_3$-at is.
+- **Fibonacci-számok és skatulyaelv paritásvektorokon.** $F_0 = 0$, $F_1 = 1$, $F_n = F_{n-1} + F_{n-2}$ ($n \ge 2$); különböző páronként összegzett halmazoknál a Zeckendorf-felbontás és a bináris paritásvektorok ($2^k$) adnak direkt skatulyaelvi becslést.
+- **Kettős leszámlálás, anagrammák és logikai szita.** Részhalmaz-párok fordított sorrendű leszámlálása ($\sum \binom{n}{k}\binom{k}{m} = \binom{n}{m}2^{n-m}$), ismétléses permutációk résekkel, és korlátos változós egyenletek / univerzális metszetek kizárása szitaformulával.
+
+---
 
 ## 75. feladat
 
@@ -27,6 +34,8 @@ Tehát a fa fokszámsorozata szükségképpen $6, 6, 2, 1, 1, 1, 1, 1, 1, 1, 1, 
 ::: elmelet
 **Elméleti háttér — fokszámösszeg fákban.** Egy $n$ csúcsú fa élszáma mindig $|E| = n - 1$, és a fokszámok összege $2(n - 1)$. Mivel minden összefüggő, $n \ge 2$ csúcsú gráfban a minimális fokszám $\delta(G) \ge 1$, a nagy fokú csúcsok erősen korlátozzák a többi csúcs lehetséges fokait: az átlagos fokszám $\frac{2n-2}{n} < 2$, ezért minél nagyobb fokú csúcsok vannak a fában, annál több 1-edfokú csúcsnak (levélnek) kell lennie.
 :::
+
+---
 
 ## 76. feladat
 
@@ -74,6 +83,8 @@ $$6 = \frac{n - 1}{2} \implies n - 1 = 12 \implies n = 13.$$
 ::: elmelet
 **Elméleti háttér — irányított gráfok fokszámösszege és a skatulyaelv.** Bármely irányított gráfban az összes kimenő fok összege megegyezik az összes bejövő fok összegével és az élek számával: $\sum d^+(v) = \sum d^-(v) = |E|$. Ha $n$ csúcson $n$ darab különböző fokszám szerepel a $\{0, 1, \dots, n-1\}$ tartományból, akkor azok szükségképpen a $0, 1, \dots, n-1$ számok teljes permutációját alkotják, így összegük determinisztikusan $\binom{n}{2}$.
 :::
+
+---
 
 ## 77. feladat
 
@@ -145,6 +156,8 @@ Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan
 **Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
 :::
 
+---
+
 ## 78. feladat
 
 Adott $n \ge 5$ valós szám. Minden lehetséges módon számpárokat képeztünk belőlük, és vettük minden számpárban a számok összegét. Az így kapott $\binom{n}{2}$ összeg közül legalább $(n^2 - 3n + 4)/2$ racionális. Bizonyítsuk be, hogy akkor az összes összeg racionális. Következik-e a feltételből az is, hogy minden megadott szám racionális?
@@ -195,6 +208,8 @@ $$\sum_{v} \deg(v)^2 \le n\,e.$$
 A számtani és négyzetes közép közti egyenlőtlenség (Cauchy–Schwarz) szerint $\sum_v \deg(v)^2 \ge \frac{1}{n}\Big(\sum_v \deg(v)\Big)^2 = \frac{(2e)^2}{n}$. A kettőt összevetve $\frac{4e^2}{n} \le ne$, azaz $e \le \frac{n^2}{4}$. (A korlát éles: a $K_{\lfloor n/2\rfloor, \lceil n/2\rceil}$ teljes páros gráf háromszögmentes, és $\lfloor n^2/4 \rfloor$ éle van.)
 :::
 
+---
+
 ## 79. feladat
 
 Bizonyítsd be, hogy minden pozitív egész szám felírható különböző Fibonacci számok összegeként.
@@ -208,14 +223,13 @@ ahol $f_k = F_{k+1}$ ($k \ge 1$).
 
 Az állítást $N$ szerinti teljes indukcióval bizonyítjuk a **mohó algoritmus** segítségével:
 - **Bázis:** $N = 1 = f_1 = F_2$ (vagy $F_1$), az állítás igaz.
-- **Indukciós feltevés:** Tegyük fel, hogy minden $1 \le k < N$ egész szám felírható különböző Fibonacci-számok összegeként.
+- **Indukciós feltevés:** Tegyük fel, hogy minden $1 \le k < N$ egész szám felírható az $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként.
 - **Indukciós lépés:** Tekintsük az $N$ számot. Válasszuk ki a legnagyobb olyan $F_m$ Fibonacci-számot ($m \ge 2$), amely még nem haladja meg $N$-et:
   $$F_m \le N < F_{m+1}.$$
   - Ha $N = F_m$, akkor $N$ maga egy Fibonacci-szám, a felírás készen van.
-  - Ha $N > F_m$, képezzük az $N' = N - F_m$ maradékot.
-    Mivel $F_m \ge 1$, világos, hogy $1 \le N' < N$.
-    Az indukciós feltevés szerint $N'$ felírható különböző Fibonacci-számok összegeként:
-    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } i_1 < i_2 < \dots < i_r.$$
+  - Ha $N > F_m$, akkor szükségképpen $N \ge 4$ és $m \ge 4$ (hiszen $1 = F_2, 2 = F_3, 3 = F_4$), így képezve az $N' = N - F_m$ maradékot világos, hogy $1 \le N' < N$ és $F_{m-1} \ge F_3 = 2$.
+    Az indukciós feltevés szerint $N'$ felírható a $\{F_2, F_3, \dots\}$ sorozat különböző elemeinek összegeként:
+    $$N' = F_{i_1} + F_{i_2} + \dots + F_{i_r}, \quad \text{ahol } 2 \le i_1 < i_2 < \dots < i_r.$$
     Megmutatjuk, hogy a legnagyobb felhasznált indexre $i_r < m$, azaz $F_m$ biztosan nem szerepel $N'$ felbontásában.
     Mivel $F_{m+1} = F_m + F_{m-1}$, a definícióból:
     $$N' = N - F_m < F_{m+1} - F_m = F_{m-1}.$$
@@ -229,6 +243,8 @@ Az állítást $N$ szerinti teljes indukcióval bizonyítjuk a **mohó algoritmu
 ::: elmelet
 **Elméleti háttér — Zeckendorf-tétel és mohó felbontás.** A Fibonacci-számok rekurziójából ($F_{m+1} - F_m = F_{m-1}$) következik, hogy a legnagyobb $\le N$ Fibonacci-szám levonása után maradó rész szigorúan kisebb, mint az azt megelőző $F_{m-1}$. Emiatt a mohó algoritmus nemcsak különböző, hanem nem szomszédos Fibonacci-számok összegére bontja fel a számot, és ez az előállítás egyértelmű (Zeckendorf-tétel).
 :::
+
+---
 
 ## 80. feladat
 
@@ -265,6 +281,8 @@ $$\sum_{k=m}^n \binom{n}{k} \binom{k}{m} = \binom{n}{m} 2^{n-m}. \quad \blacksqu
 **Elméleti háttér — kettős leszámlálás részhalmazpárokra.** Részhalmazpárok $\{(A, B) : B \subseteq A \subseteq S, |B| = m\}$ megszámlálásakor a sorrend felcserélhető: $A$ választása után $B$ kijelölése a $\sum \binom{n}{k}\binom{k}{m}$ összeget adja, míg $B$ azonnali rögzítése után $A \setminus B$ az $S \setminus B$ tetszőleges részhalmaza lehet, ami $\binom{n}{m}2^{n-m}$ lehetőséget ad.
 :::
 
+---
+
 ## 81. feladat
 
 17 doboz mindegyikében piros, kék, sárga és zöld golyók vannak. Bizonyítsuk be, hogy található két olyan doboz, amelyekben együttvéve mind a négyféle golyóból páros sok van!
@@ -294,6 +312,8 @@ Ebben a két dobozban mind a négyféle golyó összege páros. $\blacksquare$
 ::: elmelet
 **Elméleti háttér — skatulyaelv $\mathbb{Z}_2^d$ felett.** Ha $d$ darab független paritási feltételt vizsgálunk, az állapotok a $d$ dimenziós bináris tér elemei, melynek mérete $2^d$. Ha több mint $2^d$ objektumunk van, a skatulyaelv miatt legalább kettő azonos állapotú lesz. Mivel modulo $2$ a különbség megegyezik az összeggel ($x + y \equiv 0 \iff x \equiv y$), az azonos állapotú párok összege minden koordinátában páros.
 :::
+
+---
 
 ## 82. feladat
 
@@ -332,6 +352,8 @@ $$N = 142\,506 - 6 \cdot 15\,504 + 15 \cdot 252 = 142\,506 - 93\,024 + 3\,780 = 
 **Elméleti háttér — szitaformula számjegyösszegre.** Felső korláttal terhelt összegek számlálásánál ($x_1 + \dots + x_n = K$, $0 \le x_i \le M$) a standard módszer a logikai szita: a komplementer feltételek ($x_i \ge M + 1$) változócserével ($x_i' = x_i - (M+1)$) sima nemnegatív diofantikus egyenletekre vezetnek, melyek megoldásszáma az $\binom{K' + n - 1}{n - 1}$ képlettel adódik.
 :::
 
+---
+
 ## 83. feladat
 
 Hány anagrammája van a KRASZNAHORKAI szónak, amelyben
@@ -357,8 +379,6 @@ Számoljuk meg a KRASZNAHORKAI szó betűit:
 Az összes lehetséges anagramma száma (ismétléses permutáció):
 $$N_{\text{összes}} = \frac{13!}{2! \, 2! \, 3! \, 1! \, 1! \, 1! \, 1! \, 1! \, 1!} = \frac{13!}{24} = 259\,459\,200.$$
 
----
-
 **a) Nem követi egymást közvetlenül három A betű:**
 
 Számoljuk ki a komplementer esetet: hány olyan anagramma van, ahol a három A egymás mellett áll, vagyis tartalmazza az „AAA” blokkot.
@@ -372,8 +392,6 @@ $$\frac{11!}{2! \, 2!} = \frac{11!}{4} = 9\,979\,200.$$
 
 A keresett anagrammák száma tehát az összes esetből a komplementer levonásával:
 $$N_{\text{összes}} - \frac{11!}{4} = \frac{13!}{24} - \frac{11!}{4} = \frac{11!}{4} \left(\frac{13 \cdot 12}{6} - 1\right) = \frac{11!}{4} (26 - 1) = 25 \cdot 9\,979\,200 = \mathbf{249\,480\,000}.$$
-
----
 
 **b) Semelyik két A nincs egymás mellett:**
 
@@ -392,6 +410,8 @@ $$\frac{10!}{4} \cdot \binom{11}{3} = 907\,200 \cdot 165 = \mathbf{149\,688\,000
 ::: elmelet
 **Elméleti háttér — anagrammák és tiltott szomszédságok.** Ismétléses permutációnál az azonos betűk megkülönböztethetetlenek. (a) Egymás melletti betűknél a betűcsoportot egyetlen új szimbólumként kezeljük („összeragasztás”), majd a komplementer elvvel vonjuk le az összesből. (b) Ha semelyik két azonos betű nem lehet szomszédos, a többi betűt rendezzük el először, és a köztük keletkező résekbe skatulyázzuk be az azonos betűket kombinációval ($\binom{m+1}{k}$).
 :::
+
+---
 
 ## 84. feladat
 
@@ -424,8 +444,9 @@ Jelölje $A_i$ ($i = 1, \dots, k$) azon választások halmazát, ahol az $i$-edi
   $$|A_{i_1} \cap A_{i_2} \cap A_{i_3}| = 0.$$
 
 A szitaformula szerint a jó elrendezések száma:
-$$N = \binom{k}{2}^n - \sum_{i=1}^k |A_i| + \sum_{1 \le i < j \le k} |A_i \cap A_j|$$
-$$N = \binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}.$$
+$$N = \binom{k}{2}^n - \sum_{i=1}^k |A_i| + \sum_{1 \le i < j \le k} |A_i \cap A_j| = \binom{k}{2}^n - k(k - 1)^n + \binom{k}{2}.$$
+
+*(Ellenőrzés kis értékekre: $k = 3, n = 2$ esetén minden barát $2$-t kap $3$ képeslapból, így skatulyaelv szerint biztosan lesz közös lapjuk — és valóban $\binom{3}{2}^2 - 3 \cdot 2^2 + \binom{3}{2} = 9 - 12 + 3 = 0$. Ha viszont $k = 3, n = 3$, akkor a három barátnak a $\{1,2\}, \{2,3\}, \{1,3\}$ párokat oszthatjuk ki tetszőleges $3! = 6$ sorrendben, és a képletből is $3^3 - 3 \cdot 2^3 + 3 = 27 - 24 + 3 = 6$ adódik!)*
 
 ::: elmelet
 **Elméleti háttér — szitaformula és metszetek leállása.** A szitaformula alkalmazásakor a magasabb rendű metszetek gyakran strukturális okokból üressé válnak: mivel egy személy kapacitása $2$ képeslap, semelyik személy nem kaphat $3$ közös képeslapot, így a háromszoros és magasabb metszetek mind $0$-k. A formula emiatt mindössze három tagból áll.

@@ -2,6 +2,16 @@
 
 ### Kombinatorika 1 normál · Gyakorló feladatsor megoldásai
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Másodrendű állandó együtthatós homogén lineáris rekurzió.** Az $a_n = A a_{n-1} + B a_{n-2}$ ($B \neq 0$) rekurzió megoldástere $2$-dimenziós vektortér (a megoldást $2$ kezdőérték, pl. $a_1, a_2$ vagy $a_0, a_1$ egyértelműen meghatározza).
+- **Karakterisztikus egyenlet és gyöktípusok.** Az $a_n = r^n$ próbamegoldás az $r^2 - Ar - B = 0$ egyenletre vezet:
+  - két különböző (valós vagy konjugált komplex) gyök ($r_1 \neq r_2$) esetén az általános megoldás $a_n = c_1 r_1^n + c_2 r_2^n$;
+  - egyetlen kétszeres gyök ($r_0$) esetén az általános megoldás $a_n = (c_1 + c_2 n) r_0^n$.
+- **Rekurzió felírása kombinatorikai objektumokra.** Az első vagy utolsó elem esetszétválasztásával (diszjunkt esetek összege, vagy komplementer eset kivonása) az $n$ hosszúságú objektumok számát visszavezetjük az $n-1, n-2, \dots$ hosszúságúakra, ügyelve az $a_0 = 1$ (üres szó / üres halmaz / $0$ költés) és $a_1, a_2$ kezdőértékekre.
+
+---
+
 ## 1. feladat
 
 Oldd meg az alábbi rekurziókat!
@@ -55,10 +65,13 @@ Kivonva az elsőből a másodikat (vagy a másodikból az elsőt): $c_2 = \frac{
 $$a_n = \left(\frac{7}{25} - \frac{2}{25}n\right) 5^n = \mathbf{(7 - 2n)5^{n-2}}.$$
 
 ::: elmelet
-**Elméleti háttér — a másodrendű karakterisztikus egyenlet három esete.** Az $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ rekurzió karakterisztikus egyenlete $r^2 - c_1 r - c_2 = 0$:
-1. Ha két különböző valós gyök van ($r_1 \neq r_2$), $a_n = A r_1^n + B r_2^n$.
-2. Ha két konjugált komplex gyök van ($r_{1,2} = \rho e^{\pm i\varphi}$), a komplex alak ugyanúgy érvényes, amely valós formában $\rho^n(u\cos(n\varphi) + v\sin(n\varphi))$ oszcilláló sorozatot ad.
-3. Ha $r_0$ kétszeres gyök, az alaptér bázisa $r_0^n$ és $n r_0^n$, így $a_n = (A + Bn)r_0^n$.
+**Elméleti háttér — a megoldótér szerkezete és a kétszeres gyök bizonyítása.** Az $a_n = A a_{n-1} + B a_{n-2}$ ($B \neq 0$) rekurziót kielégítő sorozatok $2$-dimenziós vektorteret alkotnak (mivel két egymást követő tag, $a_0$ és $a_1$, már egyértelműen rögzíti az összes többit). Így elég két lineárisan független megoldást találni!
+1. Ha két különböző valós gyök van ($r_1 \neq r_2$), $r_1^n$ és $r_2^n$ függetlenek, így $a_n = c_1 r_1^n + c_2 r_2^n$.
+2. Ha két konjugált komplex gyök van ($r_{1,2} = \rho e^{\pm i\varphi}$), a komplex alak ugyanúgy érvényes, és mivel az együtthatók konjugáltjai egymásnak, valós formában $\rho^n(u\cos(n\varphi) + v\sin(n\varphi))$ oszcilláló sorozatot ad.
+3. **Tétel (kétszeres gyök).** Ha $r_0$ kétszeres gyöke $r^2 - Ar - B = 0$-nak (azaz $A = 2r_0$ és $B = -r_0^2$, továbbá $r_0 \neq 0$), akkor $b_n = n r_0^n$ is megoldása a rekurziónak, és lineárisan független $r_0^n$-től.
+   *Bizonyítás.* Helyettesítsük $b_n = n r_0^n$-et a rekurzió jobb oldalába:
+   $$A b_{n-1} + B b_{n-2} = 2r_0 \cdot (n - 1)r_0^{n-1} - r_0^2 \cdot (n - 2)r_0^{n-2} = \big(2(n - 1) - (n - 2)\big) r_0^n = n r_0^n = b_n.$$
+   Mivel $b_n / r_0^n = n$ nem konstans, $r_0^n$ és $n r_0^n$ lineárisan függetlenek, így együtt kifeszítik a teljes $2$-dimenziós megoldóteret: $a_n = (c_1 + c_2 n)r_0^n$. $\blacksquare$
 :::
 
 ---

@@ -2,7 +2,14 @@
 
 ### Kombinatorika 1 normál · Házi feladat · 2026.11.20.
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Minimális feszítőfa és Kruskal-algoritmus.** Egy összefüggő élsúlyozott gráf minimális összsúlyú feszítőfája megtalálható a Kruskal-algoritmussal (az éleket nemcsökkenő súlysorrendben vizsgálva mindig felvesszük a kört nem záró élt); azonos súlyok különböző sorrendjével *minden* minimális feszítőfa előállítható.
+- **Élcsere-tulajdonság.** Két különböző feszítőfa bármely $e \in E(T_1) \setminus E(T_2)$ éléhez létezik olyan $f \in E(T_2) \setminus E(T_1)$ él, hogy $T_1 - e + f$ és $T_2 - f + e$ is feszítőfa; ha $T_1$ és $T_2$ minimálisak, akkor szükségképpen $w(e) = w(f)$.
+
 *(Az eredeti 1. feladat megoldása az [5. megoldások] 86. feladatánál található.)*
+
+---
 
 ## 1. feladat (az eredeti lap 2. feladata)
 

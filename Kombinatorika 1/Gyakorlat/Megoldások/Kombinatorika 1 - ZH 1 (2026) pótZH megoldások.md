@@ -2,6 +2,16 @@
 
 ### Kombinatorika 1 normál · 2026.
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Ismétléses kombináció (kompozíciók és nemcsökkenő sorozatok).** Az $y_1 + \dots + y_m = k$ egyenlet nemnegatív megoldásainak száma $\binom{k + m - 1}{m - 1}$, pozitív megoldásainak ($y_i \ge 1$) száma $\binom{k - 1}{m - 1}$.
+- **Körkörös elrendezés és komplementer leszámlálás.** $n$ megkülönböztethető elem kerekasztal melletti elforgatástól eltekintett elrendezéseinek száma $(n-1)!$; összeragasztott blokkokkal és szimmetrikus tiltások kivonásával kezeljük a szomszédsági feltételeket.
+- **Kettős leszámlálás és Vandermonde-azonosság.** Ugyanazt a kitüntetett elemes kombinatorikai konfigurációt két sorrendben számoljuk le (pl. női elnökös $n$-tagú bizottság); hasonlóan $\sum_{k=0}^r \binom{a}{k}\binom{b}{r-k} = \binom{a+b}{r}$.
+- **Homogén lineáris rekurziók és szürjekciók.** Az állandó együtthatós lineáris rekurzió zárt alakja a karakterisztikus egyenlet gyökeiből adódik; $n$ elem $k$ megkülönböztethető nemüres halmazba történő beosztásainak száma a szitaformula segítségével $\sum_{j=0}^k (-1)^j \binom{k}{j}(k-j)^n$.
+- **Maximális párosítás és kétdimenziós skatulyaelv.** Maximális párosítás minden $e$ éléhez a többi él csatlakozik, így nagy fokszámkorlát mellett alsó korlát adható $\nu(G)$-re; táblázatok kétszínű színezésénél az oszloponkénti skatulyaelv a sorpárok száma felett kényszerít monokromatikus téglalapot.
+
+---
+
 ## 1. feladat
 
 Az 1, 2, 3, 4, 5, 6 számokból nyolctagú nemcsökkenő sorozatokat készítünk; egy szám többször is szerepelhet. Hány ilyen sorozat van, ha

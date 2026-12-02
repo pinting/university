@@ -2,7 +2,15 @@
 
 ### Kombinatorika 1 normál · 2023. november 25.
 
-Emlékeztetőül, a Fibonacci-sorozat definíciója: $F_0 = 0$, $F_1 = 1$, $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Fibonacci-sorozat.** $F_0 = 0$, $F_1 = 1$, és $n \ge 2$ esetén $F_n = F_{n-1} + F_{n-2}$.
+- **Kompozíciók (rendezett felbontások) és ismétléses kombináció.** Az $N$ szám $k$ pozitív összeadandóra való bontásainak száma $\binom{N-1}{k-1}$, tetszőleges számú tagra bontva $2^{N-1}$.
+- **Skatulyaelv paritási és prefixösszeg-érveléssel.** Táblázatösszegeknél a kétszeres leszámlálás paritása ellentmondást adhat a teljes értéktartomány összegének paritásával; prefixösszegeknél ($s_0 = 0, s_1, \dots$) két azonos $\bmod\ m$ maradék ad $m$-mel osztható részösszeget.
+- **Logikai szita (derangement) és kettős leszámlálás.** Fixpontmentes permutációk száma $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$; a $\sum k^2 \binom{n}{k} = n(n+1)2^{n-2}$ azonosság „bizottság + elnök + titkár (akik egybeeshetnek)” leszámlálásával igazolható.
+- **Leghosszabb út módszere ($\delta(G) \ge 3$).** Maximális egyszerű út végpontjának minden szomszédja az úton van, így három belső kör keletkezik, amelyek közül legalább egy páros hosszúságú.
+
+---
 
 ## 1. feladat
 
@@ -31,6 +39,8 @@ $$2^{24} - 1 = 16\,777\,216 - 1 = \mathbf{16\,777\,215}.$$
 ::: elmelet
 **Elméleti háttér — kompozíciók és pálcika-golyó módszer.** Egy $n$ szám $k$ darab pozitív egész tag összegére való felbontásainak száma a sorrend figyelembevételével $\binom{n-1}{k-1}$. Az összes pozitív tagú kompozíciók száma tetszőleges tagszám mellett $\sum_{k=1}^n \binom{n-1}{k-1} = 2^{n-1}$.
 :::
+
+---
 
 ## 2. feladat
 
@@ -63,6 +73,8 @@ Látható, hogy $a_n = F_{n+2}$.
 ::: elmelet
 **Elméleti háttér — szomszédmentes részhalmazok és Fibonacci-rekurzió.** Az utolsó elem szerinti esetszétválasztás közvetlenül a Fibonacci-rekurzióra ($a_n = a_{n-1} + a_{n-2}$) vezet. Ismert összefüggés a binomiális együtthatókkal is: $a_n = \sum_{k \ge 0} \binom{n - k + 1}{k} = F_{n+2}$.
 :::
+
+---
 
 ## 3. feladat
 
@@ -107,8 +119,8 @@ $$2025 \text{ (sorösszeg)} + 2025 \text{ (oszlopösszeg)} + 1 \text{ (főátló
 
    - **A $\{2025, \dots, 6075\}$ halmaz elemeinek összege:**
      Ha mind a 4051 szám megjelenne egyszer, az összegük:
-     $$\sum_{k=2025}^{6075} k = \frac{2025 + 6075}{2} \cdot 4051 = 4100 \cdot 4051 = 16\,609\,100,$$
-     ami **PÁROS** szám (hiszen a 4100 páros)!
+     $$\sum_{k=2025}^{6075} k = \frac{2025 + 6075}{2} \cdot 4051 = 4050 \cdot 4051 = 16\,406\,550,$$
+     ami **PÁROS** szám (hiszen a $4050$ páros)!
      *(Vagy paritással: az intervallum első száma 2025 (páratlan), utolsó száma 6075 (páratlan). A páratlan számok száma $\frac{6075 - 2025}{2} + 1 = 2026$, ami páros, így a páratlan számok összege páros, a párosaké páros, a teljes összeg páros.)*
 
 4. **Ellentmondás:**
@@ -118,6 +130,8 @@ $$2025 \text{ (sorösszeg)} + 2025 \text{ (oszlopösszeg)} + 1 \text{ (főátló
 ::: elmelet
 **Elméleti háttér — kettős összegzés és paritási invariáns.** Amikor az értékek elméleti tartománya méretében megegyezik a minták számával, az injektivitás (különbözőség) szürjektivitást kényszerít ki: minden lehetséges értéknek pontosan egyszer kell előfordulnia. Ezt gyakran paritási ellentmondással cáfoljuk: a rendszert leíró összesített invariáns (itt $2S + \text{átló}$) paritása összevethető a teljes értékkészlet összegének paritásával.
 :::
+
+---
 
 ## 4. feladat
 
@@ -139,8 +153,6 @@ A logikai szita formula szerint:
 $$D_6 = 6! \sum_{k=0}^6 \frac{(-1)^k}{k!} = 720 \left(1 - 1 + \frac{1}{2!} - \frac{1}{3!} + \frac{1}{4!} - \frac{1}{5!} + \frac{1}{6!}\right)$$
 $$D_6 = 720 \left(\frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120} + \frac{1}{720}\right) = 360 - 120 + 30 - 6 + 1 = \mathbf{265}.$$
 
----
-
 **b) Egy borítékba több levél is kerülhet:**
 
 **$\mathbf{5^6 = 15\,625}$ féleképpen.**
@@ -154,6 +166,8 @@ $$5^6 = \mathbf{15\,625}.$$
 ::: elmelet
 **Elméleti háttér — derangement és független függvények.** (a) Bijekciók esetén (minden dobozba 1 golyó) a feltételek erősen csatoltak, a megoldást a szitaformula általános derangement-képlete ($n! \sum \frac{(-1)^k}{k!} = [\frac{n!}{e}]$) adja. (b) Általános leképezéseknél a kapacitáskorlát nélkül a komponensek szétesnek független választások szorzatára: minden elem a sajátján kívüli $n - 1$ dobozba mehet, így a válasz $(n - 1)^n$.
 :::
+
+---
 
 ## 5. feladat
 
@@ -203,6 +217,8 @@ $$\sum_{k=0}^n k^2 \binom{n}{k} = n(n+1) 2^{n-2}. \quad \blacksquare$$
 ::: elmelet
 **Elméleti háttér — tisztviselő-választás modell és generátorfüggvények.** A $k^2$ szorzó kombinatorikusan egy rendezett pár kiválasztását jelenti a $k$ elemű halmazból. Mivel a pár két eleme lehet azonos vagy különböző, az esetbontás a $k^2 = k(k-1) + k$ azonosság kombinatorikus megfelelője (ahol $\binom{k}{2} = \frac{k(k-1)}{2}$ két különböző elem kiválasztása).
 :::
+
+---
 
 ## 6. feladat
 
@@ -273,6 +289,8 @@ Mivel minden esetben találunk páros hosszúságú kört, a gráfban **biztosan
 ::: elmelet
 **Elméleti háttér — leghosszabb út technika és körparitás.** Az extremális gráfelmélet egyik legerősebb módszere a leghosszabb út vizsgálata: ha egy $P$ egyszerű út maximális hosszúságú, akkor végpontjaiból nem indulhat él a $P$-n kívüli csúcsokba, így minden szomszédjuk magán a $P$ úton helyezkedik el. Ha a minimális fokszám $\delta(G) \ge 3$, akkor a kezdőpontnak a közvetlen szomszédján kívül még legalább két éle (húrja) vezet az út későbbi pontjaiba, melyek három különböző kört határoznak meg. A három kör hosszai ($i$, $j$ és $j - i + 2$) közül a paritási összefüggések miatt legalább az egyik szükségszerűen páros.
 :::
+
+---
 
 ## 7. feladat
 

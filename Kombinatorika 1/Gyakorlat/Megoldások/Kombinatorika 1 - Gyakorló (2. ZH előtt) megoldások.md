@@ -2,6 +2,16 @@
 
 ### Kombinatorika 1 normál · 2026.
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Cayley tétele és komponensek összekötése fává.** Egy $k$ csúcsú címkézett teljes gráf feszítőfáinak száma $k^{k-2}$. Ha $k$ diszjunkt komponenst ($m$-csúcsú fákat) kötünk össze egyetlen fává úgy, hogy a csúcsokon fokszámkorlát van (pl. minden csúcsra legfeljebb egy új él illeszkedhet), akkor a „szuperfa” $d_1, \dots, d_k$ fokszámaiból minden komponensben $d_i$ különböző végpontot kell kijelölnünk.
+- **Euler-féle poliédertétel és konvex poliéderek.** Egy konvex poliéder csúcs-él gráfa $3$-szorosan összefüggő egyszerű síkgráf, így teljesül rá az $n - e + t = 2$ egyenlet, valamint a kézfogási lemma a lapokra ($2e = \sum f_i$) és a csúcsokra ($2e = \sum \deg(v)$).
+- **Duális gráf és síkgráfok színezése.** Egy felosztás tartományainak duális gráfjában akkor szerepel él, ha két tartománynak közös határéle van; külső tartomány nélkül a konvex sokszög nem metsző átlói által adott felosztás belső duálisa fa, tehát $2$-színezhető.
+- **Petersen $2$-faktor-tétele és Euler-séták.** Minden páros fokszámú reguláris gráf felbontható élidegen $2$-reguláris feszítő részgráfokra ($2$-faktorokra, azaz körök diszjunkt uniójára). Általában egy $2k$ ($k \ge 1$) páratlan fokú csúccsal rendelkező összefüggő gráf minimálisan $k$ élidegen nyílt vonallal rajzolható le ($k - 1$ ceruzafelemeléssel).
+- **Szorzatszínezés és erdőbontás.** Ha egy egyszerű gráf élhalmaza két erdőre bontható, akkor kromatikus száma legfeljebb $2 \cdot 2 = 4$.
+
+---
+
 ## 1. feladat
 
 Adott négy, páronként diszjunkt csúcshalmazú fa, egyenként öt címkézett csúccsal. Hányféleképpen egészíthető ki az egyesítésük egyetlen fává úgy, hogy minden csúcsra legfeljebb egy új él illeszkedjen?
