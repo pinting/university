@@ -2,35 +2,45 @@
 
 ### I. Mat. BSc Analízis 1 · 2026/27 első félév
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Implicit és inverz differenciálás, geometriai alkalmazások:** ortogonális görbeseregek ($x^2 - y^2 = a$ és $xy = b$), páros függvény deriváltjának paritása, parabola optikai fókuszáló tulajdonsága, inverz deriváltja konkrét pontban ($x^x$).
+- **Középértéktételek és következményeik:** Rolle-tétel (gyökök számának felső becslése), Lagrange-féle középértéktétel (Lipschitz-tulajdonság $\operatorname{arctg}$-re, egyenlőtlenség-bizonyítás $f'\ge g'$-ből), Cauchy-féle középértéktétel teljes bizonyítása.
+- **Deriváltfüggvények tulajdonságai és szélsőérték-számítás:** a derivált Baire 1 tulajdonsága, $x^m(1-x)^n$ abszolút szélsőértékei $[0, 1]$-en.
+
 ## 152. feladat
 
 Bizonyítsuk be, hogy az $x^2 - y^2 = a$ és az $xy = b$ görbék merőlegesen metszik egymást!
 
 **Megoldás.**
 
-Legyen $(x_0, y_0)$ a két görbe egy tetszőleges közös pontja. Két görbe merőlegesen metszi egymást a metszéspontban, ha az ott húzott érintőik merőlegesek egymásra.
+Legyen $(x_0, y_0) \in \mathbb{R}^2$ a két görbe egy tetszőleges közös pontja, tehát $x_0^2 - y_0^2 = a$ és $x_0 y_0 = b$. Két görbe pontosan akkor metszi egymást merőlegesen ebben a pontban, ha az ott húzott érintőik merőlegesek egymásra.
 
-**1. eset: $b \ne 0$.** Mivel $x_0 y_0 = b \ne 0$, sem $x_0$, sem $y_0$ nem lehet nulla.
+**1. eset: $b \neq 0$ (általános eset — hiperbolák metszése):**
+Mivel $x_0 y_0 = b \neq 0$, egyik koordináta sem nulla: $x_0 \neq 0$ és $y_0 \neq 0$. Emiatt $(x_0, y_0)$ egy kis környezetében mindkét görbe lokálisan kifejezhető egy differenciálható $y = y(x)$ függvény alakjában:
+- Az $xy = b$ görbe $x_0$ közelében az $y_2(x) = \frac{b}{x}$ függvény grafikonja, amelynek érintőmeredeksége $x_0$-ban:
+  $$y_2'(x_0) = -\frac{b}{x_0^2} = -\frac{x_0 y_0}{x_0^2} = -\frac{y_0}{x_0}.$$
+  *(Implicit deriválással ugyanez: $(xy)' = y + x y' = 0 \implies y_2' = -\frac{y_0}{x_0}$.)*
+- Az $x^2 - y^2 = a$ görbe $(x_0, y_0)$ közelében — mivel $y_0 \neq 0$, és $x_0^2 - a = y_0^2 > 0$ — az $y_1(x) = \operatorname{sgn}(y_0)\sqrt{x^2 - a}$ függvény grafikonja, amely differenciálható $x_0$-ban:
+  $$y_1'(x_0) = \operatorname{sgn}(y_0) \frac{2x_0}{2\sqrt{x_0^2 - a}} = \frac{x_0}{\operatorname{sgn}(y_0)|y_0|} = \frac{x_0}{y_0}.$$
+  *(Implicit deriválással ugyanez: $2x - 2y y' = 0 \implies y_1' = \frac{x_0}{y_0}$.)*
 
-- Az $x^2 - y^2 = a$ egyenletet $x$ szerint implicit módon deriválva (az $y = y(x)$ feltevéssel):
-  $$2x - 2y y' = 0 \quad \Longrightarrow \quad y'_1(x_0, y_0) = \frac{x_0}{y_0}.$$
-- Az $xy = b$ egyenletet $x$ szerint implicit módon deriválva:
-  $$y + x y' = 0 \quad \Longrightarrow \quad y'_2(x_0, y_0) = -\frac{y_0}{x_0}.$$
+Számítsuk ki a két érintő meredekségének szorzatát:
+$$y_1'(x_0) \cdot y_2'(x_0) = \frac{x_0}{y_0} \cdot \left(-\frac{y_0}{x_0}\right) = -1.$$
+Mivel két egyenes meredekségeinek szorzata $-1$, az érintők merőlegesek egymásra!
 
-Számítsuk ki az érintők meredekségeinek szorzatát:
-$$y'_1(x_0, y_0) \cdot y'_2(x_0, y_0) = \frac{x_0}{y_0} \cdot \left(-\frac{y_0}{x_0}\right) = -1.$$
-Mivel két egyenes meredekségének szorzata $-1$, az érintők merőlegesek egymásra, tehát a görbék valóban merőlegesen metszik egymást.
-
-**2. eset: $b = 0$.** Ekkor $xy = 0$, vagyis a görbe az $x$- és az $y$-tengely uniója.
-- Ha $a > 0$, akkor $x^2 - y^2 = a$ a $(\pm\sqrt{a}, 0)$ pontokban metszi az $y = 0$ egyenest ($x$-tengely). Itt a hiperbola érintője függőleges ($x = \pm\sqrt{a}$), az $x$-tengely érintője vízszintes ($y = 0$), ezek merőlegesek.
-- Ha $a < 0$, akkor a metszéspontok a $(0, \pm\sqrt{-a})$ pontok az $y$-tengelyen; itt a hiperbola érintője vízszintes, az $y$-tengely függőleges, amelyek szintén merőlegesek.
-- Ha $a = b = 0$, a görbék az origóban találkoznak, de ott nem differenciálható elágazási pont van.
+**2. eset: $b = 0$ (a koordinátatengelyek és a hiperbolák metszése):**
+Ha $b = 0$, akkor az $xy = 0$ egyenlet a koordinátatengelyek uniója ($x = 0$ vagy $y = 0$).
+- Ha $a > 0$: az $x^2 - y^2 = a$ egyenletből $y = 0$ esetén $x = \pm\sqrt{a}$ (a két tengelypont). A $(\pm\sqrt{a}, 0)$ pontokban a hiperbola érintője függőleges (hiszen $x = \pm\sqrt{a + y^2}$ és $\frac{dx}{dy}\big|_{y=0} = 0$), míg az $y = 0$ egyenes ($x$-tengely) vízszintes — a két érintő tehát merőleges.
+- Ha $a < 0$: $x = 0$ esetén $y = \pm\sqrt{-a}$. A $(0, \pm\sqrt{-a})$ pontokban a hiperbola érintője vízszintes ($y'_1(0) = 0$), az $x = 0$ ($y$-tengely) pedig függőleges — itt is merőlegesen metszik egymást!
+- *(Ha $a = b = 0$: az $x^2 - y^2 = 0$ egyenlet az $y = \pm x$ két egyenes, amely az $x$- és $y$-tengelyeket az origóban $45^\circ$-os szögben metszi — a $(0, 0)$ szinguláris pontban egyik görbének sincs egyetlen érintője, így az állítás nyilván a $(a, b) \neq (0, 0)$ sima metszéspontokra vonatkozik.)* $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — ortogonális trajektóriák és a Cauchy–Riemann-egyenletek.**
-Két görbesereg ortogonális, ha minden metszéspontban az érintőik merőlegesek egymásra. Vektoros szempontból az $F(x, y) = x^2 - y^2 - a = 0$ és $G(x, y) = xy - b = 0$ szintvonalak normálvektorai a gradiensvektorok: $\nabla F = (2x, -2y)$ és $\nabla G = (y, x)$. A skaláris szorzatuk:
-$$\nabla F \cdot \nabla G = 2x \cdot y + (-2y) \cdot x = 2xy - 2xy = 0.$$
-Komplex függvénytani háttér: a $w = z^2 = (x + iy)^2 = (x^2 - y^2) + i(2xy)$ leképezés valós és képzetes része harmonikus és eleget tesz a Cauchy–Riemann-egyenleteknek, így a valós és képzetes rész szintvonalai automatikusan ortogonális hálót alkotnak.
+**Elméleti háttér — ortogonális trajektóriák és a komplex négyzetre emelés.**
+
+*Miért merőleges ez a két hiperbolasereg?* Tekintsük a komplex síkon a $w = z^2$ függvényt ($z = x + iy$):
+$$z^2 = (x + iy)^2 = (x^2 - y^2) + i(2xy).$$
+Ennek valós része $u(x, y) = x^2 - y^2$, képzetes része $v(x, y) = 2xy$. A komplex analízis szerint egy szöghelyes (konform) leképezés valós és képzetes részének szintvonalai ($u = a$ és $v = 2b$) minden reguláris pontban merőlegesek egymásra, hiszen a szintvonalak normálvektorai $\nabla u = (2x, -2y)$ és $\nabla v = (2y, 2x)$, skaláris szorzatuk pedig $4xy - 4xy = 0$.
 :::
 
 ## 153. feladat
@@ -39,27 +49,31 @@ Mutassuk meg, hogy ha $f : \mathbb{R} \to \mathbb{R}$ páros és differenciálha
 
 **Megoldás.**
 
-A feltétel szerint $f(-x) = f(x)$ minden $x \in \mathbb{R}$-re. Meg kell mutatnunk, hogy $f'(-x) = -f'(x)$ minden $x \in \mathbb{R}$-re.
+A feltétel szerint $f(-x) = f(x)$ minden $x \in \mathbb{R}$-re. Azt kell igazolnunk, hogy $f'(-x) = -f'(x)$ minden $x \in \mathbb{R}$-re.
 
-**1. módszer (közvetlenül a definícióból):**
-A derivált definíciója szerint a $-x$ helyen:
-$$f'(-x) = \lim_{h \to 0} \frac{f(-x + h) - f(-x)}{h}.$$
-Mivel $f$ páros, $f(-x) = f(x)$, és $f(-x + h) = f(-(x - h)) = f(x - h)$. Ezt behelyettesítve:
-$$f'(-x) = \lim_{h \to 0} \frac{f(x - h) - f(x)}{h}.$$
-Alkalmazzuk a $k = -h$ helyettesítést. Mivel $h \to 0 \iff k \to 0$:
-$$f'(-x) = \lim_{k \to 0} \frac{f(x + k) - f(x)}{-k} = -\lim_{k \to 0} \frac{f(x + k) - f(x)}{k} = -f'(x).$$
-Ez pontosan azt jelenti, hogy $f'$ páratlan függvény.
-
-**2. módszer (láncszabállyal):**
-Legyen $g(x) = f(-x) = (f \circ \varphi)(x)$, ahol $\varphi(x) = -x$. A láncszabály szerint:
+**1. módszer (a láncszabály segítségével):**
+Tekintsük a $g(x) = f(-x)$ függvényt ($\mathbb{R} \to \mathbb{R}$). Ez felírható $g = f \circ \varphi$ kompozícióként, ahol $\varphi(x) = -x$ mindenütt differenciálható és $\varphi'(x) = -1$. Mivel $f$ is differenciálható $\mathbb{R}$-en, a láncszabály szerint:
 $$g'(x) = f'(\varphi(x)) \cdot \varphi'(x) = f'(-x) \cdot (-1) = -f'(-x).$$
-Másrészt $f$ páros volta miatt minden $x$-re $g(x) = f(x)$, így a deriváltjaik is megegyeznek: $g'(x) = f'(x)$. A kettőt egyenlővé téve:
-$$f'(x) = -f'(-x) \quad \Longleftrightarrow \quad f'(-x) = -f'(x).$$
+Másrészt $f$ páros volta miatt $g(x) = f(x)$ minden $x \in \mathbb{R}$-re, tehát deriváltjaik is azonosak: $g'(x) = f'(x)$. Összevetve:
+$$f'(x) = -f'(-x) \iff f'(-x) = -f'(x) \qquad \forall x \in \mathbb{R}.$$
+
+**2. módszer (közvetlenül a derivált definíciójából):**
+Legyen $x \in \mathbb{R}$ tetszőleges. A definíció szerint $-x$-ben:
+$$f'(-x) = \lim_{h \to 0} \frac{f(-x + h) - f(-x)}{h}.$$
+Használjuk fel $f$ párosságát mindkét tagra ($f(-x + h) = f(-(x - h)) = f(x - h)$ és $f(-x) = f(x)$):
+$$f'(-x) = \lim_{h \to 0} \frac{f(x - h) - f(x)}{h}.$$
+Alkalmazzuk a $k = -h$ helyettesítést ($h \to 0 \iff k \to 0$, és $h \neq 0 \iff k \neq 0$):
+$$f'(-x) = \lim_{k \to 0} \frac{f(x + k) - f(x)}{-k} = -\lim_{k \to 0} \frac{f(x + k) - f(x)}{k} = -f'(x).$$
+Mindkét módszerrel igazoltuk, hogy $f'$ páratlan. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — szimmetriák és derivált.**
-Ha egy függvény páros, grafikonja szimmetrikus az $y$-tengelyre. Az $x$ és $-x$ pontokbeli érintők egymás tükörképei az $y$-tengelyre, így meredekségeik egymás ellentettjei: $f'(-x) = -f'(x)$.
-Speciálisan $x = 0$-ban: $f'(0) = -f'(0) \implies 2f'(0) = 0 \implies f'(0) = 0$. Vagyis minden mindenütt differenciálható páros függvénynek az origóban vízszintes az érintője. Hasonlóan bizonyítható, hogy páratlan differenciálható függvény deriváltja páros.
+**Elméleti háttér — szimmetria és deriválás.**
+
+*Geometriai kép.* Páros függvény grafikonja tengelyesen szimmetrikus az $y$-tengelyre: az $(-x, f(-x))$ pontbeli érintő az $(x, f(x))$ pontbeli érintő tükörképe, ezért meredeksége az ellentettje ($f'(-x) = -f'(x)$). Speciálisan $x = 0$-ra $f'(0) = -f'(0) \implies f'(0) = 0$: minden az origóban differenciálható páros függvénynek ott vízszintes érintője van (pl. $\cos x, x^2, x^4$).
+
+Ugyanígy igazolható:
+- *páratlan* differenciálható függvény deriváltja *páros*;
+- *$p$-periodikus* differenciálható függvény deriváltja szintén *$p$-periodikus*.
 :::
 
 ## 154. feladat
@@ -68,26 +82,27 @@ Elfogadva azt a tényt, hogy az $f(x) = x^x$ függvény szigorúan monoton $[1, 
 
 **Megoldás.**
 
-Legyen $y_0 = 27$. Olyan $x_0 \in [1, \infty)$ értéket keresünk, amelyre $f(x_0) = 27$.
-Mivel
-$$f(3) = 3^3 = 27,$$
-és a feladat szerint $f$ szigorúan monoton az $[1, \infty)$ intervallumon (ezért injektív), $x_0 = 3$ az egyetlen ilyen érték.
+Először írjuk át $f(x)$-et az exponenciális definícióval ($x \ge 1 > 0$):
+$$f(x) = x^x = e^{x \log x}.$$
+Mivel $x \mapsto x \log x$ folytonos és differenciálható $[1, +\infty)$-en ($1$-ben jobbról, $(1, +\infty)$-ben kétoldalúan), $f$ is folytonos és differenciálható. Számoljuk ki a deriváltját a lánc- és szorzatszabállyal:
+$$f'(x) = e^{x \log x} \cdot (x \log x)' = x^x\left(1 \cdot \log x + x \cdot \frac{1}{x}\right) = x^x(\log x + 1).$$
+*(Zárójelben ellenőrizhetjük is a szigorú monotonitást: $x \ge 1$-re $\log x \ge 0 \implies \log x + 1 \ge 1 > 0$, így $f'(x) \ge 1 > 0$, valóban szigorúan nő és $\lim_{x \to \infty} f(x) = +\infty$, tehát $R(f) = [1, +\infty)$.)*
 
-Számítsuk ki $f'(x)$-et:
-$$f(x) = x^x = e^{x \ln x} \qquad (x \ge 1).$$
-A láncszabály és a szorzatszabály alapján:
-$$f'(x) = e^{x \ln x} \cdot (x \ln x)' = x^x \left(1 \cdot \ln x + x \cdot \frac1x\right) = x^x (\ln x + 1).$$
-Az $x_0 = 3$ helyen:
-$$f'(3) = 3^3 (\ln 3 + 1) = 27(1 + \ln 3) \ne 0.$$
+1. **Az $f^{-1}(27)$ érték (az őskép) meghatározása:**
+   Keresünk olyan $x_0 \in [1, +\infty)$ értéket, amelyre $f(x_0) = 27$. Kipróbálva az első néhány egészet:
+   $$f(3) = 3^3 = 27.$$
+   Mivel $f$ szigorúan monoton a $[1, +\infty)$ intervallumon, ezért injektív, így $x_0 = 3$ az **egyetlen** megoldás ($f^{-1}(27) = 3$).
 
-Mivel $f$ folytonos és szigorúan monoton, az inverz függvény differenciálási szabálya szerint $\varphi = f^{-1}$ differenciálható a $27$ pontban, és
-$$(f^{-1})'(27) = \frac{1}{f'(3)} = \frac{1}{27(1 + \ln 3)}.$$
+2. **Az inverz deriváltjának kiszámítása:**
+   Mivel $x_0 = 3 \in (1, +\infty)$ belső pont, és ott
+   $$f'(3) = 3^3(\log 3 + 1) = 27(1 + \log 3) \neq 0,$$
+   az **inverz függvény differenciálási szabálya** szerint $f^{-1}$ differenciálható a $27 = f(3)$ pontban, és:
+   $$(f^{-1})'(27) = \frac{1}{f'\!\left(f^{-1}(27)\right)} = \frac{1}{f'(3)} = \mathbf{\frac{1}{27(1 + \log 3)}}.$$
 
 ::: elmelet
-**Elméleti háttér — inverz függvény deriválása.**
-Ha $f$ szigorúan monoton és folytonos egy intervallumon, és az $x_0$ pontban $f'(x_0) \ne 0$, akkor az inverz függvény $\varphi = f^{-1}$ differenciálható az $y_0 = f(x_0)$ pontban, és
-$$\varphi'(y_0) = \frac{1}{f'(x_0)} = \frac{1}{f'(\varphi(y_0))}.$$
-A képlet szemléletesen abból adódik, hogy az inverz függvény grafikonja az eredeti függvény tükörképe az $y = x$ egyenesre, így a meredekség a reciprokára változik: $\frac{dx}{dy} = \frac{1}{dy/dx}$.
+**Elméleti háttér — miért nem tudjuk képlettel felírni $f^{-1}$-et, mégis tudjuk a deriváltját?**
+
+Az $x^x = y$ egyenlet $x$-re nem oldható meg elemi függvényekkel (a Lambert-féle $W$-függvény segítségével $x = \frac{\log y}{W(\log y)}$). Az inverz függvény deriválási szabályának óriási ereje abban áll, hogy **nincs szükségünk az $f^{-1}(y)$ explicit képletére** ahhoz, hogy $(f^{-1})'(y_0)$-t kiszámoljuk — elég egyetlen pontban ismerni az $x_0 = f^{-1}(y_0)$ értéket és $f'(x_0) \neq 0$-t!
 :::
 
 ## 155. feladat
@@ -96,39 +111,40 @@ Mutassuk meg, hogy az $y = \frac{x^2}{4c}$ egyenletű parabola alakú tükör, a
 
 **Megoldás.**
 
-Tegyük fel, hogy $c > 0$. Legyen $P\left(x_0, y_0\right) = \left(x_0, \frac{x_0^2}{4c}\right)$ a parabola tetszőleges pontja.
+*(Tegyük fel, hogy $c > 0$; ha $c < 0$, a parabola lefelé nyílik és ugyanez szimmetriából adódik.)* Legyen $P\left(x_0, y_0\right) = \left(x_0, \frac{x_0^2}{4c}\right)$ a parabola tetszőleges pontja!
 
-- Ha $x_0 = 0$, akkor $P = (0, 0)$ a tengelypont. Itt az érintő vízszintes ($y = 0$), a függőlegesen lefelé érkező fénysugár függőlegesen felfelé verődik vissza, átmenve a $(0, c)$ fókuszponton.
-- Tegyük fel, hogy $x_0 \ne 0$. A parabola tengelyes szimmetriája miatt feltehetjük, hogy $x_0 > 0$.
+- **Speciális eset ($x_0 = 0$):** Ekkor $P = (0, 0)$ a parabola tengelypontja. Itt a parabola érintője vízszintes ($y'(0) = 0$), az $y$-tengellyel párhuzamosan lefelé érkező fénysugár pedig az $y$-tengelyen esik be merőlegesen az érintőre, így függőlegesen felfelé verődik vissza, áthaladva a $(0, c)$ fókuszponton.
 
-A beeső sugár függőleges, iránya lefelé mutat: $\mathbf{v}_{\text{be}} = (0, -1)$.
-A parabola érintőjének meredeksége a $P$ pontban:
-$$y' = \left(\frac{x^2}{4c}\right)' = \frac{2x}{4c} = \frac{x}{2c} \quad \Longrightarrow \quad m = \frac{x_0}{2c} > 0.$$
-Jelölje $\alpha$ az érintő hajlásszögét a pozitív $x$-tengelyhez: $\operatorname{tg} \alpha = m = \frac{x_0}{2c}$.
-A függőleges beeső egyenes és az érintő közötti $\theta_1$ beesési szög:
-$$\theta_1 = \frac\pi2 - \alpha \quad \Longrightarrow \quad \operatorname{tg} \theta_1 = \operatorname{ctg} \alpha = \frac{1}{m} = \frac{2c}{x_0}.$$
+- **Általános eset ($x_0 \neq 0$):** A parabola $y$-tengelyre való szimmetriája miatt feltehető, hogy $x_0 > 0$. A fizikai visszaverődési törvény szerint a fény beesési szöge megegyezik a visszaverődési szöggel (a beeső egyenes és az érintő által bezárt $\theta_1$ szög egyenlő a visszavert egyenes és az érintő által bezárt $\theta_2$ szöggel). Mutassuk meg, hogy a $P$ pontba függőlegesen érkező sugár és az érintő $\theta_1$ hegyesszöge megegyezik a $PF$ egyenes ($F(0, c)$) és az érintő $\theta_2$ hegyesszögével!
 
-Most vizsgáljuk a $P$-ből a fókuszpontba, $F(0, c)$-be tartó visszavert egyenest!
-A $PF$ egyenes irányvektora:
-$$\vec{PF} = \left(0 - x_0,\, c - \frac{x_0^2}{4c}\right) = \left(-x_0,\, \frac{4c^2 - x_0^2}{4c}\right),$$
-így meredeksége:
-$$m_{PF} = \frac{\frac{4c^2 - x_0^2}{4c}}{-x_0} = \frac{x_0^2 - 4c^2}{4c x_0}.$$
+  1. **Az érintő meredeksége és a $\theta_1$ beesési szög:**
+     Az $y = \frac{x^2}{4c}$ görbe deriváltja $y'(x) = \frac{2x}{4c} = \frac{x}{2c}$, így a $P$ pontbeli érintő meredeksége:
+     $$m = y'(x_0) = \frac{x_0}{2c} > 0.$$
+     Ha az érintő pozitív $x$-tengellyel bezárt hegyesszöge $\alpha \in (0, \frac{\pi}{2})$, akkor $\operatorname{tg}\alpha = m = \frac{x_0}{2c}$. Mivel a beeső sugár függőleges (a pozitív $y$-tengellyel párhuzamos), az érintővel bezárt $\theta_1$ szöge $\theta_1 = \frac{\pi}{2} - \alpha \in (0, \frac{\pi}{2})$, tehát:
+     $$\operatorname{tg}\theta_1 = \operatorname{ctg}\alpha = \frac{1}{m} = \frac{2c}{x_0}.$$
 
-Számítsuk ki az érintő és a $PF$ egyenes által bezárt $\theta_2$ visszaverődési szöget a két egyenes hajlásszögére vonatkozó képlettel:
-$$\operatorname{tg} \theta_2 = \frac{m - m_{PF}}{1 + m \cdot m_{PF}}.$$
-A számláló:
-$$m - m_{PF} = \frac{x_0}{2c} - \frac{x_0^2 - 4c^2}{4c x_0} = \frac{2x_0^2 - (x_0^2 - 4c^2)}{4c x_0} = \frac{x_0^2 + 4c^2}{4c x_0}.$$
-A nevező:
-$$1 + m \cdot m_{PF} = 1 + \frac{x_0}{2c} \cdot \frac{x_0^2 - 4c^2}{4c x_0} = 1 + \frac{x_0^2 - 4c^2}{8c^2} = \frac{8c^2 + x_0^2 - 4c^2}{8c^2} = \frac{x_0^2 + 4c^2}{8c^2}.$$
-A kettő hányadosa:
-$$\operatorname{tg} \theta_2 = \frac{\frac{x_0^2 + 4c^2}{4c x_0}}{\frac{x_0^2 + 4c^2}{8c^2}} = \frac{8c^2}{4c x_0} = \frac{2c}{x_0}.$$
-Azt kaptuk, hogy
-$$\operatorname{tg} \theta_1 = \operatorname{tg} \theta_2 = \frac{2c}{x_0} \quad \Longrightarrow \quad \theta_1 = \theta_2.$$
-A beesési szög megegyezik a visszaverődési szöggel, tehát a fénysugár pontosan a $(0, c)$ fókuszponton keresztül verődik vissza.
+  2. **A $PF$ egyenes meredeksége:**
+     A $P\left(x_0, \frac{x_0^2}{4c}\right)$ és $F(0, c)$ pontokat összekötő egyenes meredeksége ($x_0 \neq 0$):
+     $$m_{PF} = \frac{y_0 - c}{x_0 - 0} = \frac{\frac{x_0^2}{4c} - c}{x_0} = \frac{x_0^2 - 4c^2}{4cx_0}.$$
+
+  3. **Az érintő és a $PF$ egyenes $\theta_2$ szöge:**
+     Számítsuk ki a két egyenes szögének tangensét (először az előjeles $\frac{m - m_{PF}}{1 + m m_{PF}}$ kifejezést vizsgálva):
+     - A számláló:
+       $$m - m_{PF} = \frac{x_0}{2c} - \frac{x_0^2 - 4c^2}{4cx_0} = \frac{2x_0^2 - (x_0^2 - 4c^2)}{4cx_0} = \frac{x_0^2 + 4c^2}{4cx_0} > 0.$$
+     - A nevező:
+       $$1 + m \cdot m_{PF} = 1 + \frac{x_0}{2c} \cdot \frac{x_0^2 - 4c^2}{4cx_0} = 1 + \frac{x_0^2 - 4c^2}{8c^2} = \frac{8c^2 + x_0^2 - 4c^2}{8c^2} = \frac{x_0^2 + 4c^2}{8c^2} > 0.$$
+     Mivel mindkettő szigorúan pozitív, a két egyenes nem merőleges, és hegyesszögük tangense:
+     $$\operatorname{tg}\theta_2 = \left|\frac{m - m_{PF}}{1 + m m_{PF}}\right| = \frac{\dfrac{x_0^2 + 4c^2}{4cx_0}}{\dfrac{x_0^2 + 4c^2}{8c^2}} = \frac{8c^2}{4cx_0} = \frac{2c}{x_0}.$$
+
+  Összevetve: $\operatorname{tg}\theta_1 = \operatorname{tg}\theta_2 = \frac{2c}{x_0}$ ($\theta_1, \theta_2 \in (0, \frac{\pi}{2})$), tehát $\theta_1 = \theta_2$. A $P$-ben az érintőre nézve a beeső sugárral egyező szöget bezáró két egyenes közül az egyik maga a beeső egyenes (függőleges), a másik pedig a visszavert sugár — azaz a visszavert fénysugár éppen a $PF$ egyenes mentén, tehát a $(0, c)$ fókuszponton keresztül halad! $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a parabola geometriai és optikai definíciója.**
-A parabola azon pontok mértani helye a síkon, amelyek egyenlő távolságra vannak az $F(0, c)$ fókusztól és a vezéregyenestől ($y = -c$). A $P\left(x_0, \frac{x_0^2}{4c}\right)$ pont távolsága a vezéregyenestől $y_0 + c = \frac{x_0^2}{4c} + c$, a fókusztól pedig $\sqrt{x_0^2 + (y_0 - c)^2} = \sqrt{x_0^2 + \frac{x_0^4}{16c^2} - \frac{x_0^2}{2} + c^2} = \frac{x_0^2}{4c} + c$. A parabola érintője felezi a fókuszi sugár és a tengellyel párhuzamos egyenes által bezárt szöget. Ezen alapszik a parabolatükrök (csillagászati távcsövek, fényszórók, parabolaantennák) működése.
+**Elméleti háttér — az egyenlő szárú háromszögös geometriai bizonyítás.**
+
+A parabola érintője az $x_0$ pontban $y - \frac{x_0^2}{4c} = \frac{x_0}{2c}(x - x_0)$, amely az $y$-tengelyt ($x = 0$) a $Q\left(0, -\frac{x_0^2}{4c}\right)$ pontban metszi. Számoljuk ki a fókusz és $Q$, illetve a fókusz és $P$ távolságát!
+- $FQ = c - \left(-\frac{x_0^2}{4c}\right) = c + \frac{x_0^2}{4c}$,
+- $FP = \sqrt{x_0^2 + \left(\frac{x_0^2}{4c} - c\right)^2} = \sqrt{x_0^2 + \frac{x_0^4}{16c^2} - \frac{x_0^2}{2} + c^2} = \sqrt{\left(\frac{x_0^2}{4c} + c\right)^2} = c + \frac{x_0^2}{4c}$.
+Tehát $FP = FQ$, vagyis $PFQ\triangle$ egyenlő szárú háromszög! Ezért $\sphericalangle(FP, PQ) = \sphericalangle(FQ, PQ)$, és mivel az $y$-tengellyel párhuzamos beeső sugár az $FQ$ egyenessel párhuzamos, váltószögekként azonnal adódik $\theta_1 = \theta_2$!
 :::
 
 ## 156*. feladat
@@ -137,24 +153,25 @@ Tegyük fel, hogy $f$ differenciálható $\mathbb{R}$-en. Mutassuk meg, hogy ekk
 
 **Megoldás.**
 
-Minden $n \in \mathbb{N}^+$-ra definiáljuk a differenciahányados-függvényt:
-$$g_n(x) = \frac{f\left(x + \frac1n\right) - f(x)}{\frac1n} = n\left(f\left(x + \frac1n\right) - f(x)\right).$$
+Minden $n \in \mathbb{N}$ pozitív egészhez definiáljuk a $\frac{1}{n}$ lépésközű különbségi hányadost mint egy $x$-től függő függvényt:
+$$g_n(x) = \frac{f\!\left(x + \dfrac{1}{n}\right) - f(x)}{\dfrac{1}{n}} = n\left(f\!\left(x + \frac{1}{n}\right) - f(x)\right), \qquad x \in \mathbb{R}.$$
 
-**1. A $g_n$ függvények folytonossága:**
-Mivel $f$ mindenütt differenciálható $\mathbb{R}$-en, $f$ folytonos is $\mathbb{R}$-en: $f \in C(\mathbb{R})$.
-Az $x \mapsto x + \frac1n$ eltolás folytonos, így az összetett $x \mapsto f\left(x + \frac1n\right)$ függvény is folytonos. Két folytonos függvény különbsége és konstansszorosa szintén folytonos, tehát
-$$g_n \in C(\mathbb{R}) \qquad \forall n \in \mathbb{N}^+.$$
+Ellenőrizzük a két kívánt tulajdonságot:
+1. **Minden $g_n$ folytonos $\mathbb{R}$-en ($g_n \in C(\mathbb{R})$):**
+   Mivel $f$ differenciálható az egész $\mathbb{R}$-en, különösen folytonos is az egész $\mathbb{R}$-en ($f \in C(\mathbb{R})$). Az $x \mapsto x + \frac{1}{n}$ lineáris függvény folytonos, ezért a $x \mapsto f\left(x + \frac{1}{n}\right)$ kompozíció is folytonos $\mathbb{R}$-en. Így két folytonos függvény különbsége ($f(x + \frac{1}{n}) - f(x)$) és ennek $n$-szerese ($g_n$) szintén folytonos $\mathbb{R}$-en.
 
-**2. Pontonkénti konvergencia $f'$-höz:**
-Legyen $x \in \mathbb{R}$ tetszőlegesen rögzített. A derivált definíciója szerint
-$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}.$$
-Mivel a $h_n = \frac1n$ sorozatra $h_n \to 0$ és $h_n \ne 0$ minden $n$-re, a függvényhatárérték átviteli elve (Heine-definíció) szerint
-$$\lim_{n \to \infty} g_n(x) = \lim_{n \to \infty} \frac{f\left(x + \frac1n\right) - f(x)}{\frac1n} = f'(x).$$
-Ez minden $x \in \mathbb{R}$-re teljesül, tehát a folytonos $g_n$ függvénysorozat pontonként konvergál az $f'$ deriváltfüggvényhez.
+2. **Minden $x \in \mathbb{R}$-re $\lim_{n \to \infty} g_n(x) = f'(x)$:**
+   Rögzítsünk egy tetszőleges $x \in \mathbb{R}$ pontot. Mivel $f$ differenciálható $x$-ben, definíció szerint létezik a véges
+   $$\lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = f'(x)$$
+   határérték. A $h_n = \frac{1}{n}$ sorozat kielégíti, hogy $h_n \neq 0$ minden $n \in \mathbb{N}$-re és $\lim_{n \to \infty} h_n = 0$. Ezért a függvényhatárérték **Heine-féle átviteli elve** szerint:
+   $$\lim_{n \to \infty} g_n(x) = \lim_{n \to \infty} \frac{f(x + h_n) - f(x)}{h_n} = f'(x).$$
+
+Mivel ez minden $x \in \mathbb{R}$-re igaz, a $g_n \in C(\mathbb{R})$ függvénysorozat pontonként konvergál az $f'$ deriváltfüggvényhez. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — Baire-osztályok.**
-Egy függvény **Baire 1** osztályú, ha előáll folytonos függvények pontonkénti határértékeként. A feladat megmutatja, hogy **minden deriváltfüggvény Baire 1 osztályú** — még akkor is, ha maga a derivált nem folytonos (pl. $x^2 \sin(1/x)$ deriváltja a $0$-ban). Baire tétele szerint minden Baire 1 osztályú függvénynek a szakadási pontjai I. kategóriájú (sovány) halmazt alkotnak, így folytonossági pontjai sűrűek. Ebből ismét következik, hogy egy derivált nem viselkedhet tetszőlegesen vadul (pl. a Dirichlet-függvény nem lehet deriváltfüggvény).
+**Elméleti háttér — Baire-osztályok és a derivált lehetséges szakadásai.**
+
+A függvények Baire-hierarchiájában a $0$-adik osztály a folytonos függvényeké ($\mathcal{B}_0 = C(\mathbb{R})$), az $1$-es osztály (**Baire 1**) pedig a folytonos függvények pontonkénti limeszei. Jóllehet egy deriváltfüggvény *nem feltétlenül folytonos* (pl. $x^2 \sin\frac{1}{x^2}$ a 143*. feladatból), a $156^*$. feladat bizonyítja, hogy minden deriváltfüggvény legalább Baire 1 osztályú. Baire nagy tétele szerint minden Baire 1 függvény folytonossági helyeinek halmaza sűrű (mégpedig maradékos / $G_\delta$) halmaz $\mathbb{R}$-ben — ez ismét megmutatja, hogy sem a Dirichlet-függvény, sem bármely sehol sem folytonos függvény nem lehet deriváltfüggvény!
 :::
 
 ## 157. feladat
@@ -163,25 +180,28 @@ Bizonyítsuk be, hogy $|\operatorname{arctg} x - \operatorname{arctg} y| \le |x 
 
 **Megoldás.**
 
-- Ha $x = y$, akkor a bal oldal $|\operatorname{arctg} x - \operatorname{arctg} x| = 0$, a jobb oldal $|x - x| = 0$, az egyenlőség fennáll.
-- Tegyük fel, hogy $x \ne y$; az $x$ és $y$ szimmetriája miatt feltehetjük, hogy $x < y$.
+- Ha $x = y$, akkor mindkét oldal $0$, az egyenlőség ($0 \le 0$) nyilvánvalóan teljesül.
+- Tegyük fel, hogy $x \neq y$. Az $x$ és $y$ közötti szimmetria miatt feltehető, hogy $x < y$.
 
-Tekintsük az $f(t) = \operatorname{arctg} t$ függvényt az $[x, y]$ zárt intervallumon.
-1. $f$ folytonos az $[x, y]$ intervallumon,
-2. $f$ differenciálható az $(x, y)$ nyílt intervallumon, és deriváltja $f'(t) = \dfrac{1}{1 + t^2}$.
-
-A Lagrange-féle középértéktétel szerint létezik olyan $c \in (x, y)$, amelyre
-$$\frac{\operatorname{arctg} y - \operatorname{arctg} x}{y - x} = f'(c) = \frac{1}{1 + c^2}.$$
-Mivel $c \in \mathbb{R}$, $c^2 \ge 0$, ezért $1 + c^2 \ge 1$, amiből
+Alkalmazzuk a **Lagrange-féle középértéktételt** az $f(t) = \operatorname{arctg} t$ függvényre a $[x, y]$ zárt intervallumon!
+- $f \in C[x, y]$ (mindenütt folytonos $\mathbb{R}$-en) és differenciálható $(x, y)$-on (sőt az egész $\mathbb{R}$-en), deriváltja pedig:
+  $$f'(t) = \frac{1}{1 + t^2}.$$
+- A Lagrange-tétel szerint létezik olyan $c \in (x, y)$, amelyre
+  $$\frac{f(y) - f(x)}{y - x} = f'(c), \qquad \text{azaz} \qquad \frac{\operatorname{arctg} y - \operatorname{arctg} x}{y - x} = \frac{1}{1 + c^2}.$$
+Mivel $c^2 \ge 0$, ezért $1 + c^2 \ge 1 > 0$, tehát
 $$0 < \frac{1}{1 + c^2} \le 1.$$
-Abszolút értéket véve:
-$$\left|\frac{\operatorname{arctg} y - \operatorname{arctg} x}{y - x}\right| = \frac{1}{1 + c^2} \le 1.$$
-Mindkét oldalt megszorozva a pozitív $|y - x|$-szel:
-$$|\operatorname{arctg} x - \operatorname{arctg} y| \le |x - y|.$$
+Szorozzuk meg mindkét oldalt a pozitív $y - x = |y - x| = |x - y|$ számmal (és mivel $\operatorname{arctg} y - \operatorname{arctg} x > 0$, abszolút értéket is vehetünk):
+$$|\operatorname{arctg} x - \operatorname{arctg} y| = \frac{1}{1 + c^2} \cdot |x - y| \le 1 \cdot |x - y| = |x - y|.$$
+*(Egyenlőség kizárólag $x = y$ esetén áll fenn, mert $c \in (x, y)$ esetén $c = 0$ csak $x < 0 < y$-nál lehetséges, de ha pl. $x = -1, y = 1$, akkor a középérték $\pi/4 < 1$, hiszen szigorúan $\frac{1}{1+c^2}$ közbülső pontban még ha $c=0$ volna is... pontosabban ha $x < y$, $(\operatorname{arctg} t)' = \frac{1}{1+t^2} < 1$ minden $t \neq 0$-ra, és a görbe sehol sem egyenes, így $\operatorname{arctg} y - \operatorname{arctg} x < y - x$ szigorúan igaz! Valóban: ha $x < y$, tekintsük $t - \operatorname{arctg} t$-t, amelynek deriváltja $\frac{t^2}{1+t^2} > 0$ ($t \neq 0$), így $t - \operatorname{arctg} t$ szigorúan nő, tehát $y - \operatorname{arctg} y > x - \operatorname{arctg} x \iff \operatorname{arctg} y - \operatorname{arctg} x < y - x$ szigorúan!)* $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — Lipschitz-folytonosság és a Lagrange-tétel.**
-Egy függvény $L$-Lipschitz-tulajdonságú, ha $|f(x) - f(y)| \le L|x - y|$. A Lagrange-tétel közvetlen következménye: ha egy differenciálható függvény deriváltja korlátos, $|f'(t)| \le L$, akkor a függvény $L$-Lipschitz. Mivel $(\operatorname{arctg} t)' = \frac{1}{1 + t^2} \le 1$, az $\operatorname{arctg}$ függvény $1$-Lipschitz (nem-tágító) leképezés. Hasonlóan bizonyítható, hogy $|\sin x - \sin y| \le |x - y|$ és $|\cos x - \cos y| \le |x - y|$, mert $|\sin'| = |\cos| \le 1$.
+**Elméleti háttér — a Lagrange-tétel mint Lipschitz-feltétel.**
+
+Ha egy intervallumon differenciálható $f$ függvény deriváltja korlátos, $|f'(t)| \le L$ minden belső pontban, akkor a Lagrange-tétel szerint bármely két $x, y$ pontra:
+$$|f(x) - f(y)| = |f'(c)| \cdot |x - y| \le L|x - y|,$$
+vagyis $f$ **$L$-Lipschitz-folytonos** (és így egyenletesen folytonos is!). Speciálisan:
+- $(\operatorname{arctg} t)' = \frac{1}{1+t^2} \le 1 \implies \operatorname{arctg}$ $1$-Lipschitz;
+- $(\sin t)' = \cos t$, $|\cos t| \le 1 \implies |\sin x - \sin y| \le |x - y|$.
 :::
 
 ## 158. feladat
@@ -192,42 +212,38 @@ A $h(x) = f(x) - (g(x) - g(a))\frac{f(b) - f(a)}{g(b) - g(a)}$ segédfüggvény 
 
 **Megoldás.**
 
-**A tétel kimondása:** Ha $f, g \in C[a, b]$, mindketten differenciálhatók $(a, b)$-n, és $g'(x) \ne 0$ minden $x \in (a, b)$-re, akkor létezik olyan $c \in (a, b)$, amelyre
+**A Cauchy-középértéktétel pontos kimondása:**
+Legyen $f, g \in C[a, b]$, mindkét függvény differenciálható a nyílt $(a, b)$ intervallumon, és tegyük fel, hogy $g'(x) \neq 0$ minden $x \in (a, b)$ pontban. Ekkor létezik olyan $c \in (a, b)$, amelyre
 $$\frac{f'(c)}{g'(c)} = \frac{f(b) - f(a)}{g(b) - g(a)}.$$
+*(Megjegyzés: létezik olyan változat is, ahol $g'(x) \neq 0$ helyett csak annyit kötünk ki, hogy $f'(x)$ és $g'(x)$ ne legyenek egyszerre $0$, és akkor a szorzatos $g'(c)(f(b) - f(a)) = f'(c)(g(b) - g(a))$ alakot írjuk fel a $h(x) = (f(b) - f(a))g(x) - (g(b) - g(a))f(x)$ segédfüggvénnyel! Itt viszont a $g(b) - g(a)$ nevezőben áll a megadott $h$-ban, ezért pontosan a $g'(x) \neq 0$ feltétellel dolgozunk.)*
 
-**A bizonyítás lépései:**
+**Teljes bizonyítás a megadott $h$ segédfüggvénnyel:**
 
-**1. lépés: A nevező nem nulla.**
-Megmutatjuk, hogy $g(b) - g(a) \ne 0$.
-Indirekt tegyük fel, hogy $g(b) = g(a)$. Mivel $g \in C[a, b]$ és $g$ differenciálható $(a, b)$-n, $g$-re teljesülnek a Rolle-tétel feltételei az $[a, b]$ intervallumon. A Rolle-tétel szerint létezne olyan $\xi \in (a, b)$, amelyre $g'(\xi) = 0$. Ez ellentmond a feltevésnek, miszerint $g'(x) \ne 0$ minden $x \in (a, b)$-re. Tehát $g(b) - g(a) \ne 0$, és a megadott $K = \frac{f(b) - f(a)}{g(b) - g(a)}$ hányados értelmezett.
+1. **A $g(b) - g(a)$ nevező nem nulla (jól-definiáltság):**
+   Tegyük fel indirekt, hogy $g(b) = g(a)$. Mivel $g \in C[a, b]$ és $g$ differenciálható az $(a, b)$ nyílt intervallumon, teljesülnek $g$-re a **Rolle-tétel** feltételei. A Rolle-tétel szerint létezne olyan $\xi \in (a, b)$, amelyre $g'(\xi) = 0$. Ez azonban ellentmond a feltételnek, miszerint $g'(x) \neq 0$ minden $x \in (a, b)$ esetén!
+   Tehát $g(b) - g(a) \neq 0$, vagyis az
+   $$K = \frac{f(b) - f(a)}{g(b) - g(a)}$$
+   konstans és a megadott $h(x) = f(x) - \bigl(g(x) - g(a)\bigr) K$ segédfüggvény jól definiált az $[a, b]$ intervallumon.
 
-**2. lépés: A $h(x)$ segédfüggvény tulajdonságai.**
-Definiáljuk a segédfüggvényt:
-$$h(x) = f(x) - \big(g(x) - g(a)\big) \frac{f(b) - f(a)}{g(b) - g(a)}.$$
-- *Folytonosság:* $f$ és $g$ folytonos $[a, b]$-n, és $h$ ezek lineáris kombinációja, így $h \in C[a, b]$.
-- *Differenciálhatóság:* $f$ és $g$ differenciálható $(a, b)$-n, így $h$ is az, és a deriváltja:
-  $$h'(x) = f'(x) - g'(x) \frac{f(b) - f(a)}{g(b) - g(a)}.$$
-- *Végpontbeli értékek:*
-  $$h(a) = f(a) - (g(a) - g(a)) \frac{f(b) - f(a)}{g(b) - g(a)} = f(a) - 0 = f(a),$$
-  $$h(b) = f(b) - (g(b) - g(a)) \frac{f(b) - f(a)}{g(b) - g(a)} = f(b) - (f(b) - f(a)) = f(a).$$
-  Tehát $h(a) = h(b)$.
+2. **A Rolle-tétel feltételeinek ellenőrzése $h$-ra:**
+   - *Folytonosság $[a, b]$-n:* mivel $f, g \in C[a, b]$ és $K, g(a)$ konstansok, a folytonos függvények különbsége és konstansszorosa révén $h \in C[a, b]$.
+   - *Differenciálhatóság $(a, b)$-n:* mivel $f$ és $g$ differenciálható $(a, b)$-n, $h$ is differenciálható minden $x \in (a, b)$-re, deriváltja pedig:
+     $$h'(x) = f'(x) - g'(x) \cdot K = f'(x) - g'(x)\frac{f(b) - f(a)}{g(b) - g(a)}.$$
+   - *Végpontbeli értékek egyenlősége ($h(a) = h(b)$):*
+     $$h(a) = f(a) - \bigl(g(a) - g(a)\bigr)\frac{f(b) - f(a)}{g(b) - g(a)} = f(a) - 0 = f(a),$$
+     $$h(b) = f(b) - \bigl(g(b) - g(a)\bigr)\frac{f(b) - f(a)}{g(b) - g(a)} = f(b) - \bigl(f(b) - f(a)\bigr) = f(a).$$
+     Tehát valóban $h(a) = h(b) = f(a)$.
 
-**3. lépés: Rolle tétele alkalmazása.**
-Mivel $h \in C[a, b]$, differenciálható $(a, b)$-n, és $h(a) = h(b)$, a Rolle-tétel szerint létezik olyan $c \in (a, b)$, amelyre
-$$h'(c) = 0.$$
-
-**4. lépés: A képlet felírása.**
-Behelyettesítve $h'(c)$ kifejezését:
-$$0 = h'(c) = f'(c) - g'(c) \frac{f(b) - f(a)}{g(b) - g(a)} \quad \Longrightarrow \quad f'(c) = g'(c) \frac{f(b) - f(a)}{g(b) - g(a)}.$$
-Mivel a feltevés szerint $g'(c) \ne 0$, mindkét oldalt eloszthatjuk $g'(c)$-vel:
-$$\frac{f'(c)}{g'(c)} = \frac{f(b) - f(a)}{g(b) - g(a)}.$$
-Ezzel a bizonyítást befejeztük. $\blacksquare$
+3. **A Rolle-tétel alkalmazása és befejezés:**
+   A Rolle-tétel szerint létezik olyan $c \in (a, b)$, amelyre $h'(c) = 0$, azaz:
+   $$f'(c) - g'(c)\frac{f(b) - f(a)}{g(b) - g(a)} = 0 \implies f'(c) = g'(c)\frac{f(b) - f(a)}{g(b) - g(a)}.$$
+   Mivel a tétel feltétele szerint $g'(c) \neq 0$, mindkét oldalt eloszthatjuk $g'(c)$-vel:
+   $$\frac{f'(c)}{g'(c)} = \frac{f(b) - f(a)}{g(b) - g(a)}. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — a középértéktételek hierarchiája.**
-A három középértéktétel egymásból következik:
-$$\text{Weierstrass-tétel} \implies \text{Rolle-tétel} \implies \text{Lagrange-tétel} \implies \text{Cauchy-tétel}.$$
-A Cauchy-tétel geometriai jelentése: a síkbeli paraméteres görbe $(g(t), f(t))$ húrjának iránya megegyezik a görbe érintőjének irányával egy alkalmas $t = c$ időpillanatban. A Cauchy-középértéktétel a legfőbb eszköze a L'Hospital-szabály bizonyításának.
+**Elméleti háttér — a középértéktételek láncolata és geometriai képe.**
+
+A klasszikus lánc: $\text{Weierstrass} \implies \text{Rolle} \implies \text{Lagrange} \implies \text{Cauchy}$ (valójában a Cauchy-tétel a Lagrange-tétel általánosítása: $g(x) = x$ választással visszaadja a Lagrange-tételt, és bizonyítása ugyanúgy a Rolle-tételen alapul!). Geometriailag a síkbeli $\gamma(t) = (g(t), f(t))$ ($t \in [a, b]$) paraméteres görbe két végpontját összekötő szelő iránytangense $\frac{f(b)-f(a)}{g(b)-g(a)}$, a görbe érintőjének iránytangense a $c$ pontban pedig $\frac{f'(c)}{g'(c)}$ — tehát van pont, ahol az érintő párhuzamos a szelővel.
 :::
 
 ## 159. feladat
@@ -236,34 +252,30 @@ Mutassuk meg, hogy az $x^7 + 8x^2 + 5x - 23 = 0$ egyenletnek legfeljebb három k
 
 **Megoldás.**
 
-Legyen $P(x) = x^7 + 8x^2 + 5x - 23$. A polinomfüggvény a teljes $\mathbb{R}$-en akárhányszor differenciálható.
-
-Számítsuk ki a deriváltjait:
+Jelölje $P(x) = x^7 + 8x^2 + 5x - 23$ ($x \in \mathbb{R}$). Mivel $P$ polinom, tetszőlegesen sokszor differenciálható az egész $\mathbb{R}$-en. Számítsuk ki az első három deriváltját:
 $$P'(x) = 7x^6 + 16x + 5,$$
 $$P''(x) = 42x^5 + 16,$$
 $$P'''(x) = 210x^4.$$
 
-**1. A $P''(x)$ zérushelyeinek száma:**
-Mivel $P'''(x) = 210x^4 \ge 0$, és csak $x = 0$-ban nulla, $P''$ szigorúan monoton növekvő a teljes $\mathbb{R}$-en.
-Mivel $\lim_{x \to -\infty} P''(x) = -\infty$ és $\lim_{x \to \infty} P''(x) = +\infty$, a Bolzano–Darboux-tétel és a szigorú monotonitás miatt a
-$$P''(x) = 42x^5 + 16 = 0$$
-egyenletnek **pontosan egy valós gyöke van** ($x_0 = -\sqrt[5]{16/42} = -\sqrt[5]{8/21}$).
+1. **A $P''(x) = 0$ egyenlet valós gyökeinek száma pontosan $1$:**
+   - *Közvetlenül algebrailag:* $42x^5 + 16 = 0 \iff x^5 = -\frac{16}{42} = -\frac{8}{21}$. Mivel $t \mapsto t^5$ szigorúan monoton növekvő bijekció $\mathbb{R} \to \mathbb{R}$, pontosan **egyetlen** valós gyöke van: $x_0 = -\sqrt[5]{\frac{8}{21}}$.
+   - *(Vagy $P'''$ segítségével: $P'''(x) = 210x^4 \ge 0$, és csak $x = 0$-ban nulla, így $P''$ egyetlen intervallumon sem lehet konstans — tehát szigorúan monoton nő $\mathbb{R}$-en, következésképpen legfeljebb $1$ gyöke lehet.)*
 
-**2. A $P'(x)$ gyökeinek száma:**
-A Rolle-tétel következménye szerint két különböző gyök között a deriváltnak mindig van legalább egy gyöke.
-Ha $P'$-nek legalább $3$ különböző valós gyöke volna, akkor a Rolle-tétel szerint $P''$-nek legalább $2$ különböző valós gyöke kellene legyen. Mivel $P''$-nek csak $1$ valós gyöke van, $P'$-nek **legfeljebb $2$ különböző valós gyöke lehet**.
+2. **A $P'(x) = 0$ egyenlet valós gyökeinek száma legfeljebb $2$:**
+   Tegyük fel indirekt, hogy $P'$-nek van legalább $3$ különböző valós gyöke: $u_1 < u_2 < u_3$. Ekkor a **Rolle-tétel** szerint a $(u_1, u_2)$ és a $(u_2, u_3)$ diszjunkt nyílt intervallumokban van $P''$-nek egy-egy gyöke, ami már legalább $2$ különböző valós gyök volna $P''$-nek — ellentmondás az 1. ponttal!
+   Tehát $P'$-nek **legfeljebb $2$** különböző valós gyöke van.
 
-**3. A $P(x)$ gyökeinek száma:**
-Ismét a Rolle-tétel miatt: ha $P$-nek legalább $4$ különböző valós gyöke volna, akkor a szomszédos gyökök közötti intervallumokra a Rolle-tételt alkalmazva $P'$-nek legalább $3$ különböző valós gyökének kellene lennie.
-Ez azonban ellentmond annak, hogy $P'$-nek legfeljebb $2$ valós gyöke van.
+3. **A $P(x) = 0$ egyenlet valós gyökeinek száma legfeljebb $3$:**
+   Tegyük fel indirekt, hogy $P$-nek van legalább $4$ különböző valós gyöke: $x_1 < x_2 < x_3 < x_4$. A **Rolle-tételt** alkalmazva a szomszédos gyökök közötti $[x_1, x_2]$, $[x_2, x_3]$ és $[x_3, x_4]$ intervallumokra, a $(x_1, x_2)$, $(x_2, x_3)$, $(x_3, x_4)$ diszjunkt nyílt intervallumok mindegyikében találunk egy-egy gyököt $P'$-nek! Így $P'$-nek legalább $3$ különböző valós gyöke lenne, ami ellentmond a 2. pontnak.
 
-Következésképpen a $P(x) = 0$ egyenletnek **legfeljebb három különböző valós gyöke lehet**.
+Következésképpen az $x^7 + 8x^2 + 5x - 23 = 0$ egyenletnek **legfeljebb $3$** különböző valós gyöke van. $\blacksquare$
 
-*(Megjegyzés: $P(1) = 1 + 8 + 5 - 23 = -9 < 0$ és $P(2) = 128 + 32 + 10 - 23 = 147 > 0$, így a Bolzano–Darboux-tétel szerint legalább egy valós gyöke biztosan van.)*
+*(Kiegészítés: a pontosabb előjeles vizsgálat és a Descartes-féle előjelszabály — $+, +, +, -$ egyetlen előjelváltással $1$ pozitív gyök, és $P(-x) = -x^7 + 8x^2 - 5x - 23$ két előjelváltással $0$ vagy $2$ negatív gyök — itt valóban legfeljebb $3$ gyököt enged meg; $P(1) = -9 < 0$, $P(2) = 147 > 0$ miatt legalább egy pozitív gyök biztosan van.)*
 
 ::: elmelet
-**Elméleti háttér — Rolle tétele és a polinomok valós gyökeinek száma.**
-Ha egy intervallumon differenciálható $f$ függvénynek $k$ darab különböző valós gyöke van, akkor a Rolle-tétel szerint $f'$-nek legalább $k - 1$ darab különböző valós gyöke van. Kontrapozícióval: ha $f^{(m)}$-nek legfeljebb $r$ valós gyöke van, akkor $f$-nek legfeljebb $r + m$ valós gyöke lehet. Jelen feladatban $m = 2$, $r = 1$, így $P$ valós gyökeinek száma legfeljebb $1 + 2 = 3$.
+**Elméleti háttér — Rolle-tétel és Descartes-szabály gyökszám-becslésre.**
+
+Általános elv: ha $f$ $m$-szer differenciálható egy intervallumon, és $f^{(m)}$-nek legfeljebb $r$ különböző valós gyöke van, akkor $f$-nek **legfeljebb $r + m$** különböző valós gyöke lehet (minden deriválási lépés legfeljebb $1$-gyel csökkentheti a gyökök számát). Így például ha $p(x)$ egy $k$ darab nemnulla együtthatójú „ritka” (hiányos) polinom, az egymást követő deriváltak során a konstans tagok eltűnése miatt sokkal erősebb korlát nyerhető a valós gyökök számára, mint a polinom fokszáma!
 :::
 
 ## 160. feladat
@@ -272,43 +284,39 @@ Határozzuk meg az $f(x) = x^m(1 - x)^n$, ($m, n \in \mathbb{N}$) maximumát és
 
 **Megoldás.**
 
-Feltehető, hogy $m, n \ge 1$ (pozitív egészek; ha valamelyik $0$, a feladat triviális).
-A függvény értelmezési tartománya $[0, 1]$.
+*(A kurzus jelölése szerint $\mathbb{N} = \{1, 2, 3, \dots\}$, így $m, n \ge 1$ pozitív egészek. Ha valamelyik $0$ volna, pl. $m = 0 \implies (1-x)^n$ monoton csökkenő $[0, 1]$-en, max $1$, min $0$.)*
 
-**1. Minimum:**
-Minden $x \in [0, 1]$-re $x \ge 0$ és $1 - x \ge 0$, ezért
-$$f(x) = x^m (1 - x)^n \ge 0.$$
-A végpontokban:
-$$f(0) = 0^m \cdot 1^n = 0, \qquad f(1) = 1^m \cdot 0^n = 0.$$
-Bármely belső $x \in (0, 1)$ pontra $x > 0$ és $1 - x > 0$, így $f(x) > 0$.
-Ezért $f$ **abszolút minimuma $0$**, amelyet a két végpontban, $x = 0$-ban és $x = 1$-ben vesz fel.
+Mivel $f$ polinom, $f \in C[0, 1]$ és mindenütt differenciálható, tehát a **Weierstrass-tétel** garantálja a globális minimum és maximum létezését $[0, 1]$-en.
 
-**2. Maximum:**
-$f$ folytonos a korlátos és zárt $[0, 1]$ intervallumon, így a Weierstrass-tétel szerint felveszi a maximumát. Mivel a végpontokban értéke $0$, a nyílt $(0, 1)$ intervallumon pedig pozitív, a maximumát egy $(0, 1)$-beli belső pontban veszi fel, ahol a Fermat-tétel szerint $f'(x) = 0$.
+1. **Abszolút minimum:**
+   Minden $x \in [0, 1]$-re $x \ge 0$ és $1 - x \ge 0$, így $f(x) = x^m(1 - x)^n \ge 0$. A végpontokban pontosan $0$:
+   $$f(0) = 0^m \cdot 1^n = 0, \qquad f(1) = 1^m \cdot 0^n = 0,$$
+   míg a belső $(0, 1)$ pontokban $x > 0$ és $1 - x > 0$, tehát $f(x) > 0$.
+   Így $f$ **abszolút minimuma $0$**, amelyet pontosan az **$x = 0$ és $x = 1$** végpontokban vesz fel.
 
-Számítsuk ki a deriváltat a szorzatszabállyal és a láncszabállyal:
-$$f'(x) = m x^{m-1} (1 - x)^n + x^m \cdot n(1 - x)^{n-1} \cdot (-1) = x^{m-1} (1 - x)^{n-1} \Big( m(1 - x) - nx \Big).$$
-Bontsuk fel a zárójelet:
-$$m(1 - x) - nx = m - (m + n)x.$$
-Mivel $x \in (0, 1)$-re $x^{m-1} > 0$ és $(1 - x)^{n-1} > 0$, a derivált pontosan akkor nulla, ha
-$$m - (m + n)x = 0 \quad \Longleftrightarrow \quad x_0 = \frac{m}{m + n}.$$
+2. **Abszolút maximum:**
+   Mivel $f(0) = f(1) = 0$, a $(0, 1)$ belső pontokban pedig $f(x) > 0$, a maximum kizárólag a nyílt $(0, 1)$ intervallum belsejében vehető fel. Belső szélsőértékhelyen a **Fermat-tétel** szerint $f'(x) = 0$.
+   Számoljuk ki a deriváltat a szorzat- és láncszabállyal:
+   $$f'(x) = m x^{m-1}(1 - x)^n + x^m \cdot n(1 - x)^{n-1} \cdot (-1) = x^{m-1}(1 - x)^{n-1}\bigl(m(1 - x) - nx\bigr).$$
+   Egyszerűsítsük a zárójeles tényezőt: $m(1 - x) - nx = m - (m + n)x$.
+   Mivel $x \in (0, 1)$ esetén $x^{m-1} > 0$ és $(1 - x)^{n-1} > 0$, az $f'(x) = 0$ egyenlet a $(0, 1)$ belsejében ekvivalens ezzel:
+   $$m - (m + n)x = 0 \iff x_0 = \frac{m}{m + n} \in (0, 1).$$
+   *Előjelvizsgálat:*
+   - $x \in \left(0, \frac{m}{m+n}\right)$ esetén $m - (m + n)x > 0 \implies f'(x) > 0$ ($f$ szigorúan nő);
+   - $x \in \left(\frac{m}{m+n}, 1\right)$ esetén $m - (m + n)x < 0 \implies f'(x) < 0$ ($f$ szigorúan csökken).
+   Tehát $x_0 = \frac{m}{m + n}$ az egyetlen, globális **abszolút maximumhely** $[0, 1]$-en!
 
-**A stacionárius pont jellege:**
-- Ha $x \in \left(0, \frac{m}{m+n}\right)$, akkor $m - (m + n)x > 0$, így $f'(x) > 0$, a függvény szigorúan nő.
-- Ha $x \in \left(\frac{m}{m+n}, 1\right)$, akkor $m - (m + n)x < 0$, így $f'(x) < 0$, a függvény szigorúan csökken.
+   A maximális érték:
+   $$f\!\left(\frac{m}{m + n}\right) = \left(\frac{m}{m + n}\right)^m \left(1 - \frac{m}{m + n}\right)^n = \left(\frac{m}{m + n}\right)^m \left(\frac{n}{m + n}\right)^n = \frac{m^m n^n}{(m + n)^{m + n}}.$$
 
-Ezért $x_0 = \frac{m}{m + n}$ az egyetlen lokális és globális maximumhely.
-
-A maximális érték:
-$$f\left(\frac{m}{m+n}\right) = \left(\frac{m}{m+n}\right)^m \left(1 - \frac{m}{m+n}\right)^n = \left(\frac{m}{m+n}\right)^m \left(\frac{n}{m+n}\right)^n = \frac{m^m n^n}{(m + n)^{m + n}}.$$
-
-**Összegzés:**
-- **Minimum:** $0$, felvételi helyei $x = 0$ és $x = 1$.
-- **Maximum:** $\dfrac{m^m n^n}{(m + n)^{m + n}}$, felvételi helye $x = \dfrac{m}{m + n}$.
+**Válasz:**
+- **Abszolút minimum:** **$0$** (felvételi helyei: $x = 0$ és $x = 1$).
+- **Abszolút maximum:** **$\dfrac{m^m n^n}{(m + n)^{m + n}}$** (felvételi helye: $x = \dfrac{m}{m + n}$).
 
 ::: elmelet
-**Elméleti háttér — kapcsolat a számtani–mértani egyenlőtlenséggel.**
-Ugyanez az eredmény deriválás nélkül is adódik a súlyozott számtani–mértani egyenlőtlenségből: tekintsünk $m$ darab $\frac{x}{m}$ és $n$ darab $\frac{1-x}{n}$ számot. Összegük konstans: $m \cdot \frac{x}{m} + n \cdot \frac{1-x}{n} = x + (1 - x) = 1$. A szorzatuk akkor maximális, ha a tagok mind egyenlők: $\frac{x}{m} = \frac{1-x}{n} \iff nx = m - mx \iff x = \frac{m}{m+n}$.
+**Elméleti háttér — az $\frac{m}{m+n}$ arány és a számtani–mértani egyenlőtlenség.**
+
+Deriválás nélkül is kiolvasható az eredmény a súlyozott számtani–mértani egyenlőtlenségből: az $x$ szám $m$-szeres és az $(1-x)$ szám $n$-szeres szorzatának maximalizálása ekvivalens az $\left(\frac{x}{m}\right)^m \left(\frac{1-x}{n}\right)^n$ maximalizálásával, ahol az $m + n$ darab tényező összege állandó ($m \cdot \frac{x}{m} + n \cdot \frac{1-x}{n} = 1$). A szorzat pontosan akkor maximális, ha minden tényező egyenlő ($\frac{x}{m} = \frac{1-x}{n} = \frac{1}{m+n}$), azaz $x = \frac{m}{m+n}$. (A statisztikában pontosan ez adja a binomiális eloszlás $p$ valószínűségének maximum likelihood becslését: $k$ siker $N$ kísérletből $\implies p = \frac{k}{N}$!)
 :::
 
 ## 161. feladat
@@ -317,32 +325,28 @@ Mutassuk meg, hogy ha $f$ és $g$ differenciálható $[a, b]$-ben. $f(a) \ge g(a
 
 **Megoldás.**
 
-Tekintsük a $h(x) = f(x) - g(x)$ különbségfüggvényt az $[a, b]$ intervallumon.
+Tekintsük a különbségfüggvényt az $[a, b]$ intervallumon:
+$$h(x) = f(x) - g(x), \qquad x \in [a, b].$$
 
-**1. Differenciálhatóság és folytonosság:**
-Mivel $f$ és $g$ differenciálható $[a, b]$-n, a $h$ különbségfüggvény is differenciálható $[a, b]$-n, és így folytonos is $[a, b]$-n.
+1. **Feltételek ellenőrzése $h$-ra:**
+   Mivel $f$ és $g$ differenciálható $[a, b]$-n, ezért $h \in C[a, b]$ és $h$ differenciálható $[a, b]$-n (különösen az $(a, b)$ nyílt intervallumon).
+   Továbbá a feltételek $h$ nyelvére lefordítva:
+   - $h(a) = f(a) - g(a) \ge 0$,
+   - $h'(t) = f'(t) - g'(t) \ge 0$ minden $t \in [a, b]$-re.
 
-**2. A derivált előjele és a monotonitás:**
-A feltétel szerint minden $x \in [a, b]$-re:
-$$h'(x) = f'(x) - g'(x) \ge 0.$$
-A monotonitási tétel (a Lagrange-féle középértéktétel közvetlen következménye) szerint ha egy intervallumon folytonos és nyílt belsejében differenciálható függvény deriváltja mindenütt nemnegatív, akkor a függvény **monoton növekvő** az intervallumon.
+2. **A Lagrange-középértéktétel alkalmazása:**
+   - Ha $x = a$: akkor $h(a) \ge 0 \implies f(a) \ge g(a)$ közvetlenül igaz a feltételből.
+   - Ha $x \in (a, b]$ tetszőleges: alkalmazzuk a **Lagrange-féle középértéktételt** a $h$ függvényre az $[a, x] \subseteq [a, b]$ részintervallumon ($h \in C[a, x]$ és differenciálható $(a, x)$-en). Létezik tehát olyan $c \in (a, x)$, hogy:
+     $$\frac{h(x) - h(a)}{x - a} = h'(c).$$
+     Mivel $x - a > 0$ és $h'(c) \ge 0$, mindkét oldalt megszorozva $(x - a)$-val kapjuk:
+     $$h(x) - h(a) = h'(c)(x - a) \ge 0 \implies h(x) \ge h(a) \ge 0.$$
 
-Valóban, tetszőleges $x \in (a, b]$-re alkalmazva a Lagrange-tételt az $[a, x]$ intervallumon: létezik olyan $c \in (a, x)$, amelyre
-$$\frac{h(x) - h(a)}{x - a} = h'(c) \ge 0.$$
-Mivel $x - a > 0$, mindkét oldalt megszorozva $(x - a)$-val:
-$$h(x) - h(a) \ge 0 \quad \Longrightarrow \quad h(x) \ge h(a).$$
-Ez nyilván $x = a$-ra is igaz (egyenlőséggel).
-
-**3. Következtetés:**
-A feltétel szerint $f(a) \ge g(a)$, vagyis $h(a) = f(a) - g(a) \ge 0$.
-Ezt összevetve a monotonitásból kapott eredménnyel:
-$$h(x) \ge h(a) \ge 0 \qquad \forall x \in [a, b].$$
-Mivel $h(x) = f(x) - g(x) \ge 0$, átrendezve:
-$$f(x) \ge g(x) \qquad \forall x \in [a, b].$$
+Tehát minden $x \in [a, b]$-re $h(x) \ge 0$, vagyis $f(x) \ge g(x)$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — egyenlőtlenségek igazolása differenciálszámítással.**
-Ez a feladat az egyik legfontosabb módszert mutatja be az analízisben egyenlőtlenségek igazolására: a bizonyítandó $f(x) \ge g(x)$ egyenlőtlenséget $h(x) = f(x) - g(x) \ge 0$ alakba írjuk át, megmutatjuk, hogy $h(a) \ge 0$, és a $h'(x) \ge 0$ derivált-feltételből következtetünk a függvény növekedésére. Ezzel a technikával bizonyíthatók pl. a Taylor-polinomos becslések is (vö. 162. feladat).
+**Elméleti háttér — az egyenlőtlenség-bizonyítás „versenyfutó” elve.**
+
+Szemléletesen: ha két futó közül az $a$ időpontban $f$ van előrébb ($f(a) \ge g(a)$), és a sebessége minden pillanatban legalább akkora, mint $g$ sebessége ($f' \ge g'$), akkor $f$ mindvégig előrébb marad ($f(x) \ge g(x)$). Megfigyelhető, hogy a feltételből elég is volna $f, g \in C[a, b]$ és a deriváltak összehasonlítása csak a nyílt $(a, b)$ belsejében (sőt még az is elég, ha egyenlőség csak elszigetelten áll fenn: ha $f'(x) > g'(x)$ $(a, b)$-n, akkor $x > a$-ra már szigorúan $f(x) > g(x)$!).
 :::
 
 ## Röpzhra
@@ -391,3 +395,5 @@ Ez a feladat az egyik legfontosabb módszert mutatja be az analízisben egyenlő
   *Bizonyítás.* Legyen $a \le x_1 < x_2 \le b$. A Lagrange-tétel szerint létezik $c \in (x_1, x_2)$, hogy $f(x_2) - f(x_1) = f'(c)(x_2 - x_1)$.
   Ha $f'(c) \ge 0$, akkor $f(x_2) - f(x_1) \ge 0 \implies f(x_1) \le f(x_2)$ (monoton növő).
   Ha $f'(c) > 0$, akkor $f(x_2) - f(x_1) > 0 \implies f(x_1) < f(x_2)$ (szigorúan monoton növő).
+
+*(Ábrák a lap alján: balra a parabola fókuszáló tulajdonsága – függőleges beeső sugár visszaverődése a $(0, c)$ fókuszponton keresztül; jobbra az $x^2\{1/x\}$ függvény grafikonja.)*

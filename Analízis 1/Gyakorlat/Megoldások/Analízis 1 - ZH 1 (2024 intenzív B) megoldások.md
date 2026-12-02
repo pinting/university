@@ -4,6 +4,12 @@
 
 *(a normál gyakorlatra járó hallgatók NEM ezt írják)*
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Sorozat- és függvényhatárértékek:** vezető tag kiemelése gyökös törtben, rendőrelv $n$-edik gyökökre, $0/0$ alakú racionális tört gyöktényezős egyszerűsítése.
+- **Szuprémum, infimum, minimum és egyenlőtlenségek:** gyöktelenítéssel nyert határérték és $\inf A$ vs. $\min A$; többváltozós egyenlőtlenség AM–GM-mel és teljes négyzetre alakítással ($4abc \le a^2 + 2ab + b^2 c^4$).
+- **Rekurzív sorozatok, részletösszeg-hányadosok és sorok:** fixpont + indukciós monotonitás, mediáns egyenlőtlenség ($\frac{a_1+\dots+a_n}{b_1+\dots+b_n}$ monotonitása), $\liminf(a_n b_n) = (\liminf a_n)(\liminf b_n)$ jellemzése, $a_{n+1} = a_n + b_n/a_n$ és $\sum b_n$ ekvivalens konvergenciája.
+
 ## 1. feladat
 
 a) $\lim_{n \to +\infty} \frac{5n^2 + 8n + 2}{\sqrt[3]{n^6 + 2024n^2}} = ?$
@@ -149,8 +155,11 @@ Az egyenlőtlenség minden $a, b, c \ge 0$ valós számra teljesül.
 Az egyenlőség pontosan akkor teljesül, ha mindkét alkalmazott becslésben egyenlőség áll fenn:
 1. $c = 1$, és
 2. $a = b c^2 = b \cdot 1^2 = b$.
-Tehát pozitív számokra egyenlőség pontosan akkor van, ha $a = b$ és $c = 1$.
-*(Ezen kívül ha $a = 0$ és $bc = 0$, vagy $b = 0$ és $a = 0$.)*
+Tehát pozitív számokra egyenlőség pontosan akkor van, ha $a = b$ és $c = 1$. *(Általánosabb, nemnegatív esetben az összes egyenlőségi eset: $(a = b \text{ és } c = 1)$ vagy $(a = 0 \text{ és } bc = 0)$.)*
+
+*2. Bizonyítás (teljes négyzetek összegével — egyetlen sorban!):*
+$$(a^2 + 2ab + b^2 c^4) - 4abc = (a - b c^2)^2 + 2ab(c - 1)^2 \ge 0$$
+(hiszen $(a - bc^2)^2 = a^2 - 2abc^2 + b^2 c^4$ és $2ab(c-1)^2 = 2abc^2 - 4abc + 2ab$, és $a, b \ge 0$ miatt mindkét tag nemnegatív!). Innen mind az egyenlőtlenség, mind az összes egyenlőségi eset azonnal leolvasható.
 
 ::: elmelet
 **Elméleti háttér — számtani és mértani közép egyenlőtlenség alkalmazása:**
@@ -328,22 +337,21 @@ Ellenőrizzük a feltételeket:
 Számítsuk ki a feltételezett egyenlőség jobb oldalát:
 $$(\liminf a_n) \cdot (\liminf b_n) = \alpha \cdot 2 = 2\alpha.$$
 
-Most becsüljük alulról az $(a_n b_n)$ szorzatsorozat limesz inferiorját:
-- Ha $a_n < M$, akkor $b_n = 8$, így $a_n b_n = 8 a_n$.
-  Mivel minden elég nagy $n$-re $a_n > \alpha - \varepsilon$ (tetszőleges $\varepsilon > 0$-ra), ezért $8 a_n > 8\alpha - 8\varepsilon$.
+Most becsüljük alulról az $(a_n b_n)$ szorzatsorozat limesz inferiorját! Mivel $\alpha = \liminf a_n \ge 1$, az $\varepsilon = \frac{\alpha}{2} > 0$ választással létezik olyan $N \in \mathbb{N}$ küszöbindex, hogy minden $n \ge N$-re $a_n > \alpha - \frac{\alpha}{2} = \frac{\alpha}{2}$. Ekkor bármely $n \ge N$ esetén két eset lehetséges:
+- Ha $a_n < M$, akkor $b_n = 8$, így $a_n b_n = 8 a_n > 8 \cdot \frac{\alpha}{2} = 4\alpha$.
 - Ha $a_n \ge M$, akkor $b_n = 2$, így:
   $$a_n b_n = 2 a_n \ge 2 M = 2 \left(\frac{\alpha + \beta}{2}\right) = \alpha + \beta.$$
 
-Ezért tetszőleges elég nagy $n$ indexre:
-$$a_n b_n \ge \min(8(\alpha - \varepsilon), \alpha + \beta).$$
-Határértéket véve $\varepsilon \to 0$ esetén:
-$$\liminf_{n \to \infty} (a_n b_n) \ge \min(8\alpha, \alpha + \beta).$$
+Tehát minden $n \ge N$ indexre teljesül, hogy:
+$$a_n b_n \ge \min\{4\alpha,\ \alpha + \beta\},$$
+amiből határértékkel:
+$$\liminf_{n \to \infty} (a_n b_n) \ge \min\{4\alpha,\ \alpha + \beta\}.$$
 
 Hasonlítsuk össze ezt az értéket $2\alpha$-val:
-- Mivel $\alpha \ge 1$, ezért $8\alpha > 2\alpha$.
+- Mivel $\alpha \ge 1 > 0$, ezért $4\alpha > 2\alpha$.
 - Mivel $\beta > \alpha$, ezért $\alpha + \beta > \alpha + \alpha = 2\alpha$.
 Mindkét ágon szigorúan nagyobb értéket kapunk, mint $2\alpha$, tehát:
-$$\liminf_{n \to \infty} (a_n b_n) \ge \min(8\alpha, \alpha + \beta) > 2\alpha = (\liminf a_n) \cdot (\liminf b_n).$$
+$$\liminf_{n \to \infty} (a_n b_n) \ge \min\{4\alpha,\ \alpha + \beta\} > 2\alpha = (\liminf a_n) \cdot (\liminf b_n).$$
 Ez ellentmond annak, hogy $\liminf (a_n b_n) = (\liminf a_n) \cdot (\liminf b_n)$ teljesül minden megengedett $(b_n)$ sorozatra!
 
 Az ellentmondás abból a feltevésből származott, hogy $a_n$ nem konvergens.

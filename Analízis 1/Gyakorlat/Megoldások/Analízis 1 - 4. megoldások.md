@@ -2,38 +2,63 @@
 
 ### I. Mat. BSc Analízis 1 · 2026/27 első félév
 
+Alapfogalmak és tételek a feladatsorhoz:
+- **Számsorozat határértéke:** Az $(a_n)$ sorozat **konvergál** az $a \in \mathbb{R}$ számhoz ($\lim_{n \to \infty} a_n = a$, vagy $a_n \to a$), ha
+  $$\forall \varepsilon > 0\ \exists n_\varepsilon \in \mathbb{N}\ \forall n \ge n_\varepsilon : |a_n - a| < \varepsilon.$$
+  (Szavakban: az $a$ bármely $\varepsilon$ sugarú $B(a, \varepsilon)$ környezetén kívül csak véges sok tagja van a sorozatnak.) Ha nincs ilyen $a \in \mathbb{R}$, a sorozat **divergens**.
+- **Végtelen határérték:** $a_n \to +\infty$, ha $\forall K \in \mathbb{R}\ \exists N \in \mathbb{N}\ \forall n \ge N : a_n > K$ (és $a_n \to -\infty$ hasonlóan $a_n < K$-val).
+- **Alaptételek:**
+  1. Konvergens sorozat határértéke **egyértelmű**, és minden konvergens sorozat **korlátos**.
+  2. **Monoton sorozatok tétele:** Monoton növekvő és felülről korlátos (illetve monoton csökkenő és alulról korlátos) sorozat konvergens.
+  3. **Rendőrelv:** Ha egy indextől kezdve $b_n \le a_n \le c_n$, és $b_n \to L$, $c_n \to L$, akkor $a_n \to L$.
+  4. **Nevezetes határértékek:** $\frac{1}{n^p} \to 0$ ($p > 0$), $\sqrt[n]{c} \to 1$ ($c > 0$), $\sqrt[n]{n} \to 1$, $q^n \to 0$ ($|q| < 1$).
+
+---
+
 ## 34. feladat
 
 Legyen $a_1 = 1$ és $a_{n+1} = \sqrt{2a_n + 3}$. Bizonyítsuk be, hogy $a_n \le a_{n+1}$ $\forall n \in \mathbb{N}$-re.
 
 **Megoldás.**
 
-A sorozat jól definiált, mert indukcióval $a_n > 0$, így $2a_n + 3 > 0$. Teljes indukcióval igazoljuk, hogy $a_n \le a_{n+1}$.
+### 1. A sorozat jóldefiniáltsága ($a_n > 0$)
 
-*Kezdőlépés:* $a_1 = 1$, $a_2 = \sqrt{5} > 1$.
+Először ellenőrizzük, hogy a négyzetgyök alatti kifejezés soha nem válik negatívvá! Teljes indukcióval azonnal adódik, hogy minden $n \in \mathbb{N}$-re $a_n \ge 1 > 0$:
+- $n = 1$: $a_1 = 1 \ge 1$.
+- Ha $a_n \ge 1$, akkor $2a_n + 3 \ge 5 > 0$, tehát $a_{n+1} = \sqrt{2a_n + 3} \ge \sqrt{5} > 1$.
+Így a sorozat minden tagja létezik és pozitív.
 
-*Indukciós lépés:* ha $a_n \le a_{n+1}$, akkor $2a_n + 3 \le 2a_{n+1} + 3$, és mivel a négyzetgyökfüggvény monoton nő,
-$$a_{n+1} = \sqrt{2a_n + 3} \le \sqrt{2a_{n+1} + 3} = a_{n+2}. \qquad \blacksquare$$
+### 2. A monoton növekedés bizonyítása ($a_n \le a_{n+1}$)
 
-*Kiegészítés:* indukcióval $a_n \le 3$ is igaz ($a_n \le 3 \Rightarrow a_{n+1} \le \sqrt{9} = 3$), így a sorozat monoton és korlátos, tehát konvergens. Ha $a_n \to A$, akkor $A = \sqrt{2A + 3}$, azaz $A^2 - 2A - 3 = (A - 3)(A + 1) = 0$, és $A \ge 1$ miatt $A = 3$.
+Bizonyítsunk **teljes indukcióval** $n \in \mathbb{N}$-re!
+
+- **Kezdőlépés ($n = 1$):**
+  $a_1 = 1$, míg $a_2 = \sqrt{2a_1 + 3} = \sqrt{2 \cdot 1 + 3} = \sqrt{5} \approx 2{,}236$.
+  Mivel $1 < 5$, azért $1 = \sqrt{1} < \sqrt{5}$, azaz $a_1 \le a_2$ (sőt szigorúan $a_1 < a_2$).
+- **Indukciós feltevés:**
+  Tegyük fel, hogy egy adott $n \in \mathbb{N}$-re teljesül az $a_n \le a_{n+1}$ egyenlőtlenség.
+- **Indukciós lépés ($n \to n + 1$):**
+  Szorozzuk meg az indukciós feltevést $2$-vel ($> 0$) és adjunk hozzá $3$-at:
+  $$a_n \le a_{n+1} \implies 2a_n \le 2a_{n+1} \implies 2a_n + 3 \le 2a_{n+1} + 3.$$
+  Mivel mindkét oldal pozitív és a $t \mapsto \sqrt{t}$ függvény a $[0, +\infty)$ halmazon szigorúan monoton növekszik ($0 \le u \le v \implies \sqrt{u} \le \sqrt{v}$, hiszen $(\sqrt{v} - \sqrt{u})(\sqrt{v} + \sqrt{u}) = v - u \ge 0$), gyököt vonva:
+  $$a_{n+1} = \sqrt{2a_n + 3} \le \sqrt{2a_{n+1} + 3} = a_{n+2}.$$
+  A teljes indukció elve szerint $a_n \le a_{n+1}$ minden $n \in \mathbb{N}$-re igaz (sőt $a_1 < a_2$-ből ugyanígy $a_n < a_{n+1}$ szigorú növekedés is adódik). $\blacksquare$
+
+*(Kiegészítés — a sorozat korlátossága és határértéke: Indukcióval az is igazolható, hogy $a_n < 3$ minden $n$-re: $a_1 = 1 < 3$, és ha $a_n < 3$, akkor $a_{n+1} = \sqrt{2a_n + 3} < \sqrt{2\cdot 3 + 3} = \sqrt{9} = 3$. Mivel $(a_n)$ monoton növekvő és felülről korlátos, konvergens: legyen $A = \lim_{n \to \infty} a_n$. Ekkor $A \ge a_1 = 1$, és a rekurzióban határértéket véve $A = \sqrt{2A + 3} \implies A^2 - 2A - 3 = 0 \implies (A - 3)(A + 1) = 0$. Mivel $A \ge 1$, csak **$A = 3$** lehetséges!)*
 
 ::: elmelet
-**Elméleti háttér — rekurzív sorozatok: monotonitás, korlátosság, fixpont.**
+**Elméleti háttér — rekurzív sorozatok vizsgálatának alapsémája.**
 
-*Rekurzív sorozat.* Az $a_{n+1} = f(a_n)$ előírás egy $a_1$ kezdőértékkel egyértelműen meghatároz egy sorozatot, ha $f$ értelmezve van a tagokon — ezt (itt: $2a_n + 3 > 0$) indukcióval kell ellenőrizni.
-
-*Monotonitás öröklődése.* Ha $f$ **monoton növő** egy $I$ intervallumon, és a tagok $I$-ben vannak, akkor
-$$a_n \le a_{n+1} \implies f(a_n) \le f(a_{n+1}) \iff a_{n+1} \le a_{n+2}.$$
-Ezért a sorozat monotonitásának iránya az első két tag összehasonlításából derül ki: $a_1 \le a_2$ esetén növő, $a_1 \ge a_2$ esetén fogyó. (Ha $f$ **fogyó**, a sorozat általában nem monoton; ekkor a páros és a páratlan indexű részsorozatok külön-külön monotonok, mert $f \circ f$ növő.)
-
-*Invariáns intervallum.* Ha $f(I) \subseteq I$ és $a_1 \in I$, akkor minden tag $I$-ben van. A feladatban $f(x) = \sqrt{2x + 3}$, és $f([1, 3]) = [\sqrt5, 3] \subseteq [1, 3]$, így $1 \le a_n \le 3$.
-
-*Monoton konvergencia tétele.* Monoton növő, felülről korlátos sorozat konvergens, és határértéke a tagok halmazának szuprémuma. *Bizonyítás:* legyen $s = \sup\{a_n\}$ (a teljességi axióma miatt létezik). Adott $\varepsilon$-hoz van $a_N > s - \varepsilon$, és a monotonitás miatt $n \ge N$-re $s - \varepsilon < a_N \le a_n \le s$.
-
-*A határérték meghatározása.* Ha $a_n \to A$ és $f$ folytonos $A$-ban, akkor $a_{n+1} \to A$ és $f(a_n) \to f(A)$, így $A = f(A)$: a határérték a **fixpontegyenlet** megoldása. Ha több megoldás van, a korlátok döntenek (itt $A \ge 1$ zárja ki a $-1$-et). Fontos sorrend: előbb a konvergenciát kell igazolni, csak utána szabad a fixpontegyenletet felírni — divergens sorozatnál a „fixpont” értelmetlen (például $a_{n+1} = 2a_n$, $a_1 = 1$ esetén az $A = 2A$ egyenletből $A = 0$ adódna, pedig $a_n \to \infty$).
-
-*Konvergencia sebessége.* Itt $|a_{n+1} - 3| = \left|\sqrt{2a_n + 3} - 3\right| = \frac{2|a_n - 3|}{\sqrt{2a_n + 3} + 3} \le \frac{2}{\sqrt 5 + 3}|a_n - 3| < 0{,}39\,|a_n - 3|$, tehát a hiba legalább mértani sorozat ütemében csökken — ez a kontrakció elve.
+Ha egy sorozatot $a_{n+1} = f(a_n)$ alakban adnak meg, a vizsgálat négy standard lépésből áll:
+1. **Jóldefiniáltság és invariáns intervallum:** Mutassuk meg indukcióval, hogy a tagok végig egy olyan $I$ intervallumban maradnak, ahol $f$ értelmezett ($f(I) \subseteq I$). Itt $I = [1, 3]$ invariáns, mert $f([1, 3]) = [\sqrt{5}, 3] \subseteq [1, 3]$.
+2. **Monotonitás:**
+   - Ha $f$ **monoton növekvő** $I$-n (mint itt $\sqrt{2x + 3}$), akkor a monotonitás iránya öröklődik, tehát *az első két tag összehasonlítása* ($a_1 \le a_2$ vagy $a_1 \ge a_2$) eldönti a teljes sorozat monotonitását!
+   - *(Másik módszer ugyanerre: $a_{n+1} - a_n = \sqrt{2a_n + 3} - a_n = \frac{3 + 2a_n - a_n^2}{\sqrt{2a_n+3} + a_n} = \frac{(3 - a_n)(a_n + 1)}{\sqrt{2a_n+3} + a_n} > 0$, amíg $1 \le a_n < 3$!)*
+3. **Konvergencia (monoton sorozatok tétele):** Ha $(a_n)$ monoton növő és felülről korlátos, akkor konvergál a $L = \sup\{a_n\}$ értékhez.
+4. **Fixpontegyenlet ($L = f(L)$):** *Csak a konvergencia igazolása után* írjuk fel! Divergens sorozatnál a fixpontegyenlet hamis jelöltet adhat (pl. $a_{n+1} = 2a_n + 1$, $a_1 = 1$-re $L = 2L + 1 \implies L = -1$ jönne ki, miközben $a_n \to +\infty$!).
 :::
+
+---
 
 ## 35. feladat
 
@@ -43,31 +68,44 @@ a) $\sqrt{n+1} - \sqrt{n} < \frac{1}{100}$, b) $\sqrt{n^2 + 5} - n < 0{,}01$.
 
 **Megoldás.**
 
-a) Gyöktelenítéssel
-$$\sqrt{n+1} - \sqrt{n} = \frac{1}{\sqrt{n+1} + \sqrt{n}} < \frac{1}{2\sqrt{n}}.$$
-Ez legfeljebb $\frac{1}{100}$, ha $2\sqrt{n} \ge 100$, azaz $n \ge 2500$. Tehát **$N_0 = 2499$** megfelel. Ez a legjobb küszöb is: $n = 2499$-re $\sqrt{2500} + \sqrt{2499} < 100$, így ott az egyenlőtlenség nem teljesül.
+Mindkét kifejezés két közel azonos nagy szám különbsége ($\infty - \infty$ alakú), ezért **gyöktelenítéssel** (a konjugálttal való bővítéssel) alakítjuk át őket olyan törtté, amelynek számlálója állandó, nevezője pedig tart a végtelenbe.
 
-b) Hasonlóan
-$$\sqrt{n^2 + 5} - n = \frac{5}{\sqrt{n^2 + 5} + n} < \frac{5}{2n},$$
-ami $n \ge 250$ esetén legfeljebb $0{,}01$. Tehát **$N_0 = 249$** megfelel. (Ez is optimális: $n = 249$-re $\sqrt{62\,006} + 249 \approx 498{,}01 < 500$.)
+### (a) $\sqrt{n + 1} - \sqrt{n} < \frac{1}{100}$
+
+Bővítsük a különbséget a $\sqrt{n + 1} + \sqrt{n} > 0$ konjugált kifejezéssel (felhasználva az $(a - b)(a + b) = a^2 - b^2$ azonosságot):
+$$\sqrt{n + 1} - \sqrt{n} = \frac{\left(\sqrt{n + 1} - \sqrt{n}\right)\left(\sqrt{n + 1} + \sqrt{n}\right)}{\sqrt{n + 1} + \sqrt{n}} = \frac{(n + 1) - n}{\sqrt{n + 1} + \sqrt{n}} = \frac{1}{\sqrt{n + 1} + \sqrt{n}}.$$
+Mivel $\sqrt{n + 1} > \sqrt{n}$, a nevezőt alulról becsülhetjük $2\sqrt{n}$-nel (kisebb nevező nagyobb törtet ad):
+$$\sqrt{n + 1} - \sqrt{n} = \frac{1}{\sqrt{n + 1} + \sqrt{n}} < \frac{1}{\sqrt{n} + \sqrt{n}} = \frac{1}{2\sqrt{n}}.$$
+Azt szeretnénk, hogy ez a felső becslés legfeljebb $\frac{1}{100}$ legyen (akkor a nála kisebb eredeti kifejezés szigorúan kisebb lesz $\frac{1}{100}$-nál):
+$$\frac{1}{2\sqrt{n}} \le \frac{1}{100} \iff 2\sqrt{n} \ge 100 \iff \sqrt{n} \ge 50 \iff n \ge 2500.$$
+Mivel a feladat $\forall n > N_0$ alakú küszöböt kér ($n > N_0 \iff n \ge N_0 + 1$ egészekre), **$N_0 = 2499$** megfelel!
+*(Megjegyzés: ez a legkisebb lehetséges egész küszöb is, mert $n = 2499$-re $\sqrt{2500} + \sqrt{2499} = 50 + \sqrt{2499} < 50 + 50 = 100$, így $\frac{1}{\sqrt{2500} + \sqrt{2499}} > \frac{1}{100}$, tehát $n = 2499$-re még nem teljesül!)*
+
+### (b) $\sqrt{n^2 + 5} - n < 0{,}01 = \frac{1}{100}$
+
+Bővítsünk a $\sqrt{n^2 + 5} + n > 0$ konjugálttal:
+$$\sqrt{n^2 + 5} - n = \frac{\left(\sqrt{n^2 + 5} - n\right)\left(\sqrt{n^2 + 5} + n\right)}{\sqrt{n^2 + 5} + n} = \frac{(n^2 + 5) - n^2}{\sqrt{n^2 + 5} + n} = \frac{5}{\sqrt{n^2 + 5} + n}.$$
+Mivel $\sqrt{n^2 + 5} > \sqrt{n^2} = n$ (hiszen $n \in \mathbb{N}$ pozitív), a nevező szigorúan nagyobb $2n$-nél:
+$$\sqrt{n^2 + 5} - n = \frac{5}{\sqrt{n^2 + 5} + n} < \frac{5}{n + n} = \frac{5}{2n}.$$
+Elég tehát, ha a felső becslés $\le \frac{1}{100}$:
+$$\frac{5}{2n} \le \frac{1}{100} \iff 2n \ge 500 \iff n \ge 250.$$
+Tehát minden $n > 249$ ($n \ge 250$) egészre teljesül az egyenlőtlenség, vagyis **$N_0 = 249$** megfelelő.
+*(Ez is a legkisebb egész küszöb: $n = 249$-re $249^2 + 5 = 62\,006 < 249{,}02^2 = 62\,010{,}9604$, így $\sqrt{249^2 + 5} + 249 < 498{,}02 < 500$, tehát a hányados $> \frac{5}{500} = 0{,}01$.)* $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — gyöktelenítés és az $\infty - \infty$ alak.**
+**Elméleti háttér — gyöktelenítés és mikor nem $0$ az $\infty - \infty$ határérték.**
 
-*Az azonosság.* $(x - y)(x + y) = x^2 - y^2$ miatt $u, v \ge 0$, $u + v > 0$ esetén
-$$\sqrt u - \sqrt v = \frac{u - v}{\sqrt u + \sqrt v}.$$
-Ha $u$ és $v$ „közel” vannak egymáshoz, a számláló kicsi (itt $1$, illetve $5$), a nevező pedig nagy — így a különbség kicsi. A számolás „$\infty - \infty$” típusú határozatlan alakot alakít át „$\frac{\text{korlátos}}{\infty}$” alakúvá.
+**1. A gyöktelenítés két fő típusa:**
+- *Négyzetgyökökre:* $\sqrt{u} - \sqrt{v} = \dfrac{u - v}{\sqrt{u} + \sqrt{v}}$.
+- *Köbgyökökre (vagy $k$-adik gyökökre):* $\sqrt[3]{u} - \sqrt[3]{v} = \dfrac{u - v}{\sqrt[3]{u^2} + \sqrt[3]{uv} + \sqrt[3]{v^2}}$.
 
-*Becslés küszöbindexhez.* A pontos egyenlőtlenség ($\frac{1}{\sqrt{n+1} + \sqrt n} < \frac1{100}$) helyett egy egyszerűbb **felső becslést** oldunk meg ($\frac{1}{2\sqrt n} \le \frac1{100}$). Ez csak *elégséges* feltételt ad, így a kapott küszöb általában nem a legjobb; itt történetesen az (ezt külön, az $N_0$ előtti indexre ellenőriztük).
-
-*Általánosítások.*
-
-- $\sqrt{n + a} - \sqrt{n} = \frac{a}{\sqrt{n+a} + \sqrt n} \sim \frac{a}{2\sqrt n} \to 0$;
-- $\sqrt{n^2 + an + b} - n = \frac{an + b}{\sqrt{n^2 + an + b} + n} \to \frac a2$ — itt a különbség **nem** $0$-hoz tart, ha $a \ne 0$;
-- köbgyökökre $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$, $k$-adik gyökökre $x^k - y^k = (x - y)(x^{k-1} + x^{k-2}y + \dots + y^{k-1})$.
-
-*Tipikus hiba.* „$\sqrt{n^2 + 5} \approx n$, tehát a különbség $0$” — a közelítés helyes iránya ugyan stimmel, de a $\sqrt{n^2 + 5n} - n$ esetben ugyanez az érvelés hibás eredményt adna ($\frac52$ a határérték). A gyöktelenítés pontos alakot ad, amelyből a határérték biztonságosan leolvasható.
+**2. Vigyázat a hibás intuitív közelítéssel:**
+Az $\sqrt{n^2 + 5} - n \to 0$ eredményt látva könnyű azt hinni, hogy az $\sqrt{n^2 + \dots} - n$ alakok mindig $0$-hoz tartanak! Nézzük meg viszont $\sqrt{n^2 + an + b} - n$-et:
+$$\sqrt{n^2 + an + b} - n = \frac{an + b}{\sqrt{n^2 + an + b} + n} = \frac{a + \frac{b}{n}}{\sqrt{1 + \frac{a}{n} + \frac{b}{n^2}} + 1} \longrightarrow \frac{a}{2}!$$
+Ha tehát a gyök alatt lineáris $an$ tag van ($a \neq 0$), a határérték $\frac{a}{2} \neq 0$! Itt azért kaptunk $0$-t, mert az $n$-es tag együtthatója $a = 0$ volt (csak konstans $5$ állt $n^2$ mellett).
 :::
+
+---
 
 ## 36. feladat
 
@@ -75,26 +113,38 @@ Előadáson szerepelt, hogy $\lim\limits_{n \to \infty} \frac{(-1)^n}{2n} = 0$. 
 
 **Megoldás.**
 
-$\left|\frac{(-1)^n}{2n} - 0\right| = \frac{1}{2n} < \varepsilon \iff n > \frac{1}{2\varepsilon}$.
+A konvergencia definíciója szerint olyan $n_\varepsilon \in \mathbb{N}$ küszöbindexet keresünk, amelyre minden $n \ge n_\varepsilon$ esetén:
+$$\left|a_n - 0\right| < \varepsilon.$$
+Számítsuk ki az eltérést $a_n = \frac{(-1)^n}{2n}$-re! Mivel $|(-1)^n| = 1$ és $2n > 0$ minden $n \in \mathbb{N}$-re:
+$$\left|\frac{(-1)^n}{2n} - 0\right| = \frac{|(-1)^n|}{|2n|} = \frac{1}{2n}.$$
+Tehát a feltétel pontosan ezzel az egyenlőtlenséggel ekvivalens:
+$$\frac{1}{2n} < \varepsilon \iff 2n > \frac{1}{\varepsilon} \iff n > \frac{1}{2\varepsilon}.$$
 
-- $\varepsilon = 0{,}01$: $n > 50$, tehát **$n_\varepsilon = 51$** (minden $n \ge 51$-re teljesül).
-- Általában: **$n_\varepsilon = \left\lfloor \frac{1}{2\varepsilon} \right\rfloor + 1$** jó választás (az arkhimédészi tulajdonság garantálja, hogy ilyen egész létezik).
+1. **Konkrét érték: $\varepsilon = 0{,}01 = \frac{1}{100}$ esetén:**
+   $$n > \frac{1}{2 \cdot 0{,}01} = \frac{1}{0{,}02} = 50.$$
+   Mivel az $n > 50$ feltétel természetes számokra pontosan az $n \ge 51$-et jelenti, választható **$n_\varepsilon = 51$** (ez a legkisebb ilyen küszöbindex, de bármely nagyobb, pl. $100$ is jó volna).
+
+2. **Általános $\varepsilon > 0$ esetén:**
+   Olyan természetes számot kell megadnunk, amely szigorúan nagyobb $\frac{1}{2\varepsilon}$-nál. Az **arkhimédészi tulajdonság** garantálja, hogy ilyen természetes szám mindig létezik; konkrét képlettel (alsó egészrésszel):
+   $$n_\varepsilon = \left\lfloor \frac{1}{2\varepsilon} \right\rfloor + 1.$$
+   Valóban: mivel az egészrész definíciója szerint $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$, azért minden $n \ge n_\varepsilon$-re:
+   $$n \ge \left\lfloor \frac{1}{2\varepsilon} \right\rfloor + 1 > \frac{1}{2\varepsilon} \implies \left|\frac{(-1)^n}{2n} - 0\right| = \frac{1}{2n} < \varepsilon. \quad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — a sorozat határértékének definíciója.**
+**Elméleti háttér — az $\varepsilon$–$n_\varepsilon$ játék és az egészrész használata.**
 
-*Definíció.* Az $(a_n)$ sorozat **határértéke** $a \in \mathbb R$ (jelben $a_n \to a$ vagy $\lim_{n\to\infty} a_n = a$), ha
-$$\forall \varepsilon > 0\ \exists n_\varepsilon \in \mathbb N\ \forall n \ge n_\varepsilon: \ |a_n - a| < \varepsilon.$$
-Szavakban: az $a$ bármely $\varepsilon$ sugarú környezetén kívül a sorozatnak **csak véges sok** tagja van. Az $n_\varepsilon$ a **küszöbindex**; függ $\varepsilon$-tól (és általában ahogy $\varepsilon$ csökken, $n_\varepsilon$ nő).
+**1. Mit mond valójában a határérték definíciója?**
+$$\forall \varepsilon > 0\ \exists n_\varepsilon \in \mathbb{N}\ \forall n \ge n_\varepsilon : |a_n - a| < \varepsilon.$$
+Gondolhatunk rá játékként: az ellenfél ad egy tetszőleges $\varepsilon > 0$ tűréshatárt (ez az a pontosság, amin belül kell maradnunk), nekünk pedig ehhez meg kell adnunk egy $n_\varepsilon$ indexet, amelytől kezdve *minden* további tag távolsága $a$-tól kisebb $\varepsilon$-nál. Minél kisebb $\varepsilon$-t ad az ellenfél, általában annál nagyobb $n_\varepsilon$-t kell választanunk.
 
-*A küszöbindex megtalálása.* 1. Írjuk fel $|a_n - a|$-t egyszerű alakban. 2. Becsüljük felülről egy $0$-hoz tartó, könnyen invertálható kifejezéssel ($\frac{C}{n}$, $\frac{C}{\sqrt n}$, …). 3. Oldjuk meg a becslés $< \varepsilon$ egyenlőtlenségét $n$-re. A küszöb nem egyértelmű: ha $n_\varepsilon$ jó, bármely nagyobb is jó.
+**2. Miért éppen $\left\lfloor \frac{1}{2\varepsilon} \right\rfloor + 1$?**
+Ha $n > x$ (ahol $x > 0$ valós szám), akkor az $x$-nél szigorúan nagyobb *legkisebb* pozitív egész éppen $\lfloor x \rfloor + 1$ (ha $x = 50$, akkor $50 + 1 = 51$; ha $x = 50{,}3$, akkor $50 + 1 = 51$). Sokszor ugyanolyan jó (bár nem minimális) választás $\lceil x \rceil + 1$ vagy egy egyszerűbb felső korlát is — a lényeg, hogy az $n_\varepsilon$ biztosan $\in \mathbb{N}$ legyen és teljesítse az egyenlőtlenséget.
 
-*Miért létezik $n_\varepsilon$?* Az $n > \frac{1}{2\varepsilon}$ feltételt kielégítő természetes számot az **arkhimédészi tulajdonság** garantálja; $\left\lfloor \frac1{2\varepsilon} \right\rfloor + 1$ egy konkrét ilyen szám.
-
-*Az előjel szerepe.* A $(-1)^n$ tényező nem befolyásolja a konvergenciát a $0$-hoz, mert $|(-1)^n b_n| = |b_n|$: egy sorozat pontosan akkor tart $0$-hoz, ha az abszolút értéke (39. feladat). Ugyanez nem igaz nem nulla határértékre.
-
-*Alapvető következmények.* Konvergens sorozat **korlátos** ($\varepsilon = 1$-hez tartozó küszöb után a tagok az $(a - 1, a + 1)$-ben vannak, előtte véges sok tag van); a határérték **egyértelmű**; véges sok tag megváltoztatása nem változtat a konvergencián és a határértéken.
+**3. Miért nem zavar be a $(-1)^n$ oszcilláció?**
+Mert a definícióban $|a_n - 0|$ szerepel, és $|(-1)^n b_n| = |b_n|$: egy nullához tartó sorozat előjelváltogatása nem rontja el a $0$-hoz való konvergenciát. (Ezzel szemben $1 + \frac{(-1)^n}{2n} \to 1$, de $(-1)^n + \frac{1}{2n}$ már divergens!)
 :::
+
+---
 
 ## 37. feladat
 
@@ -104,26 +154,41 @@ b) Mondjuk ki, hogy $(a_n)$ divergens.
 
 **Megoldás.**
 
-a) $a_n \not\to a$:
-$$\exists \varepsilon > 0\ \forall N \in \mathbb{N}\ \exists n \ge N : |a_n - a| \ge \varepsilon,$$
-azaz van olyan $\varepsilon$-környezete $a$-nak, amelyen kívül a sorozatnak végtelen sok tagja van.
+A kvantoros állítások tagadási szabálya szerint minden kvantor megfordul ($\forall \leftrightarrow \exists$), a halmazra vonatkozó korlátozás változatlan marad, és a belső állítás tagadódik ($\neg(|a_n - a| < \varepsilon) \iff |a_n - a| \ge \varepsilon$).
 
-b) $(a_n)$ divergens, azaz semmilyen valós számhoz nem tart:
+### (a) $a_n \not\to a$ (a sorozat nem tart az $a$ számhoz)
+
+Induljunk ki az $a_n \to a$ definíciójából:
+$$\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : |a_n - a| < \varepsilon.$$
+Ennek tagadása:
+$$\exists \varepsilon > 0\ \forall N \in \mathbb{N}\ \exists n \ge N : |a_n - a| \ge \varepsilon.$$
+*Szavakban:* Létezik olyan $\varepsilon > 0$ (az $a$ pontnak egy $\varepsilon$ sugarú környezete), hogy bármilyen nagy $N$ küszöbindexet is választunk, mindig akad legalább egy $n \ge N$ index, amelyre $|a_n - a| \ge \varepsilon$ — azaz **az $a$ pont $\varepsilon$-környezetén kívül a sorozatnak végtelen sok tagja helyezkedik el**.
+
+### (b) $(a_n)$ divergens (a sorozat semmilyen valós számhoz nem konvergál)
+
+Az „$(a_n)$ konvergens” állítás azt jelenti, hogy létezik olyan $a \in \mathbb{R}$, amelyhez tart:
+$$\exists a \in \mathbb{R}\ \forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : |a_n - a| < \varepsilon.$$
+Tagadjuk ezt a négykvantoros formulát (az első $\exists a \in \mathbb{R}$-ből $\forall a \in \mathbb{R}$ lesz, a többi ugyanúgy fordul meg, mint az (a) részben):
 $$\forall a \in \mathbb{R}\ \exists \varepsilon > 0\ \forall N \in \mathbb{N}\ \exists n \ge N : |a_n - a| \ge \varepsilon.$$
+*Szavakban:* Bármely $a \in \mathbb{R}$ jelölthöz található olyan $\varepsilon > 0$, hogy a $B(a, \varepsilon)$ környezeten kívül a sorozatnak végtelen sok tagja van (így egyetlen valós szám sem lehet a sorozat határértéke). $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — konvergencia, divergencia és a tagadás.**
+**Elméleti háttér — a „végtelen sokszor” kvantor-szerkezete és a divergencia bizonyítása a gyakorlatban.**
 
-*Tagadási szabály.* $\neg\,\forall x\,P \equiv \exists x\,\neg P$ és $\neg\,\exists x\,P \equiv \forall x\,\neg P$. Az $a_n \to a$ definíciójában három kvantor van ($\forall\varepsilon\ \exists N\ \forall n$), így a tagadásban $\exists\varepsilon\ \forall N\ \exists n$ áll, és a végén $|a_n - a| \ge \varepsilon$.
+**1. Két fontos kvantorpár az analízisben:**
+- $\exists N\ \forall n \ge N : P(n)$ jelentése: **„egy indextől kezdve mindig”** (más szóval: majdnem minden $n$-re, legfeljebb véges sok kivétellel).
+- Ennek tagadása $\forall N\ \exists n \ge N : \neg P(n)$, jelentése: **„végtelen sok $n$-re”** ($\neg P(n)$ teljesül végtelen sok indexre).
 
-*Szemléletes jelentés.* $a_n \not\to a$ pontosan akkor, ha van az $a$-nak egy $\varepsilon$-környezete, amelyen **kívül végtelen sok** tag van (a „$\forall N\ \exists n \ge N$” pontosan a „végtelen sok indexre” kifejezés). Ekvivalensen: van egy részsorozat, amely egyetlen tagjával sem kerül $\varepsilon$-nál közelebb $a$-hoz.
+**2. Miért nem egyenlő a „divergens” azzal, hogy „$\pm\infty$-hez tart”?**
+A $a_n \to +\infty$ definíciója: $\forall K \in \mathbb{R}\ \exists N \in \mathbb{N}\ \forall n \ge N : a_n > K$. Ez **divergens** (tágabb értelemben vett végtelen határérték). De egy sorozat lehet úgy is divergens, hogy *sem* véges számhoz, *sem* $+\infty$-hez vagy $-\infty$-hez nem tart — például $a_n = (-1)^n$ korlátos, mégis oszcillál (két sűrűsödési pontja van: $1$ és $-1$).
 
-*Divergencia.* Egy sorozat **konvergens**, ha van olyan $a \in \mathbb{R}$, amelyhez tart: $\exists a\ \forall\varepsilon\ \exists N\ \forall n \ge N: |a_n - a| < \varepsilon$. **Divergens**, ha nem konvergens: ez négy kvantor tagadása, az elején $\forall a$-val. A divergencián belül megkülönböztetjük a $\pm\infty$-hez tartó sorozatokat (tágabb értelemben vett határérték) és az „oszcilláló” sorozatokat (pl. $(-1)^n$), amelyeknek tágabb értelemben sincs határértékük.
-
-*A $+\infty$ határérték definíciója.* $a_n \to +\infty$, ha $\forall K\ \exists N\ \forall n \ge N: a_n > K$. Tagadása: $\exists K\ \forall N\ \exists n \ge N: a_n \le K$ — vagyis végtelen sok tag egy korlát alatt marad.
-
-*Gyakorlati divergencia-bizonyítás.* Közvetlenül a tagadott definíciót ritkán ellenőrizzük; ehelyett elég (1) két különböző határértékű részsorozat (pl. $(-1)^n$-ben a páros és páratlan indexűek), vagy (2) korlátlanság. Ezek az előbbi kvantoros állítás egy-egy elégséges feltételei.
+**3. Hogyan bizonyítunk divergenciát a gyakorlatban?**
+Közvetlenül a 4-kvantoros definíció helyett általában két egyszerűbb úton bizonyítunk:
+1. Mutatunk két részsorozatot, amelyek különböző számhoz konvergálnak (pl. $a_{2k} = 1$, $a_{2k-1} = -1$).
+2. Megmutatjuk, hogy a sorozat nem korlátos (minden konvergens sorozat korlátos, tehát a kontrapozíció szerint korlátlan sorozat divergens).
 :::
+
+---
 
 ## 38. feladat
 
@@ -133,49 +198,100 @@ a) $1/\sqrt{n}$; b) $1/\sqrt[3]{n}$; c) $(2n+1)/(n+1)$; d) $1/(n - \sqrt{n})$; e
 
 **Megoldás.**
 
-A becslésekben mindig olyan $n_\varepsilon$-t adunk, amelytől kezdve $|a_n - a| < \varepsilon$.
+Minden feladatban először meghatározzuk az $A$ határértéket, majd az $|a_n - A|$ kifejezést egyszerűsítjük vagy felülről megbecsüljük úgy, hogy az $\varepsilon > 0$ egyenlőtlenség megoldható legyen $n$-re, és megadjuk az explicit $n_\varepsilon \in \mathbb{N}$ küszöbindexet.
 
-a) $\frac{1}{\sqrt n} \to 0$: $\frac{1}{\sqrt n} < \varepsilon \iff n > \frac{1}{\varepsilon^2}$, $n_\varepsilon = \lfloor 1/\varepsilon^2 \rfloor + 1$.
+### (a) $a_n = \frac{1}{\sqrt{n}}$
+- **Határérték:** $0$.
+- **Küszöbindex:** Minden $n \in \mathbb{N}$-re $|a_n - 0| = \frac{1}{\sqrt{n}}$.
+  $$\frac{1}{\sqrt{n}} < \varepsilon \iff \sqrt{n} > \frac{1}{\varepsilon} \iff n > \frac{1}{\varepsilon^2}.$$
+  Így **$n_\varepsilon = \left\lfloor \frac{1}{\varepsilon^2} \right\rfloor + 1$**.
 
-b) $\frac{1}{\sqrt[3]{n}} \to 0$: $\frac{1}{\sqrt[3]n} < \varepsilon \iff n > \frac{1}{\varepsilon^3}$, $n_\varepsilon = \lfloor 1/\varepsilon^3 \rfloor + 1$.
+### (b) $a_n = \frac{1}{\sqrt[3]{n}}$
+- **Határérték:** $0$.
+- **Küszöbindex:** $|a_n - 0| = \frac{1}{\sqrt[3]{n}}$.
+  $$\frac{1}{\sqrt[3]{n}} < \varepsilon \iff \sqrt[3]{n} > \frac{1}{\varepsilon} \iff n > \frac{1}{\varepsilon^3}.$$
+  Így **$n_\varepsilon = \left\lfloor \frac{1}{\varepsilon^3} \right\rfloor + 1$**.
 
-c) $\frac{2n+1}{n+1} = 2 - \frac{1}{n+1} \to 2$: $\frac{1}{n+1} < \varepsilon \iff n > \frac1\varepsilon - 1$, pl. $n_\varepsilon = \lfloor 1/\varepsilon \rfloor + 1$.
+### (c) $a_n = \frac{2n + 1}{n + 1}$
+- **Határérték:** $2$.
+  Valóban: $\frac{2n + 1}{n + 1} = \frac{2(n + 1) - 1}{n + 1} = 2 - \frac{1}{n + 1} \to 2 - 0 = 2$.
+- **Küszöbindex:**
+  $$|a_n - 2| = \left|2 - \frac{1}{n + 1} - 2\right| = \frac{1}{n + 1} < \frac{1}{n}.$$
+  Ha $\frac{1}{n} < \varepsilon \iff n > \frac{1}{\varepsilon}$, akkor $\frac{1}{n + 1} < \varepsilon$ is teljesül (sőt pontosan $\frac{1}{n+1} < \varepsilon \iff n > \frac{1}{\varepsilon} - 1$).
+  Így például **$n_\varepsilon = \left\lfloor \frac{1}{\varepsilon} \right\rfloor + 1$** jó választás (vagy az éles $\max\{1, \lfloor \frac{1}{\varepsilon} - 1 \rfloor + 1\}$).
 
-d) $\frac{1}{n - \sqrt n} \to 0$ (a sorozat $n \ge 2$-re értelmes). Ha $n \ge 4$, akkor $\sqrt n \le \frac n2$, így $n - \sqrt n \ge \frac n2$ és $\frac{1}{n - \sqrt n} \le \frac{2}{n} < \varepsilon$, ha $n > \frac2\varepsilon$. $n_\varepsilon = \max\{4, \lfloor 2/\varepsilon \rfloor + 1\}$.
+### (d) $a_n = \frac{1}{n - \sqrt{n}}$ *(értelmezve $n \ge 2$-re, mert $n = 1$-re a nevező $0$)*
+- **Határérték:** $0$.
+- **Küszöbindex:** Becsüljük meg alulról a nevezőt! Ha $n \ge 4$, akkor $\sqrt{n} \ge 2 \implies \frac{\sqrt{n}}{2} \ge 1 \iff n \ge 2\sqrt{n} \iff \sqrt{n} \le \frac{n}{2}$. Ezért minden $n \ge 4$-re:
+  $$n - \sqrt{n} \ge n - \frac{n}{2} = \frac{n}{2} > 0 \implies 0 < \frac{1}{n - \sqrt{n}} \le \frac{2}{n}.$$
+  Azt akarjuk, hogy $\frac{2}{n} < \varepsilon \iff n > \frac{2}{\varepsilon}$, és figyelni kell arra, hogy $n \ge 4$ is fennálljon:
+  $$n_\varepsilon = \max\left\{4,\ \left\lfloor \frac{2}{\varepsilon} \right\rfloor + 1\right\}.$$
 
-e) $\frac{1 + \dots + n}{n^2} = \frac{n(n+1)}{2n^2} = \frac12 + \frac{1}{2n} \to \frac12$: $\frac{1}{2n} < \varepsilon \iff n > \frac{1}{2\varepsilon}$.
+### (e) $a_n = \frac{1 + 2 + \dots + n}{n^2}$
+- **Határérték:** $\frac{1}{2}$.
+  Használjuk az $1 + 2 + \dots + n = \frac{n(n + 1)}{2}$ összegképletet:
+  $$a_n = \frac{n(n + 1)}{2n^2} = \frac{n^2 + n}{2n^2} = \frac{1}{2} + \frac{1}{2n} \to \frac{1}{2}.$$
+- **Küszöbindex:**
+  $$\left|a_n - \frac{1}{2}\right| = \frac{1}{2n} < \varepsilon \iff n > \frac{1}{2\varepsilon},$$
+  tehát **$n_\varepsilon = \left\lfloor \frac{1}{2\varepsilon} \right\rfloor + 1$**.
 
-f) $\sqrt[n]{7} \to 1$: írjuk $\sqrt[n]7 = 1 + h_n$, $h_n > 0$. A Bernoulli-egyenlőtlenséggel $7 = (1 + h_n)^n \ge 1 + nh_n$, így $0 < h_n \le \frac6n$. Tehát $|\sqrt[n]7 - 1| < \varepsilon$, ha $n > \frac{6}{\varepsilon}$.
+### (f) $a_n = \sqrt[n]{7}$
+- **Határérték:** $1$.
+- **Küszöbindex:** Mivel $7 > 1$, azért $\sqrt[n]{7} > 1$; írjuk fel $\sqrt[n]{7} = 1 + h_n$ alakban ($h_n > 0$). A Bernoulli-egyenlőtlenség szerint:
+  $$7 = (1 + h_n)^n \ge 1 + n h_n \implies 6 \ge n h_n \implies 0 < h_n \le \frac{6}{n}.$$
+  Tehát $|\sqrt[n]{7} - 1| = h_n \le \frac{6}{n} < \varepsilon$, mihelyt $n > \frac{6}{\varepsilon}$. Így **$n_\varepsilon = \left\lfloor \frac{6}{\varepsilon} \right\rfloor + 1$**.
 
-g) $n\left(\sqrt{1 + \frac1n} - 1\right) = \dfrac{n \cdot \frac1n}{\sqrt{1 + \frac1n} + 1} = \dfrac{1}{\sqrt{1 + \frac1n} + 1} \to \frac12$. Jelölje $s = \sqrt{1 + \frac1n}$. Ekkor
-$$\left|\frac{1}{s+1} - \frac12\right| = \frac{s - 1}{2(s+1)} \le \frac{s-1}{4} = \frac{1/n}{4(s + 1)} \le \frac{1}{8n},$$
-ami $< \varepsilon$, ha $n > \frac{1}{8\varepsilon}$.
+### (g) $a_n = n \left(\sqrt{1 + \frac{1}{n}} - 1\right)$
+- **Határérték:** $\frac{1}{2}$.
+  Gyöktelenítsük a zárójeles különbséget:
+  $$a_n = n \cdot \frac{\left(1 + \frac{1}{n}\right) - 1}{\sqrt{1 + \frac{1}{n}} + 1} = \frac{n \cdot \frac{1}{n}}{\sqrt{1 + \frac{1}{n}} + 1} = \frac{1}{\sqrt{1 + \frac{1}{n}} + 1} \to \frac{1}{1 + 1} = \frac{1}{2}.$$
+- **Küszöbindex:** Jelölje $s = \sqrt{1 + \frac{1}{n}} > 1$. Számítsuk ki a hibát:
+  $$\left|a_n - \frac{1}{2}\right| = \left|\frac{1}{s + 1} - \frac{1}{2}\right| = \frac{s - 1}{2(s + 1)}.$$
+  Továbbá a gyöktelenítéssel $s - 1 = \sqrt{1 + \frac{1}{n}} - 1 = \frac{1/n}{\sqrt{1 + 1/n} + 1} = \frac{1}{n(s + 1)}$. Behelyettesítve, és felhasználva, hogy $s > 1 \implies s + 1 > 2$:
+  $$\left|a_n - \frac{1}{2}\right| = \frac{1}{2n(s + 1)^2} < \frac{1}{2n \cdot 2^2} = \frac{1}{8n}.$$
+  Ez biztosan $< \varepsilon$, ha $\frac{1}{8n} \le \varepsilon$... vagy szigorúan $\frac{1}{8n} < \varepsilon \iff n > \frac{1}{8\varepsilon}$, tehát **$n_\varepsilon = \left\lfloor \frac{1}{8\varepsilon} \right\rfloor + 1$** (már $n \ge \frac{1}{8\varepsilon}$ is jó lenne, mert az előző becslés szigorú!).
 
-h) $\sqrt{n^2+1} + \sqrt{n^2-1} - 2n = \left(\sqrt{n^2+1} - n\right) - \left(n - \sqrt{n^2-1}\right) = \dfrac{1}{\sqrt{n^2+1} + n} - \dfrac{1}{n + \sqrt{n^2 - 1}} \to 0$. Becslés: $|h_n| \le \frac{1}{2n} + \frac1n = \frac{3}{2n} < \varepsilon$, ha $n > \frac{3}{2\varepsilon}$.
+### (h) $a_n = \sqrt{n^2 + 1} + \sqrt{n^2 - 1} - 2n$ *(értelmezve $n \ge 1$-re)*
+- **Határérték:** $0$.
+  Osszuk el a $-2n$-t a két gyök között, és gyöktelenítsük mindkét párt külön:
+  $$a_n = \left(\sqrt{n^2 + 1} - n\right) + \left(\sqrt{n^2 - 1} - n\right) = \frac{(n^2 + 1) - n^2}{\sqrt{n^2 + 1} + n} + \frac{(n^2 - 1) - n^2}{\sqrt{n^2 - 1} + n} = \frac{1}{\sqrt{n^2 + 1} + n} - \frac{1}{n + \sqrt{n^2 - 1}}.$$
+  Mivel $n \ge 1$-re mindkét nevező $\to +\infty$, mindkét tört $0$-hoz tart, így $a_n \to 0$.
+- **Küszöbindex:** A háromszög-egyenlőtlenséggel (és mivel $\sqrt{n^2 + 1} + n > 2n$, illetve $n + \sqrt{n^2 - 1} \ge n$ minden $n \ge 1$-re):
+  $$|a_n - 0| \le \frac{1}{\sqrt{n^2 + 1} + n} + \frac{1}{n + \sqrt{n^2 - 1}} < \frac{1}{2n} + \frac{1}{n} = \frac{3}{2n}.$$
+  *(Sőt élesebben: mivel $0 < \frac{1}{\sqrt{n^2+1}+n} < \frac{1}{n+\sqrt{n^2-1}} \le \frac{1}{n}$, azért $|a_n| < \frac{1}{n}$ is igaz!)*
+  A $\frac{3}{2n} < \varepsilon$ feltételből **$n_\varepsilon = \left\lfloor \frac{3}{2\varepsilon} \right\rfloor + 1$** (vagy az élesebb becsléssel $\lfloor 1/\varepsilon \rfloor + 1$).
 
-i) Az $A^3 - B^3 = (A - B)(A^2 + AB + B^2)$ azonossággal ($A = \sqrt[3]{n+2}$, $B = \sqrt[3]{n-2}$, $n \ge 2$, így $B \ge 0$):
-$$\sqrt[3]{n+2} - \sqrt[3]{n-2} = \frac{4}{A^2 + AB + B^2} \le \frac{4}{A^2} \le \frac{4}{n^{2/3}} \to 0,$$
-és ez $< \varepsilon$, ha $n > \left(\frac4\varepsilon\right)^{3/2}$.
+### (i) $a_n = \sqrt[3]{n + 2} - \sqrt[3]{n - 2}$
+- **Határérték:** $0$.
+  Használjuk az $A - B = \frac{A^3 - B^3}{A^2 + AB + B^2}$ azonosságot az $A = \sqrt[3]{n + 2}$ és $B = \sqrt[3]{n - 2}$ választással:
+  $$a_n = \frac{(n + 2) - (n - 2)}{\sqrt[3]{(n + 2)^2} + \sqrt[3]{(n + 2)(n - 2)} + \sqrt[3]{(n - 2)^2}} = \frac{4}{\sqrt[3]{(n + 2)^2} + \sqrt[3]{n^2 - 4} + \sqrt[3]{(n - 2)^2}}.$$
+- **Küszöbindex:** Ha $n \ge 2$, akkor $B = \sqrt[3]{n - 2} \ge 0$ és $A = \sqrt[3]{n + 2} > \sqrt[3]{n} > 0$, tehát a nevező mindhárom tagja nemnegatív, és a nevező $\ge A^2 = (n + 2)^{2/3} > n^{2/3}$:
+  $$0 < a_n < \frac{4}{n^{2/3}}.$$
+  *(Vigyázat: $n = 1$-re $B = -1 < 0$, így $AB < 0$, ezért fontos az $n \ge 2$ kikötés!)*
+  A $\frac{4}{n^{2/3}} < \varepsilon \iff n^{2/3} > \frac{4}{\varepsilon} \iff n > \left(\frac{4}{\varepsilon}\right)^{3/2}$ feltételből:
+  $$n_\varepsilon = \max\left\{2,\ \left\lfloor \left(\frac{4}{\varepsilon}\right)^{3/2} \right\rfloor + 1\right\}.$$
 
-j) $\sqrt[n]{n} \to 1$: írjuk $\sqrt[n]n = 1 + h_n$, $h_n \ge 0$. A binomiális tétel szerint ($n \ge 2$) $n = (1 + h_n)^n \ge 1 + \binom n2 h_n^2$, így $h_n^2 \le \frac{n - 1}{n(n-1)/2} = \frac2n$, azaz $0 \le h_n \le \sqrt{2/n}$. Tehát $|\sqrt[n]n - 1| < \varepsilon$, ha $n > \frac{2}{\varepsilon^2}$.
+### (j) $a_n = \sqrt[n]{n}$
+- **Határérték:** $1$.
+- **Küszöbindex:** Írjuk fel $\sqrt[n]{n} = 1 + h_n$ alakban ($h_1 = 0$, és minden $n \ge 2$-re $h_n > 0$). $n \ge 2$ esetén alkalmazzuk a binomiális tételt, és tartsuk meg az $1$ és a $k = 2$-es tagot (minden elhagyott tag pozitív):
+  $$n = (1 + h_n)^n = 1 + n h_n + \binom{n}{2} h_n^2 + \dots + h_n^n > 1 + \frac{n(n - 1)}{2} h_n^2.$$
+  Vonjunk ki $1$-et mindkét oldalból, majd osszunk $\frac{n(n - 1)}{2} > 0$-val ($n \ge 2$):
+  $$n - 1 > \frac{n(n - 1)}{2} h_n^2 \implies 1 > \frac{n}{2} h_n^2 \implies h_n^2 < \frac{2}{n} \implies 0 < h_n < \sqrt{\frac{2}{n}}.$$
+  *(Ellenőrzés $n = 1$-re is: $h_1 = |\sqrt[1]{1} - 1| = 0 < \varepsilon$, tehát a becslés $n = 1$-re is érvényes!)*
+  Így $|\sqrt[n]{n} - 1| = h_n < \sqrt{\frac{2}{n}} < \varepsilon \iff \frac{2}{n} < \varepsilon^2 \iff n > \frac{2}{\varepsilon^2}$.
+  Tehát **$n_\varepsilon = \left\lfloor \frac{2}{\varepsilon^2} \right\rfloor + 1$** minden $\varepsilon > 0$-ra jó küszöb! $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — becslési eszköztár a definíció ellenőrzéséhez.**
+**Elméleti háttér — az explicit küszöbkeresés öt alapeszköze.**
 
-*Az általános stratégia.* $|a_n - a| \le b_n$, ahol $b_n \to 0$ egy „ismert”, egyszerű sorozat ($\frac{C}{n}$, $\frac{C}{\sqrt n}$, $\frac{C}{n^{2/3}}$). Ekkor $|a_n - a| < \varepsilon$, mihelyt $b_n < \varepsilon$ — ezt pedig könnyű megoldani. A becslés lehet durva; csak az a fontos, hogy $0$-hoz tartson.
-
-*Eszközök.*
-
-1. **Algebrai átalakítás:** közös nevező, kiemelés ($\frac{2n+1}{n+1} = 2 - \frac{1}{n+1}$), összegképletek ($1 + \dots + n = \frac{n(n+1)}{2}$).
-2. **Gyöktelenítés:** $\sqrt u - \sqrt v = \frac{u - v}{\sqrt u + \sqrt v}$; köbgyökre $A - B = \frac{A^3 - B^3}{A^2 + AB + B^2}$.
-3. **A nevező alulról becslése:** a nevezőt csökkentve a tört nő, így felső becslést kapunk; például $n \ge 4$-re $\sqrt n \le \frac n2$, tehát $n - \sqrt n \ge \frac n2$.
-4. **Bernoulli-egyenlőtlenség:** $\sqrt[n]{a} = 1 + h_n$ ($a \ge 1$) esetén $a \ge 1 + nh_n$, így $h_n \le \frac{a-1}{n}$.
-5. **A binomiális tétel egy tagja:** $\sqrt[n]{n} = 1 + h_n$ esetén a lineáris tag nem elég ($n \ge 1 + nh_n$ csak $h_n \le 1$-et adna), ezért a négyzetes tagot használjuk: $n \ge \binom n2 h_n^2$, ahonnan $h_n \le \sqrt{\frac{2}{n-1}}$, illetve a megoldásbeli kicsit kényelmesebb alak.
-
-*Nevezetes határértékek, amelyek innen származnak.* $\frac{1}{n^p} \to 0$ ($p > 0$); $\sqrt[n]{a} \to 1$ ($a > 0$); $\sqrt[n]{n} \to 1$; $\sqrt{n+1} - \sqrt n \to 0$; $n\big(\sqrt{1 + \frac1n} - 1\big) \to \frac12$. Az utolsó az $f(x) = \sqrt{1 + x}$ függvény $0$-beli deriváltja ($\frac12$) — a differenciálhányados a későbbiekben pontosan ilyen határértékként jelenik meg.
-
-*Mikor elég a határérték a műveleti szabályokkal?* Ha nem kell $n_\varepsilon$, a határértékek gyorsabban adódnak a műveleti tételekből (összeg, szorzat, hányados határértéke) és a rendőrelvből. Az explicit küszöb a definíció megértését és az elemi becslések gyakorlását szolgálja.
+1. **Közvetlen invertálás** (a, b, c, e): amikor $|a_n - A|$ egyszerűen megoldható $n$-re.
+2. **Nevező csökkentése / számláló növelése** (c, d, h, i): ha a nevezőben több tag van (pl. $n - \sqrt{n}$), egy $N_1$ indextől kezdve az egyik tagot becsüljük a főtag törtrészével ($\sqrt{n} \le n/2$ $n \ge 4$-től), így egyetlen hatványra egyszerűsödik.
+3. **Konjugáltas gyöktelenítés** (g, h, i): $k$-adik gyökök különbségét az $A^k - B^k = (A - B)(A^{k-1} + \dots + B^{k-1})$ azonossággal alakítjuk törtté.
+4. **Bernoulli-egyenlőtlenség** (f): $\sqrt[n]{c} = 1 + h_n \implies c \ge 1 + nh_n \implies h_n \le \frac{c-1}{n}$ ($c > 1$).
+5. **Binomiális tétel négyzetes tagja** (j): $\sqrt[n]{n}$-hez a Bernoulli-féle $n \ge 1 + nh_n$ csak $h_n \le 1$-et adna (nem elég!), ezért egy fokkal feljebb lépünk a $\binom{n}{2}h_n^2$ taghoz, ami már $h_n < \sqrt{2/n} \to 0$-t ad.
 :::
+
+---
 
 ## 39. feladat
 
@@ -187,23 +303,47 @@ c) Bizonyítandó, hogy ha $(a_n)$ konvergens, akkor $(|a_n|)$ is konvergens. Ig
 
 **Megoldás.**
 
-a) Az $a_n \to a$ definíciója: $\forall \varepsilon > 0\ \exists N\ \forall n \ge N: |a_n - a| < \varepsilon$. Az $(a_n - a) \to 0$ definíciója: $\forall \varepsilon > 0\ \exists N\ \forall n \ge N: |(a_n - a) - 0| < \varepsilon$. A két formula szó szerint ugyanaz.
+### (a) $a_n \to a \iff (a_n - a) \to 0$
 
-b) $|a_n - 0| = |a_n| = \big||a_n| - 0\big|$, tehát a két definíció ismét azonos.
+Írjuk fel mindkét konvergencia-állítást a határérték definíciójával:
+- $a_n \to a$ definíciója:
+  $$\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : |a_n - a| < \varepsilon.$$
+- $(a_n - a) \to 0$ definíciója:
+  $$\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : |(a_n - a) - 0| < \varepsilon.$$
+Mivel minden valós számra $|(a_n - a) - 0| = |a_n - a|$, a két állítás szimbólumról szimbólumra megegyezik, így ekvivalensek.
 
-c) A fordított háromszög-egyenlőtlenség szerint $\big||a_n| - |a|\big| \le |a_n - a|$. Ha $a_n \to a$, akkor adott $\varepsilon$-hoz ugyanaz az $N$ jó $|a_n| \to |a|$-hoz is. **A megfordítás nem igaz:** $a_n = (-1)^n$ divergens, de $|a_n| = 1 \to 1$. (A b) rész szerint az $a = 0$ speciális esetben viszont a megfordítás is igaz.)
+### (b) $a_n \to 0 \iff |a_n| \to 0$
+
+Hasonlóan:
+- $a_n \to 0$ jelentése: $\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : |a_n - 0| < \varepsilon$.
+- $|a_n| \to 0$ jelentése: $\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N : \big||a_n| - 0\big| < \varepsilon$.
+Mivel $\big||a_n| - 0\big| = ||a_n|| = |a_n| = |a_n - 0|$ minden $n$-re (hiszen $|a_n| \ge 0$), a két feltétel ismét azonos, tehát $a_n \to 0 \iff |a_n| \to 0$.
+
+### (c) Ha $(a_n)$ konvergens, akkor $(|a_n|)$ is konvergens; a megfordítás hamis
+
+- **Direkt irány:** Tegyük fel, hogy $(a_n)$ konvergens, legyen $\lim_{n \to \infty} a_n = a \in \mathbb{R}$. Állítjuk, hogy $\lim_{n \to \infty} |a_n| = |a|$.
+  Alkalmazzuk a **fordított háromszög-egyenlőtlenséget**:
+  $$\big||a_n| - |a|\big| \le |a_n - a| \qquad (\forall n \in \mathbb{N}).$$
+  Legyen $\varepsilon > 0$ tetszőleges! Mivel $a_n \to a$, létezik olyan $N \in \mathbb{N}$, amelyre minden $n \ge N$ esetén $|a_n - a| < \varepsilon$. Ugyanerre az $N$-re minden $n \ge N$ esetén:
+  $$\big||a_n| - |a|\big| \le |a_n - a| < \varepsilon,$$
+  vagyis $|a_n| \to |a|$, tehát $(|a_n|)$ konvergens.
+- **A megfordítás NEM igaz:**
+  Legyen $a_n = (-1)^n$ ($n \in \mathbb{N}$).
+  Ekkor $|a_n| = |(-1)^n| = 1$ állandó sorozat, így $|a_n| \to 1$ (**konvergens**).
+  Magának az $(a_n) = (-1, 1, -1, 1, \dots)$ sorozatnak viszont nincs határértéke (**divergens**, mert a páros részsorozat $1$-hez, a páratlan $-1$-hez tart; $\varepsilon = \frac{1}{2}$-re egyetlen $a \in \mathbb{R}$ sem lehet $1$-től és $-1$-től is $< \frac{1}{2}$ távolságra).
+  *(Megjegyzés: a (b) rész mutatja, hogy a megfordítás pontosan a $0$ határérték esetén mégis igaz!)* $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — egyszerű ekvivalenciák és a fordított háromszög-egyenlőtlenség.**
+**Elméleti háttér — nullsorozatok, $1$-Lipschitz-leképezések és a folytonosság előképe.**
 
-*Eltolás.* A konvergencia definíciója csak az $|a_n - a|$ távolságokat használja, ezért $a_n \to a \iff (a_n - a) \to 0$: elég nullsorozatokat vizsgálni. Ugyanígy $a_n \to 0 \iff |a_n| \to 0$.
+**1. Nullsorozatok szerepe:**
+Az (a) pont miatt minden $a_n \to a$ állítás átírható $a_n = a + \varepsilon_n$ alakra, ahol $\varepsilon_n \to 0$ nullsorozat. Ez rendkívül megkönnyíti a határérték-számítási műveleti tételek (összeg, szorzat, hányados) bizonyítását.
 
-*Lipschitz-tulajdonság.* Egy $f$ függvény **$L$-Lipschitz**, ha $|f(x) - f(y)| \le L|x - y|$. Az abszolútérték-függvény $1$-Lipschitz (fordított háromszög-egyenlőtlenség), ezért $a_n \to a \Rightarrow |a_n| \to |a|$, sőt ugyanazzal a küszöbindexszel. Általában: ha $f$ Lipschitz, akkor $a_n \to a \Rightarrow f(a_n) \to f(a)$ — ez a folytonosság sorozatos jellemzésének előképe.
-
-*Miért nem fordítható meg?* Az abszolút érték nem injektív: $a$ és $-a$ képe ugyanaz. A $(-1)^n$ sorozat tagjai az $1$ és a $-1$ között ugrálnak, az abszolút értékük állandó. A megfordítás pontosan akkor igaz, ha $a = 0$ (mert $0$ az egyetlen szám, amelyre $|x| = |a| \Rightarrow x = a$), vagy ha a sorozat egy indextől állandó előjelű.
-
-*Kapcsolódó tételek.* Ha $a_n \to a$, akkor $a_n^2 \to a^2$, $\sqrt{a_n} \to \sqrt a$ ($a_n \ge 0$), $\frac{1}{a_n} \to \frac{1}{a}$ ($a \ne 0$) — mindegyik egy „folytonos függvény alkalmazása” konvergens sorozatra. A megfordításuk általában szintén hamis (például $a_n^2 \to 1$-ből nem következik $a_n$ konvergenciája).
+**2. Miért őrzi meg a konvergenciát az abszolút érték?**
+Az $f(x) = |x|$ függvény $1$-Lipschitz-folytonos ($|f(x) - f(y)| \le 1 \cdot |x - y|$). Általában is igaz, hogy ha egy függvény folytonos az $a$ pontban, és $a_n \to a$, akkor $f(a_n) \to f(a)$ (**átviteli elv**). Azonban ha $f$ nem injektív ($f(a) = f(-a)$), akkor $f(a_n)$ konvergenciájából nem következik $a_n$ konvergenciája — ugyanez a helyzet az $a_n^2 \to 1$ vagy $\sin a_n \to 0$ esetekben is!
 :::
+
+---
 
 ## 40. feladat
 
@@ -213,23 +353,45 @@ b) Tegyük fel, hogy $a_{n+1} - a_n \to 0$. Következik-e ebből, hogy $a_{2n} -
 
 **Megoldás.**
 
-a) $a_n = \sqrt{n}$: $a_{n+1} - a_n = \frac{1}{\sqrt{n+1} + \sqrt n} \to 0$, de $a_n \to +\infty$, tehát divergens.
+### (a) Divergens sorozat $a_{n+1} - a_n \to 0$ tulajdonsággal
 
-b) **Nem következik.** Ugyanez a példa: $a_{2n} - a_n = \sqrt{2n} - \sqrt n = (\sqrt2 - 1)\sqrt n \to +\infty$. (Egy másik példa a harmonikus részletösszegek sorozata: $H_n = 1 + \frac12 + \dots + \frac1n$; ekkor $H_{n+1} - H_n = \frac{1}{n+1} \to 0$, de $H_{2n} - H_n = \sum_{k=n+1}^{2n} \frac1k \ge n \cdot \frac{1}{2n} = \frac12$.)
+Vegyük az
+$$a_n = \sqrt{n} \qquad (n \in \mathbb{N})$$
+sorozatot!
+1. **$(a_n)$ divergens:** Bármely $K > 0$ korlátra ha $n > K^2$, akkor $\sqrt{n} > K$, tehát $\lim_{n \to \infty} \sqrt{n} = +\infty$, így a sorozat divergens (véges határértéke nincs).
+2. **$a_{n+1} - a_n \to 0$:** Gyöktelenítéssel:
+   $$a_{n+1} - a_n = \sqrt{n + 1} - \sqrt{n} = \frac{(n + 1) - n}{\sqrt{n + 1} + \sqrt{n}} = \frac{1}{\sqrt{n + 1} + \sqrt{n}}.$$
+   Mivel $0 < \frac{1}{\sqrt{n+1} + \sqrt{n}} < \frac{1}{2\sqrt{n}} \to 0$, a rendőrelv szerint $a_{n+1} - a_n \to 0$.
+
+*(Másik klasszikus példa a harmonikus sor részletösszegeinek sorozata: $H_n = 1 + \frac{1}{2} + \dots + \frac{1}{n}$, amelyre $H_{n+1} - H_n = \frac{1}{n + 1} \to 0$, mégis $H_n \to +\infty$, vagy akár egy korlátos, oszcilláló divergens példa: $a_n = \sin(\sqrt{n})$!)*
+
+### (b) Következik-e $a_{n+1} - a_n \to 0$-ból, hogy $a_{2n} - a_n \to 0$?
+
+**Nem következik.**
+
+- **1. ellenpélda ($a_n = \sqrt{n}$):**
+  Az (a) részben igazoltuk, hogy $a_{n+1} - a_n \to 0$. Ugyanakkor
+  $$a_{2n} - a_n = \sqrt{2n} - \sqrt{n} = (\sqrt{2} - 1)\sqrt{n} \longrightarrow +\infty \neq 0.$$
+- **2. ellenpélda ($H_n = 1 + \frac{1}{2} + \dots + \frac{1}{n}$, még a lassabb logaritmikus növekedéssel is elromlik!):**
+  Itt $H_{n+1} - H_n = \frac{1}{n + 1} \to 0$, mégis
+  $$H_{2n} - H_n = \frac{1}{n + 1} + \frac{1}{n + 2} + \dots + \frac{1}{2n} \ge \underbrace{\frac{1}{2n} + \dots + \frac{1}{2n}}_{n \text{ db}} = \frac{n}{2n} = \frac{1}{2},$$
+  tehát $H_{2n} - H_n \not\to 0$ (valójában $H_{2n} - H_n \to \ln 2 \approx 0{,}693$).
+- **3. ellenpélda (korlátos sorozat!):**
+  Legyen $a_n = \sin\left(\ln n\right)$ (vagy $\sin(\sqrt{n})$): ekkor $|a_{n+1} - a_n| \le |\ln(n+1) - \ln n| = \ln\left(1 + \frac{1}{n}\right) \to 0$, viszont $a_{2n} - a_n = \sin(\ln n + \ln 2) - \sin(\ln n)$ nem tart $0$-hoz, mert $(\ln n)$ végtelen sokszor megközelíti a $2k\pi$ pontokat. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a Cauchy-kritérium és a lassan divergáló sorozatok.**
+**Elméleti háttér — a Cauchy-konvergenciakritérium és az egymást követő tagok különbsége.**
 
-*Cauchy-sorozat.* $(a_n)$ **Cauchy-sorozat**, ha
-$$\forall \varepsilon > 0\ \exists N\ \forall m, n \ge N: \ |a_m - a_n| < \varepsilon.$$
-**Cauchy-kritérium:** egy valós sorozat pontosan akkor konvergens, ha Cauchy-sorozat. (A „$\Rightarrow$” irány a $\frac\varepsilon2$-trükkel: $|a_m - a_n| \le |a_m - a| + |a - a_n|$; a „$\Leftarrow$” a teljességet, például a Bolzano–Weierstrass-tételt használja.)
+**1. Miért nem elégséges feltétel az $a_{n+1} - a_n \to 0$ a konvergenciához?**
+Egy sorozat pontosan akkor konvergens, ha **Cauchy-sorozat**:
+$$\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall m, n \ge N : |a_m - a_n| < \varepsilon.$$
+Ebben a kritériumban *bármely két* $m, n \ge N$ index távolságának kicsinek kell lennie — akár $m = 2n$, akár $m = n^2$! Ezzel szemben az $a_{n+1} - a_n \to 0$ feltétel csak az $m = n + 1$ szomszédos lépéseket korlátozza. Mivel $a_{2n} - a_n = \sum_{k=n}^{2n-1} (a_{k+1} - a_k)$ összesen $n$ darab kis lépésből áll, ha az egyes lépések $\frac{1}{n}$ (vagy nagyobb, pl. $\frac{1}{\sqrt{n}}$) nagyságrendűek, akkor $n$ darab lépés alatt a teljes elmozdulás $\ge c > 0$ marad, vagy akár a végtelenbe nő!
 
-*Mit nem mond az $a_{n+1} - a_n \to 0$?* A Cauchy-feltétel **minden** elég nagy $m, n$ párra szól, a feladat feltétele csak $m = n + 1$-re. Ha a lépések lassan csökkennek, a sok kis lépés összege nagy lehet: $a_{2n} - a_n = \sum_{k=n}^{2n-1}(a_{k+1} - a_k)$, ami $n$ darab tag összege. Ha a lépések $\frac1{2\sqrt n}$ vagy $\frac1n$ nagyságrendűek, ez az összeg nem tart $0$-hoz.
-
-*A harmonikus sor.* $H_{2n} - H_n \ge \frac12$ miatt $H_{2^k} \ge 1 + \frac k2 \to \infty$: a $\sum \frac1n$ sor divergens, pedig tagjai $0$-hoz tartanak. Ez a végtelen sorok fejezetének kulcspéldája: a $\sum a_k$ sor konvergenciájához **szükséges**, de **nem elégséges**, hogy $a_k \to 0$.
-
-*Mi elég?* Ha a lépések összegezhetők, például $|a_{n+1} - a_n| \le q^n$ valamely $q < 1$-re, akkor $|a_m - a_n| \le q^n + \dots + q^{m-1} \le \frac{q^n}{1 - q} \to 0$, tehát a sorozat Cauchy, így konvergens. Ez az elv (kontrakció) mutatja például a 34. feladat sorozatának konvergenciáját is.
+**2. Kapcsolat a végtelen sorokkal:**
+Ha $s_n = \sum_{k=1}^n b_k$ egy sor részletösszege, akkor $s_{n} - s_{n-1} = b_n$. A feladat pontosan azt szemlélteti, hogy a $b_n \to 0$ feltétel **szükséges**, de **nem elégséges** a $\sum b_n$ sor konvergenciájához (a $\sum \frac{1}{n}$ harmonikus sor a leghíresebb példa erre).
 :::
+
+---
 
 ## 41. feladat
 
@@ -251,35 +413,56 @@ g) $\forall \varepsilon > 0,\ \exists n_\varepsilon\ \forall n \ge n_\varepsilon
 
 **Megoldás.**
 
-a) **Ekvivalens** az $a_n \to a$-val. Ha $a_n \to a$, akkor $|a_n - a| < \varepsilon \le 5\varepsilon$. Megfordítva, adott $\varepsilon'$-höz alkalmazzuk a feltételt $\varepsilon = \varepsilon'/10$-zel: $|a_n - a| \le \varepsilon'/2 < \varepsilon'$.
+Mindegyik állításnál megvizsgáljuk mindkét irányt: következik-e az $a_n \to a$ állításból az adott állítás ($a_n \to a \implies (*)$), illetve következik-e az adott állításból az $a_n \to a$ ($(*) \implies a_n \to a$)?
 
-b) **Ekvivalens.** Ha $a_n \to a$, alkalmazzuk a definíciót $\varepsilon^2$-tel. Megfordítva, adott $\varepsilon'$-höz válasszuk $\varepsilon = \sqrt{\varepsilon'}$-t.
+### (a) $|a_n - a| \le 5\varepsilon$: **Ekvivalens** ($a_n \to a \iff \text{(a)}$)
+- **($\implies$):** Ha $a_n \to a$, akkor adott $\varepsilon > 0$-hoz létezik $n_\varepsilon$, hogy $\forall n \ge n_\varepsilon$-re $|a_n - a| < \varepsilon$. Mivel $\varepsilon > 0$, azért $\varepsilon < 5\varepsilon$, így $|a_n - a| \le 5\varepsilon$ is teljesül (ugyanazzal az $n_\varepsilon$-nal).
+- **($\impliedby$):** Tegyük fel, hogy (a) teljesül, és legyen $\varepsilon' > 0$ tetszőleges! Alkalmazzuk az (a) tulajdonságot az $\varepsilon = \frac{\varepsilon'}{10} > 0$ választással: ekkor létezik $n_\varepsilon$, hogy $\forall n \ge n_\varepsilon$-re
+  $$|a_n - a| \le 5 \cdot \frac{\varepsilon'}{10} = \frac{\varepsilon'}{2} < \varepsilon'.$$
+  Tehát $a_n \to a$.
 
-c) **Gyengébb:** $a_n \to a$-ból következik, de fordítva nem. Pl. $a_n = a + \frac{(-1)^n}{2}$ esetén $|a_n - a| = \frac12 < 1 + \varepsilon$ mindig, de $a_n \not\to a$. (Az állítás azzal ekvivalens, hogy $\limsup |a_n - a| \le 1$.)
+### (b) $|a_n - a| < \varepsilon^2$: **Ekvivalens** ($a_n \to a \iff \text{(b)}$)
+- **($\implies$):** Ha $a_n \to a$ és adott $\varepsilon > 0$, akkor $\varepsilon^2 > 0$ is pozitív! Alkalmazzuk az $a_n \to a$ definíciót az $\tilde{\varepsilon} = \varepsilon^2 > 0$ hibakorlátra: van olyan $N$, hogy $\forall n \ge N$-re $|a_n - a| < \varepsilon^2$.
+- **($\impliedby$):** Ha (b) teljesül, akkor adott $\varepsilon' > 0$-hoz alkalmazzuk (b)-t az $\varepsilon = \sqrt{\varepsilon'} > 0$ választással: kapunk egy $n_\varepsilon$-t, amelytől kezdve $|a_n - a| < (\sqrt{\varepsilon'})^2 = \varepsilon'$. Tehát $a_n \to a$.
 
-d) **Ekvivalens.** Ha $a_n \to a$, alkalmazzuk a definíciót $\sqrt\varepsilon$-nal. Megfordítva, adott $\varepsilon'$-höz válasszuk $\varepsilon = \varepsilon'^2/4$-et: $|a_n - a| \le \varepsilon'/2 < \varepsilon'$.
+### (c) $|a_n - a| < 1 + \varepsilon$: **Gyengébb** ($a_n \to a \implies \text{(c)}$, de $\text{(c)} \not\implies a_n \to a$)
+- **($\implies$):** Ha $a_n \to a$, akkor adott $\varepsilon > 0$-hoz egy indextől kezdve $|a_n - a| < \varepsilon < 1 + \varepsilon$, így (c) teljesül.
+- **($\not\impliedby$):** Tekintsük az $a_n = a + \frac{(-1)^n}{2}$ sorozatot! Itt minden $n$-re $|a_n - a| = \frac{1}{2} < 1 < 1 + \varepsilon$ (bármely $\varepsilon > 0$-ra jó az $n_\varepsilon = 1$), tehát (c) teljesül; mégis $a_n$ divergens ($a + \frac{1}{2}$ és $a - \frac{1}{2}$ között ugrál), így $a_n \not\to a$. *(Valójában (c) pontosan azzal ekvivalens, hogy $\limsup_{n\to\infty} |a_n - a| \le 1$.)*
 
-e) **Egyetlen sorozatra sem teljesül:** $\varepsilon \le 1$ esetén $\varepsilon - 1 \le 0$, és $|a_n - a| < \varepsilon - 1 \le 0$ lehetetlen. Formálisan tehát az állításból (mint hamis állításból) minden következik, $a_n \to a$-ból viszont nem következik.
+### (d) $|a_n - a| \le \sqrt{\varepsilon}$: **Ekvivalens** ($a_n \to a \iff \text{(d)}$)
+- **($\implies$):** Ha $a_n \to a$ és $\varepsilon > 0$, akkor $\sqrt{\varepsilon} > 0$, tehát az $a_n \to a$ definíciót $\tilde{\varepsilon} = \sqrt{\varepsilon}$-ra alkalmazva létezik $N$, amelytől $|a_n - a| < \sqrt{\varepsilon} \implies |a_n - a| \le \sqrt{\varepsilon}$.
+- **($\impliedby$):** Adott $\varepsilon' > 0$-hoz válasszuk az $\varepsilon = \frac{(\varepsilon')^2}{4} > 0$ értéket! A (d) feltétel szerint egy indextől kezdve $|a_n - a| \le \sqrt{\frac{(\varepsilon')^2}{4}} = \frac{\varepsilon'}{2} < \varepsilon'$. Tehát $a_n \to a$.
 
-f) **Ekvivalens.** Ha $a_n \to a$, alkalmazzuk a definíciót $1/\varepsilon$-nal. Megfordítva, adott $\varepsilon'$-höz alkalmazzuk a feltételt $\varepsilon = 1/\varepsilon'$-vel: $|a_n - a| < \varepsilon'$. (A kulcs: a feltétel *minden* $\varepsilon$-ra szól, a nagy $\varepsilon$-ok adják a kis hibakorlátot.)
+### (e) $|a_n - a| < \varepsilon - 1$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(e)} \implies a_n \to a$ üresen igaz, de $a_n \to a \not\implies \text{(e)}$)
+- Válasszuk például az $\varepsilon = 1 > 0$ értéket (vagy bármely $0 < \varepsilon \le 1$-et)! Ekkor $\varepsilon - 1 \le 0$. Mivel minden valós számra $|a_n - a| \ge 0$, az $|a_n - a| < \varepsilon - 1 \le 0$ egyenlőtlenség **soha** nem teljesülhet!
+- Tehát (e) **egyetlen sorozatra sem igaz** (még a konstans $a_n = a$-ra sem!). Logikailag hamis állításból bármi következik ($\text{(e)} \implies a_n \to a$ triviálisan igaz, mert a feltétel hamis), míg $a_n \to a \not\implies \text{(e)}$.
 
-g) **Egyetlen sorozatra sem teljesül** (és $a$-tól független). $\varepsilon = 100$-ra egy indextől kezdve $a_n \ge 90$, míg $\varepsilon = \frac12$-re egy indextől kezdve $a_n \le 10{,}5$ – a kettő egyszerre lehetetlen.
+### (f) $|a_n - a| < \frac{1}{\varepsilon}$: **Ekvivalens** ($a_n \to a \iff \text{(f)}$)
+- **($\implies$):** Ha $a_n \to a$, akkor bármely $\varepsilon > 0$-hoz a $\tilde{\varepsilon} = \frac{1}{\varepsilon} > 0$ szintén pozitív, így a definíció szerint létezik $N$, amelytől $|a_n - a| < \frac{1}{\varepsilon}$.
+- **($\impliedby$):** Ha (f) teljesül, és $\varepsilon' > 0$ tetszőleges, akkor alkalmazzuk (f)-et a $\varepsilon = \frac{1}{\varepsilon'} > 0$ (nagy!) értékre: ekkor létezik $n_\varepsilon$, hogy $\forall n \ge n_\varepsilon$-re
+  $$|a_n - a| < \frac{1}{1 / \varepsilon'} = \varepsilon'.$$
+  *(A kulcs: mivel az állítás **minden** $\varepsilon > 0$-ra szól, a nagyon nagy $\varepsilon$-ok adják a nagyon kicsi $\frac{1}{\varepsilon}$ hibakorlátokat!)*
+
+### (g) $|a_n - \varepsilon| \le 10$: **Erősebb / lehetetlen** (egyetlen sorozatra sem teljesül: $\text{(g)} \implies a_n \to a$ üresen igaz, de $a_n \to a \not\implies \text{(g)}$)
+- Figyeljük meg, hogy ebben az állításban $\varepsilon$ nem a hibakorlát, hanem a **célpont** szerepében áll, és az állítás $a$-tól független!
+- Vegyük egyszer $\varepsilon = 1$-re: egy $N_1$ indextől kezdve $|a_n - 1| \le 10 \implies a_n \le 11$.
+- Vegyük másodszor $\varepsilon = 100$-ra: egy $N_2$ indextől kezdve $|a_n - 100| \le 10 \implies a_n \ge 90$.
+- Ekkor minden $n \ge \max\{N_1, N_2\}$ indexre egyszerre kellene teljesülnie $a_n \le 11$-nek és $a_n \ge 90$-nek, ami **lehetetlen**!
+- Tehát (g) szintén **egyetlen sorozatra sem teljesül**, így $a_n \to a \not\implies \text{(g)}$, míg formálisan (üresen) $\text{(g)} \implies a_n \to a$ igaz. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a definíció módosításai: mi számít és mi nem.**
+**Elméleti háttér — az általános $g(\varepsilon)$-teszt a határérték-definíció variációira.**
 
-*Általános elv.* Tekintsük a „$\forall \varepsilon > 0\ \exists N\ \forall n \ge N: |a_n - a| < g(\varepsilon)$” állítást egy $g : (0, \infty) \to \mathbb{R}$ függvénnyel.
-
-- Ha $g$ pozitív, és **tetszőlegesen kis értékeket felvesz** (vagyis $\inf_{\varepsilon > 0} g(\varepsilon) = 0$), akkor az állítás **ekvivalens** az $a_n \to a$-val. Valóban: adott $\varepsilon'$-höz válasszunk $\varepsilon$-t, amelyre $g(\varepsilon) \le \varepsilon'$. Megfordítva, ha $a_n \to a$, akkor a definíciót a $g(\varepsilon) > 0$ hibakorlátra alkalmazzuk. Ide tartozik $5\varepsilon$, $\varepsilon^2$, $\sqrt\varepsilon$ és $\frac1\varepsilon$ is (az utóbbinál a *nagy* $\varepsilon$-ok adják a kis korlátot).
-- Ha $\inf g = c > 0$, az állítás azzal ekvivalens, hogy egy indextől a tagok $c$-nél „nem sokkal” messzebb vannak $a$-tól ($\limsup |a_n - a| \le c$) — ez **gyengébb** a konvergenciánál (például $1 + \varepsilon$).
-- Ha $g$ valahol nempozitív (például $\varepsilon - 1$ az $\varepsilon \le 1$ helyeken), a feltétel teljesíthetetlen, így egyetlen sorozatra sem igaz.
-
-*$<$ vagy $\le$?* A $|a_n - a| < \varepsilon$ és a $|a_n - a| \le \varepsilon$ változat ekvivalens: az egyikből a másik következik $\frac\varepsilon2$-re alkalmazva. Ezért a definícióban mindegy, melyiket írjuk.
-
-*A g) állítás tanulsága.* Ott $\varepsilon$ nem hibakorlátként, hanem a sorozat *céljaként* szerepel ($|a_n - \varepsilon| \le 10$): különböző $\varepsilon$-okhoz egymásnak ellentmondó feltételek tartoznak. A kvantoros definíciókban mindig figyeljük, **melyik változó mit jelent**, és hogy a feltétel ugyanarra a sorozatra egyszerre teljesülhet-e.
-
-*Miért hasznos mindez?* A bizonyításokban gyakran $|a_n - a| < 3\varepsilon$ vagy $< \varepsilon + \varepsilon^2$ jön ki a kívánt $< \varepsilon$ helyett. Az elv szerint ez nem baj: az érvelést elég kezdetben $\frac\varepsilon3$-mal elvégezni, vagy egyszerűen megállapítani, hogy a hibakorlát tetszőlegesen kicsivé tehető.
+**Tétel:** *Legyen $g : (0, +\infty) \to \mathbb{R}$ tetszőleges függvény, és tekintsük a*
+$$(*) \quad \forall \varepsilon > 0\ \exists n_\varepsilon \in \mathbb{N}\ \forall n \ge n_\varepsilon : |a_n - a| < g(\varepsilon) \quad (\text{vagy } \le g(\varepsilon))$$
+*állítást.*
+1. **Ha $g(\varepsilon) > 0$ minden $\varepsilon > 0$-ra, és $\inf_{\varepsilon > 0} g(\varepsilon) = 0$**, akkor $(*)$ **ekvivalens** az $a_n \to a$ állítással.
+   *Bizonyítás:* Ha $a_n \to a$, alkalmazzuk $a_n \to a$-t a $g(\varepsilon) > 0$ hibakorlátra (szigorú egyenlőtlenségből $\le$ is következik). Megfordítva, adott $\varepsilon' > 0$-hoz az $\inf g = 0$ miatt létezik olyan $\varepsilon > 0$, amelyre $0 < g(\varepsilon) < \varepsilon'$ (és akkor $|a_n - a| \le g(\varepsilon) < \varepsilon'$). Ezért ekvivalens az $5\varepsilon$, $\varepsilon^2$, $\sqrt{\varepsilon}$ és $\frac{1}{\varepsilon}$ is!
+2. **Ha $g(\varepsilon) > 0$ minden $\varepsilon > 0$-ra, de $\inf_{\varepsilon > 0} g(\varepsilon) = c > 0$**, akkor $(*)$ **gyengébb**: pontosan azt jelenti, hogy egy indextől a tagok lényegében $c$-nél nem sokkal távolabb vannak $a$-tól ($\limsup |a_n - a| \le c$, pl. $1 + \varepsilon$ esetén $c = 1$).
+3. **Ha létezik $\varepsilon > 0$, amelyre $g(\varepsilon) < 0$ (vagy szigorú $<$ esetén $g(\varepsilon) \le 0$)**, akkor $(*)$ **ellentmondásos** és egyetlen sorozatra sem teljesül (pl. $\varepsilon - 1$).
 :::
+
+---
 
 ## 42*. feladat
 
@@ -287,27 +470,48 @@ Bontsuk fel a számegyenest végtelen sok páronként diszjunkt sűrű halmaz eg
 
 **Megoldás.**
 
-Legyen $A_k = \{q + k\sqrt2 : q \in \mathbb{Q}\}$, $k = 1, 2, 3, \dots$, és $A_0 = \mathbb{R} \setminus \bigcup_{k \ge 1} A_k$.
+### Konstrukció (a $\mathbb{Q}$ racionális számok eltoltjai $\sqrt{2}$ többszöröseivel)
 
-- **Diszjunktak:** ha $q + k\sqrt2 = q' + l\sqrt2$ és $k \ne l$, akkor $\sqrt2 = \frac{q' - q}{k - l} \in \mathbb{Q}$ volna – ellentmondás. $A_0$ definíció szerint diszjunkt a többitől.
-- **Sűrűek:** $A_k = \mathbb{Q} + k\sqrt2$ a racionális számok eltoltja, és $\mathbb{Q}$ sűrű, tehát $A_k$ is az: az $(a, b)$ intervallumba eső $A_k$-elemekhez vegyünk racionális $q$-t az $(a - k\sqrt2, b - k\sqrt2)$ intervallumból. $A_0 \supseteq \mathbb{Q}$ (hiszen $A_k$ elemei $k \ge 1$-re irracionálisak), így $A_0$ is sűrű.
-- **Egyesítésük** $\mathbb{R}$.
+Minden $k \in \mathbb{N} = \{1, 2, 3, \dots\}$ pozitív egészre definiáljuk a következő halmazt:
+$$A_k = \mathbb{Q} + k\sqrt{2} = \{q + k\sqrt{2} : q \in \mathbb{Q}\}.$$
+Az ezeken kívül maradó összes valós számot gyűjtsük össze az $A_0$ halmazba:
+$$A_0 = \mathbb{R} \setminus \bigcup_{k=1}^{\infty} A_k.$$
 
-Tehát $\mathbb{R} = A_0 \cup A_1 \cup A_2 \cup \dots$ végtelen sok, páronként diszjunkt, sűrű halmaz egyesítése.
+Ellenőrizzük a felbontás mindhárom kívánt tulajdonságát!
+
+1. **Egyesítésük a teljes $\mathbb{R}$ számegyenes:**
+   Az $A_0$ definíciója miatt nyilvánvalóan:
+   $$\bigcup_{k=0}^{\infty} A_k = A_0 \cup \bigcup_{k=1}^{\infty} A_k = \mathbb{R}.$$
+
+2. **A halmazok páronként diszjunktak:**
+   - Az $A_0$ halmaz definíciója szerint diszjunkt minden $A_k$-tól ($k \ge 1$).
+   - Legyenek $k \neq l$ ($k, l \ge 1$), és tegyük fel indirekt, hogy létezik közös elem: $x \in A_k \cap A_l$. Ekkor léteznek $q_1, q_2 \in \mathbb{Q}$ számok, amelyekre:
+     $$q_1 + k\sqrt{2} = q_2 + l\sqrt{2} \implies (k - l)\sqrt{2} = q_2 - q_1.$$
+     Mivel $k \neq l$, oszthatunk $(k - l) \in \mathbb{Z} \setminus \{0\}$-val:
+     $$\sqrt{2} = \frac{q_2 - q_1}{k - l} \in \mathbb{Q},$$
+     hiszen racionális számok különbsége és hányadosa racionális. Ez azonban ellentmond annak, hogy $\sqrt{2}$ irracionális! Tehát $A_k \cap A_l = \emptyset$.
+
+3. **Mindegyik $A_k$ ($k \ge 0$) sűrű $\mathbb{R}$-ben:**
+   *(Egy $H \subseteq \mathbb{R}$ halmaz sűrű, ha minden nemüres $(a, b)$ nyílt intervallumban van legalább egy eleme.)*
+   - **$A_k$ sűrű minden $k \ge 1$-re:** Legyen $(a, b)$ tetszőleges nyílt intervallum ($a < b$). Tekintsük a balra eltolt $(a - k\sqrt{2},\ b - k\sqrt{2})$ nemüres nyílt intervallumot! Mivel $\mathbb{Q}$ sűrű $\mathbb{R}$-ben (5. feladat elméleti háttere), létezik olyan $q \in \mathbb{Q}$, amelyre:
+     $$a - k\sqrt{2} < q < b - k\sqrt{2} \iff a < q + k\sqrt{2} < b.$$
+     Így a $q + k\sqrt{2} \in A_k$ elem beleesik az $(a, b)$ intervallumba.
+   - **$A_0$ sűrű:** Állítjuk, hogy $\mathbb{Q} \subseteq A_0$! Valóban, bármely $k \ge 1$ és $q \in \mathbb{Q}$ esetén a $q + k\sqrt{2}$ szám irracionális (2. feladat: racionális és nemnulla racionális $\times$ irracionális összege irracionális), így $\bigcup_{k=1}^{\infty} A_k \subseteq \mathbb{R} \setminus \mathbb{Q}$. Ebből következik, hogy minden racionális szám az $A_0$ komplementerben marad: $\mathbb{Q} \subseteq A_0$. Mivel $\mathbb{Q}$ sűrű $\mathbb{R}$-ben, az őt tartalmazó $A_0$ is sűrű $\mathbb{R}$-ben. $\blacksquare$
+
+*(Megjegyzés: létezik ennél elemibb, $\sqrt{2}$ nélküli konstrukció is, például a különböző prímszám-hatványú nevezőjű törtek: $B_k = \left\{\frac{m}{p_k^r} : m \in \mathbb{Z} \setminus p_k\mathbb{Z},\ r \in \mathbb{N}\right\}$, ahol $p_k$ a $k$-adik prím, és $B_0 = \mathbb{R} \setminus \bigcup_{k \ge 1} B_k$!)*
 
 ::: elmelet
-**Elméleti háttér — sűrű halmazok és a $\mathbb{Q}$ mellékosztályai.**
+**Elméleti háttér — az $\mathbb{R}$ csoportjának $\mathbb{Q}$-mellékosztályai és a Vitali-halmaz.**
 
-*Sűrűség.* $A \subseteq \mathbb R$ **sűrű**, ha minden nyílt $(a, b)$ intervallumban van eleme; ekvivalensen minden valós szám előáll $A$-beli elemek sorozatának határértékeként. $\mathbb{Q}$ sűrű (arkhimédészi tulajdonság), és $\mathbb{R}\setminus\mathbb{Q}$ is sűrű (például $q + \frac{\sqrt2}{n}$ alakú számok).
+**1. Mellékosztályok:**
+Definiáljunk egy relációt $\mathbb{R}$-en: $x \sim y \iff x - y \in \mathbb{Q}$. Könnyű ellenőrizni, hogy ez **ekvivalenciareláció** (reflexív: $0 \in \mathbb{Q}$; szimmetrikus: $-(x-y) \in \mathbb{Q}$; tranzitív: $(x-y)+(y-z) \in \mathbb{Q}$). Az $x$-et tartalmazó ekvivalenciaosztály éppen az $x + \mathbb{Q} = \{x + q : q \in \mathbb{Q}\}$ halmaz, és **minden egyes ekvivalenciaosztály sűrű $\mathbb{R}$-ben** (ugyanúgy, mint $\mathbb{Q} + k\sqrt{2}$)!
+Mivel $\mathbb{Q}$ csak megszámlálható, $\mathbb{R}$ pedig nem az, ezért valójában **kontinuum sok** páronként diszjunkt, megszámlálható és sűrű mellékosztály létezik — a feladat megoldása ezek közül választott ki megszámlálhatóan sokat ($A_1, A_2, \dots$), és az összes többit egybefogta $A_0$-ba.
 
-*Eltolás és nyújtás.* Ha $A$ sűrű, akkor $A + c$ és $cA$ ($c \ne 0$) is sűrű, mert az $x \mapsto x + c$ és $x \mapsto cx$ leképezések intervallumot intervallumba visznek.
-
-*Mellékosztályok.* A $\mathbb{Q} + x$ ($x \in \mathbb{R}$) halmazok az $\mathbb{R}$ additív csoportjának $\mathbb{Q}$ szerinti **mellékosztályai**: két ilyen halmaz vagy egyenlő ($x - y \in \mathbb{Q}$), vagy diszjunkt. Minden mellékosztály sűrű. A feladat megoldása ezek közül megszámlálhatóan sokat választ ki ($\mathbb Q + k\sqrt2$), és a maradékot egyetlen halmazba gyűjti. (Valójában $\mathbb{R}$ **kontinuum sok** páronként diszjunkt, sűrű halmazra is felbontható: az összes $\mathbb{Q}$ szerinti mellékosztályra.)
-
-*Egy szép következmény.* Ha minden mellékosztályból egy elemet választunk, az így kapott halmaz (Vitali-halmaz) nem mérhető — ez mutatja, hogy a „hossz” fogalma nem terjeszthető ki minden részhalmazra. (Ez már a mértékelmélet témája, és a kiválasztási axiómát igényli.)
-
-*Ellenőrzési lista halmazfelbontásnál.* 1. páronként diszjunktak? 2. lefedik az egészet? 3. megvan-e minden darab kívánt tulajdonsága? A megoldásban a „maradék” $A_0$ halmaz automatikusan biztosítja a lefedést, sűrűségét pedig az adja, hogy tartalmazza a $\mathbb{Q}$-t.
+**2. Kapcsolat a mértékelmélettel (Vitali-tétel):**
+Ha minden $x + \mathbb{Q}$ ekvivalenciaosztályból kiválasztunk pontosan egy pontot a $[0, 1]$ intervallumban (kiválasztási axióma), a kapott $V$ halmaznak nem adható értelmes „hosszúság” (Lebesgue-mérték), amely eltolás-invariáns és megszámlálhatóan additív: ez a híres nem-mérhető Vitali-halmaz.
 :::
+
+---
 
 ## 43*. feladat
 
@@ -315,23 +519,40 @@ Adjunk meg olyan számsorozatot, melyben minden természetes szám végtelen sok
 
 **Megoldás.**
 
-Például
-$$1;\ 1, 2;\ 1, 2, 3;\ 1, 2, 3, 4;\ 1, 2, 3, 4, 5;\ \dots$$
-azaz a $k$-adik blokk az $1, 2, \dots, k$ számokból áll. Az $m$ természetes szám minden $k \ge m$ blokkban szerepel, tehát végtelen sokszor. (Ha a $0$-t is természetes számnak tekintjük, a blokkok legyenek $0, 1, \dots, k$.)
+A feladatban $\mathbb{N} = \{1, 2, 3, \dots\}$ (de a módszer azonnal kiegészíthető a $0$-ra is). Adunk két teljesen különböző típusú konstrukciót: egy szemléletes „blokkos” konstrukciót és egy zárt számelméleti képletet.
 
-Képlettel is: írjuk fel $n$-et $n = 2^a(2b + 1)$ alakban; legyen $x_n = a$. Ekkor minden $a \ge 0$ végtelen sokszor szerepel (minden páratlan $2b+1$-hez egyszer).
+### 1. konstrukció: Növekvő blokkok egymás után írása
+
+Írjuk le egymás után a $k$-adik blokkban az $1, 2, \dots, k$ számokat ($k = 1, 2, 3, \dots$):
+$$(a_n) = \underbrace{1}_{1.\text{ blokk}};\ \underbrace{1, 2}_{2.\text{ blokk}};\ \underbrace{1, 2, 3}_{3.\text{ blokk}};\ \underbrace{1, 2, 3, 4}_{4.\text{ blokk}};\ \dots$$
+Azaz az első néhány tag: $1, 1, 2, 1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 4, 5, \dots$
+- *Igazolás:* Legyen $m \in \mathbb{N}$ tetszőleges természetes szám. Mivel minden $k \ge m$ esetén a $k$-adik blokk az $1, 2, \dots, k$ számokból áll, az $m$ szám szerepel az $m$-edik, az $(m + 1)$-edik, az $(m + 2)$-edik, … blokkban is — vagyis pontosan végtelen sokszor fordul elő a sorozatban! *(Ha $0$-t is akarjuk, kezdjük minden blokkot $0$-val: $0; 0,1; 0,1,2; \dots$)*
+
+*(Zárt indexképlet ehhez a sorozathoz: a $k$-adik blokk $\frac{k(k-1)}{2}$ tag után kezdődik; pontosabban ha $k$ a legnagyobb egész, amelyre $\frac{k(k-1)}{2} < n$, akkor $a_n = n - \frac{k(k-1)}{2}$.)*
+
+### 2. konstrukció: Számelméleti képlet (prímhatvány-kitevővel)
+
+Minden $n \in \mathbb{N}$ pozitív egész egyértelműen felírható egy $2$-hatvány és egy páratlan pozitív egész szorzataként (a $2$-es prímtényező kitevője $v_2(n)$ a prímtényezős felbontásban):
+$$n = 2^{a} \cdot (2b - 1), \qquad \text{ahol } a \in \{0, 1, 2, \dots\} \text{ és } b \in \mathbb{N}.$$
+Definiáljuk a sorozatot így:
+$$x_n = a + 1 \qquad (\text{azaz a } 2\text{-es kitevője növelve } 1\text{-gyel}).$$
+Az első néhány tag ($n = 1, 2, 3, 4, 5, 6, 7, 8, \dots$-ra):
+$$1,\ 2,\ 1,\ 3,\ 1,\ 2,\ 1,\ 4,\ \dots$$
+- *Igazolás:* Tetszőleges $m \in \mathbb{N}$-re válasszuk $a = m - 1$-et és futtassuk végig $b = 1, 2, 3, \dots$-ot! Ekkor az $n_b = 2^{m - 1}(2b - 1)$ indexek végtelen sok különböző természetes számot adnak ($n_1 < n_2 < n_3 < \dots$), és mindegyikükre $x_{n_b} = (m - 1) + 1 = m$. Így minden $m \in \mathbb{N}$ végtelen sokszor szerepel! $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — felsorolások, részsorozatok és sűrűsödési pontok.**
+**Elméleti háttér — sűrűsödési értékek és a teljessé tett konstrukció a racionális számokra.**
 
-*Végtelen sokszor előforduló értékek.* Ha egy sorozatban az $m$ érték végtelen sokszor szerepel, akkor az $m$-et felvevő indexek egy **állandó részsorozatot** adnak, amelynek határértéke $m$. Az $m$ ezért a sorozat **sűrűsödési értéke** (torlódási pontja). A feladat sorozatának tehát minden természetes szám sűrűsödési értéke, így nem lehet konvergens (egy konvergens sorozat minden részsorozata ugyanahhoz tart).
+**1. Sűrűsödési pontok:**
+Ha egy $m$ érték végtelen sokszor előfordul egy $(a_n)$ sorozatban ($a_{n_k} = m$), akkor az $(a_{n_k})$ állandó részsorozat $m$-hez konvergál, így $m$ a sorozat **sűrűsödési pontja** (torlódási pontja). A fenti sorozatnak tehát minden $m \in \mathbb{N}$ sűrűsödési pontja, $\liminf a_n = 1$ és $\limsup a_n = +\infty$.
 
-*Bijekciók $\mathbb{N}$ és $\mathbb{N} \times \mathbb{N}$ között.* A $2^a(2b + 1)$ felírás egyértelmű (a $2$ kitevője és a páratlan rész egyértelműen leválasztható), így az $n \mapsto (a, b)$ bijekció $\mathbb{N}$ és $\mathbb{N}_0 \times \mathbb{N}_0$ között. Egy másik nevezetes bijekció a Cantor-féle átlós felsorolás: $(a, b) \mapsto \frac{(a + b)(a + b + 1)}{2} + b$. A blokkos sorozat ennek „egydimenziós vetülete”.
-
-*Általánosítás.* Hasonló módon készíthető olyan sorozat is, amelyben **minden racionális szám** végtelen sokszor szerepel (a racionálisok megszámlálhatók, és a blokkokban mindig egy hosszabb kezdőszeletüket soroljuk fel). Ennek minden valós szám sűrűsödési értéke, mert $\mathbb{Q}$ sűrű — vagyis egy sorozat sűrűsödési értékeinek halmaza lehet akár az egész $\mathbb{R}$ is.
-
-*A „végtelen sokszor” kvantorai.* Az „$m$ végtelen sokszor szerepel” jelentése: $\forall N\ \exists n \ge N: x_n = m$ — ugyanaz a kvantorszerkezet, mint a konvergencia tagadásánál. Ez a sűrűsödési érték definíciójának alapja: $s$ sűrűsödési érték, ha $\forall \varepsilon > 0\ \forall N\ \exists n \ge N: |x_n - s| < \varepsilon$.
+**2. Lehet-e egy sorozatnak *minden valós szám* a sűrűsödési pontja?**
+**Igen!** Ha az $1, 2, 3, \dots$ számok helyett a racionális számok egy $q_1, q_2, q_3, \dots$ felsorolását írjuk le ugyanebben a blokkos sémában:
+$$q_1;\ q_1, q_2;\ q_1, q_2, q_3;\ \dots$$
+akkor ebben minden racionális szám végtelen sokszor szerepel! Mivel $\mathbb{Q}$ sűrű $\mathbb{R}$-ben, bármely $x \in \mathbb{R}$ valós számhoz és bármely $\varepsilon > 0$-hoz van $q_m \in (x - \varepsilon, x + \varepsilon)$, és mivel $q_m$ végtelen sokszor szerepel, az $x$ bármely $\varepsilon$-környezetében végtelen sok sorozattag esik — vagyis ennek az egyetlen sorozatnak **az egész $\mathbb{R}$** a sűrűsödési pontjainak halmaza!
 :::
+
+---
 
 ## Röpzhra
 

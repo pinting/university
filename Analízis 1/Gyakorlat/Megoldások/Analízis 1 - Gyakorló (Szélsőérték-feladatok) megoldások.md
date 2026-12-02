@@ -2,6 +2,14 @@
 
 ### I. Mat. BSc Analízis 1 · Gyakorló feladatsor megoldásai
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Szöveges szélsőérték-feladatok modellezése:** a célfüggvény felállítása egyetlen független változóval a geometriai/fizikai kényszerfeltételek segítségével, és a lehetséges értelmezési tartomány gondos meghatározása.
+- **Globális szélsőérték igazolása:**
+  - *Zárt $[a, b]$ intervallumon:* Weierstrass- és Fermat-tétel alapján a belső kritikus pontok ($f'(x) = 0$) és a végpontok ($a, b$) függvényértékeinek összehasonlítása.
+  - *Nyílt vagy végtelen intervallumon:* első derivált előjelváltásának globális vizsgálata (vagy $f'' > 0$ / $f'' < 0$ konvexitási kritérium, illetve a határértékek ellenőrzése).
+- **Nevezetes alkalmazások:** nyitott és zárt testek felszínminimalizálása, Fermat–Snellius-elv (költségminimalizálás), gömbbe írt maximális térfogatú kúp ($m = \frac{4}{3}R$), Regiomontanus-féle látószög-maximalizálás ($\sqrt{h(h+m)}$).
+
 ## 1. feladat
 
 Egy nyitott tetejű, négyzet alapú hasáb alakú dobozt készítünk, amelynek térfogata $32\text{ dm}^3$. Mekkora legyen az alapéle és a magassága, hogy a felhasznált anyagmennyiség (a felszín) a lehető legkisebb legyen?
@@ -168,7 +176,9 @@ $$T_{\max} = 4 \cdot 3 = 12\text{ cm}^2, \qquad d = \sqrt{4^2 + 3^2} = \sqrt{25}
 
 ## 6. feladat
 
-Egy autópályán a forgalom sűrűsége (jármű/km) és az autók átlagsebessége ($v$, km/h) között a következő összefüggés áll fenn: $s(v) = \frac{1200}{v + 0{,}02v^2 + 18}$ (ahol $v > 0$). Mekkora átlagsebességnél a legnagyobb az autópálya áteresztőképessége (azaz az óránként áthaladó járművek száma, $Q(v) = v \cdot s(v)$)?
+Egy autópályán a forgalom sűrűsége (jármű/km) és az autók átlagsebessége ($v$, km/h) között a következő összefüggés áll fenn:
+$$s(v) = \frac{1200}{v + 0{,}02v^2 + 18} \qquad (\text{ahol } v > 0).$$
+Mekkora átlagsebességnél a legnagyobb az autópálya áteresztőképessége (azaz az óránként áthaladó járművek száma, $Q(v) = v \cdot s(v)$)?
 
 **Megoldás.**
 
@@ -251,7 +261,7 @@ Előjelvizsgálat: mivel a nevező mindenütt pozitív,
 - $0 < x < \sqrt{24}$ esetén $120 - 5x^2 > 0 \implies \alpha'(x) > 0$ ($\alpha$ szigorúan nő),
 - $x > \sqrt{24}$ esetén $120 - 5x^2 < 0 \implies \alpha'(x) < 0$ ($\alpha$ szigorúan csökken).
 
-Így $x = 2\sqrt{6}$ méternél valóban globális maximum van.
+Így $x = 2\sqrt{6}$ méternél valóban globális maximum van ($\lim_{x\to 0^+}\alpha(x) = 0 = \lim_{x\to+\infty}\alpha(x)$). A maximális látószög ekkor $\operatorname{tg}\alpha_{\max} = \frac{\frac{8}{x} - \frac{3}{x}}{1 + \frac{24}{x^2}} = \frac{5x}{x^2 + 24} = \frac{10\sqrt{6}}{48} = \frac{5\sqrt{6}}{24} \implies \alpha_{\max} \approx 27{,}0^\circ$.
 
 **Válasz:** A megfigyelőnek **$x = 2\sqrt{6} \approx 4{,}90$ méterre** kell megállnia a talapzattól (ez pontosan a $h$ és a $h + m$ mértani közepe: $\sqrt{3 \cdot 8}$).
 

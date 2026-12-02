@@ -2,6 +2,11 @@
 
 ### I. Mat. BSc Analízis 1 · Gyakorló feladatsor megoldásai
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Teljes függvényvizsgálat menete:** értelmezési tartomány és folytonosság, paritás/periodicitás, tengelymetszetek, határértékek (pólusok, végtelenek) és aszimptoták (függőleges, vízszintes, ferde), első derivált (monotonitás, stacionárius és lokális/abszolút szélsőértékhelyek), második derivált (konvexitás, konkávitás, inflexiós pontok), összefoglaló táblázat és vázlat.
+- **Nevezetes esetek:** teraszpont ($f'(x_0) = 0$ előjelváltás nélkül), egyidejű terasz- és inflexiós pont ($x^3/(x^2-1)$ az origóban), ferde aszimptota hiánya $\lim f(x)/x = m$ ellenére ($x - \ln(x^2+1)$).
+
 ## 1. feladat
 
 $$f(x) = x^3 - 3x^2 + 4$$
@@ -406,11 +411,11 @@ $$f(x) = \frac{x^3}{x^2 - 1}$$
   - Függőleges: $x = -1$ és $x = 1$ ($\lim_{x\to -1^-} f = -\infty$, $\lim_{x\to -1^+} f = +\infty$; $\lim_{x\to 1^-} f = -\infty$, $\lim_{x\to 1^+} f = +\infty$).
   - Ferde: $\frac{x^3}{x^2 - 1} = x + \frac{x}{x^2 - 1}$, ahonnan $\lim_{x\to\pm\infty}(f(x) - x) = 0 \implies y = x$ ferde aszimptota ($x \to \pm\infty$).
 - **Első derivált:**
-  $$f'(x) = \frac{3x^2(x^2 - 1) - x^3(2x)}{(x^2 - 1)^2} = \frac{x^2(x^2 - 3)}{(x^2 - 1)^2}.$$
-  Zérushelyek: $x_1 = -\sqrt{3}$ ($f(-\sqrt{3}) = -\frac{3\sqrt{3}}{2}$), $x_2 = 0$ (teraszpont), $x_3 = \sqrt{3}$ ($f(\sqrt{3}) = \frac{3\sqrt{3}}{2}$).
+  $$f'(x) = \frac{3x^2(x^2 - 1) - x^3(2x)}{(x^2 - 1)^2} = \frac{3x^4 - 3x^2 - 2x^4}{(x^2 - 1)^2} = \frac{x^2(x^2 - 3)}{(x^2 - 1)^2}.$$
+  Zérushelyek: $x_1 = -\sqrt{3}$ ($f(-\sqrt{3}) = -\frac{3\sqrt{3}}{2} \approx -2{,}60$), $x_2 = 0$ (teraszpont, mert $x^2 \ge 0$ nem vált előjelet), $x_3 = \sqrt{3}$ ($f(\sqrt{3}) = \frac{3\sqrt{3}}{2} \approx 2{,}60$). *(Abszolút szélsőértéke nincs $\mathbb{R} \setminus \{-1, 1\}$-en, hiszen $\lim_{x \to \pm\infty} f(x) = \pm\infty$.)*
 - **Második derivált:**
-  $$f''(x) = \frac{(4x^3 - 6x)(x^2 - 1)^2 - (x^4 - 3x^2) \cdot 2(x^2 - 1) \cdot 2x}{(x^2 - 1)^4} = \frac{2x(x^2 + 3)}{(x^2 - 1)^3}.$$
-  Zérushely: $x = 0$ (inflexiós pont).
+  $$f''(x) = \frac{(4x^3 - 6x)(x^2 - 1)^2 - (x^4 - 3x^2) \cdot 2(x^2 - 1) \cdot 2x}{(x^2 - 1)^4} = \frac{(4x^3 - 6x)(x^2 - 1) - 4x(x^4 - 3x^2)}{(x^2 - 1)^3} = \frac{2x(x^2 + 3)}{(x^2 - 1)^3}.$$
+  Zérushely: $x = 0$ (inflexiós pont, mivel $f''$ előjelet vált és létezik $f'(0) = 0$).
 
 | $x$ | $(-\infty; -\sqrt{3})$ | $-\sqrt{3}$ | $(-\sqrt{3}; -1)$ | $-1$ | $(-1; 0)$ | $0$ | $(0; 1)$ | $1$ | $(1; \sqrt{3})$ | $\sqrt{3}$ | $(\sqrt{3}; +\infty)$ |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|

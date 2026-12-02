@@ -4,6 +4,13 @@
 
 *(az intenzív gyakorlatra járó hallgatók NEM ezt írják)*
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Sorozathatárértékek és limesz szuperior:** gyöktelenítés, rendőrelv, $n$-edik gyökök határértéke ($\sqrt[n]{n} \to 1$, $\sqrt[n]{c} \to 1$), periodikus sorozat torlódási pontjai és $\limsup$; $\varepsilon$–$n_\varepsilon$ bizonyítás racionális sorozatra.
+- **Egyenlőtlenségek és nevezetes közepek:** számtani–mértani közép egyenlőtlensége (AM–GM), $n^n \ge (n+2)^{n-2}$, Cauchy-féle mértani közép határértéktétel (és Cesàro–Stolz).
+- **Rekurzív sorozatok és limesz inferior/szuperior:** monotonitás + korlátosság $\implies$ konvergencia, negatív határértékű szorzótényező hatása ($\liminf(a_n b_n) = a\limsup b_n$).
+- **Konvexitás differenciálszámítás nélkül:** három húr kritérium ($S(x_1, x_2) < S(x_2, x_3)$) használata polinomokra.
+
 ## 1. feladat
 
 a) $\lim_{n \to +\infty} \left(\sqrt{n^2 + 2} - \sqrt{n^2 - 2}\right) = ?$
@@ -80,7 +87,7 @@ $$a_n = \frac{3n^3 - 2n^2}{4n^3 - 613}.$$
 **Megoldás.**
 
 **A határérték: $\mathbf{A = \dfrac{3}{4}}$.**
-**Küszöbindex tetszőleges $\varepsilon > 0$-hoz: $\mathbf{n_\varepsilon = \max\left(16, \left\lfloor \frac{1}{\varepsilon} \right\rfloor \right)}$** *(vagy $\max\left(7, \left\lfloor \frac{1}{\varepsilon} \right\rfloor\right)$).*
+**Küszöbindex tetszőleges $\varepsilon > 0$-hoz: $\mathbf{n_\varepsilon = \max\left\{16,\ \left\lfloor \dfrac{1}{\varepsilon} \right\rfloor \right\}}$.**
 
 *Levezetés:*
 1. **A határérték meghatározása:**
@@ -156,12 +163,13 @@ Alkalmazzuk a számtani és mértani közép közötti egyenlőtlenséget $n$ da
 
 ---
 
-*2. Bizonyítás (Átrendezéssel és Bernoulli-egyenlőtlenséggel):*
-$n \ge 1$-re osszuk el mindkét oldalt $n^{n-2} > 0$-val:
-$$n^n \ge (n + 2)^{n - 2} \iff n^2 \cdot n^{n-2} \ge (n + 2)^{n - 2} \iff n^2 \ge \left(\frac{n + 2}{n}\right)^{n - 2} = \left(1 + \frac{2}{n}\right)^{n - 2}.$$
-Továbbá:
-$$\left(1 + \frac{2}{n}\right)^{n - 2} < \left(1 + \frac{2}{n}\right)^n < e^2 < 8.$$
-Mivel $n \ge 3$ esetén $n^2 \ge 9 > 8 > e^2 > \left(1 + \frac{2}{n}\right)^{n-2}$, az egyenlőtlenség $n \ge 3$-ra azonnal adódik, az $n = 1, 2$ eseteket pedig közvetlen behelyettesítéssel ellenőriztük.
+*2. Bizonyítás (Átrendezéssel és az $e < 3$ becsléssel):*
+- $n = 1, 2$ esetén már ellenőriztük; $n = 3$-ra a bal oldal $3^3 = 27$, a jobb oldal $(3 + 2)^{3 - 2} = 5$, és $27 \ge 5$ igaz.
+- Legyen most $n \ge 4$. Osszuk el mindkét oldalt $n^{n-2} > 0$-val:
+  $$n^n \ge (n + 2)^{n - 2} \iff n^2 \cdot n^{n-2} \ge (n + 2)^{n - 2} \iff n^2 \ge \left(1 + \frac{2}{n}\right)^{n - 2}.$$
+  Mivel $e = \lim \left(1 + \frac{1}{k}\right)^k$ és a $\left(1 + \frac{1}{x}\right)^x$ szigorúan nőve közelít $e < 3$-hoz (vagy $2$-nél is felbontható: $\left(1 + \frac{2}{n}\right)^{n-2} < \left(1 + \frac{2}{n}\right)^n = \left[\left(1 + \frac{1}{n/2}\right)^{n/2}\right]^2 < e^2 < 3^2 = 9$):
+  $$\left(1 + \frac{2}{n}\right)^{n - 2} < e^2 < 9 < 16 \le n^2.$$
+  Tehát $n \ge 4$-re (sőt már $n \ge 3$-ra is) szigorú egyenlőtlenség teljesül!
 
 ::: elmelet
 **Elméleti háttér — az AM-GM módszer hatványegyenlőtlenségekre:**
@@ -235,7 +243,7 @@ Jelölje $B = \limsup_{n \to \infty} b_n$. A feltétel szerint $0 < B < +\infty$
 Azt kell bizonyítanunk, hogy $\liminf_{n \to \infty} (a_n b_n) = a B$.
 Mivel $a < 0$, a negatív számmal való szorzás megfordítja az egyenlőtlenségek irányát, így a felső határérték alsó határértékbe fordul át.
 
-A bizonyítást a torlódási értékek jellemzésével végezzük el két egyenlőtlenség igazolásával:
+A feltétel szerint $a_n \to a$ és $(b_n)$ korlátos (mivel $0 < \liminf b_n \le \limsup b_n < +\infty$, minden elég nagy $n$-re pozitív konstansok közé esik), így az $(a_n b_n)$ szorzatsorozat is korlátos, vagyis létezik véges $\liminf(a_n b_n)$ és minden torlódási értéke véges valós szám. A bizonyítást a torlódási értékek jellemzésével végezzük el két egyenlőtlenség igazolásával:
 
 1. **Első irány: $\mathbf{\liminf_{n \to \infty} (a_n b_n) \le a B}$.**
    A limesz szuperior definíciója szerint létezik olyan $(b_{n_k})$ részsorozata $(b_n)$-nek, amelyre:
@@ -288,8 +296,8 @@ Tetszőleges $u \ne v$ valós számokra a differenciahányados (a húr meredeks�
 $$\frac{f(v) - f(u)}{v - u} = \frac{(v^3 - u^3) - (v^2 - u^2)}{v - u} = \frac{(v - u)(v^2 + vu + u^2) - (v - u)(v + u)}{v - u} = v^2 + vu + u^2 - (v + u).$$
 Jelölje ezt a kétváltozós függvényt $S(u, v) = u^2 + uv + v^2 - u - v$.
 
-Az $f$ függvény pontosan akkor szigorúan konvex egy $I$ intervallumon, ha tetszőleges $x_1 < x_2 < x_3$ ($x_i \in I$) pontokra a húrmeredekségek szigorúan növekednek:
-$$S(x_1, x_2) < S(x_2, x_3).$$
+Az $f$ függvény pontosan akkor szigorúan konvex egy $I$ intervallumon, ha tetszőleges $x_1 < x_2 < x_3$ ($x_i \in I$) pontokra a húrmeredekségek szigorúan növekednek: $S(x_1, x_2) < S(x_2, x_3)$.
+*(Ellenőrzésképpen: ha $x_2 = \lambda x_1 + (1 - \lambda)x_3$ ahol $\lambda = \frac{x_3 - x_2}{x_3 - x_1} \in (0, 1)$, akkor $f(x_2) < \lambda f(x_1) + (1 - \lambda)f(x_3) \iff (x_3 - x_1)f(x_2) < (x_3 - x_2)f(x_1) + (x_2 - x_1)f(x_3) \iff (x_3 - x_2)(f(x_2) - f(x_1)) < (x_2 - x_1)(f(x_3) - f(x_2)) \iff S(x_1, x_2) < S(x_2, x_3)$.)*
 Számítsuk ki a két szelőmeredekség különbségét:
 $$S(x_2, x_3) - S(x_1, x_2) = \left(x_3^2 + x_2 x_3 + x_2^2 - x_3 - x_2\right) - \left(x_1^2 + x_1 x_2 + x_2^2 - x_1 - x_2\right)$$
 $$= \left(x_3^2 - x_1^2\right) + x_2(x_3 - x_1) - (x_3 - x_1)$$

@@ -2,6 +2,12 @@
 
 ### B. Sc. I. Mat. Analízis 1 · Első ZH (2026/27-I. félév)
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Sorozat- és függvényhatárértékek:** gyöktelenítés, $n$-edik gyökök rendőrelve, periodikus törtrész $\limsup$-ja, $\varepsilon$–$\delta$ bizonyítás, féloldali határérték egészrésszel és törtrésszel, végtelen határérték összehasonlítással.
+- **Sorozatok konvergenciakritériumai:** $(a_n)^n \to 0$ ha $|A| < 1$, $\sqrt[n]{a_n}$ viselkedése, rekurzív sorozatok ($a_{n+1} = \frac{1}{8} + a_n^2$ konvergál vs. $b_{n+1} = \frac{9}{10} + b_n^2 \to +\infty$).
+- **Folytonosság és konvexitás:** zérushely létezése Bolzano–Weierstrass- vagy Weierstrass-tétellel, szigorú konvexitás összeragasztása a $0$-ban a féloldali húrmeredekségek határértéke ($A \le B$) alapján.
+
 ## 1. feladat
 
 a) $\lim_{n \to \infty} \left(n - \sqrt{n^2 + 1}\right) \sqrt[3]{n} = ?$

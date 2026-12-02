@@ -2,30 +2,41 @@
 
 ### I. Mat. BSc Analízis 1 · 2026/27 első félév
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Magasabb rendű deriváltak:** $f^{(6)} \equiv 0$ (polinomok), racionális törtfüggvény $n$-edik deriváltja parciális törtekkel, trigonometrikus szorzatok összegalakba írása, Leibniz-szabály $x e^{-x}$-re, változó kitevős $\sqrt[\varphi(x)]{\psi(x)}$ deriválása.
+- **Konvexitás, inflexió, derivált viselkedése:** konvexitás és inflexió polinomra és töréspontos függvényre ($2 - |x^5 - 1|$), $\lim_{x \to a} \frac{f(x) - f(a)}{x - a} = \infty$ nem vonja maga után $\lim_{x \to a} f'(x) = \infty$-t, görbevázolás magasabb deriváltakból.
+- **Egyenlőtlenségek, Taylor-sorok és alkalmazások:** $e^x + e^{-x} \ge 2 + x^2$, egységgömbbe írt maximális körkúp, $f'(x) = x^2$ primitív függvénye, $e^x - p(x)$ gyökszáma, Jensen- és általánosított Hölder-egyenlőtlenség.
+
 ## 173. feladat
 
 Határozzuk meg az összes olyan függvényt, amelyre $f^{(6)}(x) = 0$ teljesül $\forall x \in \mathbb{R}$-re.
 
 **Megoldás.**
 
-Alkalmazzuk hatszor egymás után azt a tételt (a Lagrange-féle középértéktétel következményét), amely szerint ha egy $g$ függvény deriváltja egy intervallumon azonosan $0$, akkor $g$ konstans azon az intervallumon (itt $I = \mathbb{R}$):
+Használjuk a Lagrange-féle középértéktétel egyik legfontosabb következményét: ha egy összefüggő intervallumon (itt $\mathbb{R}$-en) értelmezett differenciálható $g$ függvényre $g'(x) = 0$ minden $x \in \mathbb{R}$-re, akkor $g$ konstans $\mathbb{R}$-en.
 
-- $f^{(6)}(x) = 0 \implies f^{(5)}(x) = c_5$ (konstans).
-- $(f^{(4)}(x) - c_5 x)' = f^{(5)}(x) - c_5 = 0 \implies f^{(4)}(x) = c_5 x + c_4$.
-- $(f'''(x) - \frac{c_5}{2}x^2 - c_4 x)' = 0 \implies f'''(x) = \frac{c_5}{2}x^2 + c_4 x + c_3$.
-- Folytatva ugyanezt az integrálási láncot $f''$-re, $f'$-re és végül $f$-re: minden előző lépés egyetlen primitív polinomja adódik hozzá egy tetszőleges új konstanssal, így
-  $$f(x) = a_5 x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0 \qquad (a_0, a_1, \dots, a_5 \in \mathbb{R}),$$
-  vagyis $f$ legfeljebb $5$-ödfokú valós polinom.
+Alkalmazzuk ezt hatszor egymás után (vagy bizonyítsuk indukcióval):
+1. $f^{(6)}(x) = (f^{(5)})'(x) = 0$ ($\forall x \in \mathbb{R}$) $\implies f^{(5)}(x) = c_5$ valamely $c_5 \in \mathbb{R}$ konstansra.
+2. Tekintsük a $g_4(x) = f^{(4)}(x) - c_5 x$ függvényt: deriváltja $g_4'(x) = f^{(5)}(x) - c_5 = 0$, így $g_4(x) = c_4$, vagyis $f^{(4)}(x) = c_5 x + c_4$.
+3. Tekintsük a $g_3(x) = f'''(x) - \left(\frac{c_5}{2}x^2 + c_4 x\right)$ függvényt: $g_3'(x) = f^{(4)}(x) - c_5 x - c_4 = 0$, így $f'''(x) = \frac{c_5}{2}x^2 + c_4 x + c_3$.
+4. Ugyanígy tovább integrálva még háromszor ($f''$, $f'$, majd $f$):
+   - $f''(x) = \frac{c_5}{6}x^3 + \frac{c_4}{2}x^2 + c_3 x + c_2$,
+   - $f'(x) = \frac{c_5}{24}x^4 + \frac{c_4}{6}x^3 + \frac{c_3}{2}x^2 + c_2 x + c_1$,
+   - $f(x) = \frac{c_5}{120}x^5 + \frac{c_4}{24}x^4 + \frac{c_3}{6}x^3 + \frac{c_2}{2}x^2 + c_1 x + c_0$.
+   Átnevezve az együtthatókat $a_k = \frac{c_k}{k!} \in \mathbb{R}$-re ($k = 0, \dots, 5$): minden ilyen $f$ egy **legfeljebb $5$-ödfokú valós polinom**!
 
-Megfordítva, bármely legfeljebb $5$-ödfokú polinom $6$-odik deriváltja nyilván azonosan $0$ $\mathbb{R}$-en.
+**Megfordítva:** ha $f(x) = \sum_{k=0}^5 a_k x^k$ tetszőleges legfeljebb $5$-ödfokú valós polinom ($a_k \in \mathbb{R}$), akkor minden egyes deriválás $1$-gyel csökkenti a fokszámot, így $f^{(5)}(x) = 120 a_5$ konstans, és $f^{(6)}(x) = 0$ minden $x \in \mathbb{R}$-re.
 
-**Válasz:** Az összes legfeljebb $5$-ödfokú valós együtthatós polinom: $\displaystyle f(x) = \sum_{k=0}^{5} a_k x^k$ ($a_k \in \mathbb{R}$).
+**Válasz:** az összes legfeljebb $5$-ödfokú valós együtthatós polinom:
+$$f(x) = a_5 x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0 \qquad (a_0, a_1, \dots, a_5 \in \mathbb{R}).$$
 
 ::: elmelet
-**Elméleti háttér — azonosan eltűnő $n$-edik derivált.** Egy $I$ intervallumon pontosan az legfeljebb $(n - 1)$-edfokú polinomokra teljesül, hogy $f^{(n)} \equiv 0$. A bizonyítás kulcsa a Lagrange-tételből nyert konstanssági kritérium ($g' \equiv 0$ intervallumon $\implies g$ konstans) indukciós alkalmazása.
-:::
+**Elméleti háttér — az $f^{(n)} \equiv 0$ egyenlet és a Taylor-polinomok egyértelműsége.**
 
----
+Általánosan egy $I$ intervallumon $f^{(n)} \equiv 0 \iff f$ legfeljebb $(n-1)$-edfokú polinom. Ennek szép következménye: ha két függvénynek ugyanabban az $a$ pontban a $0, 1, \dots, (n-1)$-edik deriváltjai egyeznek, különbségüknek és az összes $(n-1)$-ig vett deriváltjának értéke $0$ az $a$-ban — ha pedig $f^{(n)} \equiv g^{(n)}$, akkor $f - g \equiv 0$!
+*(Fontos megjegyzés: ha az értelmezési tartomány NEM összefüggő intervallum, pl. $\mathbb{R} \setminus \{0\}$, akkor a két félegyenesen különböző legfeljebb $5$-ödfokú polinomok is megengedettek!)*
+:::
 
 ## 174. feladat
 
@@ -33,23 +44,29 @@ $$\left(\frac{1}{x^2 - 1}\right)^{(20)} = \ ?$$
 
 **Megoldás.**
 
-Értelmezési tartomány: $x \in \mathbb{R} \setminus \{-1, 1\}$. Bontsuk a racionális törtfüggvényt parciális törtekre:
+A függvény értelmezési tartománya $x \in \mathbb{R} \setminus \{-1, 1\}$.
 
-$$\frac{1}{x^2 - 1} = \frac{1}{(x - 1)(x + 1)} = \frac{1}{2}\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) = \frac{1}{2}\Big((x - 1)^{-1} - (x + 1)^{-1}\Big).$$
+1. **Parciális törtekre bontás:**
+   Mivel $x^2 - 1 = (x - 1)(x + 1)$ és $(x + 1) - (x - 1) = 2$:
+   $$\frac{1}{x^2 - 1} = \frac{1}{(x - 1)(x + 1)} = \frac{1}{2}\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) = \frac{1}{2}\Bigl((x - 1)^{-1} - (x + 1)^{-1}\Bigr).$$
 
-Teljes indukcióval könnyen igazolható, hogy tetszőleges $c \in \mathbb{R}$ és $n \in \mathbb{N}$ esetén ($x \neq c$):
-$$\frac{d^n}{dx^n}\big((x - c)^{-1}\big) = (-1)^n \cdot n! \cdot (x - c)^{-(n+1)}.$$
-*(Valóban, $n=0$-ra $(x-c)^{-1}$; az $n$-ről $(n+1)$-re való áttéréskor a szorzó $(-n-1)$ adja a $(-1)$ előjelet és a $(n+1)!$ faktoriálist.)*
+2. **Az $(x - c)^{-1}$ függvény $n$-edik deriváltja ($x \neq c$):**
+   Számoljuk ki az első néhány deriváltat a mintázat felismeréséhez:
+   - $n = 1$: $\bigl((x - c)^{-1}\bigr)' = -(x - c)^{-2} = (-1)^1 \cdot 1! \cdot (x - c)^{-2}$,
+   - $n = 2$: $\bigl((x - c)^{-1}\bigr)'' = (-1)(-2)(x - c)^{-3} = (-1)^2 \cdot 2! \cdot (x - c)^{-3}$,
+   - Teljes indukcióval minden $n \in \mathbb{N}$-re:
+     $$\frac{d^n}{dx^n}\Bigl((x - c)^{-1}\Bigr) = (-1)^n \cdot n! \cdot (x - c)^{-(n+1)}.$$
+     *(Indukciós lépés: deriválva $(-1)^n n! \cdot (-(n+1))(x-c)^{-(n+2)} = (-1)^{n+1}(n+1)!(x-c)^{-(n+2)}$.)*
 
-A deriválás linearitása miatt $n = 20$-ra ($ (-1)^{20} = 1$):
-
-$$\left(\frac{1}{x^2 - 1}\right)^{(20)} = \frac{1}{2}\cdot 20!\left(\frac{1}{(x - 1)^{21}} - \frac{1}{(x + 1)^{21}}\right) = \mathbf{\frac{20!}{2} \cdot \frac{(x + 1)^{21} - (x - 1)^{21}}{(x^2 - 1)^{21}}}.$$
+3. **Behelyettesítés $n = 20$-ra ($c = 1$ és $c = -1$, $(-1)^{20} = +1$):**
+   A deriválás linearitása miatt:
+   $$\left(\frac{1}{x^2 - 1}\right)^{(20)} = \frac{1}{2}\Bigl(20!(x - 1)^{-21} - 20!(x + 1)^{-21}\Bigr) = \mathbf{\frac{20!}{2}\left(\frac{1}{(x - 1)^{21}} - \frac{1}{(x + 1)^{21}}\right)} = \mathbf{\frac{20!}{2}\cdot \frac{(x + 1)^{21} - (x - 1)^{21}}{(x^2 - 1)^{21}}}.$$
 
 ::: elmelet
-**Elméleti háttér — parciális törtek és magasabb rendű deriváltak.** Racionális függvény $n$-edik deriváltját nem hányadosszabállyal számoljuk ki $n$-szer (az exponenciálisan szétágazna), hanem parciális törtekre bontás után minden $\frac{1}{(x - c)^k}$ alakú alaptagot az ismert hatványszabállyal külön-külön deriválunk.
-:::
+**Elméleti háttér — miért a parciális törtekre bontás a királyi út?**
 
----
+Ha a hányadosszabályt használnánk $20$-szor, a nevező és a számláló fokszáma kezelhetetlenül megnőne. Ezzel szemben a parciális törtekre bontás **lineáris kombinációvá** alakítja a racionális törtfüggvényt $\frac{1}{(x - c)^k}$ alaptagokból, amelyek magasabb rendű deriváltjai zárt alakban egyetlen szorzattal megadhatók. (Ugyanígy működik a hatványsorba fejtésnél és az integrálásnál is!)
+:::
 
 ## 175. feladat
 
@@ -57,25 +74,26 @@ $$(\sin 5x \cos 2x)^{(4)} = \ ?$$
 
 **Megoldás.**
 
-Alkalmazzuk először a szorzat-összeg trigonometrikus azonosságot ($\sin\alpha\cos\beta = \frac{1}{2}[\sin(\alpha+\beta) + \sin(\alpha-\beta)]$):
+1. **Alakítsuk át a szorzatot összeggé:**
+   A trigonometriai szorzat-összeg azonosság: $\sin\alpha \cos\beta = \frac{1}{2}\bigl(\sin(\alpha + \beta) + \sin(\alpha - \beta)\bigr)$ (közvetlen ellenőrzés: $\sin(\alpha+\beta) + \sin(\alpha-\beta) = 2\sin\alpha\cos\beta$). Itt $\alpha = 5x$, $\beta = 2x$:
+   $$\sin 5x \cos 2x = \frac{1}{2}\bigl(\sin(5x + 2x) + \sin(5x - 2x)\bigr) = \frac{1}{2}\bigl(\sin 7x + \sin 3x\bigr).$$
 
-$$\sin 5x \cos 2x = \frac{1}{2}\big(\sin 7x + \sin 3x\big).$$
+2. **A $\sin(kx)$ negyedik deriváltja:**
+   Deriváljuk $\sin(kx)$-et négyszer egymás után a láncszabállyal:
+   - $(\sin(kx))' = k\cos(kx)$,
+   - $(\sin(kx))'' = -k^2\sin(kx)$,
+   - $(\sin(kx))''' = -k^3\cos(kx)$,
+   - $(\sin(kx))^{(4)} = k^4\sin(kx)$.
 
-Tudjuk, hogy $\sin(kx)$ egymást követő deriváltjai $4$-es periódussal ismétlődnek:
-- $(\sin(kx))' = k\cos(kx)$,
-- $(\sin(kx))'' = -k^2\sin(kx)$,
-- $(\sin(kx))''' = -k^3\cos(kx)$,
-- $(\sin(kx))^{(4)} = k^4\sin(kx)$.
-
-A deriválás linearitásával:
-
-$$(\sin 5x \cos 2x)^{(4)} = \frac{1}{2}\big(7^4 \sin 7x + 3^4 \sin 3x\big) = \mathbf{\frac{2401}{2}\sin 7x + \frac{81}{2}\sin 3x}.$$
+3. **Alkalmazás $k = 7$-re és $k = 3$-ra:**
+   Mivel $7^4 = (49)^2 = 2401$ és $3^4 = 81$, a deriválás linearitásával:
+   $$(\sin 5x \cos 2x)^{(4)} = \frac{1}{2}\Bigl((\sin 7x)^{(4)} + (\sin 3x)^{(4)}\Bigr) = \frac{1}{2}\bigl(7^4 \sin 7x + 3^4 \sin 3x\bigr) = \mathbf{\frac{2401}{2}\sin 7x + \frac{81}{2}\sin 3x}.$$
 
 ::: elmelet
-**Elméleti háttér — trigonometrikus szorzatok $n$-edik deriváltja.** Bár a Leibniz-szabály is használható volna, a trigonometrikus azonosságokkal történő összegalakba írás sokkal egyszerűbb, mert a $\sin(kx)$ függvények $4$-szeri deriválásra csupán $k^4$-nel szorzódva visszatérnek önmagukba: $(\sin(kx))^{(n)} = k^n \sin\left(kx + \frac{n\pi}{2}\right)$.
-:::
+**Elméleti háttér — miért gyorsabb a trigonometrikus linearizálás a Leibniz-szabálynál?**
 
----
+A Leibniz-szabállyal $\binom{4}{0} + \binom{4}{1} + \dots + \binom{4}{4}$ öt külön $\sin/\cos$ szorzatot kapnánk különböző $5^k 2^{4-k}$ együtthatókkal, amelyeket utána össze kellene vonni. A szorzat–összeg alak azonnal független $e^{\text{frekvencia}}$ komponensekre bontja a kifejezést (ez gyakorlatilag a **Fourier-felbontás**!), ahol a 4-szeri deriválás pusztán $k^4$-nel szoroz.
+:::
 
 ## 176. feladat
 
@@ -83,24 +101,31 @@ Adjuk meg a $g(x) = x \cdot e^{-x}$ függvény $n$-edik deriváltját, $g^{(n)}(
 
 **Megoldás.**
 
-Használjuk a Leibniz-szabályt ($n \ge 1$, de az eredmény $n = 0$-ra is érvényes) az $u(x) = x$ és $v(x) = e^{-x}$ tényezőkre:
-$$g^{(n)}(x) = \sum_{k=0}^{n} \binom{n}{k} u^{(k)}(x) \, v^{(n-k)}(x).$$
+Alkalmazzuk a **Leibniz-szabályt** az $u(x) = x$ és $v(x) = e^{-x}$ tényezők szorzatára minden $n \in \mathbb{N}$-re:
+$$g^{(n)}(x) = (u \cdot v)^{(n)}(x) = \sum_{k=0}^n \binom{n}{k} u^{(k)}(x)\, v^{(n-k)}(x).$$
 
-Mivel $u^{(0)}(x) = x$, $u^{(1)}(x) = 1$, és minden $k \ge 2$ esetén $u^{(k)}(x) = 0$, az összegben csupán az első két tag marad meg ($k = 0$ és $k = 1$). Továbbá $v^{(m)}(x) = (-1)^m e^{-x}$, ezért:
+Számítsuk ki a két tényező deriváltjait:
+- $u(x) = x$ elsőfokú polinom:
+  $$u^{(0)}(x) = x, \qquad u^{(1)}(x) = 1, \qquad \text{és minden } k \ge 2\text{-re } u^{(k)}(x) = 0.$$
+- $v(x) = e^{-x}$ esetén minden deriválás $(-1)$-szeres szorzót hoz ki (indukcióval):
+  $$v^{(m)}(x) = (-1)^m e^{-x} \qquad (\forall m \in \mathbb{N}_0).$$
 
+Mivel $k \ge 2$ esetén $u^{(k)}(x) = 0$, a Leibniz-összegben **kizárólag a $k = 0$ és $k = 1$ tag marad meg**:
 $$\begin{aligned}
-g^{(n)}(x) &= \binom{n}{0} \cdot x \cdot (-1)^n e^{-x} + \binom{n}{1} \cdot 1 \cdot (-1)^{n-1} e^{-x} \\
-&= (-1)^n x e^{-x} - n(-1)^n e^{-x} \\
-&= \mathbf{(-1)^n (x - n) e^{-x}} \qquad (n \in \mathbb{N}).
+g^{(n)}(x) &= \binom{n}{0} u^{(0)}(x) v^{(n)}(x) + \binom{n}{1} u^{(1)}(x) v^{(n-1)}(x) \\
+&= 1 \cdot x \cdot (-1)^n e^{-x} + n \cdot 1 \cdot (-1)^{n-1} e^{-x}.
 \end{aligned}$$
-
-*(Ellenőrzés: $n = 0 \implies x e^{-x}$; $n = 1 \implies -(x-1)e^{-x} = (1-x)e^{-x}$; $n = 2 \implies (x-2)e^{-x}$.)*
+Használva, hogy $(-1)^{n-1} = -(-1)^n$:
+$$g^{(n)}(x) = (-1)^n x e^{-x} - n(-1)^n e^{-x} = \mathbf{(-1)^n (x - n) e^{-x}} \qquad (\forall n \in \mathbb{N},\ x \in \mathbb{R}).$$
+*(Ez $n = 0$-ra is érvényes: $(-1)^0(x - 0)e^{-x} = x e^{-x}$. Ellenőrzés $n = 1$-re: $(-1)(x-1)e^{-x} = (1-x)e^{-x} = 1 \cdot e^{-x} - x e^{-x}$; $n = 2$-re: $(x-2)e^{-x}$.)*
 
 ::: elmelet
-**Elméleti háttér — csonkolt Leibniz-formula.** Ha egy $p(x) \cdot v(x)$ szorzatban $p$ alacsony fokú polinom (itt elsőfokú), a Leibniz-formula $\sum_{k=0}^n \binom{n}{k} p^{(k)} v^{(n-k)}$ mindössze $\deg p + 1$ tagra zsugorodik, függetlenül attól, mekkora $n$.
-:::
+**Elméleti háttér — teljes indukciós ellenőrzés és polinom-szorzatok.**
 
----
+A kapott $g^{(n)}(x) = (-1)^n(x - n)e^{-x}$ képlet teljes indukcióval is azonnal ellenőrizhető: ha igaz $n$-re, akkor deriválva
+$$g^{(n+1)}(x) = (-1)^n\bigl(1 \cdot e^{-x} + (x - n)(-e^{-x})\bigr) = (-1)^n(1 - x + n)e^{-x} = (-1)^{n+1}\bigl(x - (n+1)\bigr)e^{-x}.$$
+Általában ha $p(x)$ egy $d$-edfokú polinom, akkor $(p(x)e^{ax})^{(n)}$ ugyanígy csupán $d + 1$ tagból áll a Leibniz-szabály szerint.
+:::
 
 ## 177. feladat
 
@@ -110,48 +135,52 @@ Vizsgáljuk meg konvexitás szempontjából az $f(x) = x^4 + x^3 - 18x^2 + 24x -
 
 ### 1. $f(x) = x^4 + x^3 - 18x^2 + 24x - 12$
 
-A függvény kétszer (sőt akárhányszor) differenciálható $\mathbb{R}$-en:
+A függvény polinom, így az egész $\mathbb{R}$-en folytonos és tetszőlegesen sokszor differenciálható.
+Számítsuk ki az első két deriváltját:
 $$f'(x) = 4x^3 + 3x^2 - 36x + 24,$$
-$$f''(x) = 12x^2 + 6x - 36 = 6(2x^2 + x - 6) = 6(2x - 3)(x + 2).$$
-
-Az $f''$ zérushelyei: $x_1 = -2$ és $x_2 = \frac{3}{2}$. A másodfokú kifejezés főegyütthatója pozitív, ezért:
-- $x \in (-\infty, -2)$ esetén $f''(x) > 0$,
-- $x \in \left(-2, \frac{3}{2}\right)$ esetén $f''(x) < 0$,
+$$f''(x) = 12x^2 + 6x - 36 = 6(2x^2 + x - 6).$$
+Bontsuk gyöktényezőkre a $2x^2 + x - 6 = 0$ másodfokú kifejezést (a gyökök $x = \frac{-1 \pm \sqrt{1 + 48}}{4} = \frac{-1 \pm 7}{4}$, azaz $x_1 = -2$ és $x_2 = \frac{3}{2}$):
+$$f''(x) = 6(2x - 3)(x + 2).$$
+Mivel a parabola felfelé nyíló ($12 > 0$):
+- $x \in (-\infty, -2)$ esetén $f''(x) > 0$;
+- $x \in \left(-2, \frac{3}{2}\right)$ esetén $f''(x) < 0$;
 - $x \in \left(\frac{3}{2}, +\infty\right)$ esetén $f''(x) > 0$.
 
-Mivel $f$ folytonos $\mathbb{R}$-en:
-- **$f$ szigorúan konvex** a $(-\infty, -2]$ és a $\left[\frac{3}{2}, +\infty\right)$ intervallumokon.
-- **$f$ szigorúan konkáv** a $\left[-2, \frac{3}{2}\right]$ intervallumon.
-- **Inflexiós pontok:** $x_1 = -2$ (ahol $f(-2) = 16 - 8 - 72 - 48 - 12 = -124$) és $x_2 = \frac{3}{2}$ (ahol $f\left(\frac{3}{2}\right) = \frac{81}{16} + \frac{27}{8} - \frac{81}{2} + 36 - 12 = -\frac{129}{16}$).
-
----
+Mivel $f$ folytonos a határpontokban is:
+- **$f$ szigorúan konvex** a **$(-\infty, -2]$** és a **$\left[\frac{3}{2}, +\infty\right)$** intervallumokon.
+- **$f$ szigorúan konkáv** a **$\left[-2, \frac{3}{2}\right]$** intervallumon.
+- **Inflexiós helyek:** $x_1 = -2$ és $x_2 = \frac{3}{2}$ (mivel létezik a derivált és $f''$ előjelet vált).
+  - Inflexiós pontok értékei:
+    $$f(-2) = (-2)^4 + (-2)^3 - 18(-2)^2 + 24(-2) - 12 = 16 - 8 - 72 - 48 - 12 = -124,$$
+    $$f\!\left(\frac{3}{2}\right) = \frac{81}{16} + \frac{27}{8} - 18 \cdot \frac{9}{4} + 24 \cdot \frac{3}{2} - 12 = \frac{81 + 54 - 648 + 384}{16} = -\frac{129}{16} = -8{,}0625.$$
+  *(Inflexiós pontok: $(-2, -124)$ és $\left(\frac{3}{2}, -\frac{129}{16}\right)$.)*
 
 ### 2. $g(x) = 2 - |x^5 - 1|$
 
-Vizsgáljuk az abszolút érték előjelváltását ($x^5 - 1 = 0 \iff x = 1$):
-$$g(x) = \begin{cases} x^5 + 1, & \text{ha } x \le 1, \\ 3 - x^5, & \text{ha } x \ge 1. \end{cases}$$
+Bontsuk fel az abszolút értéket: mivel $x \mapsto x^5$ szigorúan növekvő, $x^5 - 1 \ge 0 \iff x \ge 1$, tehát
+$$g(x) = \begin{cases} 2 - (1 - x^5) = x^5 + 1, & \text{ha } x \le 1, \\ 2 - (x^5 - 1) = 3 - x^5, & \text{ha } x \ge 1. \end{cases}$$
 
-A két nyílt intervallumon külön-külön kétszer differenciálható:
-- Ha $x < 1$: $g'(x) = 5x^4$, $g''(x) = 20x^3$.
-  - $x \in (-\infty, 0)$ esetén $g''(x) < 0$,
-  - $x \in (0, 1)$ esetén $g''(x) > 0$.
-- Ha $x > 1$: $g'(x) = -5x^4$, $g''(x) = -20x^3 < 0$.
+Vizsgáljuk a két nyílt félegyenest külön:
+- **Ha $x < 1$:** $g(x) = x^5 + 1$, így $g'(x) = 5x^4$ és $g''(x) = 20x^3$.
+  - $x \in (-\infty, 0)$-ra $g''(x) < 0$;
+  - $x \in (0, 1)$-re $g''(x) > 0$.
+- **Ha $x > 1$:** $g(x) = 3 - x^5$, így $g'(x) = -5x^4$ és $g''(x) = -20x^3 < 0$ (mert $x > 1 > 0$).
 
-Így a konvexitási intervallumok:
-- **$g$ szigorúan konkáv** a $(-\infty, 0]$ és a $[1, +\infty)$ intervallumokon.
-- **$g$ szigorúan konvex** a $[0, 1]$ intervallumon.
+Mivel $g$ folytonos $\mathbb{R}$-en ($1^5 + 1 = 2 = 3 - 1^5$):
+- **$g$ szigorúan konkáv** a **$(-\infty, 0]$** és a **$[1, +\infty)$** intervallumokon.
+- **$g$ szigorúan konvex** a **$[0, 1]$** intervallumon.
 
-Vizsgáljuk a határpontokat:
-- **$x = 0$:** itt $g'(0) = 0$ létezik, és a függvény görbülete a $0$-ban konkávból konvexbe vált át ($g''$ előjelet vált), tehát **$(0, 1)$ inflexiós pont**.
-- **$x = 1$:** bár itt is görbületváltás látható ($[0, 1]$-en konvex, $[1, +\infty)$-en konkáv), a bal és jobb oldali derivált eltér:
-  $$g'_-(1) = \lim_{x \to 1^-} 5x^4 = 5 \neq -5 = \lim_{x \to 1^+} (-5x^4) = g'_+(1).$$
-  Mivel $x = 1$-ben **nem létezik** $g'(1)$ (éles töréspont, lokális maximumhely), a definíció szerint $x = 1$ **nem inflexiós pont**. (És sem $1$-et tartalmazó nyílt intervallumon nem konvex/konkáv, hiszen például $g(1) = 2 > \frac{g(0{,}5) + g(1{,}5)}{2}$, miközben a meredekségek is csökkennek $5$-ről $-5$-re, viszont $0$ és $1$ között már konvex.)
+*Vizsgáljuk a csatlakozási pontokat az inflexió szempontjából!*
+- **$x = 0$:** itt $g'(0) = 0$ létezik, és a $0$-tól balra szigorúan konkáv, jobbra szigorúan konvex a függvény, tehát **$x = 0$ inflexiós hely** (az inflexiós pont $(0, 1)$).
+- **$x = 1$:** bár a függvény a $1$-től balra ($[0, 1]$-en) konvex, jobbra ($[1, +\infty)$-en) konkáv, nézzük meg a féloldali deriváltakat $x = 1$-ben:
+  $$g'_-(1) = \lim_{x \to 1 - 0} 5x^4 = 5, \qquad g'_+(1) = \lim_{x \to 1 + 0} (-5x^4) = -5.$$
+  Mivel $g'_-(1) \neq g'_+(1)$, az $x = 1$ helyen **nem létezik** $g'(1)$ (éles csúcs / lokális maximum van itt: $g(1) = 2$), így a definíció szerint **$x = 1$ NEM inflexiós hely**!
 
 ::: elmelet
-**Elméleti háttér — inflexiós pont feltétele és töréspontok.** Az előadáson tanult definíció szerint az $a$ pont akkor *inflexiós hely*, ha $f$-nek létezik (véges vagy végtelen) deriváltja $a$-ban, és az $a$ két oldalán a konvexitás és konkávitás felváltja egymást. Töréspontban ($f'_-(a) \neq f'_+(a)$) még akkor sincs inflexiós pont, ha a két oldalon különböző a görbület előjele!
-:::
+**Elméleti háttér — miért követeli meg az inflexiós hely definíciója a derivált létezését?**
 
----
+Az Analízis 1 tananyagban $a$ akkor *inflexiós hely*, ha $f$-nek létezik (véges vagy végtelen) deriváltja $a$-ban, és a két oldalán váltakozik a konvexitás és a konkávitás. Geometriailag ez biztosítja, hogy a pontban létezik **egyetlen egyértelmű érintőegyenes**, amelyet a görbe átmetsz (alulról fölfelé vagy fölülről lefelé). Egy $2 - |x^5 - 1|$ típusú töréspontban ($x = 1$) két különböző félérintő találkozik, és $x = 1$-nél „hegyes csúcs” (lokális maximum!) van, amely vizuálisan és analitikusan sem inflexió.
+:::
 
 ## 178*. feladat
 
@@ -159,31 +188,35 @@ Legyen $f$ differenciálható $a$ egy pontozott környezetében és legyen $\dis
 
 **Megoldás.**
 
-**Nem következik!** (Bár az $f$-nek létezik végtelen deriváltja az $a$ pontban, $f'$ a pont környezetében akár erősen oszcillálhat is.)
+**Nem következik!** (Sem $\infty$, sem $+\infty$ értelemben nem igaz az állítás.)
 
-Adjunk ellenpéldát $a = 0$ esetén! Legyen:
-$$f(x) = \begin{cases} \sqrt[3]{x} + x^2 \sin\left(\dfrac{1}{x^2}\right), & \text{ha } x \neq 0, \\ 0, & \text{ha } x = 0. \end{cases}$$
+Adjunk konkrét ellenpéldát $a = 0$ esetén: legyen
+$$f(x) = \begin{cases} \sqrt[3]{x} + x^2 \sin\!\left(\dfrac{1}{x^2}\right), & \text{ha } x \neq 0, \\ 0, & \text{ha } x = 0. \end{cases}$$
 
-Ellenőrizzük a feltételeket és az állítást:
-1. **Differenciálhatóság $\mathbb{R} \setminus \{0\}$-ban:** Mind a $\sqrt[3]{x} = x^{1/3}$ ($x \neq 0$-ra), mind az $x^2 \sin(1/x^2)$ függvény differenciálható a $0$ egy pontozott környezetében (sőt minden $x \neq 0$-ra):
-   $$f'(x) = \frac{1}{3}x^{-2/3} + 2x\sin\left(\frac{1}{x^2}\right) - \frac{2}{x}\cos\left(\frac{1}{x^2}\right) \qquad (x \neq 0).$$
-2. **A különbségi hányados határértéke $x \to 0$-ban:**
-   $$\frac{f(x) - f(0)}{x - 0} = \frac{x^{1/3}}{x} + x\sin\left(\frac{1}{x^2}\right) = x^{-2/3} + x\sin\left(\frac{1}{x^2}\right) \longrightarrow +\infty \quad (x \to 0),$$
-   hiszen $x^{-2/3} = \frac{1}{\sqrt[3]{x^2}} \to +\infty$, míg $\left|x\sin\left(\frac{1}{x^2}\right)\right| \le |x| \to 0$. Tehát a feltétel teljesül ($\infty$, pontosabban $+\infty$ értelemben).
-3. **Az $f'(x)$ határértékének nemlétezése:** Válasszuk a $0$-hoz tartó pozitív sorozatokat:
-   - Ha $x_k = \frac{1}{\sqrt{2k\pi}} \to 0^+$ ($k \ge 1$), akkor $\cos(1/x_k^2) = 1$, $\sin(1/x_k^2) = 0$, ezért
-     $$f'(x_k) = \frac{1}{3}(2k\pi)^{1/3} - 2\sqrt{2k\pi} \longrightarrow -\infty \qquad (k \to \infty).$$
-   - Ha $y_k = \frac{1}{\sqrt{(2k+1)\pi}} \to 0^+$ ($k \ge 1$), akkor $\cos(1/y_k^2) = -1$, $\sin(1/y_k^2) = 0$, ezért
-     $$f'(y_k) = \frac{1}{3}\big((2k+1)\pi\big)^{1/3} + 2\sqrt{(2k+1)\pi} \longrightarrow +\infty \qquad (k \to \infty).$$
-   Ráadásul mivel $f'$ folytonos az $(y_k, x_k)$ intervallumon és a végpontokban ellentétes előjelű nagy $k$-ra, a Bolzano-tétel szerint létezik $z_k \in (y_k, x_k)$ ($z_k \to 0$) is, amelyre $f'(z_k) = 0$!
+Ellenőrizzük a feladat összes feltevését és a cáfolatot:
+1. **$f$ differenciálható a $0$ egy pontozott környezetében (sőt az egész $\mathbb{R} \setminus \{0\}$-on):**
+   Minden $x \neq 0$-ra $\sqrt[3]{x} = x^{1/3}$ differenciálható (mert $\frac{1}{x^2} \implies (\sqrt[3]{x})' = \frac{1}{3} x^{-2/3} = \frac{1}{3\sqrt[3]{x^2}}$ az $(t^3)' = 3t^2 \neq 0$ inverzeként), és $x^2 \sin(1/x^2)$ is differenciálható:
+   $$f'(x) = \frac{1}{3}x^{-2/3} + 2x\sin\!\left(\frac{1}{x^2}\right) - \frac{2}{x}\cos\!\left(\frac{1}{x^2}\right) \qquad (x \neq 0).$$
+2. **A differenciahányados határértéke $+\infty$ (így $\infty$ is) $x \to 0$-ban:**
+   Mivel $f(0) = 0$, minden $x \neq 0$-ra:
+   $$\frac{f(x) - f(0)}{x - 0} = \frac{\sqrt[3]{x}}{x} + x\sin\!\left(\frac{1}{x^2}\right) = \frac{1}{\sqrt[3]{x^2}} + x\sin\!\left(\frac{1}{x^2}\right).$$
+   Itt $\lim_{x \to 0} \frac{1}{\sqrt[3]{x^2}} = +\infty$ (mert $\sqrt[3]{x^2} > 0$ és $\to 0$), miközben $\left|x\sin(1/x^2)\right| \le |x| \xrightarrow{x \to 0} 0$ korlátos (nullába tartó). Tehát:
+   $$\lim_{x \to 0} \frac{f(x) - f(0)}{x - 0} = +\infty \quad (\text{speciálisan } \infty).$$
+3. **Az $\lim_{x \to 0} f'(x)$ határérték mégsem létezik:**
+   Válasszunk két $0$-hoz tartó sorozatot az átviteli elvvel:
+   - Legyen $x_k = \dfrac{1}{\sqrt{2k\pi}} \to 0^+$ ($k \in \mathbb{N}$). Ekkor $\frac{1}{x_k^2} = 2k\pi$, tehát $\sin(2k\pi) = 0$ és $\cos(2k\pi) = 1$, így:
+     $$f'(x_k) = \frac{1}{3}(2k\pi)^{1/3} - 2\sqrt{2k\pi} = (2k\pi)^{1/3}\left(\frac{1}{3} - 2(2k\pi)^{1/6}\right) \xrightarrow{k \to \infty} -\infty.$$
+   - Legyen $y_k = \dfrac{1}{\sqrt{(2k+1)\pi}} \to 0^+$ ($k \in \mathbb{N}$). Ekkor $\frac{1}{y_k^2} = (2k+1)\pi$, tehát $\sin((2k+1)\pi) = 0$ és $\cos((2k+1)\pi) = -1$, így:
+     $$f'(y_k) = \frac{1}{3}\bigl((2k+1)\pi\bigr)^{1/3} + 2\sqrt{(2k+1)\pi} \xrightarrow{k \to \infty} +\infty.$$
+   (Ráadásul mivel $f'$ folytonos $(0, +\infty)$-en, $f'$ minden valós értéket, köztük a $0$-t is végtelen sokszor felveszi $0$ közelében — sőt $|f'(z_k)| = 0 \not\to \infty$!)
 
-Következésképpen $\displaystyle\lim_{x \to 0} f'(x)$ **nem létezik** (sem véges, sem $+\infty$, sem $\infty$ határérték nem áll fenn).
+Tehát az $\lim_{x \to 0} f'(x)$ határérték **nem létezik** (sem véges, sem $+\infty$, sem előjel nélküli $\infty$ értelemben). $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — $f'(a)$ és $\lim_{x \to a} f'(x)$ kapcsolata.** A különbségi hányados határértéke ($+\infty$) az $x^{1/3}$ főtag miatt jön létre, miközben a kicsi amplitúdójú, de gyorsan oszcilláló $x^2 \sin(1/x^2)$ tag deriváltja ($-\frac{2}{x}\cos(1/x^2)$) $1/x$ rendben felülírja az $x^{-2/3}$-ot. (Ez rokon azzal az ismert ténnyel, hogy egy mindenütt differenciálható függvény deriváltja sem feltétlenül folytonos, pl. $x^2 \sin(1/x^2)$ a $0$-ban.) Ha viszont $\lim_{x\to a} f'(x) = \infty$ *létezik*, akkor a L'Hospital-szabály / Lagrange-tétel miatt a különbségi hányados is $\infty$-hez tart — fordítva tehát nem igaz!
-:::
+**Elméleti háttér — L'Hospital megfordításának kudarca és az oszcilláló zavar.**
 
----
+A **L'Hospital-szabály** (és a Lagrange-tétel következménye: ha $f$ folytonos $a$-ban, differenciálható $\dot{U}(a)$-ban és létezik $\lim_{x\to a} f'(x) = L \in \overline{\mathbb{R}}$, akkor $f$ differenciálható $a$-ban — esetleg végtelen deriválttal — és $f'(a) = L$) **egyirányú**: $\lim_{x \to a} f'(x)$-ből következik $f'(a)$ létezése, de **fordítva nem igaz**! Az $x^2 \sin(1/x^2)$ tag $x = 0$-ban elég „lapos” ahhoz, hogy el ne rontsa a különbségi hányados $\sqrt[3]{x}/x$ főtagját, ugyanakkor deriváláskor a láncszabály kihoz egy $-2/x$ faktort, ami dominálja a $\frac{1}{3}x^{-2/3}$ tagot ($1 > 2/3$) és tetszőlegesen nagy $\pm$ kilengéseket okoz.
+:::
 
 ## 179. feladat
 
@@ -191,29 +224,30 @@ Bizonyítsuk be, hogy $e^x + e^{-x} \ge 2 + x^2$ ha $x \in \mathbb{R}$.
 
 **Megoldás.**
 
-**1. megoldás (Taylor-sorfejtéssel):**
+Mutassunk két szép, önálló bizonyítást!
 
-Mind $e^x$, mind $e^{-x}$ minden valós $x$-re előáll a Maclaurin-sorának összegeként:
+**1. módszer (Taylor-sorfejtéssel):**
+Az exponenciális függvény az egész $\mathbb{R}$-en előáll a Maclaurin-sorának összegeként:
 $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \dots,$$
-$$e^{-x} = \sum_{n=0}^{\infty} (-1)^n \frac{x^n}{n!} = 1 - x + \frac{x^2}{2!} - \frac{x^3}{3!} + \frac{x^4}{4!} - \dots$$
-A két konvergens sort tagonként összeadva a páratlan hatványok kiesnek, a páros hatványok megduplázódnak:
+$$e^{-x} = \sum_{n=0}^{\infty} \frac{(-x)^n}{n!} = 1 - x + \frac{x^2}{2!} - \frac{x^3}{3!} + \frac{x^4}{4!} - \dots$$
+Két konvergens sor tagonként összeadható (a páratlan kitevőjű tagok pontosan kiejtik egymást, a páros kitevőjűek megduplázódnak):
 $$e^x + e^{-x} = 2\sum_{k=0}^{\infty} \frac{x^{2k}}{(2k)!} = 2\left(1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \frac{x^6}{6!} + \dots\right) = 2 + x^2 + 2\sum_{k=2}^{\infty} \frac{x^{2k}}{(2k)!}.$$
-Mivel minden $k \ge 2$-re $\frac{x^{2k}}{(2k)!} \ge 0$, ezért $e^x + e^{-x} \ge 2 + x^2$ minden $x \in \mathbb{R}$-re. $\blacksquare$
+Mivel minden $k \ge 2$-re $\frac{x^{2k}}{(2k)!} \ge 0$, a maradéksor minden tagja nemnegatív, tehát az összege $\ge 0$ (egyenlőség csak $x = 0$-ra), így
+$$e^x + e^{-x} \ge 2 + x^2 \qquad \forall x \in \mathbb{R}. \qquad \blacksquare$$
 
-**2. megoldás (monotonitással és második deriválttal):**
-
-Legyen $h(x) = e^x + e^{-x} - 2 - x^2$ ($x \in \mathbb{R}$). Mivel $h(-x) = h(x)$, a függvény páros, így elég az egyenlőtlenséget $x \ge 0$-ra igazolni. Számoljuk ki a deriváltakat:
-- $h(0) = 1 + 1 - 2 - 0 = 0$,
-- $h'(x) = e^x - e^{-x} - 2x$, innen $h'(0) = 0$,
-- $h''(x) = e^x + e^{-x} - 2 = \left(e^{x/2} - e^{-x/2}\right)^2 \ge 0$ minden $x \in \mathbb{R}$-re.
-
-Így $h'$ monoton növekvő $[0, +\infty)$-en, tehát $x \ge 0$-ra $h'(x) \ge h'(0) = 0$. Emiatt $h$ is monoton növekvő $[0, +\infty)$-en, következésképpen $h(x) \ge h(0) = 0$ minden $x \ge 0$-ra (és paritásnál fogva minden $x \in \mathbb{R}$-re). $\blacksquare$
+**2. módszer (elemi monotonitással és második deriválttal):**
+Legyen $h(x) = e^x + e^{-x} - 2 - x^2$ ($x \in \mathbb{R}$). Mivel $h(-x) = h(x)$, a függvény páros, így elég belátni, hogy $h(x) \ge 0$ minden $x \ge 0$-ra.
+Számoljuk ki a deriváltakat:
+- $h(0) = e^0 + e^0 - 2 - 0 = 0$;
+- $h'(x) = e^x - e^{-x} - 2x \implies h'(0) = 1 - 1 - 0 = 0$;
+- $h''(x) = e^x + e^{-x} - 2 = \left(e^{x/2} - e^{-x/2}\right)^2 \ge 0$ minden $x \in \mathbb{R}$-re!
+Mivel $h'' \ge 0$ $[0, +\infty)$-en, $h'$ monoton növő $[0, +\infty)$-en, így $h'(x) \ge h'(0) = 0$ ($x \ge 0$). Ebből $h$ is monoton növő $[0, +\infty)$-en, tehát $h(x) \ge h(0) = 0$ minden $x \ge 0$-ra (és párosságból minden $x \in \mathbb{R}$-re). $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — $\operatorname{ch} x \ge 1 + \frac{x^2}{2}$.** Az egyenlőtlenség $2$-vel való osztása után pontosan a $\operatorname{ch} x = \frac{e^x + e^{-x}}{2} \ge 1 + \frac{x^2}{2}$ alsó becslést adja a koszinusz hiperbolikuszra. Mind a Taylor-sor pozitív páros tagjai, mind a kétszeres integrálás (deriváltakkal való monotonitási lánc) az egyenlőtlenségek bizonyításának két alapvető eszköze.
-:::
+**Elméleti háttér — a $\operatorname{ch} x \ge 1 + \frac{x^2}{2}$ alapbecslés.**
 
----
+Az egyenlőtlenség $2$-vel való osztása után $\operatorname{ch} x \ge 1 + \frac{x^2}{2}$ adódik minden valós $x$-re (ez $\operatorname{ch} x$ másodfokú Taylor-polinomja, amely a páros kitevők nemnegativitása miatt mindig alulról közelít!).
+:::
 
 ## 180. feladat
 
@@ -221,15 +255,14 @@ Vázoljuk az $f$ függvény grafikonját az $x = -1$ pont környezetében, ha tu
 
 **Megoldás.**
 
-Elemezzük a megadott feltételek geometriai tartalmát:
-1. **Pont és érintő:** $f(-1) = 2$ miatt a görbe áthalad a $(-1; 2)$ ponton. Az $f'(-1) = -1$ érték azt jelenti, hogy a $(-1; 2)$ pontban húzott érintő meredeksége $-1$, egyenlete:
-   $$y = f(-1) + f'(-1)(x + 1) = 2 - (x + 1) = 1 - x.$$
-   Mivel $f'(-1) = -1 < 0$ és $f'$ folytonos, $x = -1$ egy megfelelően kis környezetében $f'(x) < 0$, tehát az **$f$ szigorúan csökken** $-1$ közelében.
-2. **Görbület ($f''$ előjele és inflexiós pont):** Tudjuk, hogy $f'''(x) = (f'')'(x) > 0$ minden $x \in \mathbb{R}$-re, ezért $f''$ szigorúan monoton növekvő $\mathbb{R}$-en. Mivel $f''(-1) = 0$:
-   - Ha $x < -1$, akkor $f''(x) < f''(-1) = 0$, vagyis $f$ **szigorúan konkáv** a $(-\infty, -1]$ intervallumon (a grafikon az érintő **alatt** halad).
-   - Ha $x > -1$, akkor $f''(x) > f''(-1) = 0$, vagyis $f$ **szigorúan konvex** a $[-1, +\infty)$ intervallumon (a grafikon az érintő **fölött** halad).
-
-Tehát az $x = -1$ helyen az $f$-nek **inflexiós pontja** van: a grafikon $x = -1$-nél $-1$ meredekséggel keresztezi az érintőjét, balról nézve konkáv módon alulról közelít az érintőhöz, majd jobbra átlép fölé és konvexté válik. *(Megjegyzés: $f'(-1) = -1$ egyúttal $f'$ globális minimuma is, így távolabb $-1$-től $f'$ akár pozitívvá is válhat.)*
+Elemezzük sorban az összes adott információ grafikai jelentését $x = -1$ közelében:
+1. **Érték és érintő:** $f(-1) = 2$ miatt a grafikon áthalad a $(-1; 2)$ ponton. Az $f'(-1) = -1$ érték azt jelenti, hogy a $(-1; 2)$ pontbeli érintő meredeksége $-1$, egyenlete:
+   $$y = f'(-1)\bigl(x - (-1)\bigr) + f(-1) = -(x + 1) + 2 = 1 - x.$$
+   Mivel $f'(-1) = -1 < 0$ és $f'$ differenciálható (így folytonos), az $x = -1$ egy kis környezetében $f'(x) < 0$, vagyis $f$ **szigorúan csökken** $-1$ közelében.
+2. **Görbület és inflexió:** Mivel $f'''(x) = (f'')'(x) > 0$ minden $x \in \mathbb{R}$-re, az $f''$ függvény szigorúan monoton növekvő $\mathbb{R}$-en. Tudva, hogy $f''(-1) = 0$:
+   - Ha $x < -1$: $f''(x) < f''(-1) = 0$, így $f$ **szigorúan konkáv** a $(-\infty, -1]$ intervallumon (a grafikon az $y = 1 - x$ érintő **alatt** halad).
+   - Ha $x > -1$: $f''(x) > f''(-1) = 0$, így $f$ **szigorúan konvex** a $[-1, +\infty)$ intervallumon (a grafikon az $y = 1 - x$ érintő **fölött** halad).
+   Következésképpen $(-1; 2)$ **inflexiós pont**: a csökkenő görbe $-1$-nél $-1$ meredekséggel keresztezi az $y = 1 - x$ érintőjét, balról konkáv (érintő alatti), jobbról pedig konvex (érintő fölötti) ívvel.
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -261,10 +294,12 @@ Tehát az $x = -1$ helyen az $f$-nek **inflexiós pontja** van: a grafikon $x = 
 \end{center}
 
 ::: elmelet
-**Elméleti háttér — az érintő és az inflexió lokális képe.** Az $f(x) = T_1(x) + \frac{f''(-1)}{2}(x+1)^2 + \frac{f'''(c)}{6}(x+1)^3$ Taylor-formulából itt a másodfokú tag kiesik ($f''(-1) = 0$), így $f(x) - T_1(x) = \frac{f'''(c)}{6}(x+1)^3$: ennek előjele megegyezik $(x+1)$ előjelével ($f''' > 0$ miatt), tehát a görbe valóban alulról fölfelé metszi át az érintőjét.
-:::
+**Elméleti háttér — az érintőtől való eltérés jele a Taylor-formulából.**
 
----
+Az $a = -1$ körüli másodfokú Taylor-formula szerint tetszőleges $x \in \mathbb{R}$-re létezik $c$ az $x$ és $-1$ között úgy, hogy:
+$$f(x) - \underbrace{\bigl(f(-1) + f'(-1)(x + 1)\bigr)}_{\text{érintő}} = \frac{f''(-1)}{2!}(x + 1)^2 + \frac{f'''(c)}{3!}(x + 1)^3 = \frac{f'''(c)}{6}(x + 1)^3.$$
+Mivel $f'''(c) > 0$, az eltérés előjele minden $x \neq -1$-re pontosan megegyezik $(x + 1)^3$ előjelével ($x < -1 \implies$ görbe az érintő alatt; $x > -1 \implies$ görbe az érintő fölött)! *(Megfigyelhető az ábrán is, hogy $-1$-től távolabb a jobbra haladó konvex ágnak akár minimuma is lehet, amint az a $2 - (x+1) + 0{,}45(x+1)^3$ mintagörbén látszik is.)*
+:::
 
 ## 181. feladat
 
@@ -272,23 +307,25 @@ Tegyük fel, hogy $\varphi$ és $\psi$ differenciálható pozitív értékű fü
 
 **Megoldás.**
 
-Mivel $\varphi(x) > 0$ és $\psi(x) > 0$, a gyökös kifejezés a pozitív valós hatványozás definíciója szerint átírható:
+Mivel $\varphi(x) > 0$ és $\psi(x) > 0$ minden vizsgált $x$-re, az $n$-edik gyök / valós kitevőjű hatvány definíciója szerint átírhatjuk $f$-et exponenciális alakra:
 $$f(x) = \psi(x)^{\frac{1}{\varphi(x)}} = e^{\frac{\log \psi(x)}{\varphi(x)}} > 0.$$
+*(Itt $\log = \ln$.)* Mivel $\psi(x) > 0$ és $\varphi(x) > 0$ differenciálhatók, a $\frac{\log \psi(x)}{\varphi(x)}$ hányados és így $f(x)$ is differenciálható.
 
-Deriváljuk $f$-et az exponenciális láncszabály és a hányadosszabály alkalmazásával (vagy ekvivalensen vegyük $\log f(x) = \frac{\log\psi(x)}{\varphi(x)}$ deriváltját):
-
+Alkalmazzuk a láncszabályt és a hányadosszabályt:
 $$\begin{aligned}
 f'(x) &= e^{\frac{\log \psi(x)}{\varphi(x)}} \cdot \left(\frac{\log \psi(x)}{\varphi(x)}\right)' \\
-&= \sqrt[\varphi(x)]{\psi(x)} \cdot \frac{\big(\log \psi(x)\big)' \varphi(x) - \log \psi(x) \cdot \varphi'(x)}{\varphi(x)^2} \\
+&= \sqrt[\varphi(x)]{\psi(x)} \cdot \frac{\bigl(\log \psi(x)\bigr)' \varphi(x) - \log \psi(x) \cdot \varphi'(x)}{\varphi(x)^2} \\
 &= \mathbf{\sqrt[\varphi(x)]{\psi(x)} \cdot \frac{\dfrac{\psi'(x)}{\psi(x)}\varphi(x) - \varphi'(x)\log \psi(x)}{\varphi(x)^2}} \\
 &= \mathbf{\sqrt[\varphi(x)]{\psi(x)} \cdot \frac{\psi'(x)\varphi(x) - \varphi'(x)\psi(x)\log \psi(x)}{\varphi(x)^2 \psi(x)}}.
 \end{aligned}$$
 
-::: elmelet
-**Elméleti háttér — változó gyökkitevős függvény.** Az $\sqrt[u(x)]{v(x)} = v(x)^{1/u(x)}$ pontosan az $a(x)^{b(x)}$ típus egy speciális esete $b(x) = 1/\varphi(x)$ választással. A pozitív értékűség garantálja, hogy $\log \psi(x)$ definiált és $\varphi(x) \neq 0$ a nevezőben.
-:::
+*(Alternatív út — logaritmikus deriválással: $\log f(x) = \frac{\log \psi(x)}{\varphi(x)}$, mindkét oldalt deriválva $\frac{f'(x)}{f(x)} = \frac{\frac{\psi'(x)}{\psi(x)}\varphi(x) - \varphi'(x)\log\psi(x)}{\varphi(x)^2}$, és megszorozva $f(x)$-szel ugyanazt kapjuk.)*
 
----
+::: elmelet
+**Elméleti háttér — az exponenciális-hatvány függvények deriválása.**
+
+Ha mind az alap, mind a kitevő változik ($u(x)^{v(x)}$, $u > 0$), sem a hatványfüggvény ($u^c \implies cu^{c-1}$), sem az exponenciális függvény ($a^v \implies a^v \log a$) szabálya nem alkalmazható közvetlenül önmagában; a biztonságos megoldás mindig az $e^{v(x)\log u(x)}$ átírás (vagy a logaritmikus deriválás), ami egyetlen műveletben automatikusan összeadja mindkét változás hatását.
+:::
 
 ## 182. feladat
 
@@ -296,22 +333,28 @@ Melyik az egységgömbbe írható maximális térfogatú egyenes körkúp?
 
 **Megoldás.**
 
-*(Vö. a Szélsőérték-számítási gyakorló feladatsor 4. feladatával $R = 1$ speciális esetben.)*
+Legyen az $R = 1$ sugarú gömbbe írt egyenes körkúp magassága $m$ és alapkörének sugara $r$. Mivel a kúp csúcsa és alapkörének kerülete a gömbfelületen fekszik, nyilván $m \in (0, 2)$.
 
-Legyen az $R = 1$ sugarú gömbbe írt egyenes körkúp magassága $m$, az alapkör sugara pedig $r$. Nyilván $m \in (0, 2)$. A gömb középpontja, az alapkör középpontja és az alapkör egy határpontja derékszögű háromszöget alkot $1$ átfogóval és $r, |m - 1|$ befogókkal:
-$$r^2 + (m - 1)^2 = 1^2 \implies r^2 = 1 - (m^2 - 2m + 1) = 2m - m^2.$$
+1. **A $r$ és $m$ közötti geometriai kapcsolat:**
+   Tekintsük a kúp tengelymetszetét ($O$ a gömb középpontja, $T$ a kúp csúcsa, $C$ az alapkör középpontja, $B$ az alapkör egy kerületi pontja). Az $OC$ távolság $|m - 1|$ (mert $m > 1$ esetén $C$ a középpont alatt van $m - 1$ távolságra, $m \le 1$ esetén fölötte $1 - m$ távolságra; egy rövid kúp nyilván kisebb térfogatú is, mint a $m > 1$-es párja, de a négyzetes képlet mindkét esetre egységes!). Az $OCB$ derékszögű háromszögre alkalmazva a Pitagorasz-tételt ($OB = R = 1$):
+   $$r^2 + (m - 1)^2 = 1^2 \implies r^2 = 1 - (m^2 - 2m + 1) = 2m - m^2.$$
 
-A kúp térfogata $m$ függvényében:
-$$V(m) = \frac{1}{3} r^2 \pi m = \frac{\pi}{3}(2m - m^2)m = \frac{\pi}{3}(2m^2 - m^3) \qquad \big(m \in (0, 2)\big).$$
+2. **A térfogatfüggvény maximalizálása:**
+   A kúp térfogata $m \in (0, 2)$ függvényében:
+   $$V(m) = \frac{1}{3}\pi r^2 m = \frac{\pi}{3}(2m - m^2)m = \frac{\pi}{3}\bigl(2m^2 - m^3\bigr) \qquad \bigl(m \in (0, 2)\bigr).$$
+   Deriváljunk $m$ szerint:
+   $$V'(m) = \frac{\pi}{3}(4m - 3m^2) = \frac{\pi}{3}m(4 - 3m).$$
+   A $(0, 2)$ nyílt intervallumban $m > 0$, így $V'(m) = 0$ egyetlen megoldása:
+   $$4 - 3m = 0 \iff m_0 = \frac{4}{3} \in (0, 2).$$
+   *Előjelvizsgálat:*
+   - $m \in (0, \frac{4}{3})$ esetén $4 - 3m > 0 \implies V'(m) > 0$ ($V$ szigorúan nő);
+   - $m \in (\frac{4}{3}, 2)$ esetén $4 - 3m < 0 \implies V'(m) < 0$ ($V$ szigorúan fogy).
+   *(Ellenőrzésképpen: $V''(4/3) = \frac{\pi}{3}(4 - 6 \cdot \frac{4}{3}) = -\frac{4\pi}{3} < 0$.)*
+   Tehát $m_0 = \frac{4}{3}$ az egyetlen, globális maximumhely $(0, 2)$-n.
 
-Deriváljunk $m$ szerint:
-$$V'(m) = \frac{\pi}{3}(4m - 3m^2) = \frac{\pi}{3}m(4 - 3m).$$
-A $(0, 2)$ nyílt intervallumon az egyetlen zérushely:
-$$m = \frac{4}{3}.$$
-Mivel $V'(m) > 0$ ha $m \in \left(0, \frac{4}{3}\right)$, és $V'(m) < 0$ ha $m \in \left(\frac{4}{3}, 2\right)$ (továbbá $V''(4/3) = \frac{\pi}{3}(4 - 8) = -\frac{4\pi}{3} < 0$), itt globális maximum van.
-
-Az alapkör sugara és a maximális térfogat:
-$$r = \sqrt{2 \cdot \frac{4}{3} - \left(\frac{4}{3}\right)^2} = \sqrt{\frac{24 - 16}{9}} = \frac{2\sqrt{2}}{3}, \qquad V_{\max} = \frac{\pi}{3}\cdot\frac{8}{9}\cdot\frac{4}{3} = \frac{32\pi}{81}.$$
+3. **Az alapkör sugara és a maximális térfogat:**
+   $$r_0 = \sqrt{2 \cdot \frac{4}{3} - \left(\frac{4}{3}\right)^2} = \sqrt{\frac{24 - 16}{9}} = \frac{2\sqrt{2}}{3},$$
+   $$V_{\max} = \frac{1}{3}\pi r_0^2 m_0 = \frac{\pi}{3} \cdot \frac{8}{9} \cdot \frac{4}{3} = \frac{32\pi}{81}.$$
 
 \begin{center}
 \begin{adjustbox}{max width=\linewidth}
@@ -338,13 +381,13 @@ $$r = \sqrt{2 \cdot \frac{4}{3} - \left(\frac{4}{3}\right)^2} = \sqrt{\frac{24 -
 \end{adjustbox}
 \end{center}
 
-**Válasz:** Az a körkúp adja a maximális térfogatot, amelynek **magassága $m = \frac{4}{3}$** és **alapsugara $r = \frac{2\sqrt{2}}{3}$** (maximális térfogata $V_{\max} = \frac{32\pi}{81}$, ami az egységgömb $\frac{4\pi}{3}$ térfogatának $\frac{8}{27}$-ed része).
+**Válasz:** a maximális térfogatú egyenes körkúp **magassága $m = \dfrac{4}{3}$**, **alapsugara $r = \dfrac{2\sqrt{2}}{3}$** (maximális térfogata $V_{\max} = \dfrac{32\pi}{81}$, ami a gömb $\frac{4\pi}{3}$ térfogatának pontosan a $\frac{8}{27}$-ed része).
 
 ::: elmelet
-**Elméleti háttér — az $\frac{8}{27}$-es térfogatarány.** Bármely $R$ sugarú gömbbe írt maximális térfogatú körkúp magassága a gömb átmérőjének kétharmada ($m = \frac{4}{3}R = \frac{2}{3} \cdot 2R$), térfogata pedig mindig a gömb térfogatának $\frac{8}{27}$-szerese (kb. $29{,}63\%$).
-:::
+**Elméleti háttér — az $\frac{8}{27}$-es arány és a számtani–mértani közép.**
 
----
+A $V(m) = \frac{\pi}{3} m^2 (2 - m)$ függvény deriválás nélkül is maximalizálható: $m^2(2 - m) = 4 \cdot \left(\frac{m}{2}\right)\left(\frac{m}{2}\right)(2 - m)$. Mivel a három tényező összege állandó ($\frac{m}{2} + \frac{m}{2} + (2 - m) = 2$), szorzatuk a számtani–mértani egyenlőtlenség szerint akkor maximális, ha a tényezők egyenlők: $\frac{m}{2} = 2 - m \iff \frac{3}{2}m = 2 \iff m = \frac{4}{3}$!
+:::
 
 ## 183. feladat
 
@@ -352,21 +395,24 @@ Bizonyítandó, hogy ha $f'(x) = x^2$, $\forall x \in \mathbb{R}$-re, akkor van 
 
 **Megoldás.**
 
-Tekintsük a
-$$g(x) = f(x) - \frac{x^3}{3} \qquad (x \in \mathbb{R})$$
-segédfüggvényt. Mivel mind $f$, mind $\frac{x^3}{3}$ differenciálható $\mathbb{R}$-en, $g$ is differenciálható $\mathbb{R}$-en, és
-$$g'(x) = f'(x) - \left(\frac{x^3}{3}\right)' = x^2 - x^2 = 0 \qquad \forall x \in \mathbb{R}.$$
+Tekintsük a különbségfüggvényt:
+$$g(x) = f(x) - \frac{x^3}{3}, \qquad x \in \mathbb{R}.$$
+Mivel $f$ és az $x \mapsto \frac{x^3}{3}$ polinomfüggvény is differenciálható az egész $\mathbb{R}$-en, ezért $g$ is differenciálható (és folytonos) $\mathbb{R}$-en, és deriváltja minden $x \in \mathbb{R}$-re:
+$$g'(x) = f'(x) - \left(\frac{x^3}{3}\right)' = x^2 - x^2 = 0.$$
 
-Legyen $c = g(0) = f(0)$, és válasszunk egy tetszőleges $x \in \mathbb{R} \setminus \{0\}$ pontot. A Lagrange-féle középértéktétel szerint a $0$ és $x$ közötti nyílt intervallumban létezik olyan $\xi$, amelyre
-$$\frac{g(x) - g(0)}{x - 0} = g'(\xi) = 0 \implies g(x) = g(0) = c.$$
-Ez $x = 0$-ra is triviálisan teljesül, tehát minden $x \in \mathbb{R}$-re $f(x) - \frac{x^3}{3} = c$, vagyis
-$$f(x) = \frac{x^3}{3} + c. \ \blacksquare$$
+Legyen $c = g(0) = f(0) \in \mathbb{R}$. Mutassuk meg, hogy minden $x \in \mathbb{R}$-re $g(x) = c$:
+- ha $x = 0$, akkor $g(0) = c$ definíció szerint teljesül;
+- ha $x \neq 0$, alkalmazzuk a **Lagrange-féle középértéktételt** a $g$ függvényre a $0$ és $x$ közötti zárt intervallumon (tehát $[0, x]$-en ha $x > 0$, vagy $[x, 0]$-on ha $x < 0$). Létezik olyan $\xi$ a nyílt intervallumban, hogy:
+  $$\frac{g(x) - g(0)}{x - 0} = g'(\xi) = 0 \implies g(x) - g(0) = 0 \implies g(x) = g(0) = c.$$
+
+Következésképpen minden $x \in \mathbb{R}$-re $f(x) - \frac{x^3}{3} = c$, azaz
+$$f(x) = \frac{x^3}{3} + c. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — primitív függvények egyértelműsége additív konstans erejéig.** Ez az állítás az integrálszámítás alaptételének egyik legfontosabb előkészítése: ha két függvénynek ugyanaz a deriváltja egy intervallumon, akkor különbségük deriváltja nulla, így a Lagrange-középértéktétel miatt a két függvény csak egy konstansban térhet el egymástól. (Figyelem: nem összefüggő értelmezési tartományon — például $\mathbb{R} \setminus \{0\}$-on — a konstans szakaszonként különböző is lehet!)
-:::
+**Elméleti háttér — az integrálszámítás és differenciálegyenletek alapköve.**
 
----
+Ha két függvénynek ugyanaz a deriváltja egy összefüggő $I$ intervallumon ($F_1' \equiv F_2'$), akkor különbségük deriváltja $0$, így csak egy additív $c$ konstansban térhetnek el egymástól ($F_1(x) = F_2(x) + c$). Ezért írjuk a határozatlan integrál végére a $+ C$ integrálási konstanst — és pontosan ez a tétel biztosítja a Newton–Leibniz-formula bizonyítását is!
+:::
 
 ## 184. feladat
 
@@ -374,21 +420,28 @@ Bizonyítsuk be, hogy ha $p$ egy $n$-edfokú polinom, akkor az $e^x - p(x)$ füg
 
 **Megoldás.**
 
-Legyen $g(x) = e^x - p(x)$ ($x \in \mathbb{R}$). Mivel $p$ egy $n$-edfokú polinom, $(n + 1)$-edik deriváltja azonosan $0$, így:
-$$g^{(n+1)}(x) = \left(e^x\right)^{(n+1)} - p^{(n+1)}(x) = e^x - 0 = e^x > 0 \qquad \forall x \in \mathbb{R}.$$
+Legyen $g(x) = e^x - p(x)$ ($x \in \mathbb{R}$). Mivel $e^x$ és a $p$ polinom is akárhányszor differenciálható $\mathbb{R}$-en, $g$ is tetszőlegesen sokszor differenciálható $\mathbb{R}$-en.
 
-Tegyük fel indirekt, hogy $g$-nek van legalább $n + 2$ különböző valós gyöke: $x_1 < x_2 < \dots < x_{n+2}$. Mivel $g$ akárhányszor differenciálható $\mathbb{R}$-en:
-- A Rolle-tétel szerint a $g$-nek bármely két szomszédos gyöke között van $g'$-nek gyöke, tehát $g'$-nek legalább $n + 1$ különböző valós gyöke van.
-- Újra alkalmazva a Rolle-tételt $g'$-re, $g''$-nek legalább $n$ gyöke van.
-- Így folytatva $(n + 1)$-szer egymás után, a $g^{(n+1)}$ függvénynek legalább $(n + 2) - (n + 1) = 1$ valós gyöke kell legyen: létezik $\xi \in \mathbb{R}$, amelyre $g^{(n+1)}(\xi) = 0$.
+1. **A $(n + 1)$-edik derivált kiszámítása:**
+   Mivel $p$ egy $n$-edfokú polinom, $n$-edik deriváltja konstans, $(n + 1)$-edik deriváltja pedig azonosan nulla ($\forall x \in \mathbb{R}$: $p^{(n+1)}(x) = 0$). Másrészt $(e^x)^{(n+1)} = e^x$. Tehát:
+   $$g^{(n+1)}(x) = \bigl(e^x\bigr)^{(n+1)} - p^{(n+1)}(x) = e^x - 0 = e^x > 0 \qquad (\forall x \in \mathbb{R}).$$
 
-Azonban $g^{(n+1)}(\xi) = e^\xi > 0$, ami ellentmondás! Tehát az $e^x - p(x)$ függvénynek legfeljebb $n + 1$ valós gyöke lehet. $\blacksquare$
+2. **Indirekt bizonyítás a Rolle-tétel iterálásával:**
+   Tegyük fel indirekt, hogy $g$-nek van legalább $n + 2$ különböző valós gyöke: $x_1 < x_2 < \dots < x_{n+2}$.
+   A **Rolle-tétel** szerint egy intervallumon differenciálható függvény bármely két különböző gyöke között van legalább egy gyöke a deriváltjának:
+   - Mivel $g(x_1) = g(x_2) = \dots = g(x_{n+2}) = 0$, az $(x_1, x_2), (x_2, x_3), \dots, (x_{n+1}, x_{n+2})$ diszjunkt nyílt intervallumok mindegyikében van egy-egy gyöke $g'$-nek: tehát $g'$-nek legalább **$n + 1$** különböző valós gyöke van.
+   - Ezt megismételve $g'$-re, majd $g''$-re, és így tovább teljes indukcióval $k = 1, 2, \dots, n + 1$-re: minden deriválás legfeljebb $1$-gyel csökkenti a garantált különböző gyökök számát, így $g^{(k)}$-nak legalább $(n + 2) - k$ különböző valós gyöke van!
+   - Speciálisan $k = n + 1$ esetén $g^{(n+1)}$-nek léteznie kell legalább $(n + 2) - (n + 1) = 1$ valós gyökének: van $\xi \in \mathbb{R}$, amelyre $g^{(n+1)}(\xi) = 0$.
+
+   Azonban az 1. lépés szerint $g^{(n+1)}(\xi) = e^\xi > 0$ minden $\xi \in \mathbb{R}$-re — ellentmondás!
+
+Tehát az $e^x - p(x) = 0$ egyenletnek **legfeljebb $n + 1$** különböző valós gyöke lehet. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a Rolle-tétel iterálása.** Általánosan igaz, hogy ha egy $k$-szor differenciálható $g$ függvény $k$-adik deriváltja sehol sem tűnik el egy intervallumon, akkor $g$-nek legfeljebb $k$ valós gyöke lehet azon az intervallumon (egyszerű következmény a Rolle-tétel $k$-szori alkalmazásával, pontosan így bizonyítjuk azt is, hogy egy $n$-edfokú nemnulla polinomnak legfeljebb $n$ valós gyöke van).
-:::
+**Elméleti háttér — éles-e az $n + 1$ korlát?**
 
----
+Igen! Például $n = 0$ esetén $p(x) = 1 \implies e^x - 1 = 0$ ($1$ gyök); $n = 1$ esetén $p(x) = x + 2 \implies e^x - x - 2 = 0$ ($2$ gyök, egy negatív és egy pozitív); és általánosan is tetszőleges $n$-hez konstruálható olyan $n$-edfokú $p$ polinom, amelynél $e^x - p(x)$-nek pontosan $n + 1$ különböző valós gyöke van (elég $e^x$-et $n+1$ pontban interpolálni!).
+:::
 
 ## 185. feladat
 
@@ -396,29 +449,29 @@ Mutassuk meg, hogy $a, b, c > 0$ esetén $a + b + c \le \sqrt[3]{9}\sqrt[3]{a^3 
 
 **Megoldás.**
 
+Mindkét módszerrel látható, hogy az egyenlőtlenség valójában a **hatványközepek közötti $M_1 \le M_3$ egyenlőtlenség**: osszuk el az állítást $3$-mal ($3 = \sqrt[3]{27}$):
+$$\frac{a + b + c}{3} \le \frac{\sqrt[3]{9}}{3}\sqrt[3]{a^3 + b^3 + c^3} = \sqrt[3]{\frac{9(a^3 + b^3 + c^3)}{27}} = \sqrt[3]{\frac{a^3 + b^3 + c^3}{3}}.$$
+
 **1. megoldás (Jensen-egyenlőtlenséggel):**
-
-Tekintsük az $f(x) = x^3$ függvényt a $(0, +\infty)$ intervallumon. Mivel $f''(x) = 6x > 0$ minden $x > 0$-ra, az $f$ függvény szigorúan konvex $(0, +\infty)$-en. Alkalmazzuk a Jensen-egyenlőtlenséget egyenlő súlyokkal ($\lambda_1 = \lambda_2 = \lambda_3 = \frac{1}{3}$):
-$$f\left(\frac{a + b + c}{3}\right) \le \frac{f(a) + f(b) + f(c)}{3},$$
-vagyis
-$$\left(\frac{a + b + c}{3}\right)^3 \le \frac{a^3 + b^3 + c^3}{3} \iff \frac{(a + b + c)^3}{27} \le \frac{a^3 + b^3 + c^3}{3}.$$
-Mindkét oldalt $27$-tel megszorozva:
-$$(a + b + c)^3 \le 9\big(a^3 + b^3 + c^3\big).$$
-Mivel az $y \mapsto \sqrt[3]{y}$ függvény szigorúan monoton növekvő, köbgyököt vonhatunk:
-$$a + b + c \le \sqrt[3]{9}\sqrt[3]{a^3 + b^3 + c^3}. \ \blacksquare$$
-
-*(Egyenlőség pontosan akkor áll fenn, ha $a = b = c$.)*
+Tekintsük az $f(x) = x^3$ függvényt a $(0, +\infty)$ intervallumon. Mivel $f''(x) = 6x > 0$ minden $x > 0$-ra, $f$ szigorúan konvex a $(0, +\infty)$ intervallumon. Alkalmazzuk a **Jensen-egyenlőtlenséget** az $a, b, c > 0$ számokra egyenlő $\lambda_1 = \lambda_2 = \lambda_3 = \frac{1}{3}$ súlyokkal:
+$$f\!\left(\frac{a + b + c}{3}\right) \le \frac{f(a) + f(b) + f(c)}{3} \iff \left(\frac{a + b + c}{3}\right)^3 \le \frac{a^3 + b^3 + c^3}{3}.$$
+Szorozzuk meg mindkét oldalt $27$-tel:
+$$(a + b + c)^3 \le 9\bigl(a^3 + b^3 + c^3\bigr).$$
+Mivel az $y \mapsto \sqrt[3]{y}$ függvény szigorúan monoton növekvő, köbgyököt vonva az egyenlőtlenség iránya megmarad:
+$$a + b + c \le \sqrt[3]{9}\sqrt[3]{a^3 + b^3 + c^3}. \qquad \blacksquare$$
+*(A szigorú konvexitás miatt egyenlőség pontosan akkor áll fenn, ha $a = b = c$.)*
 
 **2. megoldás (Hölder-egyenlőtlenséggel):**
-
-Alkalmazzuk a Hölder-egyenlőtlenséget $p = 3$, $q = \frac{3}{2}$ ($\frac{1}{3} + \frac{2}{3} = 1$) kitevőkkel az $(a, b, c)$ és az $(1, 1, 1)$ számhármasra:
-$$a \cdot 1 + b \cdot 1 + c \cdot 1 \le \big(a^3 + b^3 + c^3\big)^{1/3}\big(1^{3/2} + 1^{3/2} + 1^{3/2}\big)^{2/3} = 3^{2/3}\sqrt[3]{a^3 + b^3 + c^3} = \sqrt[3]{9}\sqrt[3]{a^3 + b^3 + c^3}. \ \blacksquare$$
+Alkalmazzuk a **Hölder-egyenlőtlenséget** a $p = 3$, $q = \frac{3}{2}$ konjugált kitevőkkel ($\frac{1}{3} + \frac{2}{3} = 1$) az $(a, b, c)$ és az $(1, 1, 1)$ számhármasokra:
+$$a \cdot 1 + b \cdot 1 + c \cdot 1 \le \bigl(a^3 + b^3 + c^3\bigr)^{1/3}\bigl(1^{3/2} + 1^{3/2} + 1^{3/2}\bigr)^{2/3} = \sqrt[3]{a^3 + b^3 + c^3} \cdot 3^{2/3} = \sqrt[3]{9}\sqrt[3]{a^3 + b^3 + c^3}. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — hatványközepek közötti egyenlőtlenség ($M_1 \le M_3$).** A bizonyított egyenlőtlenség $3$-mal elosztva pontosan a számtani és a köbös közép közötti $\frac{a + b + c}{3} \le \sqrt[3]{\frac{a^3 + b^3 + c^3}{3}}$ egyenlőtlenség. Általában minden $n$ pozitív számra és $p > 1$-re a konvex $x^p$ függvényre alkalmazott Jensen-egyenlőtlenség (vagy Hölder) adja a $\frac{1}{n}\sum x_i \le \left(\frac{1}{n}\sum x_i^p\right)^{1/p}$ becslést.
-:::
+**Elméleti háttér — az $M_1 \le M_p$ hatványközép-egyenlőtlenség általában.**
 
----
+Tetszőleges $n \in \mathbb{N}$, $x_1, \dots, x_n > 0$ és $p \ge 1$ esetén az $x^p$ konvexitásából (vagy Hölder-egyenlőtlenségből az $1$-esekkel) közvetlenül adódik:
+$$\frac{x_1 + \dots + x_n}{n} \le \left(\frac{x_1^p + \dots + x_n^p}{n}\right)^{1/p} \iff \sum_{k=1}^n x_k \le n^{1 - 1/p} \left(\sum_{k=1}^n x_k^p\right)^{1/p}.$$
+Itt $n = 3$ és $p = 3$ esetén a szorzó $3^{1 - 1/3} = 3^{2/3} = \sqrt[3]{9}$.
+:::
 
 ## 186*. feladat
 
@@ -427,35 +480,38 @@ $$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\
 
 **Megoldás.**
 
-**1. megoldás (háromtényezős Young-egyenlőtlenséggel — közvetlenül az előadás bizonyítása nyomán):**
+*(Ellenőrzésképpen a kitevők reciproka: $\frac{1}{2} + \frac{1}{3} + \frac{1}{6} = \frac{3 + 2 + 1}{6} = 1$!)*
 
-Ha bármelyik jobb oldali tényező nulla, akkor az összes megfelelő $a_k$, $b_k$ vagy $c_k$ szám nulla, így mindkét oldal $0$, az egyenlőtlenség teljesül. Tegyük fel tehát, hogy
-$$A = \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} > 0, \qquad B = \left(\sum_{k=1}^{n} b_k^3\right)^{1/3} > 0, \qquad C = \left(\sum_{k=1}^{n} c_k^6\right)^{1/6} > 0.$$
+**1. megoldás (háromtényezős Young-egyenlőtlenséggel és normálással):**
+Ha a jobb oldal három tényezője közül bármelyik $0$, akkor a hozzá tartozó sorozat ($a_k$, $b_k$ vagy $c_k$) minden tagja $0$, így mindkét oldal $0$, az egyenlőtlenség teljesül.
+Tegyük fel tehát, hogy mindhárom tényező pozitív:
+$$A = \left(\sum_{k=1}^n a_k^2\right)^{1/2} > 0, \qquad B = \left(\sum_{k=1}^n b_k^3\right)^{1/3} > 0, \qquad C = \left(\sum_{k=1}^n c_k^6\right)^{1/6} > 0.$$
 
-Igazoljuk előbb, hogy minden $u, v, w \ge 0$ számra (mivel $\frac{1}{2} + \frac{1}{3} + \frac{1}{6} = 1$):
-$$uvw \le \frac{u^2}{2} + \frac{v^3}{3} + \frac{w^6}{6}.$$
-Ha $u, v, w$ bármelyike $0$, ez triviális; ha $u, v, w > 0$, a $\log$ függvény konkávitása miatt a Jensen-egyenlőtlenséggel:
-$$\log(uvw) = \frac{1}{2}\log(u^2) + \frac{1}{3}\log(v^3) + \frac{1}{6}\log(w^6) \le \log\left(\frac{u^2}{2} + \frac{v^3}{3} + \frac{w^6}{6}\right),$$
-és az exponenciális függvény szigorú monotonitásából adódik a háromtényezős Young-egyenlőtlenség.
+Először igazoljuk a **háromtényezős Young-egyenlőtlenséget**: tetszőleges $u, v, w \ge 0$-ra
+$$u v w \le \frac{u^2}{2} + \frac{v^3}{3} + \frac{w^6}{6}.$$
+Valóban: ha $u, v, w$ közül bármelyik $0$, akkor a bal oldal $0 \le \text{jobb oldal}$; ha pedig $u, v, w > 0$, akkor az $x \mapsto \log x$ függvény konkávitása (vagy $\log''(x) = -\frac{1}{x^2} < 0$) miatt a $\frac{1}{2}, \frac{1}{3}, \frac{1}{6}$ súlyokkal alkalmazott **Jensen-egyenlőtlenség** szerint:
+$$\log(uvw) = \frac{1}{2}\log(u^2) + \frac{1}{3}\log(v^3) + \frac{1}{6}\log(w^6) \le \log\!\left(\frac{u^2}{2} + \frac{v^3}{3} + \frac{w^6}{6}\right).$$
+Mivel az exponenciális függvény szigorúan monoton nő, kapjuk a háromtényezős Young-egyenlőtlenséget.
 
-Helyettesítsük be ide az $u_k = \frac{a_k}{A}$, $v_k = \frac{b_k}{B}$, $w_k = \frac{c_k}{C}$ számokat, és összegezzük $k = 1$-től $n$-ig:
-$$\frac{1}{ABC}\sum_{k=1}^{n} a_k b_k c_k \le \frac{1}{2A^2}\sum_{k=1}^{n} a_k^2 + \frac{1}{3B^3}\sum_{k=1}^{n} b_k^3 + \frac{1}{6C^6}\sum_{k=1}^{n} c_k^6 = \frac{1}{2}\cdot 1 + \frac{1}{3}\cdot 1 + \frac{1}{6}\cdot 1 = 1.$$
-Mindkét oldalt $ABC$-vel megszorozva kapjuk a kívánt egyenlőtlenséget. $\blacksquare$
+Most normáljunk: legyen $u_k = \frac{a_k}{A}$, $v_k = \frac{b_k}{B}$, $w_k = \frac{c_k}{C}$ ($k = 1, \dots, n$). Ekkor $\sum_{k=1}^n u_k^2 = 1$, $\sum_{k=1}^n v_k^3 = 1$, $\sum_{k=1}^n w_k^6 = 1$. Alkalmazva az egyenlőtlenséget minden $k$-ra, és összegezve $k = 1$-től $n$-ig:
+$$\frac{1}{ABC}\sum_{k=1}^n a_k b_k c_k = \sum_{k=1}^n u_k v_k w_k \le \frac{1}{2}\sum_{k=1}^n u_k^2 + \frac{1}{3}\sum_{k=1}^n v_k^3 + \frac{1}{6}\sum_{k=1}^n w_k^6 = \frac{1}{2} + \frac{1}{3} + \frac{1}{6} = 1.$$
+Mindkét oldalt megszorozva a pozitív $ABC$-vel, pontosan a kívánt egyenlőtlenséget kapjuk! $\blacksquare$
 
-**2. megoldás (a kéttagú Hölder-egyenlőtlenség kétszeri alkalmazásával):**
-
-Először alkalmazzuk a Cauchy–Bunyakovszkij–Schwarz-egyenlőtlenséget ($p = 2, q = 2$) az $a_k$ és $(b_k c_k)$ sorozatokra:
-$$\sum_{k=1}^{n} a_k(b_k c_k) \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\sum_{k=1}^{n} b_k^2 c_k^2\right)^{1/2}.$$
-Ezután alkalmazzuk a Hölder-egyenlőtlenséget a $p' = \frac{3}{2}$, $q' = 3$ ($\frac{2}{3} + \frac{1}{3} = 1$) kitevőkkel a $b_k^2$ és $c_k^2$ sorozatokra:
-$$\sum_{k=1}^{n} b_k^2 c_k^2 \le \left(\sum_{k=1}^{n} (b_k^2)^{3/2}\right)^{2/3} \left(\sum_{k=1}^{n} (c_k^2)^3\right)^{1/3} = \left(\sum_{k=1}^{n} b_k^3\right)^{2/3} \left(\sum_{k=1}^{n} c_k^6\right)^{1/3}.$$
-Ennek négyzetgyökét véve és visszaírva az első becslésbe:
-$$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\sum_{k=1}^{n} b_k^3\right)^{1/3} \left(\sum_{k=1}^{n} c_k^6\right)^{1/6}. \ \blacksquare$$
+**2. megoldás (a kéttényezős Hölder-egyenlőtlenség kétszeri alkalmazásával):**
+1. Először a Cauchy–Bunyakovszkij–Schwarz-egyenlőtlenséggel ($p = 2, q = 2$) az $a_k$ és $(b_k c_k)$ sorozatokra:
+   $$\sum_{k=1}^n a_k (b_k c_k) \le \left(\sum_{k=1}^n a_k^2\right)^{1/2} \left(\sum_{k=1}^n b_k^2 c_k^2\right)^{1/2}.$$
+2. Másodszor alkalmazzuk a Hölder-egyenlőtlenséget a $b_k^2$ és $c_k^2$ sorozatokra a $p' = \frac{3}{2}$ és $q' = 3$ kitevőkkel (mivel $\frac{1}{3/2} + \frac{1}{3} = \frac{2}{3} + \frac{1}{3} = 1$):
+   $$\sum_{k=1}^n b_k^2 c_k^2 \le \left(\sum_{k=1}^n (b_k^2)^{3/2}\right)^{2/3} \left(\sum_{k=1}^n (c_k^2)^3\right)^{1/3} = \left(\sum_{k=1}^n b_k^3\right)^{2/3} \left(\sum_{k=1}^n c_k^6\right)^{1/3}.$$
+Vegyük az utóbbi egyenlőtlenség négyzetgyökét (az $(\cdot)^{1/2}$ szigorúan növekvő), és írjuk vissza az 1. becslésbe:
+$$\sum_{k=1}^n a_k b_k c_k \le \left(\sum_{k=1}^n a_k^2\right)^{1/2} \left(\sum_{k=1}^n b_k^3\right)^{1/3} \left(\sum_{k=1}^n c_k^6\right)^{1/6}. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — általánosított Hölder-egyenlőtlenség.** Ha $p_1, \dots, p_m > 1$ és $\frac{1}{p_1} + \dots + \frac{1}{p_m} = 1$, akkor tetszőleges nemnegatív sorozatokra $\sum_k \prod_{j=1}^m x_{j,k} \le \prod_{j=1}^m \left(\sum_k x_{j,k}^{p_j}\right)^{1/p_j}$. A normálási trükk és a logaritmus konkávitása bármennyi tényezőre változatlanul működik!
-:::
+**Elméleti háttér — általánosított Hölder-egyenlőtlenség és egyenlőségi feltétel.**
 
----
+Tetszőleges $m \in \mathbb{N}$ tényezőre, ha $p_1, \dots, p_m > 1$ úgy, hogy $\sum_{j=1}^m \frac{1}{p_j} = 1$, akkor nemnegatív sorozatokra:
+$$\sum_{k=1}^n \prod_{j=1}^m x_{j,k} \le \prod_{j=1}^m \left(\sum_{k=1}^n x_{j,k}^{p_j}\right)^{1/p_j}.$$
+A 1. bizonyítás szinte változatlanul működik az $m$-tagú Young-egyenlőtlenséggel, míg a 2. bizonyítás $m$ szerint teljes indukcióval is kiadja! Egyenlőség akkor áll fenn (ha egyik tényező sem $0$), ha az $(a_k^2)$, $(b_k^3)$ és $(c_k^6)$ vektorok páronként arányosak egymással.
+:::
 
 ## Röpzhra
 
@@ -489,7 +545,7 @@ $$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\
   Rögzített $x$ mellett tartsunk $y \to a + 0$-hoz: mivel $f(y) \to 0$ és $g(y) \to 0$, a bal oldal $\frac{f(x)}{g(x)}$-hez tart, így $\frac{f(x)}{g(x)} \in \left[b - \frac{\varepsilon}{2}, b + \frac{\varepsilon}{2}\right]$ minden $x \in (a, a + \delta)$-ra, azaz $\frac{f(x)}{g(x)} \to b$. $\blacksquare$
 
 - **Taylor-formula:**
-  Tegyük fel, hogy $f$ $(n+1)$-szer differenciálható az $[a, x]$ (vagy $(x, a]$) intervallumon. Ekkor létezik $c$ az $a$ és $x$ közötti nyílt intervallumban úgy, hogy
+  Tegyük fel, hogy $f$ $(n+1)$-szer differenciálható az $[a, x]$ (vagy $[x, a]$) intervallumon. Ekkor létezik $c$ az $a$ és $x$ közötti nyílt intervallumban úgy, hogy
   $$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k + \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1} \qquad (\text{Lagrange-féle maradéktag}),$$
   továbbá létezik $d$ ugyanezen nyílt intervallumban úgy, hogy
   $$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k + \frac{f^{(n+1)}(d)}{n!}(x - d)^n (x - a) \qquad (\text{Cauchy-féle maradéktag}).$$
@@ -497,13 +553,13 @@ $$\sum_{k=1}^{n} a_k b_k c_k \le \left(\sum_{k=1}^{n} a_k^2\right)^{1/2} \left(\
   $$R(t) = \sum_{k=0}^{n} \frac{f^{(k)}(t)}{k!}(x - t)^k - f(x)$$
   függvényt. Ekkor $R(x) = 0$ és $R(a) = T_n(x) - f(x)$. Deriválva $t$ szerint minden közbülső tag teleszkopikusan kiesik:
   $$R'(t) = \frac{f^{(n+1)}(t)}{n!}(x - t)^n.$$
-  Legyen $h(t) = (x - t)^{n+1}$, ekkor $h(x) = 0$ és $h'(t) = -(n+1)(x - t)^n$. A Cauchy-középértéktételt $R$-re és $h$-ra alkalmazva $[a, x]$-en létezik $c \in (a, x)$ úgy, hogy
+  Legyen $h(t) = (x - t)^{n+1}$, ekkor $h(x) = 0$ és $h'(t) = -(n+1)(x - t)^n \neq 0$ ($t \in (a, x)$). A Cauchy-középértéktételt $R$-re és $h$-ra alkalmazva $[a, x]$-en létezik $c \in (a, x)$ úgy, hogy
   $$\frac{R(x) - R(a)}{h(x) - h(a)} = \frac{R'(c)}{h'(c)} \implies \frac{R(a)}{(x - a)^{n+1}} = -\frac{f^{(n+1)}(c)}{(n+1)!} \implies f(x) - T_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}. \ \blacksquare$$
 
 - **Lemma bizonyos Taylor-sorfejtés konvergenciájáról:**
   Legyen $a, x \in \mathbb{R}$, $I$ az $a$ és $x$ közötti zárt intervallum. Ha $f$ az $I$ minden pontjában akárhányszor differenciálható, és létezik $M \ge 0$, amelyre $|f^{(n)}(y)| \le M$ minden $y \in I$ és $n \in \mathbb{N}$ esetén, akkor
   $$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x - a)^n.$$
-  *Bizonyítás.* A Taylor-formula szerint $|f(x) - T_n(x)| = \left|\frac{f^{(n+1)}(c_n)}{(n+1)!}(x - a)^{n+1}\right| \le M \frac{|x - a|^{n+1}}{(n+1)!}$. Mivel minden rögzített $k \in \mathbb{R}$-re $\lim_{n\to\infty} \frac{k^n}{n!} = 0$ (hiszen elég nagy $n$-re $n! > n^{n/2}$, így $\left|\frac{k^n}{n!}\right| < \left(\frac{|k|}{\sqrt{n}}\right)^n \to 0$), a maradéktag $0$-hoz tart, tehát $T_n(x) \to f(x)$. $\blacksquare$
+  *Bizonyítás.* A Taylor-formula szerint $|f(x) - T_n(x)| = \left|\frac{f^{(n+1)}(c_n)}{(n+1)!}(x - a)^{n+1}\right| \le M \frac{|x - a|^{n+1}}{(n+1)!}$. Mivel minden rögzített $k \in \mathbb{R}$-re $\lim_{n\to\infty} \frac{k^n}{n!} = 0$ (hiszen $n \ge 3$-ra $(n!)^2 = \prod_{j=1}^n j(n+1-j) > n^n$, így $n! > n^{n/2}$, amiből $\left|\frac{k^n}{n!}\right| < \left(\frac{|k|}{\sqrt{n}}\right)^n \to 0$), a maradéktag $0$-hoz tart, tehát $T_n(x) \to f(x)$. $\blacksquare$
 
 - **Az $e^x$, $\sin x$ és $\cos x$ sorfejtései:**
   - *$e^x$:* Az $[0, x]$ (ill. $[x, 0]$) intervallumon $\left|(e^t)^{(n)}\right| = e^t \le \max(1, e^x) = M$, és $a = 0$-ban minden derivált $1$. A fenti lemma szerint minden $x \in \mathbb{R}$-re:

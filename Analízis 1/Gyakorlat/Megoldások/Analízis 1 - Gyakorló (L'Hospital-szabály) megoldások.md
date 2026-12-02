@@ -4,6 +4,14 @@
 
 *(A feladatsor jelöléseit követve $\log$ a természetes alapú logaritmust, míg $\operatorname{tg}$ és $\operatorname{ctg}$ a tangens és kotangens függvényeket jelöli.)*
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **A L'Hospital-szabály pontos feltételei:** $\frac{0}{0}$ vagy $\frac{\ast}{\infty}$ alakú határozatlanság, $f, g$ differenciálhatóak egy pontozott környezetben, $g \neq 0$ és $g' \neq 0$, valamint létezik $\lim \frac{f'}{g'}$ (véges vagy végtelen).
+- **Nem-hányados alakok visszavezetése:**
+  - $[0 \cdot \infty]$: $f \cdot g = \frac{f}{1/g} = \frac{g}{1/f}$ (a bonyolultabb/logaritmikus tényezőt érdemes a számlálóban hagyni);
+  - $[\infty - \infty]$: közös nevezőre hozás, gyöktelenítés vagy kiemelés segítségével egyetlen törtre hozás;
+  - $[1^\infty],\ [0^0],\ [\infty^0]$: az $f(x)^{g(x)} = \exp\bigl(g(x)\log f(x)\bigr)$ exponenciális átírás után a kitevő $0 \cdot \infty$ határértékének kiszámítása, majd az $e^t$ függvény folytonosságának használata.
+
 ---
 
 ## 1. feladat
@@ -21,7 +29,7 @@ $$\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4} \overset{\text{L'H}}{=} \lim_{x \to 2} 
 **Válasz:** $3$.
 
 ::: elmelet
-**Elméleti háttér — a L'Hospital-szabály feltételei és az algebrai egyszerűsítés.** A L'Hospital-szabály csak $\frac{0}{0}$ vagy $\frac{\ast}{\infty}$ típusú kritikus alakoknál alkalmazható, amikor $f$ és $g$ differenciálható a határpont egy pontozott környezetében, ott $g \neq 0$ és $g' \neq 0$, valamint létezik a $\lim \frac{f'}{g'}$ határérték. Racionális törteknél érdemes észrevenni, hogy L'Hospital nélkül is gyorsan célhoz érünk az $(x - 2)$ gyöktényező kiemelésével: $\frac{x^3 - 8}{x^2 - 4} = \frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} = \frac{x^2 + 2x + 4}{x + 2} \to \frac{12}{4} = 3$.
+**Elméleti háttér — a L'Hospital-szabály feltételei, bizonyítási alapötlete és az algebrai egyszerűsítés.** A L'Hospital-szabály pontosan akkor alkalmazható egy $\frac{f(x)}{g(x)}$ hányadosra $a$-ban, ha (1) $\left[\frac{0}{0}\right]$ vagy $\left[\frac{\ast}{\infty}\right]$ típusú kritikus alak áll fenn, (2) $f$ és $g$ differenciálható $a$ egy $\dot{U}$ pontozott környezetében, ahol $g \neq 0$ és $g' \neq 0$, valamint (3) **létezik** a $\lim_{x \to a} \frac{f'(x)}{g'(x)}$ határérték (véges vagy $\pm\infty$). *(Vigyázat: ha már nem $\frac{0}{0}$ vagy $\frac{\ast}{\infty}$ alakú a tört, L'Hospital **tilos és hamis eredményt ad**; továbbá $\lim \frac{f'}{g'}$ nemlétezéséből még nem következik $\lim \frac{f}{g}$ nemlétezése, pl. $\frac{x + \sin x}{x} \to 1$ a végtelenben!)* Racionális törteknél érdemes észrevenni, hogy L'Hospital nélkül is gyorsan célhoz érünk az $(x - 2)$ gyöktényező kiemelésével: $\frac{x^3 - 8}{x^2 - 4} = \frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} = \frac{x^2 + 2x + 4}{x + 2} \to \frac{12}{4} = 3$.
 :::
 
 ---

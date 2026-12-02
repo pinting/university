@@ -4,6 +4,12 @@
 
 *(A feladatsor jelöléseit követve $\log$ a természetes alapú logaritmust, míg $\tan, \arctan, \operatorname{arccot}$ a $\operatorname{tg}, \operatorname{arctg}, \operatorname{arcctg}$ függvényeket jelöli.)*
 
+Alapfogalmak és tételek a feladatsorhoz:
+
+- **Elemi deriválási szabályok:** összeadás/kivonás linearitása, szorzatszabály $(fg)' = f'g + fg'$, hányadosszabály $(f/g)' = (f'g - fg')/g^2$, láncszabály $(g \circ f)'(x) = g'(f(x))f'(x)$.
+- **Alapfüggvények deriváltjai:** polinom, hatvány, $\sqrt{u}$, $e^u$, $a^u$, $\log u$, $\log_a u$, trigonometrikus ($\sin, \cos, \tan, \cot$) és arkusz ($\arcsin, \arccos, \arctan, \operatorname{arccot}$) függvények.
+- **Speciális technikák:** logaritmikus deriválás ($u(x)^{v(x)}$ típusú függvényeknél), algebrai/trigonometrikus előzetes egyszerűsítés, valamint az inverz függvény differenciálási szabálya ($(f^{-1})'(y_0) = 1/f'(x_0)$).
+
 ---
 
 ## 1. feladat
@@ -80,7 +86,11 @@ $$f(x) = \sqrt{x^2 + \cos(3x)}$$
 
 **Megoldás.**
 
-Az értelmezési tartomány $D_f = \{x \in \mathbb{R} : x^2 + \cos(3x) \ge 0\}$ (valójában minden $x \in \mathbb{R}$ esetén teljesül, kivéve esetleg ahol $x^2 < -\cos(3x)$; a gyök belsejének zérushelyeinél azonban az $f'$ nem véges, tehát $D_{f'} = \{x \in \mathbb{R} : x^2 + \cos(3x) > 0\}$ — valójában például $x=0$-ban $\cos 0 = 1$, ha $|x| \ge 1$ akkor $x^2 \ge 1 \ge -\cos(3x)$, és $|x| < 1$ esetén $x^2 \ge 0$, miközben $3x \in (-3, 3)$, ellenőrizhető, hogy $x^2 + \cos(3x)$ lokális minimumai is pozitívak maradnak-e: $\approx \pm 0{,}87$-nél $(0{,}87)^2 \approx 0{,}76 > 0$, $\cos(2{,}6) \approx -0{,}86$, így vannak rövid intervallumok ahol $x^2 + \cos(3x) < 0$, vagyis $x^2 + \cos(3x) > 0$ a differenciálhatósági tartomány).
+Az értelmezési tartomány $D_f = \{x \in \mathbb{R} : x^2 + \cos(3x) \ge 0\}$. Vizsgáljuk meg pontosabban, hol nemnegatív a gyök alatti $u(x) = x^2 + \cos(3x)$ páros függvény:
+- Ha $|x| \ge 1$, akkor $x^2 \ge 1 \ge -\cos(3x)$ (és $x = \pm 1$-ben $1 + \cos 3 \approx 1 - 0{,}990 > 0$), tehát minden $|x| \ge 1$-re $u(x) > 0$.
+- A $[-1, 1]$ intervallumon $u(0) = 1 > 0$, azonban $x = \pm\frac{\pi}{3}$-hoz közeli $x$-ekre $\cos(3x) \approx -1$ dominálhat: pontosabban a két pozitív zérushely $r_1 \approx 0{,}6879$ és $r_2 \approx 0{,}9935$ (a párosság miatt $-r_2$ és $-r_1$ is zérushely), köztük pedig a lokális minimumhelyen ($\approx \pm 0{,}847$) $u \approx -0{,}1076 < 0$.
+
+Így $D_f = (-\infty, -r_2] \cup [-r_1, r_1] \cup [r_2, +\infty)$, a négyzetgyök deriválhatósága miatt pedig $D_{f'} = \{x \in \mathbb{R} : x^2 + \cos(3x) > 0\} = (-\infty, -r_2) \cup (-r_1, r_1) \cup (r_2, +\infty)$ (a zérushelyeken $u' \neq 0$, így függőleges az érintő).
 
 A külső függvény a négyzetgyök, amelynek deriváltja $(\sqrt{u})' = \frac{1}{2\sqrt{u}}$ ($u > 0$). A belső kifejezés deriválásánál a $\cos(3x)$ tagra ismét láncszabályt alkalmazunk:
 
@@ -454,7 +464,7 @@ f'(x) &= \frac{1}{\log(\tan x)} \cdot \big[\log(\tan x)\big]' \\
 
 ## 19. feladat
 
-Legyen $y = g(x) = x^5 + 2x^3 + x - 4$. Határozza meg a $g^{-1}$ inverz függvény deriváltját az $y_0 = 0$ pontban, azaz számítsa ki a $(g^{-1})'(0)$ értéket!
+Legyen $y = g(x) = x^5 + 2x^3 + x - 4$. Határozza meg a $g^{-1}$ inverz függvény deriváltját az $y_0 = 0$ pontban, azaz számítsa ki a $(g^{-1})'(0)$ értéket! *(Az $x_0$ pontot, melyre $g(x_0) = y_0$, próbálgatással lehet meghatározni.)*
 
 **Megoldás.**
 
@@ -481,7 +491,7 @@ $$g'(1) = 5(1)^4 + 6(1)^2 + 1 = 12 \implies (g^{-1})'(0) = \mathbf{\frac{1}{12}}
 
 ## 20. feladat
 
-Legyen $y = h(x) = e^{2x} + 3x + \sin x$. Határozza meg a $h^{-1}$ inverz függvény deriváltját az $y_0 = 1$ pontban, azaz számítsa ki a $(h^{-1})'(1)$ értéket!
+Legyen $y = h(x) = e^{2x} + 3x + \sin x$. Határozza meg a $h^{-1}$ inverz függvény deriváltját az $y_0 = 1$ pontban, azaz számítsa ki a $(h^{-1})'(1)$ értéket! *(Az $x_0$ pontot, melyre $h(x_0) = y_0$, próbálgatással lehet meghatározni.)*
 
 **Megoldás.**
 
