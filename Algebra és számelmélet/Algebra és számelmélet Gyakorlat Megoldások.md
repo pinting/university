@@ -2,6 +2,15 @@
 
 # Algebra és számelmélet – 1. feladatsor – megoldások
 
+Alapfogalmak és tételek a feladatsorhoz:
+- **Lineáris egyenletrendszer és elemi sorműveletek:** Egy $m$ ismeretlenes, $n$ egyenletből álló rendszer mátrixalakban $A\mathbf{x} = \mathbf{b}$, ahol $A \in \mathbb{R}^{n \times m}$ az együtthatómátrix, $[A \mid \mathbf{b}]$ pedig a **kibővített mátrix**. Az **elemi sorműveletek** (1. két sor felcserélése, 2. egy sor megszorzása $c \neq 0$ számmal, 3. egy sorhoz egy másik sor skalárszorosának hozzáadása) mind megfordíthatók, így **nem változtatják meg a megoldáshalmazt**.
+- **Gauss-elimináció (lépcsős alak) és a megoldások száma:** Sorműveletekkel a kibővített mátrixot lépcsős alakra hozzuk. Ha megjelenik egy $(0, \dots, 0 \mid c)$ ($c \neq 0$) ellentmondó sor, a rendszernek **nincs megoldása**. Különben a vezérelemekhez (főlépcső-elemekhez) tartozó ismeretlenek a **kötött ismeretlenek**, a többi a **szabad paraméter** ($m - r$ darab, ahol $r = \operatorname{rang}(A)$). Ha van szabad paraméter, végtelen sok megoldás van; ha nincs, pontosan egy. **Homogén rendszer** ($A\mathbf{x} = \mathbf{0}$) mindig megoldható, mert $\mathbf{x} = \mathbf{0}$ triviális megoldás.
+- **Mátrixműveletek:** Az $A + B$ összeg csak azonos ($n \times m$) méretű mátrixokra értelmezett (elemenként). Az $AB$ szorzat akkor értelmezett, ha $A \in \mathbb{R}^{n \times m}$ és $B \in \mathbb{R}^{m \times k}$ (azaz $A$ oszlopszáma megegyezik $B$ sorszámával); ekkor $AB \in \mathbb{R}^{n \times k}$, és $(AB)_{ij} = \sum_{r=1}^m a_{ir}b_{rj}$. A mátrixszorzás asszociatív és disztributív, de **nem kommutatív**.
+- **Transzponálás:** $A^T$ sorai $A$ oszlopai, azaz $(A^T)_{ij} = a_{ji}$. Szorzatra: $(AB)^T = B^T A^T$.
+- **Inverz mátrix:** Egy $A \in \mathbb{R}^{n \times n}$ négyzetes mátrix **invertálható**, ha létezik olyan $A^{-1} \in \mathbb{R}^{n \times n}$, amelyre $AA^{-1} = A^{-1}A = I_n$ (ahol $I_n$ az $n \times n$-es egységmátrix). Számítása Gauss–Jordan-eliminációval az $[A \mid I_n] \to [I_n \mid A^{-1}]$ átalakítással, vagy a ferde kifejtési tételből kapott $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$ képlettel történik.
+
+---
+
 ## 1. feladat
 
 Oldjuk meg az alábbi lineáris egyenletrendszereket.
@@ -17,23 +26,79 @@ $$\begin{aligned} x - y + z + t &= 2 \\ -3x + 0y + 0z + 3t &= 0 \\ -2x - y + z +
 
 **Megoldás.**
 
-**(1)** Az első egyenlet 3-szorosát a másodikhoz, 2-szeresét a harmadikhoz adva:
-$$10y + 10z = 10, \qquad 4y + 9z = 14.$$
-Az elsőből $y = 1 - z$, ezt behelyettesítve $4 - 4z + 9z = 14$, azaz $z = 2$, $y = -1$. Végül $x = 3y + 3z - 2 = 1$. **Egyetlen megoldás: $(x, y, z) = (1, -1, 2)$.** (Ellenőrzés: $-1 - 3 + 6 = 2$, $3 - 1 + 2 = 4$, $2 + 2 + 6 = 10$.)
+Mindhárom rendszert szisztematikusan, a kibővített mátrixon végrehajtott Gauss-eliminációval oldjuk meg.
 
-**(2)** (A lapon „$x + -y - 2z = -7$" áll, azaz $x - y - 2z = -7$.) A második egyenletből $x = y + 2z - 7$. Behelyettesítve:
-$$\text{első: } 2(y + 2z - 7) + 3y + z = 11 \iff 5y + 5z = 25,$$
-$$\text{harmadik: } 3(y + 2z - 7) + 2y - z = 2 \iff 5y + 5z = 23.$$
-A kettő ellentmond egymásnak ($25 \ne 23$), tehát **nincs megoldás**.
+### (1) Első egyenletrendszer
 
-**(3)** A második egyenletből $-3x + 3t = 0$, azaz $t = x$. Ezt a többibe helyettesítve:
-$$\text{első: } 2x - y + z = 2, \quad \text{harmadik: } 2x - y + z = 2, \quad \text{negyedik: } 2x - y + z = 2.$$
-Mindhárom ugyanaz az egyenlet, így $z = 2 - 2x + y$. **Végtelen sok megoldás**, két szabad paraméterrel:
-$$(x, y, z, t) = (x,\ y,\ 2 - 2x + y,\ x), \qquad x, y \in \mathbb{R}.$$
+Írjuk fel a kibővített mátrixot:
+$$\left(\begin{array}{ccc|c} -1 & 3 & 3 & 2 \\ 3 & 1 & 1 & 4 \\ 2 & -2 & 3 & 10 \end{array}\right).$$
+
+1. **Az első oszlop eliminálása:** Szorozzuk meg az 1. sort $(-1)$-gyel ($S_1 \leftarrow -S_1$), hogy a vezérelem $+1$ legyen, majd nullázzuk ki alatta az elemeket az $S_2 \leftarrow S_2 - 3S_1$ és $S_3 \leftarrow S_3 - 2S_1$ műveletekkel:
+   $$\left(\begin{array}{ccc|c} 1 & -3 & -3 & -2 \\ 3 & 1 & 1 & 4 \\ 2 & -2 & 3 & 10 \end{array}\right) \xrightarrow{\substack{S_2 \leftarrow S_2 - 3S_1 \\ S_3 \leftarrow S_3 - 2S_1}} \left(\begin{array}{ccc|c} 1 & -3 & -3 & -2 \\ 0 & 10 & 10 & 10 \\ 0 & 4 & 9 & 14 \end{array}\right).$$
+2. **A második oszlop eliminálása:** Osszuk el a 2. sort $10$-zel ($S_2 \leftarrow \frac{1}{10}S_2$), majd vonjuk ki ennek $4$-szeresét a 3. sorból ($S_3 \leftarrow S_3 - 4S_2$):
+   $$\xrightarrow{S_2 \leftarrow \frac{1}{10}S_2} \left(\begin{array}{ccc|c} 1 & -3 & -3 & -2 \\ 0 & 1 & 1 & 1 \\ 0 & 4 & 9 & 14 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - 4S_2} \left(\begin{array}{ccc|c} 1 & -3 & -3 & -2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 5 & 10 \end{array}\right).$$
+3. **Visszahelyettesítés:** A lépcsős alakból alulról felfelé olvasva:
+   - A 3. sorból: $5z = 10 \implies z = 2$.
+   - A 2. sorból: $y + z = 1 \implies y = 1 - 2 = -1$.
+   - Az 1. sorból: $x - 3y - 3z = -2 \implies x = -2 + 3(-1) + 3(2) = -2 - 3 + 6 = 1$.
+
+*Ellenőrzés az eredeti egyenletekben:*
+$-1 + 3(-1) + 3(2) = 2$, $3(1) + (-1) + 2 = 4$, $2(1) - 2(-1) + 3(2) = 2 + 2 + 6 = 10$. Mindhárom teljesül!
+
+**Egyetlen megoldás:** **$(x, y, z) = (1, -1, 2)$.**
+
+---
+
+### (2) Második egyenletrendszer
+
+Írjuk fel a kibővített mátrixot, és cseréljük fel az 1. és a 2. sort ($S_1 \leftrightarrow S_2$), hogy az $1$-es kerüljön a bal felső sarokba:
+$$\left(\begin{array}{ccc|c} 2 & 3 & 1 & 11 \\ 1 & -1 & -2 & -7 \\ 3 & 2 & -1 & 2 \end{array}\right) \xrightarrow{S_1 \leftrightarrow S_2} \left(\begin{array}{ccc|c} 1 & -1 & -2 & -7 \\ 2 & 3 & 1 & 11 \\ 3 & 2 & -1 & 2 \end{array}\right).$$
+Nullázzuk ki az első oszlopot az $S_2 \leftarrow S_2 - 2S_1$ és $S_3 \leftarrow S_3 - 3S_1$ műveletekkel:
+$$\xrightarrow{\substack{S_2 \leftarrow S_2 - 2S_1 \\ S_3 \leftarrow S_3 - 3S_1}} \left(\begin{array}{ccc|c} 1 & -1 & -2 & -7 \\ 0 & 5 & 5 & 25 \\ 0 & 5 & 5 & 23 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - S_2} \left(\begin{array}{ccc|c} 1 & -1 & -2 & -7 \\ 0 & 5 & 5 & 25 \\ 0 & 0 & 0 & -2 \end{array}\right).$$
+Az utolsó sor a $0x + 0y + 0z = -2$, vagyis $0 = -2$ egyenletet jelenti, ami lehetetlen (ellentmondás).
+
+**A rendszernek nincs megoldása** (a megoldáshalmaz üres: $\emptyset$).
+
+---
+
+### (3) Harmadik egyenletrendszer
+
+A kibővített mátrix:
+$$\left(\begin{array}{cccc|c} 1 & -1 & 1 & 1 & 2 \\ -3 & 0 & 0 & 3 & 0 \\ -2 & -1 & 1 & 4 & 2 \\ 4 & -1 & 1 & -2 & 2 \end{array}\right).$$
+1. **Az első oszlop eliminálása:** Alkalmazzuk az $S_2 \leftarrow S_2 + 3S_1$, $S_3 \leftarrow S_3 + 2S_1$ és $S_4 \leftarrow S_4 - 4S_1$ műveleteket:
+   $$\longrightarrow \left(\begin{array}{cccc|c} 1 & -1 & 1 & 1 & 2 \\ 0 & -3 & 3 & 6 & 6 \\ 0 & -3 & 3 & 6 & 6 \\ 0 & 3 & -3 & -6 & -6 \end{array}\right).$$
+2. **A további sorok eliminálása:** Vegyük észre, hogy a 2., 3. és 4. sor mind a $(0, 1, -1, -2 \mid -2)$ sor többszöröse ($-3$-szorosa, $-3$-szorosa, illetve $+3$-szorosa)!
+   Elvégezve az $S_3 \leftarrow S_3 - S_2$, $S_4 \leftarrow S_4 + S_2$, majd az $S_2 \leftarrow -\frac{1}{3}S_2$ műveleteket:
+   $$\longrightarrow \left(\begin{array}{cccc|c} 1 & -1 & 1 & 1 & 2 \\ 0 & 1 & -1 & -2 & -2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right).$$
+3. **Redukált lépcsős alak ($S_1 \leftarrow S_1 + S_2$):**
+   $$\longrightarrow \left(\begin{array}{cccc|c} 1 & 0 & 0 & -1 & 0 \\ 0 & 1 & -1 & -2 & -2 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right).$$
+   A vezérelemek az $x$ (1. oszlop) és $y$ (2. oszlop) helyén állnak, míg $z$ és $t$ oszlopában nincs vezérelem, így $z, t \in \mathbb{R}$ **szabad paraméterek**.
+   - Az 1. egyenletből: $x - t = 0 \implies x = t$.
+   - A 2. egyenletből: $y - z - 2t = -2 \implies y = z + 2t - 2$.
+
+**Végtelen sok megoldás** (két szabad paraméterrel):
+$$(x, y, z, t) = (t,\ z + 2t - 2,\ z,\ t), \qquad z, t \in \mathbb{R}.$$
+*(Ezzel teljesen ekvivalens felírás, ha $x$ és $y$ a szabad paraméterek: ekkor $t = x$ és $z = 2 - 2x + y$, azaz $(x, y, 2 - 2x + y, x)$, $x, y \in \mathbb{R}$. Ellenőrzés: $x - y + (2 - 2x + y) + x = 2$, $-3x + 3x = 0$, $-2x - y + (2 - 2x + y) + 4x = 2$, $4x - y + (2 - 2x + y) - 2x = 2$.)*
 
 ::: elmelet
-**Elméleti háttér — Gauss-elimináció.** Az **elemi sorműveletek** (egyenlet szorzása nem nulla számmal, egyenlet többszörösének hozzáadása egy másikhoz, egyenletek cseréje) nem változtatják meg a megoldáshalmazt, mert megfordíthatók. Ezekkel lépcsős alakra hozzuk a rendszert. Ekkor: ha van $0 = c$ ($c \ne 0$) tilos sor, nincs megoldás; különben a vezéregyes nélküli oszlopok ismeretlenjei **szabad paraméterek**, és ha van ilyen, végtelen sok, ha nincs, pontosan egy megoldás van.
+**Elméleti háttér és bizonyítás — miért őrzik meg az elemi sorműveletek a megoldáshalmazt?**
+
+**Tétel:** *Ha az $A\mathbf{x} = \mathbf{b}$ lineáris egyenletrendszer kibővített mátrixán véges sok elemi sorműveletet hajtunk végre, az így kapott $A'\mathbf{x} = \mathbf{b}'$ rendszer megoldáshalmaza pontosan megegyezik az eredeti rendszer megoldáshalmazával.*
+
+**Bizonyítás:**
+1. *Az egyetlen lépés iránya:* Bármely elemi sorművelet esetén ha egy $\mathbf{x}_0$ vektor kielégíti az eredeti egyenleteket ($S_1, \dots, S_n$), akkor kielégíti az átalakított egyenleteket is:
+   - sorcserénél az egyenletek csak más sorrendben szerepelnek;
+   - az $S_i \leftarrow c S_i$ ($c \neq 0$) műveletnél ha $S_i(\mathbf{x}_0) = b_i$, akkor $c S_i(\mathbf{x}_0) = c b_i$;
+   - az $S_i \leftarrow S_i + \lambda S_j$ ($i \neq j$) műveletnél ha $S_i(\mathbf{x}_0) = b_i$ és $S_j(\mathbf{x}_0) = b_j$, akkor $(S_i + \lambda S_j)(\mathbf{x}_0) = b_i + \lambda b_j$.
+   Tehát az eredeti megoldáshalmaz részhalmaza az új megoldáshalmaznak ($\mathcal{M} \subseteq \mathcal{M}'$).
+2. *A megfordíthatóság:* Minden elemi sorművelet megfordítható egy másik elemi sorművelettel:
+   - $S_i \leftrightarrow S_j$ inverze önmaga ($S_i \leftrightarrow S_j$);
+   - $S_i \leftarrow c S_i$ ($c \neq 0$) inverze $S_i \leftarrow \frac{1}{c} S_i$;
+   - $S_i \leftarrow S_i + \lambda S_j$ inverze $S_i \leftarrow S_i - \lambda S_j$.
+   Ezért az új egyenletekből visszafelé ugyanilyen indoklással $\mathcal{M}' \subseteq \mathcal{M}$, tehát $\mathcal{M} = \mathcal{M}'$. $\blacksquare$
 :::
+
+---
 
 ## 2. feladat
 
@@ -53,28 +118,47 @@ Az alábbi táblázat celláiba írjunk be egy-egy megfelelő $m$ ismeretlenes, 
 
 **Megoldás.**
 
-Valós együtthatós lineáris egyenletrendszer megoldásainak száma mindig $0$, $1$ vagy $\infty$. Egy-egy (minél egyszerűbb) példa, illetve N, ha az eset lehetetlen:
+Valós együtthatós lineáris egyenletrendszer megoldásainak száma ($t$) mindig $0$, $1$ vagy $\infty$. A kitöltött táblázatokban minden megvalósítható cellába a lehető legegyszerűbb példát írjuk ($m = 1, n = 2$ az $m < n$ esetre; $m = n = 1$ az $m = n$ esetre; $m = 2, n = 1$ az $m > n$ esetre):
 
 | Általános | $t = 0$ | $t = 1$ | $t = \infty$ |
 |:---:|:---:|:---:|:---:|
-| $m < n$ | $x = 0$, $x = 1$ | $x = 1$, $2x = 2$ | $0x = 0$, $0x = 0$ |
-| $m = n$ | $0x = 1$ | $x = 1$ | $0x = 0$ |
-| $m > n$ | $0x + 0y = 1$ | N | $x + y = 0$ |
+| $m < n$ ($m=1, n=2$) | $x = 0,\; x = 1$ | $x = 1,\; 2x = 2$ | $0x = 0,\; 0x = 0$ |
+| $m = n$ ($m=1, n=1$) | $0x = 1$ | $x = 1$ | $0x = 0$ |
+| $m > n$ ($m=2, n=1$) | $0x + 0y = 1$ | **N** | $x + y = 0$ |
 
 | Homogén | $t = 0$ | $t = 1$ | $t = \infty$ |
 |:---:|:---:|:---:|:---:|
-| $m < n$ | N | $x = 0$, $2x = 0$ | $0x = 0$, $0x = 0$ |
-| $m = n$ | N | $x = 0$ | $0x = 0$ |
-| $m > n$ | N | N | $x + y = 0$ |
+| $m < n$ ($m=1, n=2$) | **N** | $x = 0,\; 2x = 0$ | $0x = 0,\; 0x = 0$ |
+| $m = n$ ($m=1, n=1$) | **N** | $x = 0$ | $0x = 0$ |
+| $m > n$ ($m=2, n=1$) | **N** | **N** | $x + y = 0$ |
 
-Indoklás a lehetetlen esetekre:
+**A lehetetlen („N”) esetek pontos indoklása:**
 
-- **Homogén, $t = 0$:** a csupa nulla vektor mindig megoldás.
-- **$m > n$, $t = 1$:** Gauss-eliminációval a lépcsős alakban legfeljebb $n < m$ vezérelem van, tehát van szabad ismeretlen; ha a rendszer megoldható, akkor végtelen sok megoldása van.
+1. **Homogén rendszerek esetén $t = 0$ soha nem fordulhat elő** (mindhárom $m < n$, $m = n$, $m > n$ sorban **N**):
+   Egy homogén lineáris egyenletrendszer minden egyenletének jobb oldala $0$ ($A\mathbf{x} = \mathbf{0}$). Ha minden ismeretlen helyére $0$-t helyettesítünk ($\mathbf{x} = \mathbf{0}$), minden egyenlet $0 = 0$ azonossággá válik. Tehát a triviális $\mathbf{0}$ vektor **mindig megoldás**, vagyis $t \ge 1$.
+2. **Kevesebb egyenlet, mint ismeretlen ($m > n$) esetén $t = 1$ soha nem fordulhat elő** (sem az általános, sem a homogén táblázatban):
+   Az $A \in \mathbb{R}^{n \times m}$ együtthatómátrixnak $n$ sora van. Gauss-elimináció után a lépcsős alakban minden sorban legfeljebb egy vezérelem lehet, tehát a vezérelemek száma $r \le n$. Mivel $n < m$, az ismeretlenek száma szigorúan nagyobb a vezérelemek számánál ($r \le n < m$), ezért **legalább $m - r \ge m - n \ge 1$ darab szabad paraméter** létezik!
+   - Ha a rendszer ellentmondásos (van $0 = c$, $c \neq 0$ sor), akkor $t = 0$.
+   - Ha a rendszer megoldható, akkor a szabad paraméter tetszőleges valós értéket felvehet, így **végtelen sok megoldás** keletkezik ($t = \infty$). Egyetlen megoldás ($t = 1$) tehát lehetetlen!
+
+*(Megjegyzés: ha ragaszkodunk ahhoz, hogy az $m = 2, n = 1$-es példában ténylegesen szerepeljen $x$ és $y$ is nemnulla együtthatóval, az $m > n, t = \infty$ cellába az $x + y = 0$ jó; $m < n, t = \infty$-be például $x - x = 0,\; 2x - 2x = 0$ vagy ha csak két ismeretlennel és három egyenlettel akarunk nemnulla együtthatókat: $x + y = 0,\; 2x + 2y = 0,\; 3x + 3y = 0$.)*
 
 ::: elmelet
-**Elméleti háttér — a megoldások száma.** Egy test feletti lineáris egyenletrendszer megoldásainak száma $0$, $1$ vagy végtelen (végtelen test esetén): ha két különböző megoldás van, a különbségük a homogén rendszer nemtriviális megoldása, és annak minden skalárszorosát hozzáadva újabb megoldást kapunk. **Homogén** rendszernek mindig megoldása a nullvektor. Ha az ismeretlenek száma nagyobb a vezérelemek lehetséges számánál (az egyenletek számánál), mindig van szabad ismeretlen, így $t = 1$ lehetetlen.
+**Elméleti háttér és bizonyítás — miért csak $0$, $1$ vagy $\infty$ lehet a valós megoldások száma?**
+
+**Tétel:** *Bármely $\mathbb{R}$ feletti $A\mathbf{x} = \mathbf{b}$ lineáris egyenletrendszernek vagy $0$, vagy $1$, vagy végtelen sok megoldása van.*
+
+**Bizonyítás:**
+Tegyük fel, hogy a rendszernek legalább két különböző megoldása van: $\mathbf{x}_1 \neq \mathbf{x}_2$, azaz $A\mathbf{x}_1 = \mathbf{b}$ és $A\mathbf{x}_2 = \mathbf{b}$.
+Tekintsük a különbségvektort: $\mathbf{v} = \mathbf{x}_1 - \mathbf{x}_2 \neq \mathbf{0}$. A mátrixszorzás linearitása miatt:
+$$A\mathbf{v} = A(\mathbf{x}_1 - \mathbf{x}_2) = A\mathbf{x}_1 - A\mathbf{x}_2 = \mathbf{b} - \mathbf{b} = \mathbf{0}.$$
+Most képezzük bármely $t \in \mathbb{R}$ valós számra az $\mathbf{x}(t) = \mathbf{x}_1 + t\mathbf{v}$ vektort! Behelyettesítve:
+$$A\mathbf{x}(t) = A(\mathbf{x}_1 + t\mathbf{v}) = A\mathbf{x}_1 + t(A\mathbf{v}) = \mathbf{b} + t\cdot \mathbf{0} = \mathbf{b}.$$
+Tehát minden $t \in \mathbb{R}$-re az $\mathbf{x}_1 + t(\mathbf{x}_1 - \mathbf{x}_2)$ vektor is megoldás! Mivel $\mathbf{v} \neq \mathbf{0}$, különböző $t_1 \neq t_2$ értékekhez különböző vektorok tartoznak ($\mathbf{x}_1 + t_1\mathbf{v} = \mathbf{x}_1 + t_2\mathbf{v} \implies (t_1 - t_2)\mathbf{v} = \mathbf{0} \implies t_1 = t_2$), így valóban **végtelen sok** (számosságra $|\mathbb{R}|$) különböző megoldást kaptunk. $\blacksquare$
+*(Geometriai jelentése: a megoldáshalmaz egy affin altér — ha nem üres és nem egyetlen pont, akkor tartalmaz egy teljes egyenest.)*
 :::
+
+---
 
 ## 3. feladat
 
@@ -82,12 +166,36 @@ Adott 1849 szám úgy, hogy közülük bármelyik 1848 összege 1849. Melyek eze
 
 **Megoldás.**
 
-Legyenek a számok $a_1, \dots, a_{1849}$, összegük $S$. Az $a_i$-t kihagyva a maradék összege $S - a_i = 1849$, tehát $a_i = S - 1849$ **minden $i$-re ugyanaz**, mondjuk $a$. Ekkor $S = 1849a$, és $1848a = 1849$, azaz
-$$a_1 = a_2 = \dots = a_{1849} = \frac{1849}{1848}.$$
+Jelölje a keresett $1849$ darab számot $a_1, a_2, \dots, a_{1849}$, és vezessük be az **összes** szám összegét:
+$$S = a_1 + a_2 + \dots + a_{1849} = \sum_{j=1}^{1849} a_j.$$
+
+1. **A szimmetria kihasználása:**
+   A feladat feltétele szerint bármely $i \in \{1, 2, \dots, 1849\}$ indexre az $a_i$-n kívüli többi $1848$ szám összege $1849$. Ez az $S$ teljes összeg segítségével így írható fel:
+   $$S - a_i = 1849 \qquad (\text{minden } i = 1, 2, \dots, 1849\text{-re}).$$
+   Ebből kifejezve $a_i$-t:
+   $$a_i = S - 1849.$$
+   Mivel a jobb oldalon álló $S - 1849$ érték **független az $i$ indextől**, a megadott számok **mind egyenlők** egymással!
+
+2. **A közös érték kiszámítása:**
+   Legyen ez a közös érték $a = a_1 = a_2 = \dots = a_{1849}$. Ekkor bármelyik $1848$ darab szám összege $1848 \cdot a$, amely a feltétel szerint $1849$:
+   $$1848 \cdot a = 1849 \implies a = \frac{1849}{1848}.$$
+   *(Ugyanerre jutunk az $S = 1849 a$ egyenletből is: $a = 1849a - 1849 \implies 1848a = 1849 \implies a = \frac{1849}{1848}$.)*
+
+*Ellenőrzés:* Ha mind az $1849$ szám $\frac{1849}{1848}$, akkor közülük bármelyik $1848$ összege $1848 \cdot \frac{1849}{1848} = 1849$.
+
+**A számok mind egyenlők: $a_1 = a_2 = \dots = a_{1849} = \dfrac{1849}{1848}$.**
 
 ::: elmelet
-**Elméleti háttér — szimmetria kihasználása.** Ha egy feltétel minden indexre ugyanaz („bármelyik 1848 összege”), érdemes az **összes** elem összegét bevezetni: a feltételből minden elem ugyanazzal a kifejezéssel áll elő, tehát mind egyenlők. Ez valójában egy speciális lineáris egyenletrendszer, amelynek a mátrixa $J - I$ alakú ($J$ a csupa-1 mátrix), és amely invertálható, így a megoldás egyértelmű.
+**Elméleti háttér és bizonyítás — szimmetrikus egyenletrendszerek és a $J - I$ mátrix.**
+
+Tekintsük az általános $n$-változós feladatot ($n \ge 2$): minden $i$-re $\sum_{j \neq i} a_j = C$.
+1. *Összeadásos megoldás:* Ha összeadjuk mind az $n$ egyenletet, a bal oldalon minden $a_j$ pontosan $(n - 1)$-szer szerepel (egyszer marad ki), így $(n - 1)\sum_{j=1}^n a_j = nC \implies S = \frac{nC}{n-1}$, majd $a_i = S - C = \frac{nC}{n-1} - C = \frac{C}{n-1}$.
+2. *Lineáris algebrai nézőpont:* A rendszer mátrixa $A = J_n - I_n$, ahol $J_n$ az $n \times n$-es csupa $1$-es mátrix. (Ez a 7. feladatsor 2. (c) részében szereplő $a = 0, b = 1$ típusú szimmetrikus mátrix!) Ennek determinánsa:
+   $$\det(J_n - I_n) = \big(0 + (n - 1)\cdot 1\big)(0 - 1)^{n-1} = (-1)^{n-1}(n - 1) \neq 0 \qquad (n \ge 2).$$
+   Mivel a determináns nem nulla, a rendszer invertálható, és valóban egyértelmű megoldása van: $(J_n - I_n)^{-1} = \frac{1}{n-1}J_n - I_n$.
 :::
+
+---
 
 ## 4. feladat
 
@@ -96,20 +204,55 @@ $$\begin{aligned} x + 2z &= 1 \\ y - cz &= 1 \\ x + cy - 2z &= 3 \end{aligned}$$
 
 **Megoldás.**
 
-Az első egyenletből $x = 1 - 2z$, a másodikból $y = 1 + cz$. A harmadikba helyettesítve:
-$$(1 - 2z) + c(1 + cz) - 2z = 3 \iff (c^2 - 4)z = 2 - c.$$
+### 1. A megoldások számának meghatározása $c \in \mathbb{R}$ függvényében
 
-- **$c \neq \pm 2$:** $z = \frac{2 - c}{c^2 - 4} = -\frac{1}{c + 2}$, és ebből $x$, $y$ egyértelmű: **pontosan egy megoldás**.
-- **$c = 2$:** $0 \cdot z = 0$, $z$ szabad: **végtelen sok megoldás**.
-- **$c = -2$:** $0 \cdot z = 4$: **nincs megoldás**.
+**1. út (behelyettesítéses kiküszöbölés):**
+Az első egyenletből $x = 1 - 2z$, a másodikból pedig $y = 1 + cz$ fejezhető ki. Helyettesítsük be mindkettőt a harmadik egyenletbe:
+$$(1 - 2z) + c(1 + cz) - 2z = 3.$$
+Bontsuk fel a zárójeleket és rendezzük $z$-re:
+$$1 - 2z + c + c^2 z - 2z = 3 \iff (c^2 - 4)z = 2 - c \iff (c - 2)(c + 2)z = -(c - 2).$$
 
-A $c = 2$ esetben $x = 1 - 2z$, $y = 1 + 2z$, így
-$$xy = (1 - 2z)(1 + 2z) = 1 - 4z^2 \le 1,$$
-és a maximum pontosan $z = 0$-nál van. **A keresett érték $z = 0$** (ekkor $x = y = 1$).
+*(Ugyanezt adja a kibővített mátrixon végzett Gauss-elimináció is:*
+$$\left(\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\ 0 & 1 & -c & 1 \\ 1 & c & -2 & 3 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - S_1} \left(\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\ 0 & 1 & -c & 1 \\ 0 & c & -4 & 2 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - c S_2} \left(\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\ 0 & 1 & -c & 1 \\ 0 & 0 & c^2 - 4 & 2 - c \end{array}\right).*)$$
+
+Vizsgáljuk meg a $(c^2 - 4)z = 2 - c$ egyenletet a $c^2 - 4 = (c - 2)(c + 2)$ főegyüttható zérushelyei szerint:
+
+- **1. eset: $c \neq 2$ és $c \neq -2$ ($c \in \mathbb{R} \setminus \{-2, 2\}$).**
+  Ekkor $c^2 - 4 \neq 0$, így leoszthatunk vele (és egyszerűsíthetünk $c - 2$-vel):
+  $$z = \frac{2 - c}{c^2 - 4} = \frac{-(c - 2)}{(c - 2)(c + 2)} = -\frac{1}{c + 2}.$$
+  Ebből $x = 1 - 2z = 1 + \frac{2}{c+2} = \frac{c+4}{c+2}$ és $y = 1 + cz = 1 - \frac{c}{c+2} = \frac{2}{c+2}$ egyértelműen adódik.
+  Tehát $c \neq \pm 2$ esetén **pontosan egy valós megoldás** van.
+
+- **2. eset: $c = 2$.**
+  A harmadik egyenlet $0 \cdot z = 0$ alakra jut, ami minden $z \in \mathbb{R}$ értékre teljesül, így $z$ szabad paraméter! A megoldások:
+  $$(x, y, z) = (1 - 2z,\ 1 + 2z,\ z), \qquad z \in \mathbb{R}.$$
+  Tehát $c = 2$ esetén **végtelen sok valós megoldás** van.
+
+- **3. eset: $c = -2$.**
+  A harmadik egyenlet $0 \cdot z = 2 - (-2) = 4$, azaz $0 = 4$ ellentmondás!
+  Tehát $c = -2$ esetén **nincs valós megoldás** ($0$ megoldás).
+
+---
+
+### 2. Az $xy$ szorzat maximalizálása a $c = 2$ esetben
+
+A $c = 2$ esetben minden megoldásra $x = 1 - 2z$ és $y = 1 + 2z$ ($z \in \mathbb{R}$). Írjuk fel az $xy$ szorzatot $z$ függvényeként:
+$$f(z) = xy = (1 - 2z)(1 + 2z) = 1 - 4z^2.$$
+Mivel minden valós $z$-re $4z^2 \ge 0$, ezért $1 - 4z^2 \le 1$, és az egyenlőség pontosan akkor áll fenn, ha $4z^2 = 0$, vagyis **$z = 0$**.
+Ekkor a maximális szorzat $xy = 1$ (a megoldás pedig $(x, y, z) = (1, 1, 0)$).
+
+**A keresett érték: $z = 0$.**
 
 ::: elmelet
-**Elméleti háttér — paraméteres rendszer.** Kiküszöbölés után a rendszer egyetlen $\alpha(c)\,z = \beta(c)$ egyenletre redukálódik. Három eset: $\alpha(c) \ne 0$ — egyértelmű megoldás; $\alpha(c) = 0 = \beta(c)$ — $z$ szabad, végtelen sok megoldás; $\alpha(c) = 0 \ne \beta(c)$ — ellentmondás. A maximumkeresés a szabad paraméter függvényében egy egyváltozós szélsőérték-feladat (itt teljes négyzet).
+**Elméleti háttér és bizonyítás — paraméteres lineáris egyenletrendszerek diszkussziója.**
+
+Egy $n \times n$-es paraméteres $A(c)\mathbf{x} = \mathbf{b}(c)$ egyenletrendszer elemzésekor először a „kritikus” paraméterértékeket keressük meg, ahol az együtthatómátrix determinánsa eltűnik ($\det A(c) = 0$):
+- Itt $\det A(c) = \begin{vmatrix} 1 & 0 & 2 \\ 0 & 1 & -c \\ 1 & c & -2 \end{vmatrix} = c^2 - 4$.
+- Ha $\det A(c) \neq 0$ ($c \neq \pm 2$), a Cramer-szabály garantálja, hogy **pontosan egy** megoldás van.
+- A $\det A(c) = 0$ értékeket ($c = 2$ és $c = -2$) **külön-külön behelyettesítve** kell megvizsgálni: az egyiknél a jobb oldal is összeegyeztethető a lineáris összefüggéssel (rang $= 2 = \operatorname{rang}[A\mid\mathbf{b}] \implies$ végtelen sok megoldás), a másiknál nem ($\operatorname{rang}(A) = 2 < 3 = \operatorname{rang}[A\mid\mathbf{b}] \implies$ nincs megoldás, Rouché–Capelli-tétel).
 :::
+
+---
 
 ## 5. feladat
 
@@ -117,13 +260,50 @@ Ha egy $\mathbb{Q}$ feletti homogén lineáris egyenletrendszernek van nemtrivi�
 
 **Megoldás.**
 
-**Első kérdés: végtelen sok racionális megoldása van.** A Gauss-elimináció csak a négy alapműveletet használja, így a racionális együtthatós $A$ mátrix lépcsős alakja (és rangja) ugyanaz, akár $\mathbb{Q}$, akár $\mathbb{C}$ felett végezzük. Ha van nemtriviális komplex megoldás, akkor $\operatorname{rang} A$ kisebb az ismeretlenek számánál, azaz van szabad ismeretlen. A szabad ismeretleneknek tetszőleges racionális értéket adva racionális megoldást kapunk; így végtelen sok (megszámlálhatóan végtelen) racionális megoldás van. Pl. ha $v$ nemtriviális racionális megoldás, akkor $qv$ is az minden $q \in \mathbb{Q}$-ra.
+### 1. Racionális ($\mathbb{Q}$ feletti) homogén rendszer, nemtriviális komplex megoldással
 
-**Második kérdés: végtelen sok valós megoldása van.** Legyen $A\mathbf{z} = \mathbf{b}$ ($A$, $\mathbf{b}$ valós), és $\mathbf{z} = \mathbf{u} + i\mathbf{v}$ megoldás, ahol $\mathbf{u}, \mathbf{v}$ valós vektorok és $\mathbf{v} \neq \mathbf{0}$. Ekkor $A\mathbf{u} + iA\mathbf{v} = \mathbf{b}$, és a valós, illetve képzetes részeket összevetve $A\mathbf{u} = \mathbf{b}$, $A\mathbf{v} = \mathbf{0}$. Így $\mathbf{u} + t\mathbf{v}$ minden $t \in \mathbb{R}$-re valós megoldás, és ezek különbözőek.
+**Válasz: végtelen sok (megszámlálhatóan végtelen) racionális megoldása van.**
+
+*Részletes indoklás:*
+1. Legyen $A \in \mathbb{Q}^{n \times m}$ a racionális együtthatómátrix. A Gauss-elimináció kizárólag a **négy alapműveletet** (összeadás, kivonás, szorzás, nemnullával osztás) alkalmazza. Mivel a racionális számok $\mathbb{Q}$ halmaza test (zárt mind a négy alapműveletre), a $\mathbb{Q}$ elemekből álló $A$ mátrixon végzett Gauss-elimináció során keletkező minden köztes együttható és a kapott redukált lépcsős alak ($R$) összes eleme is **racionális szám** marad!
+2. Következésképpen a $R$ lépcsős alak (és így a vezérelemek száma, azaz $r = \operatorname{rang}(A)$) **pontosan ugyanaz**, akár $\mathbb{Q}$ felett, akár a bővebb $\mathbb{C}$ test felett tekintjük a rendszert.
+3. Mivel az $A\mathbf{z} = \mathbf{0}$ rendszernek van $\mathbf{z} \neq \mathbf{0}$ komplex megoldása, a komplex test felett a lépcsős alakban nem lehet minden ismeretlen kötött (különben csak a $\mathbf{z} = \mathbf{0}$ triviális megoldás létezne), tehát $r < m$, azaz létezik legalább egy szabad paraméter.
+4. Ha a szabad paramétereknek bármilyen racionális értéket adunk (például az egyik szabad paramétert $t \in \mathbb{Q}$-nak, a többit $0$-nak választjuk), a visszahelyettesítés is csak racionális műveleteket használ, így egy nemtriviális $\mathbf{v} \in \mathbb{Q}^m \setminus \{\mathbf{0}\}$ racionális megoldást kapunk. Ekkor a $\lambda \mathbf{v}$ vektor minden $\lambda \in \mathbb{Q}$ számra különböző racionális megoldás — tehát **végtelen sok** racionális megoldás létezik.
+
+---
+
+### 2. Valós ($\mathbb{R}$ feletti) rendszer, komplex nem valós megoldással
+
+**Válasz: végtelen sok (kontinuumnyi) valós megoldása van.**
+
+*Részletes indoklás:*
+Legyen $A \in \mathbb{R}^{n \times m}$ valós együtthatómátrix, $\mathbf{b} \in \mathbb{R}^n$ valós jobb oldal, és tegyük fel, hogy az $A\mathbf{z} = \mathbf{b}$ egyenletnek létezik egy $\mathbf{z} \in \mathbb{C}^m \setminus \mathbb{R}^m$ nem valós komplex megoldása.
+1. Bontsuk fel a $\mathbf{z}$ vektort koordinátánként valós és képzetes részre:
+   $$\mathbf{z} = \mathbf{u} + i\mathbf{v}, \qquad \text{ahol } \mathbf{u}, \mathbf{v} \in \mathbb{R}^m.$$
+   Mivel $\mathbf{z}$ nem valós vektor (van legalább egy nem nulla képzetes részű koordinátája), biztosan **$\mathbf{v} \neq \mathbf{0}$**.
+2. Helyettesítsük be $\mathbf{z} = \mathbf{u} + i\mathbf{v}$-t az egyenletbe! Mivel $A$ elemei valósak:
+   $$A(\mathbf{u} + i\mathbf{v}) = A\mathbf{u} + i(A\mathbf{v}) = \mathbf{b} + i\mathbf{0}.$$
+   Mivel $A\mathbf{u}, A\mathbf{v} \in \mathbb{R}^n$ és $\mathbf{b} \in \mathbb{R}^n$ valós vektorok, két komplex vektor pontosan akkor egyenlő, ha valós és képzetes részeik külön-külön megegyeznek:
+   $$A\mathbf{u} = \mathbf{b} \qquad \text{és} \qquad A\mathbf{v} = \mathbf{0}.$$
+3. Tehát $\mathbf{u}$ egy valós megoldása az eredeti rendszernek (ami már önmagában mutatja, hogy a rendszer megoldható!), $\mathbf{v} \neq \mathbf{0}$ pedig egy nemtriviális valós megoldása a hozzá tartozó homogén rendszernek!
+4. Így bármely $t \in \mathbb{R}$ valós számra az $\mathbf{x}(t) = \mathbf{u} + t\mathbf{v} \in \mathbb{R}^m$ vektor kielégíti az egyenletet:
+   $$A(\mathbf{u} + t\mathbf{v}) = A\mathbf{u} + t(A\mathbf{v}) = \mathbf{b} + t\cdot\mathbf{0} = \mathbf{b}.$$
+   Mivel $\mathbf{v} \neq \mathbf{0}$, a különböző $t$ értékekhez különböző valós megoldások tartoznak, így **végtelen sok** valós megoldás van.
 
 ::: elmelet
-**Elméleti háttér — a rang nem függ a testbővítéstől.** A Gauss-elimináció csak a négy alapműveletet használja, ezért ha az együtthatók egy $K$ részteshez (pl. $\mathbb Q$, $\mathbb R$) tartoznak, a lépcsős alak és a rang ugyanaz $K$ felett és a bővebb test ($\mathbb C$) felett is. Valós rendszer komplex megoldásánál a **valós és képzetes rész szétválasztása** két valós rendszert ad: $A\mathbf u = \mathbf b$, $A\mathbf v = \mathbf 0$.
+**Elméleti háttér és bizonyítás — résztest feletti lineáris rendszerek és komplex konjugálás.**
+
+**1. Tétel (A rang és a megoldhatóság test-invarianciája):** *Legyen $K \subseteq L$ két test (pl. $\mathbb{Q} \subseteq \mathbb{R} \subseteq \mathbb{C}$), $A \in K^{n \times m}$ és $\mathbf{b} \in K^n$. Ekkor:*
+1. *Az $A$ mátrix rangja ugyanaz $K$ felett, mint $L$ felett.*
+2. *Az $A\mathbf{x} = \mathbf{b}$ rendszernek pontosan akkor van $K$-beli megoldása, ha van $L$-beli megoldása.*
+3. *Ha $L$-ben egynél több megoldás van, akkor már $K$-ban is van szabad paraméter (így végtelen sok $K$-beli megoldás létezik, ha $K$ végtelen).*
+*Bizonyítás:* A Gauss-elimináció csak a $K$ test négy műveletét használja, így a lépcsős alak elemei végig $K$-ban maradnak; az ellentmondó sorok létezése és a szabad paraméterek száma ($m - \operatorname{rang}(A)$) tehát független attól, hogy $K$ vagy $L$ felett dolgozunk. $\blacksquare$
+
+**2. Alternatív indoklás a 2. kérdésre komplex konjugálással:**
+Ha $A\mathbf{z} = \mathbf{b}$ ($A, \mathbf{b}$ valós), akkor az egyenlet komplex konjugáltját véve $\overline{A\mathbf{z}} = \overline{\mathbf{b}} \implies A\overline{\mathbf{z}} = \mathbf{b}$. Mivel $\mathbf{z} \notin \mathbb{R}^m$, azért $\overline{\mathbf{z}} \neq \mathbf{z}$. Így a rendszernek legalább két különböző megoldása ($\mathbf{z}$ és $\overline{\mathbf{z}}$) van $\mathbb{C}$-ben, tehát a lépcsős alakban van szabad paraméter, így $\mathbb{R}$-ben is végtelen sok megoldása létezik!
 :::
+
+---
 
 ## 6. feladat
 
@@ -132,19 +312,38 @@ $$A = \begin{pmatrix} 2 & -1 & 1 \\ 0 & 2 & -2 \end{pmatrix}, \quad B = \begin{p
 
 **Megoldás.**
 
-A méretek: $A$ $2 \times 3$-as, $B$ $2 \times 2$-es, $C$ $3 \times 2$-es, mert
-$$C = \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix}.$$
+Először állapítsuk meg a mátrixok méretét (sorszám $\times$ oszlopszám), és írjuk fel a $C$ mátrixot a $C^T$ transzponálásával:
+- $A$ mérete: **$2 \times 3$** ($2$ sor, $3$ oszlop).
+- $B$ mérete: **$2 \times 2$** ($2$ sor, $2$ oszlop).
+- $C^T$ mérete $2 \times 3$, így $C = (C^T)^T$ sorai a $C^T$ oszlopai, mérete **$3 \times 2$**:
+  $$C = \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix}.$$
 
-- $AB$: $(2 \times 3)(2 \times 2)$ – **nem végezhető el.**
-- $BA$: $(2 \times 2)(2 \times 3) = 2 \times 3$:
-$$BA = \begin{pmatrix} 1 & 3 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} 2 & -1 & 1 \\ 0 & 2 & -2 \end{pmatrix} = \begin{pmatrix} 2 & 5 & -5 \\ 4 & 0 & 0 \end{pmatrix}.$$
-- $BC$: $(2 \times 2)(3 \times 2)$ – **nem végezhető el.**
-- $CB - C$: $CB$ $(3 \times 2)(2 \times 2) = 3 \times 2$, ugyanakkora, mint $C$:
-$$CB = \begin{pmatrix} 7 & 6 \\ 2 & 6 \\ 1 & -2 \end{pmatrix}, \qquad CB - C = \begin{pmatrix} 6 & 3 \\ 0 & 6 \\ 2 & -3 \end{pmatrix}.$$
+Emlékeztető: az $XY$ mátrixszorzat pontosan akkor végezhető el, ha $X$ oszlopszáma megegyezik $Y$ sorszámával; két mátrix összeadása/kivonása pedig csak pontosan azonos méret esetén lehetséges.
+
+1. **$AB$:** $(2 \times \mathbf{3}) \cdot (\mathbf{2} \times 2)$ — mivel $3 \neq 2$, **nem végezhető el**.
+
+2. **$BA$:** $(2 \times \mathbf{2}) \cdot (\mathbf{2} \times 3)$ — a belső méretek megegyeznek ($2 = 2$), az eredmény $2 \times 3$-as:
+   $$BA = \begin{pmatrix} 1 & 3 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} 2 & -1 & 1 \\ 0 & 2 & -2 \end{pmatrix} = \begin{pmatrix} 1\cdot 2 + 3\cdot 0 & 1\cdot(-1) + 3\cdot 2 & 1\cdot 1 + 3\cdot(-2) \\ 2\cdot 2 + 1\cdot 0 & 2\cdot(-1) + 1\cdot 2 & 2\cdot 1 + 1\cdot(-2) \end{pmatrix} = \begin{pmatrix} 2 & 5 & -5 \\ 4 & 0 & 0 \end{pmatrix}.$$
+
+3. **$BC$:** $(2 \times \mathbf{2}) \cdot (\mathbf{3} \times 2)$ — mivel $2 \neq 3$, **nem végezhető el**.
+
+4. **$CB - C$:**
+   Először a $CB$ szorzat: $(3 \times \mathbf{2}) \cdot (\mathbf{2} \times 2)$ — elvégezhető, eredménye $3 \times 2$-es:
+   $$CB = \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 \\ 2 & 1 \end{pmatrix} = \begin{pmatrix} 1\cdot 1 + 3\cdot 2 & 1\cdot 3 + 3\cdot 1 \\ 2\cdot 1 + 0\cdot 2 & 2\cdot 3 + 0\cdot 1 \\ (-1)\cdot 1 + 1\cdot 2 & (-1)\cdot 3 + 1\cdot 1 \end{pmatrix} = \begin{pmatrix} 7 & 6 \\ 2 & 6 \\ 1 & -2 \end{pmatrix}.$$
+   Mivel $CB$ és $C$ egyaránt $3 \times 2$-es mátrix, a kivonás elemenként elvégezhető:
+   $$CB - C = \begin{pmatrix} 7 & 6 \\ 2 & 6 \\ 1 & -2 \end{pmatrix} - \begin{pmatrix} 1 & 3 \\ 2 & 0 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 7 - 1 & 6 - 3 \\ 2 - 2 & 6 - 0 \\ 1 - (-1) & -2 - 1 \end{pmatrix} = \begin{pmatrix} 6 & 3 \\ 0 & 6 \\ 2 & -3 \end{pmatrix}.$$
 
 ::: elmelet
-**Elméleti háttér — mátrixszorzás és méretek.** Az $AB$ szorzat pontosan akkor értelmezett, ha $A$ oszlopainak száma egyenlő $B$ sorainak számával; ekkor $(n \times m)(m \times k) = n \times k$, és $(AB)_{ij} = \sum_r a_{ir}b_{rj}$ („$i$-edik sor szor $j$-edik oszlop”). Összeadni csak azonos méretű mátrixokat lehet. A transzponálás felcseréli a sorokat és oszlopokat ($(C^T)^T = C$).
+**Elméleti háttér — miért éppen így definiáljuk a mátrixszorzást?**
+
+Egy $B \in \mathbb{R}^{m \times k}$ mátrix egy $\mathbb{R}^k \to \mathbb{R}^m$ lineáris leképezést ír le ($\mathbf{x} \mapsto B\mathbf{x}$), egy $A \in \mathbb{R}^{n \times m}$ mátrix pedig egy $\mathbb{R}^m \to \mathbb{R}^n$ lineáris leképezést ($\mathbf{y} \mapsto A\mathbf{y}$).
+Ha egymás után alkalmazzuk a kettőt (előbb $B$-t, majd $A$-t, azaz az $A \circ B$ kompozíciót vesszük), akkor:
+- A kompozíció pontosan akkor értelmes, ha $B$ értékkészletének dimenziója ($m$ = $B$ sorainak száma) megegyezik $A$ értelmezési tartományának dimenziójával ($m$ = $A$ oszlopainak száma)!
+- Az $i$-edik koordinátában: $(A(B\mathbf{x}))_i = \sum_{r=1}^m a_{ir} (B\mathbf{x})_r = \sum_{r=1}^m a_{ir} \left(\sum_{j=1}^k b_{rj} x_j\right) = \sum_{j=1}^k \left(\sum_{r=1}^m a_{ir} b_{rj}\right) x_j$.
+Tehát a kompozíció mátrixának $(i, j)$-edik eleme szükségszerűen $(AB)_{ij} = \sum_{r=1}^m a_{ir} b_{rj}$! A mátrixszorzás szabálya tehát a **lineáris leképezések kompozíciójából** származik.
 :::
+
+---
 
 ## 7. feladat
 
@@ -153,24 +352,60 @@ $$A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & -1 \\ 0 & 1 & 2 \end{pmatrix}, \quad 
 
 **Megoldás.**
 
-Méretek: $A$: $3 \times 3$, $B$: $1 \times 3$, $C$: $3 \times 1$, $D$: $3 \times 2$.
+Először jegyezzük fel a mátrixok méreteit:
+- $A$: $3 \times 3$,
+- $B$: $1 \times 3$ (sorvektor),
+- $C$: $3 \times 1$ (oszlopvektor), így $C^T$: $1 \times 3$,
+- $D$: $3 \times 2$, így $D^T = \begin{pmatrix} 1 & 2 & -1 \\ -1 & 0 & 2 \end{pmatrix}$: $2 \times 3$.
 
-- $A + A = 2A = \begin{pmatrix} 4 & 2 & 0 \\ 2 & 4 & -2 \\ 0 & 2 & 4 \end{pmatrix}$.
-- $A + B$: különböző méretűek – **nem végezhető el.**
-- $AB$: $(3 \times 3)(1 \times 3)$ – **nem végezhető el.**
-- $AC = \begin{pmatrix} -3 \\ -2 \\ 5 \end{pmatrix}$.
-- $AC^T$: $(3 \times 3)(1 \times 3)$ – **nem végezhető el.**
-- $DD^T = \begin{pmatrix} 2 & 2 & -3 \\ 2 & 4 & -2 \\ -3 & -2 & 5 \end{pmatrix}$ (szimmetrikus, $3 \times 3$).
-- $D^TD = \begin{pmatrix} 6 & -3 \\ -3 & 5 \end{pmatrix}$ (szimmetrikus, $2 \times 2$).
-- $AC + 2C = \begin{pmatrix} -3 \\ -2 \\ 5 \end{pmatrix} + \begin{pmatrix} -4 \\ 2 \\ 4 \end{pmatrix} = \begin{pmatrix} -7 \\ 0 \\ 9 \end{pmatrix}$.
-- $AD - 3D$: $AD = \begin{pmatrix} 4 & -2 \\ 6 & -3 \\ 0 & 4 \end{pmatrix}$, így $AD - 3D = \begin{pmatrix} 1 & 1 \\ 0 & -3 \\ 3 & -2 \end{pmatrix}$.
-- $D^2$: $(3 \times 2)(3 \times 2)$ – **nem végezhető el.**
-- $BC = (2 \cdot (-2) + (-1) \cdot 1 + 3 \cdot 2) = (1)$, egy $1 \times 1$-es mátrix.
-- $CB = \begin{pmatrix} -4 & 2 & -6 \\ 2 & -1 & 3 \\ 4 & -2 & 6 \end{pmatrix}$ ($3 \times 3$-as, 1 rangú).
+Végezzük el sorban a kért műveleteket:
+
+1. **$A + A = 2A$** ($3 \times 3 + 3 \times 3 = 3 \times 3$):
+   $$A + A = \begin{pmatrix} 4 & 2 & 0 \\ 2 & 4 & -2 \\ 0 & 2 & 4 \end{pmatrix}.$$
+
+2. **$A + B$:** $A$ ($3 \times 3$) és $B$ ($1 \times 3$) mérete különbözik $\implies$ **nem végezhető el**.
+
+3. **$AB$:** $(3 \times \mathbf{3}) \cdot (\mathbf{1} \times 3)$, itt $3 \neq 1$ $\implies$ **nem végezhető el**.
+
+4. **$AC$:** $(3 \times 3) \cdot (3 \times 1) = 3 \times 1$:
+   $$AC = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & -1 \\ 0 & 1 & 2 \end{pmatrix}\begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 2(-2) + 1\cdot 1 + 0\cdot 2 \\ 1(-2) + 2\cdot 1 + (-1)\cdot 2 \\ 0(-2) + 1\cdot 1 + 2\cdot 2 \end{pmatrix} = \begin{pmatrix} -3 \\ -2 \\ 5 \end{pmatrix}.$$
+
+5. **$AC^T$:** $(3 \times \mathbf{3}) \cdot (\mathbf{1} \times 3)$, itt $3 \neq 1$ $\implies$ **nem végezhető el**.
+
+6. **$DD^T$:** $(3 \times 2) \cdot (2 \times 3) = 3 \times 3$:
+   $$DD^T = \begin{pmatrix} 1 & -1 \\ 2 & 0 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 1 & 2 & -1 \\ -1 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 1+1 & 2+0 & -1-2 \\ 2+0 & 4+0 & -2+0 \\ -1-2 & -2+0 & 1+4 \end{pmatrix} = \begin{pmatrix} 2 & 2 & -3 \\ 2 & 4 & -2 \\ -3 & -2 & 5 \end{pmatrix}.$$
+
+7. **$D^TD$:** $(2 \times 3) \cdot (3 \times 2) = 2 \times 2$:
+   $$D^TD = \begin{pmatrix} 1 & 2 & -1 \\ -1 & 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 2 & 0 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 1+4+1 & -1+0-2 \\ -1+0-2 & 1+0+4 \end{pmatrix} = \begin{pmatrix} 6 & -3 \\ -3 & 5 \end{pmatrix}.$$
+
+8. **$AC + 2C$:** Mindkét tag $3 \times 1$-es; a fent kiszámított $AC$-t felhasználva:
+   $$AC + 2C = \begin{pmatrix} -3 \\ -2 \\ 5 \end{pmatrix} + 2\begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} -3 - 4 \\ -2 + 2 \\ 5 + 4 \end{pmatrix} = \begin{pmatrix} -7 \\ 0 \\ 9 \end{pmatrix}.$$
+
+9. **$AD - 3D$:** Először $AD$ ($(3 \times 3)(3 \times 2) = 3 \times 2$):
+   $$AD = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & -1 \\ 0 & 1 & 2 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 2 & 0 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 2+2+0 & -2+0+0 \\ 1+4+1 & -1+0-2 \\ 0+2-2 & 0+0+4 \end{pmatrix} = \begin{pmatrix} 4 & -2 \\ 6 & -3 \\ 0 & 4 \end{pmatrix}.$$
+   Majd kivonjuk $3D$-t:
+   $$AD - 3D = \begin{pmatrix} 4 & -2 \\ 6 & -3 \\ 0 & 4 \end{pmatrix} - \begin{pmatrix} 3 & -3 \\ 6 & 0 \\ -3 & 6 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & -3 \\ 3 & -2 \end{pmatrix}.$$
+
+10. **$D^2 = D \cdot D$:** $(3 \times \mathbf{2}) \cdot (\mathbf{3} \times 2)$, itt $2 \neq 3$ (csak négyzetes mátrix emelhető négyzetre!) $\implies$ **nem végezhető el**.
+
+11. **$BC$:** $(1 \times 3) \cdot (3 \times 1) = 1 \times 1$ (belső szorzat):
+    $$BC = \begin{pmatrix} 2 & -1 & 3 \end{pmatrix}\begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix} = \big(2\cdot(-2) + (-1)\cdot 1 + 3\cdot 2\big) = \big(-4 - 1 + 6\big) = (1).$$
+
+12. **$CB$:** $(3 \times 1) \cdot (1 \times 3) = 3 \times 3$ (külső/diadikus szorzat):
+    $$CB = \begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix}\begin{pmatrix} 2 & -1 & 3 \end{pmatrix} = \begin{pmatrix} -4 & 2 & -6 \\ 2 & -1 & 3 \\ 4 & -2 & 6 \end{pmatrix}.$$
 
 ::: elmelet
-**Elméleti háttér — mátrixműveletek.** Az összeadás és a skalárral szorzás elemenként történik (azonos méret kell), a szorzás „sor-oszlop” szabállyal. Hasznos megfigyelések: $DD^T$ és $D^TD$ mindig értelmezett és **szimmetrikus** ($(DD^T)^T = DD^T$); egy oszlop- és egy sorvektor szorzata ($CB$) **1 rangú** mátrix (minden sora ugyanannak a sornak többszöröse), míg a fordított sorrendű szorzat ($BC$) egy szám (skaláris szorzat).
+**Elméleti háttér és bizonyítás — a $DD^T$, $D^TD$ szimmetriája és a diadikus szorzat.**
+
+1. **Tétel (Gram-mátrixok szimmetriája):** *Tetszőleges $D \in \mathbb{R}^{n \times m}$ mátrixra mind a $DD^T \in \mathbb{R}^{n \times n}$, mind a $D^TD \in \mathbb{R}^{m \times m}$ szorzat értelmezett és **szimmetrikus** (sőt pozitív szemidefinit).*
+   *Bizonyítás:* A méretek $(n \times m)(m \times n)$ és $(m \times n)(n \times m)$, így a szorzatok mindig léteznek. Az $(AB)^T = B^T A^T$ és $(D^T)^T = D$ azonosságokból:
+   $$(DD^T)^T = (D^T)^T D^T = DD^T, \qquad (D^TD)^T = D^T (D^T)^T = D^TD. \quad \blacksquare$$
+   *(Megjegyzés: $(D^TD)_{ij}$ a $D$ mátrix $i$-edik és $j$-edik oszlopának skaláris szorzata, míg $(DD^T)_{ij}$ a sorok skaláris szorzata.)*
+
+2. **Belső vs. külső szorzat:** Ha $\mathbf{u} \in \mathbb{R}^{n \times 1}$ oszlopvektor és $\mathbf{v}^T \in \mathbb{R}^{1 \times n}$ sorvektor, akkor $\mathbf{v}^T\mathbf{u}$ egy $1 \times 1$-es szám (skaláris szorzat), míg az $\mathbf{u}\mathbf{v}^T$ mátrix minden sora $\mathbf{v}^T$ többszöröse (és minden oszlopa $\mathbf{u}$ többszöröse), így ha $\mathbf{u}, \mathbf{v} \neq \mathbf{0}$, akkor $\operatorname{rang}(\mathbf{u}\mathbf{v}^T) = 1$.
 :::
+
+---
 
 ## 8. feladat
 
@@ -178,13 +413,36 @@ Bizonyítsuk be, hogy két felső háromszögmátrix szorzata is felső háromsz
 
 **Megoldás.**
 
-Legyenek $A = (a_{ij})$, $B = (b_{ij})$ $n \times n$-es felső háromszögmátrixok: $a_{ij} = 0$ és $b_{ij} = 0$, ha $i > j$. Legyen $i > j$. Ekkor
+Legyen $A = (a_{ij}) \in \mathbb{R}^{n \times n}$ és $B = (b_{ij}) \in \mathbb{R}^{n \times n}$ két $n \times n$-es felső háromszögmátrix.
+Definíció szerint egy mátrix pontosan akkor **felső háromszögmátrix**, ha a főátló alatt minden eleme nulla, vagyis:
+$$i > j \implies a_{ij} = 0 \quad \text{és} \quad b_{ij} = 0.$$
+
+Azt kell megmutatnunk, hogy az $AB$ szorzatmátrixban is teljesül: minden $1 \le j < i \le n$ indexpárra $(AB)_{ij} = 0$.
+
+Tekintsük az $(AB)_{ij}$ elemet egy tetszőleges $i > j$ indexpár esetén. A mátrixszorzás definíciója szerint:
 $$(AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}.$$
-Minden tagban vagy $k < i$, és akkor $a_{ik} = 0$; vagy $k \ge i > j$, és akkor $b_{kj} = 0$. Tehát $(AB)_{ij} = 0$ minden $i > j$-re, azaz $AB$ felső háromszögmátrix. $\blacksquare$
+
+Bontsuk fel a szummázási indexet, $k \in \{1, 2, \dots, n\}$-t két részre az $i$-hez viszonyítva:
+1. **Ha $k < i$** (vagyis $i > k$): mivel $A$ felső háromszögmátrix, $a_{ik} = 0$, így $a_{ik} b_{kj} = 0 \cdot b_{kj} = 0$.
+2. **Ha $k \ge i$**: mivel feltevésünk szerint $i > j$, tranzitivitással következik, hogy $k \ge i > j$, vagyis $k > j$! Mivel $B$ is felső háromszögmátrix, ezért $b_{kj} = 0$, így ebben az esetben is $a_{ik} b_{kj} = a_{ik} \cdot 0 = 0$.
+
+Tehát a $\sum_{k=1}^n a_{ik} b_{kj}$ összeg **minden egyes tagja $0$**, amiből azonnal adódik:
+$$(AB)_{ij} = \sum_{k=1}^n 0 = 0 \qquad (\text{minden } i > j\text{-re}).$$
+Vagyis $AB$ valóban felső háromszögmátrix! $\blacksquare$
+
+*(Kiegészítő megfigyelés a főátlóról: ha $i = j$, akkor $k < i$-re $a_{ik} = 0$, $k > i$-re pedig $b_{ki} = 0$, így az összegben kizárólag a $k = i$ tag marad meg: $(AB)_{ii} = a_{ii} b_{ii}$! Tehát a szorzat főátlójában a főátlóbeli elemek szorzatai állnak.)*
 
 ::: elmelet
-**Elméleti háttér — indexes érvelés mátrixszorzatra.** Szorzat egy elemének eltűnését úgy látjuk be, hogy a $\sum_k a_{ik}b_{kj}$ összeg **minden tagjáról** megmutatjuk, hogy valamelyik tényezője $0$. A felső háromszög tulajdonság ($a_{ik} = 0$, ha $i > k$) és az összegzési index két esete ($k < i$ vagy $k \ge i$) lefedi az összes tagot.
+**Elméleti háttér és bizonyítás — a felső háromszögmátrixok algebrája.**
+
+**Tétel:** *Az $n \times n$-es felső háromszögmátrixok $T_n(\mathbb{R})$ halmaza zárt az összeadásra, skalárral szorzásra, mátrixszorzásra (részgyűrű/részinvertálható algebra), továbbá egy $A \in T_n(\mathbb{R})$ felső háromszögmátrix pontosan akkor invertálható, ha minden főátlóbeli eleme nem nulla ($a_{11}a_{22}\cdots a_{nn} \neq 0$), és ekkor az $A^{-1}$ inverz is felső háromszögmátrix!*
+
+**Bizonyítás vázlata:**
+- A determinánsra $\det A = a_{11}a_{22}\cdots a_{nn}$, tehát $A$ pontosan akkor invertálható, ha $\forall i: a_{ii} \neq 0$.
+- Ha $A \in T_n(\mathbb{R})$ invertálható, akkor az $[A \mid I_n]$ mátrixon csak alulról felfelé végzett visszahelyettesítő sorműveletekkel ($S_i \leftarrow S_i - \lambda S_k$, ahol $i < k$, és soronkénti osztással $S_i \leftarrow \frac{1}{a_{ii}}S_i$) elérjük az $[I_n \mid A^{-1}]$ alakot. Ezen műveletek során a jobb oldalon csak egy sorba adjuk hozzá egy alatta lévő sor többszörösét, így a főátló alatt végig megmaradnak a nullák — tehát $A^{-1}$ is felső háromszögmátrix, főátlójában az $\frac{1}{a_{ii}}$ elemekkel! $\blacksquare$
 :::
+
+---
 
 ## 9. feladat
 
@@ -192,14 +450,39 @@ Bizonyítsuk be, hogy a mátrixszorzás asszociatív, azaz ha $A \in \mathbb{R}^
 
 **Megoldás.**
 
-Mindkét oldal $n \times \ell$-es. Az $(i, j)$ elemek:
-$$((AB)C)_{ij} = \sum_{s=1}^{k} (AB)_{is}\,c_{sj} = \sum_{s=1}^{k}\sum_{r=1}^{m} a_{ir}b_{rs}c_{sj},$$
-$$(A(BC))_{ij} = \sum_{r=1}^{m} a_{ir}\,(BC)_{rj} = \sum_{r=1}^{m}\sum_{s=1}^{k} a_{ir}b_{rs}c_{sj}.$$
-A két véges összeg csak az összegzés sorrendjében különbözik (a valós számok összeadása kommutatív és asszociatív, és a szorzás disztributív), tehát egyenlők. $\blacksquare$
+Két mátrix pontosan akkor egyenlő, ha azonos méretűek, és minden $(i, j)$ pozíción megegyeznek az elemeik.
+
+1. **A méretek ellenőrzése:**
+   - Bal oldal: $A$ ($n \times m$) és $B$ ($m \times k$) szorozható, így $AB \in \mathbb{R}^{n \times k}$. Ez tovább szorozható $C$-vel ($k \times \ell$), tehát $(AB)C \in \mathbb{R}^{n \times \ell}$.
+   - Jobb oldal: $B$ ($m \times k$) és $C$ ($k \times \ell$) szorozható, így $BC \in \mathbb{R}^{m \times \ell}$. Ezzel $A$ ($n \times m$) balról szorozható, tehát $A(BC) \in \mathbb{R}^{n \times \ell}$.
+   Mindkét oldal $n \times \ell$-es mátrix.
+
+2. **Az $(i, j)$-edik elemek összehasonlítása ($1 \le i \le n$, $1 \le j \le \ell$):**
+   Számítsuk ki külön-külön a bal és a jobb oldal $(i, j)$-edik elemét a mátrixszorzás definíciója alapján!
+   - A bal oldalon:
+     $$\big((AB)C\big)_{ij} = \sum_{s=1}^{k} (AB)_{is}\, c_{sj} = \sum_{s=1}^{k} \left( \sum_{r=1}^{m} a_{ir} b_{rs} \right) c_{sj}.$$
+     A valós számok szorzásának az összeadásra vonatkozó disztributivitása miatt $c_{sj}$ bevihető a belső összegbe:
+     $$\big((AB)C\big)_{ij} = \sum_{s=1}^{k} \sum_{r=1}^{m} (a_{ir} b_{rs}) c_{sj} = \sum_{s=1}^{k} \sum_{r=1}^{m} a_{ir} b_{rs} c_{sj}.$$
+   - A jobb oldalon:
+     $$\big(A(BC)\big)_{ij} = \sum_{r=1}^{m} a_{ir}\, (BC)_{rj} = \sum_{r=1}^{m} a_{ir} \left( \sum_{s=1}^{k} b_{rs} c_{sj} \right) = \sum_{r=1}^{m} \sum_{s=1}^{k} a_{ir} b_{rs} c_{sj}.$$
+
+3. **A kettős összegek egyenlősége:**
+   Mindkét kifejezés pontosan ugyanannak a $m \cdot k$ darab $a_{ir} b_{rs} c_{sj}$ tagnak az összege az összes $(r, s) \in \{1, \dots, m\} \times \{1, \dots, k\}$ párra nézve, csupán az összegzés sorrendje különbözik ($s$ szerint kívül és $r$ szerint belül, illetve fordítva). Mivel a valós számok összeadása kommutatív és asszociatív (és szorzása asszociatív), a két véges összeg értéke megegyezik:
+   $$\big((AB)C\big)_{ij} = \big(A(BC)\big)_{ij} \qquad (\forall\, 1 \le i \le n,\; 1 \le j \le \ell).$$
+   Tehát $(AB)C = A(BC)$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — asszociativitás a skalárok tulajdonságaiból.** A mátrixszorzás asszociativitása elemenként egy **kettős összeg** átrendezése: a véges összegek sorrendje felcserélhető, mert a test összeadása kommutatív és asszociatív, a szorzás pedig disztributív. Ugyanez a bizonyítás bármely kommutatív gyűrű feletti mátrixokra működik.
+**Elméleti háttér — az asszociativitás két arca (algebrai és leképezés-elméleti).**
+
+1. **Milyen struktúrák felett érvényes ez a bizonyítás?**
+   A fenti levezetésben kizárólag a skalárok összeadásának kommutativitását és asszociativitását, valamint a szorzás asszociativitását és kétoldali disztributivitását használtuk fel — tehát a mátrixszorzás **tetszőleges (akár nem kommutatív!) gyűrű** feletti mátrixokra is asszociatív!
+2. **Fogalmi magyarázat (miért „nyilvánvaló” asszociatívnak lennie?):**
+   Ha a mátrixokat lineáris leképezéseknek tekintjük ($C \colon \mathbb{R}^\ell \to \mathbb{R}^k$, $B \colon \mathbb{R}^k \to \mathbb{R}^m$, $A \colon \mathbb{R}^m \to \mathbb{R}^n$), akkor a mátrixszorzás a leképezések **kompozíciójának** felel meg. Tetszőleges halmazok közötti függvények kompozíciója pedig automatikusan asszociatív:
+   $$\big((f \circ g) \circ h\big)(x) = (f \circ g)\big(h(x)\big) = f\big(g(h(x))\big) = f\big((g \circ h)(x)\big) = \big(f \circ (g \circ h)\big)(x).$$
+   Mivel a mátrixszorzást pontosan úgy definiáltuk, hogy a szorzatmátrix a kompozíció mátrixa legyen, az asszociativitás ennek közvetlen következménye!
 :::
+
+---
 
 ## 10. feladat
 
@@ -209,13 +492,34 @@ akkor mi az $N$ mátrix második sorának első eleme?
 
 **Megoldás.**
 
-$N$ $2 \times 3$-as; legyenek sorai $\mathbf{n}_1$, $\mathbf{n}_2$. A szorzat sorai a bal oldali mátrix sorai szerinti lineáris kombinációk:
-$$\begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} N = \begin{pmatrix} -\mathbf{n}_2 \\ \mathbf{0} \end{pmatrix} = \begin{pmatrix} 2 & -3 & 4 \\ 0 & 0 & 0 \end{pmatrix}.$$
-Tehát $\mathbf{n}_2 = (-2, 3, -4)$, és **$N$ második sorának első eleme $-2$**. ($N$ első sora tetszőleges lehet.)
+Először állapítsuk meg $N$ méretét: a bal oldali mátrix $2 \times 2$-es, a szorzat pedig $2 \times 3$-as, ezért $N$ szükségképpen **$2 \times 3$-as** mátrix.
+
+**1. módszer (elemenkénti felírással):**
+Legyen $N = \begin{pmatrix} n_{11} & n_{12} & n_{13} \\ n_{21} & n_{22} & n_{23} \end{pmatrix}$. Végezzük el a bal oldali szorzást:
+$$\begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} n_{11} & n_{12} & n_{13} \\ n_{21} & n_{22} & n_{23} \end{pmatrix} = \begin{pmatrix} 0\cdot n_{11} + (-1)\cdot n_{21} & 0\cdot n_{12} + (-1)\cdot n_{22} & 0\cdot n_{13} + (-1)\cdot n_{23} \\ 0\cdot n_{11} + 0\cdot n_{21} & 0\cdot n_{12} + 0\cdot n_{22} & 0\cdot n_{13} + 0\cdot n_{23} \end{pmatrix} = \begin{pmatrix} -n_{21} & -n_{22} & -n_{23} \\ 0 & 0 & 0 \end{pmatrix}.$$
+Összevetve a jobb oldallal:
+$$\begin{pmatrix} -n_{21} & -n_{22} & -n_{23} \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 2 & -3 & 4 \\ 0 & 0 & 0 \end{pmatrix}.$$
+Az $(1, 1)$ pozícióból $-n_{21} = 2 \implies n_{21} = \mathbf{-2}$. (Sőt, az egész második sor egyértelmű: $(-2, 3, -4)$, míg az első sor tetszőleges.)
+
+**2. módszer (sorvektorokkal):**
+Jelölje $\mathbf{n}_1$ és $\mathbf{n}_2$ az $N$ két sorvektorát. A balról szorzó $\begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix}$ mátrix az 1. sorába a 2. sor $(-1)$-szeresét teszi, a 2. sorába pedig $0$-t:
+$$\begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} \mathbf{n}_1 \\ \mathbf{n}_2 \end{pmatrix} = \begin{pmatrix} -\mathbf{n}_2 \\ \mathbf{0} \end{pmatrix} = \begin{pmatrix} 2 & -3 & 4 \\ 0 & 0 & 0 \end{pmatrix} \implies \mathbf{n}_2 = (-2, 3, -4).$$
+
+**Az $N$ mátrix második sorának első eleme: $-2$.**
 
 ::: elmelet
-**Elméleti háttér — sorok lineáris kombinációja.** Az $AN$ szorzat $i$-edik sora $N$ sorainak lineáris kombinációja, az együtthatók $A$ $i$-edik sorának elemei: $(AN)_{i\cdot} = \sum_k a_{ik}\,N_{k\cdot}$. (Hasonlóan $NA$ oszlopai $N$ oszlopainak kombinációi.) Így egy mátrixegyenletből közvetlenül kiolvasható, mely sorokra van feltétel és melyek szabadok.
+**Elméleti háttér — mátrixszorzás sor- és oszlopnézőpontból.**
+
+Az $AN$ szorzat többféleképpen is értelmezhető:
+1. **Sor-nézőpont (balról szorzás):** Az $AN$ szorzat $i$-edik sora az $N$ sorainak olyan lineáris kombinációja, amelyben a súlyok $A$ $i$-edik sorának elemei:
+   $$(AN)_{i\cdot} = \sum_{k=1}^m a_{ik}\, N_{k\cdot}.$$
+   Ezért a balról szorzás **sorműveleteket** végez $N$-en! (Itt $A$ első sora $(0, -1)$, tehát az eredmény első sora $-\mathbf{n}_2$.)
+2. **Oszlop-nézőpont (jobbról szorzás):** Az $AN$ szorzat $j$-edik oszlopa az $A$ oszlopainak lineáris kombinációja, amelyben a súlyok $N$ $j$-edik oszlopának elemei:
+   $$(AN)_{\cdot j} = \sum_{k=1}^m n_{kj}\, A_{\cdot k}.$$
+   Ezért a jobbról szorzás **oszlopműveleteket** végez $A$-n.
 :::
+
+---
 
 ## 11. feladat
 
@@ -224,20 +528,36 @@ $$\begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix} A = A^T \begin{pmatrix} 2 & -1 
 
 **Megoldás.**
 
-Legyen $M = \begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix}$, $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. Ekkor
-$$MA = \begin{pmatrix} 2a - c & 2b - d \\ -4a + 2c & -4b + 2d \end{pmatrix}, \qquad A^TM = \begin{pmatrix} 2a - 4c & -a + 2c \\ 2b - 4d & -b + 2d \end{pmatrix}.$$
-Az elemenkénti egyenlőség:
+Jelölje $M = \begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix}$, az ismeretlen mátrixot pedig írjuk fel általános alakban:
+$$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad \text{ahonnan} \qquad A^T = \begin{pmatrix} a & c \\ b & d \end{pmatrix} \qquad (a, b, c, d \in \mathbb{R}).$$
 
-- $(1,1)$: $2a - c = 2a - 4c \Rightarrow c = 0$;
-- $(2,2)$: $-4b + 2d = -b + 2d \Rightarrow b = 0$;
-- $(1,2)$: $2b - d = -a + 2c \Rightarrow a = d$;
-- $(2,1)$: $-4a + 2c = 2b - 4d \Rightarrow a = d$.
+1. **Számítsuk ki az egyenlet mindkét oldalát:**
+   - Bal oldal ($MA$):
+     $$MA = \begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} 2a - c & 2b - d \\ -4a + 2c & -4b + 2d \end{pmatrix}.$$
+   - Jobb oldal ($A^T M$):
+     $$A^T M = \begin{pmatrix} a & c \\ b & d \end{pmatrix}\begin{pmatrix} 2 & -1 \\ -4 & 2 \end{pmatrix} = \begin{pmatrix} 2a - 4c & -a + 2c \\ 2b - 4d & -b + 2d \end{pmatrix}.$$
 
-**A megoldások: $A = \begin{pmatrix} a & 0 \\ 0 & a \end{pmatrix} = aI$, $a \in \mathbb{R}$.**
+2. **Az elemenkénti egyenlőségből kapott lineáris egyenletrendszer:**
+   Vessük össze a négy pozíció elemeit:
+   - $(1, 1)$ pozíció: $2a - c = 2a - 4c \implies 3c = 0 \implies \mathbf{c = 0}$.
+   - $(2, 2)$ pozíció: $-4b + 2d = -b + 2d \implies -3b = 0 \implies \mathbf{b = 0}$.
+   - $(1, 2)$ pozíció (behelyettesítve $b = 0$ és $c = 0$-t): $0 - d = -a + 0 \implies \mathbf{d = a}$.
+   - $(2, 1)$ pozíció (ellenőrzés $b = 0, c = 0, d = a$ esetén): $-4a + 0 = 0 - 4a$, ami azonosság ($-4a = -4a$).
+
+3. **Ellenőrzés:**
+   Ha $A = a I_2 = \begin{pmatrix} a & 0 \\ 0 & a \end{pmatrix}$, akkor $A^T = aI_2$, így $M(aI_2) = aM = (aI_2)M$ valóban minden $a \in \mathbb{R}$-re teljesül.
+
+**A megoldás az összes $2 \times 2$-es skalármátrix:**
+$$A = \begin{pmatrix} a & 0 \\ 0 & a \end{pmatrix} = a I_2, \qquad a \in \mathbb{R}.$$
 
 ::: elmelet
-**Elméleti háttér — mátrixegyenlet mint lineáris rendszer.** Egy ismeretlen mátrixra vonatkozó egyenlet (itt $MA = A^TM$) az elemekre nézve **lineáris egyenletrendszer**: mindkét oldalt kiszámoljuk, és az elemeket összevetjük. A megoldáshalmaz altér (itt az $I$ skalárszorosai), mert az egyenlet homogén és lineáris az $A$ elemeiben.
+**Elméleti háttér — mátrixegyenletek és a lineáris egyenletrendszerek alterei.**
+
+1. Egy $MA = A^T M$ alakú mátrixegyenlet valójában egy **homogén lineáris egyenletrendszer** az $A$ mátrix $4$ darab $(a, b, c, d)$ elemére nézve: ha $A_1, A_2$ megoldás és $\lambda \in \mathbb{R}$, akkor $\lambda A_1$ és $A_1 + A_2$ is megoldás, így a megoldáshalmaz egy **altér** $\mathbb{R}^{2 \times 2}$-ben (itt $1$-dimenziós altér, az $I_2$ által generált egyenes).
+2. Érdekesség: ha az egyenlet $MA = AM$ lett volna (azaz a $M$-mel **kommutáló** mátrixok, a centralizátor), akkor a megoldástér $2$-dimenziós lett volna ($\operatorname{span}\{I_2, M\}$). Itt viszont a jobb oldalon $A^T$ áll! Ennek ellenére a $b = c = 0$, $a = d$ kényszer miatt csak a szimmetrikus skalármátrixok maradnak. *(Vigyázat: ha $M$ egy szimmetrikus mátrix lenne, pl. $M = I$, akkor az $I A = A^T I$ egyenletből $A = A^T$, tehát az összes szimmetrikus mátrix $3$-dimenziós altere adódna!)*
 :::
+
+---
 
 ## 12. feladat
 
@@ -245,17 +565,53 @@ Számítsuk ki az $5 \times 5$-ös $N = ((n_{ij}))$ mátrix első öt hatványá
 
 **Megoldás.**
 
-$N$-ben az egyesek a főátló feletti első mellékátlóban állnak. Indukcióval: $(N^k)_{ij} = 1$, ha $j - i = k$, és $0$ egyébként. Valóban, $(N^{k+1})_{ij} = \sum_s (N^k)_{is} N_{sj}$, és egy tag csak $s = i + k$ és $j = s + 1$ esetén nem nulla, azaz ha $j = i + k + 1$. Tehát
-$$N = \begin{pmatrix} 0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\\0&0&0&0&0 \end{pmatrix}, \quad N^2 = \begin{pmatrix} 0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\\0&0&0&0&0\\0&0&0&0&0 \end{pmatrix}, \quad N^3 = \begin{pmatrix} 0&0&0&1&0\\0&0&0&0&1\\0&0&0&0&0\\0&0&0&0&0\\0&0&0&0&0 \end{pmatrix},$$
-$$N^4 = \begin{pmatrix} 0&0&0&0&1\\0&0&0&0&0\\0&0&0&0&0\\0&0&0&0&0\\0&0&0&0&0 \end{pmatrix}, \qquad N^5 = 0.$$
+### 1. Az $5 \times 5$-ös $N$ shift-mátrix első öt hatványa
 
-**Általános állítás.** Ha $m_{ij} = 0$ minden $i \ge j$-re, akkor indukcióval: $(M^k)_{ij} = 0$, ha $j - i < k$. $k = 1$-re ez a feltétel. Ha $k$-ra igaz, akkor
-$$(M^{k+1})_{ij} = \sum_{s} (M^k)_{is}\,m_{sj},$$
-és egy tag csak akkor lehet nem nulla, ha $s - i \ge k$ és $j - s \ge 1$, azaz $j - i \ge k + 1$. Tehát $j - i < k + 1$ esetén $(M^{k+1})_{ij} = 0$. Mivel $j - i \le n - 1 < n$ mindig, $M^n = 0$. $\blacksquare$
+Az $n_{ij} = 1$ ($j = i + 1$) feltétel azt jelenti, hogy az egyesek pontosan a főátló feletti első mellékátlón állnak:
+$$N = \begin{pmatrix} 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$
+
+Ha $N$ sorait nézzük, az $i$-edik sor az $\mathbf{e}_{i+1}^T$ egységsorvektor ($i=1,2,3,4$), az $5$-ödik sor pedig csupa nulla. Mivel balról szorzáskor az $N A$ mátrix $i$-edik sora $A$ $(i+1)$-edik sora ($i \le 4$), az $5$-ödik sora pedig $0$, ezért minden szorzás $N$-nel **eggyel felfelé tolja a sorokat** (alulról egy csupa nulla sor lép be)! Így:
+$$N^2 = \begin{pmatrix} 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N^3 = \begin{pmatrix} 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix},$$
+$$N^4 = \begin{pmatrix} 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N^5 = \begin{pmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix} = 0.$$
+*(Általánosan: $(N^k)_{ij} = 1$, ha $j - i = k$, és $0$ egyébként.)*
+
+---
+
+### 2. Az általános állítás bizonyítása ($M^n = 0$)
+
+Legyen $M = (m_{ij}) \in \mathbb{R}^{n \times n}$ olyan szigorúan felső háromszögmátrix, amelyre $m_{ij} = 0$, ha $i \ge j$ (ekvivalensen: $j - i \le 0 < 1$).
+
+**Állítás:** Minden $k \ge 1$ egész számra az $M^k$ hatvány $(i, j)$-edik eleme nulla, valahányszor $j - i < k$, azaz:
+$$j - i < k \implies (M^k)_{ij} = 0.$$
+
+**Bizonyítás ($k$ szerinti teljes indukcióval):**
+- **Alapeset ($k = 1$):** $j - i < 1$ egész számokra pontosan azt jelenti, hogy $j - i \le 0 \iff i \ge j$. A feladat feltétele szerint ekkor $(M^1)_{ij} = m_{ij} = 0$, tehát $k = 1$-re igaz.
+- **Indukciós lépés ($k \to k + 1$):** Tegyük fel, hogy $M^k$-ra igaz az állítás (azaz $(M^k)_{is} = 0$, ha $s - i < k$). Vizsgáljuk meg $(M^{k+1})_{ij}$-t olyan $(i, j)$ indexpárra, amelyre $j - i < k + 1$:
+  $$(M^{k+1})_{ij} = (M^k \cdot M)_{ij} = \sum_{s=1}^n (M^k)_{is}\, m_{sj}.$$
+  Mikor lehet nem nulla a szumma egy $s$-edik tagja, $(M^k)_{is} m_{sj}$?
+  - Ahhoz, hogy $(M^k)_{is} \neq 0$ legyen, az indukciós feltevés miatt szükséges, hogy $s - i \ge k$.
+  - Ahhoz, hogy $m_{sj} \neq 0$ legyen, a kiindulási feltétel miatt szükséges, hogy $j - s \ge 1$.
+  Ha mindkét tényező nem nulla lenne, akkor a két egyenlőtlenség összeadásával:
+  $$j - i = (j - s) + (s - i) \ge 1 + k = k + 1,$$
+  ami **ellentmond** a $j - i < k + 1$ feltevésnek!
+  Tehát $j - i < k + 1$ esetén az összeg minden tagjában legalább az egyik tényező $0$, így $(M^{k+1})_{ij} = 0$.
+
+- **Befejezés ($k = n$):** Mivel a mátrix indexei $1 \le i, j \le n$, bármely $(i, j)$ pozícióra a különbség legfeljebb $j - i \le n - 1 < n$. Az indukcióval igazolt állítást $k = n$-re alkalmazva tehát minden $(i, j)$-re $(M^n)_{ij} = 0$, vagyis **$M^n = 0$**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — szigorúan felső háromszögmátrix nilpotens.** Ha $m_{ij} = 0$ minden $i \ge j$-re, akkor indukcióval $M^k$ nem nulla elemei csak a főátló fölötti $k$-adik mellékátlón és afölött lehetnek: minden szorzás legalább eggyel „feljebb tolja” a nem nulla sávot. $n \times n$-es mátrixban csak $n - 1$ mellékátló van a főátló fölött, ezért $M^n = 0$. (A „nilpotens” mátrixok tipikus példája a **shift-mátrix** $N$.)
+**Elméleti háttér — nilpotens mátrixok és a $b_1 \to b_2 \to \dots \to b_n$ lineáris leképezés.**
+
+1. **Nilpotencia:** Egy $M$ mátrixot **nilpotensnek** nevezünk, ha létezik olyan $k \ge 1$ pozitív egész, amelyre $M^k = 0$. A feladat pontosan azt bizonyítja, hogy minden **szigorúan felső háromszögmátrix** nilpotens (és ugyanez igaz minden szigorúan alsó háromszögmátrixra is).
+2. **Lineáris leképezésként (alternatív, nagyon szemléletes bizonyítás):**
+   Jelölje $\mathbf{e}_1, \dots, \mathbf{e}_n$ az $\mathbb{R}^n$ standard bázisát, és tekintsük az $x \mapsto Mx$ leképezést!
+   Mivel $M$ $j$-edik oszlopában csak az $1, 2, \dots, j-1$-edik helyeken állhat nem nulla szám:
+   - $M\mathbf{e}_1 = \mathbf{0}$,
+   - $M\mathbf{e}_2 \in \operatorname{span}(\mathbf{e}_1)$,
+   - $M\mathbf{e}_3 \in \operatorname{span}(\mathbf{e}_1, \mathbf{e}_2)$, és általában $M\mathbf{e}_j \in \operatorname{span}(\mathbf{e}_1, \dots, \mathbf{e}_{j-1})$.
+   Így $M$ minden altér láncot ($\{\mathbf{0}\} = V_0 \subset V_1 \subset \dots \subset V_n = \mathbb{R}^n$, ahol $V_j = \operatorname{span}(\mathbf{e}_1, \dots, \mathbf{e}_j)$) egy lépéssel lejjebb visz: $M(V_j) \subseteq V_{j-1}$. Ezért $M^n(\mathbb{R}^n) = M^n(V_n) \subseteq V_0 = \{\mathbf{0}\}$, vagyis $M^n = 0$! $\blacksquare$
 :::
+
+---
 
 ## 13. feladat
 
@@ -264,40 +620,102 @@ $$\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}, \quad \begin{pmatrix} 0 & -1 \\ 
 
 **Megoldás.**
 
-**1.** $\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$: Gauss-elimináció a $[A \mid I]$ mátrixon:
-$$\left(\begin{array}{cc|cc} 3 & 5 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cc|cc} 1 & 2 & 0 & 1 \\ 3 & 5 & 1 & 0 \end{array}\right) \to \left(\begin{array}{cc|cc} 1 & 2 & 0 & 1 \\ 0 & -1 & 1 & -3 \end{array}\right) \to \left(\begin{array}{cc|cc} 1 & 0 & 2 & -5 \\ 0 & 1 & -1 & 3 \end{array}\right).$$
-$A^{-1} = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}$. Ellenőrzés: $\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$.
+A Gauss–Jordan-elimináció során az $[A \mid I]$ kibővített mátrixot elemi sorműveletekkel $[I \mid A^{-1}]$ alakra hozzuk.
 
-**2.** $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$: sorcsere, majd mindkét sor $(-1)$-szerese adja az inverzet, ami **önmaga**: $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}^2 = I$.
+### 1. $A_1 = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$
 
-**3.** $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$: pontosan akkor invertálható, ha $\Delta = ad - bc \neq 0$. Ha $a \neq 0$: a második sorból kivonva az első $\frac ca$-szorosát $\left(0,\ \frac{\Delta}{a} \mid -\frac ca,\ 1\right)$ adódik; ezt $\frac a\Delta$-val szorozva, majd az első sorból kivonva a megfelelő többszörösét és az első sort $a$-val osztva:
-$$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
-(Ha $a = 0$, akkor $\Delta \ne 0$ miatt $c \ne 0$, és sorcsere után ugyanez jön ki.)
+- **Gauss-elimináció:**
+  $$\left(\begin{array}{cc|cc} 3 & 5 & 1 & 0 \\ 1 & 2 & 0 & 1 \end{array}\right) \xrightarrow{S_1 \leftrightarrow S_2} \left(\begin{array}{cc|cc} 1 & 2 & 0 & 1 \\ 3 & 5 & 1 & 0 \end{array}\right) \xrightarrow{S_2 \leftarrow S_2 - 3S_1} \left(\begin{array}{cc|cc} 1 & 2 & 0 & 1 \\ 0 & -1 & 1 & -3 \end{array}\right)$$
+  $$\xrightarrow{S_2 \leftarrow -S_2} \left(\begin{array}{cc|cc} 1 & 2 & 0 & 1 \\ 0 & 1 & -1 & 3 \end{array}\right) \xrightarrow{S_1 \leftarrow S_1 - 2S_2} \left(\begin{array}{cc|cc} 1 & 0 & 2 & -5 \\ 0 & 1 & -1 & 3 \end{array}\right).$$
+  Tehát:
+  $$A_1^{-1} = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}.$$
+- **Ellenőrzés:**
+  $$\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix} = \begin{pmatrix} 6 - 5 & -15 + 15 \\ 2 - 2 & -5 + 6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \quad \checkmark$$
 
-*A ferde kifejtési tételből* (adjungált mátrixszal): $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$, ahol $\operatorname{adj}(A)_{ij} = (-1)^{i+j}M_{ji}$ (az előjeles aldeterminánsok mátrixának transzponáltja). Itt az előjeles aldeterminánsok $A_{11} = d$, $A_{12} = -c$, $A_{21} = -b$, $A_{22} = a$, transzponálva ugyanazt a képletet kapjuk.
+---
 
-**4.** $M = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 2 & -1 \\ 2 & 1 & 0 \end{pmatrix}$. Gauss-elimináció:
+### 2. $A_2 = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$
 
-- $S_3 \leftarrow S_3 - 2S_1$: $(0, 3, -2 \mid -2, 0, 1)$;
-- $S_2 \leftarrow \frac12 S_2$: $(0, 1, -\frac12 \mid 0, \frac12, 0)$;
-- $S_3 \leftarrow S_3 - 3S_2$: $(0, 0, -\frac12 \mid -2, -\frac32, 1)$, majd $S_3 \leftarrow -2S_3$: $(0, 0, 1 \mid 4, 3, -2)$;
-- $S_2 \leftarrow S_2 + \frac12 S_3$: $(0, 1, 0 \mid 2, 2, -1)$;
-- $S_1 \leftarrow S_1 - S_3 + S_2$: $(1, 0, 0 \mid -1, -1, 1)$.
+- **Gauss-elimináció:**
+  $$\left(\begin{array}{cc|cc} 0 & -1 & 1 & 0 \\ -1 & 0 & 0 & 1 \end{array}\right) \xrightarrow{S_1 \leftrightarrow S_2} \left(\begin{array}{cc|cc} -1 & 0 & 0 & 1 \\ 0 & -1 & 1 & 0 \end{array}\right) \xrightarrow{\substack{S_1 \leftarrow -S_1 \\ S_2 \leftarrow -S_2}} \left(\begin{array}{cc|cc} 1 & 0 & 0 & -1 \\ 0 & 1 & -1 & 0 \end{array}\right).$$
+  Az inverz tehát **önmaga** (involutorikus mátrix):
+  $$A_2^{-1} = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}.$$
+- **Ellenőrzés:**
+  $$\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \quad \checkmark$$
 
-$$M^{-1} = \begin{pmatrix} -1 & -1 & 1 \\ 2 & 2 & -1 \\ 4 & 3 & -2 \end{pmatrix}.$$
+---
 
-*Ferde kifejtéssel:* $\det M = 1 \cdot (0 + 1) - (-1)(0 + 2) + 1 \cdot (0 - 4) = -1$. Az előjeles aldeterminánsok:
-$$A_{11} = 1,\ A_{12} = -2,\ A_{13} = -4,\quad A_{21} = 1,\ A_{22} = -2,\ A_{23} = -3,\quad A_{31} = -1,\ A_{32} = 1,\ A_{33} = 2.$$
-$$M^{-1} = \frac{1}{-1}\begin{pmatrix} A_{11} & A_{21} & A_{31} \\ A_{12} & A_{22} & A_{32} \\ A_{13} & A_{23} & A_{33} \end{pmatrix} = -\begin{pmatrix} 1 & 1 & -1 \\ -2 & -2 & 1 \\ -4 & -3 & 2 \end{pmatrix},$$
-ugyanaz. Ellenőrzés: $MM^{-1} = I$ (pl. az első sor és első oszlop szorzata $-1 - 2 + 4 = 1$, az első sor és második oszlopé $-1 - 2 + 3 = 0$ stb.).
+### 3. $A_3 = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$
 
-**5.** $U = \begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$ felső háromszögmátrix, visszahelyettesítéssel: $S_2 \leftarrow S_2 + 3S_3$, $S_1 \leftarrow S_1 - 2S_3$, majd $S_1 \leftarrow S_1 + S_2$:
-$$U^{-1} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}.$$
-Ellenőrzés: pl. az első sor és harmadik oszlop szorzata $1 - 3 + 2 = 0$.
+- **Gauss-elimináció:**
+  Jelölje $\Delta = ad - bc$. A mátrix pontosan akkor invertálható, ha $\Delta \neq 0$.
+  - *Ha $a \neq 0$:*
+    $$\left(\begin{array}{cc|cc} a & b & 1 & 0 \\ c & d & 0 & 1 \end{array}\right) \xrightarrow{S_2 \leftarrow S_2 - \frac{c}{a}S_1} \left(\begin{array}{cc|cc} a & b & 1 & 0 \\ 0 & \frac{ad - bc}{a} & -\frac{c}{a} & 1 \end{array}\right) \xrightarrow{S_2 \leftarrow \frac{a}{\Delta} S_2} \left(\begin{array}{cc|cc} a & b & 1 & 0 \\ 0 & 1 & -\frac{c}{\Delta} & \frac{a}{\Delta} \end{array}\right)$$
+    $$\xrightarrow{S_1 \leftarrow S_1 - b S_2} \left(\begin{array}{cc|cc} a & 0 & 1 + \frac{bc}{\Delta} & -\frac{ab}{\Delta} \\ 0 & 1 & -\frac{c}{\Delta} & \frac{a}{\Delta} \end{array}\right) = \left(\begin{array}{cc|cc} a & 0 & \frac{ad}{\Delta} & -\frac{ab}{\Delta} \\ 0 & 1 & -\frac{c}{\Delta} & \frac{a}{\Delta} \end{array}\right) \xrightarrow{S_1 \leftarrow \frac{1}{a}S_1} \left(\begin{array}{cc|cc} 1 & 0 & \frac{d}{\Delta} & -\frac{b}{\Delta} \\ 0 & 1 & -\frac{c}{\Delta} & \frac{a}{\Delta} \end{array}\right).$$
+  - *Ha $a = 0$:* ekkor $\Delta = -bc \neq 0$ miatt $b \neq 0$ és $c \neq 0$. Sorcsere után:
+    $$\left(\begin{array}{cc|cc} 0 & b & 1 & 0 \\ c & d & 0 & 1 \end{array}\right) \xrightarrow{S_1 \leftrightarrow S_2} \left(\begin{array}{cc|cc} c & d & 0 & 1 \\ 0 & b & 1 & 0 \end{array}\right) \xrightarrow{\substack{S_2 \leftarrow \frac{1}{b}S_2 \\ S_1 \leftarrow \frac{1}{c}(S_1 - d S_2)}} \left(\begin{array}{cc|cc} 1 & 0 & -\frac{d}{bc} & \frac{1}{c} \\ 0 & 1 & \frac{1}{b} & 0 \end{array}\right) = \left(\begin{array}{cc|cc} 1 & 0 & \frac{d}{\Delta} & -\frac{b}{\Delta} \\ 0 & 1 & -\frac{c}{\Delta} & 0 \end{array}\right),$$
+    ami ugyanazt a képletet adja ($a = 0$-ra).
+  Tehát ha $ad - bc \neq 0$:
+  $$A_3^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+
+- **A ferde kifejtési tétel képletével ($A^{-1} = \frac{1}{\det A}\operatorname{adj} A$):**
+  Itt $\det A_3 = ad - bc$. Az $A^*_{ij} = (-1)^{i+j} M_{ij}$ előjeles aldeterminánsok:
+  $$A^*_{11} = +d, \qquad A^*_{12} = -c, \qquad A^*_{21} = -b, \qquad A^*_{22} = +a.$$
+  Az adjungált mátrix az előjeles aldeterminánsok mátrixának **transzponáltja** ($\operatorname{adj}(A_3)_{ij} = A^*_{ji}$):
+  $$A_3^{-1} = \frac{1}{\det A_3}\begin{pmatrix} A^*_{11} & A^*_{21} \\ A^*_{12} & A^*_{22} \end{pmatrix} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+
+- **Ellenőrzés:**
+  $$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \cdot \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \frac{1}{ad - bc}\begin{pmatrix} ad - bc & -ab + ab \\ cd - cd & -bc + ad \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \quad \checkmark$$
+
+---
+
+### 4. $M = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 2 & -1 \\ 2 & 1 & 0 \end{pmatrix}$
+
+- **Gauss-elimináció:**
+  $$\left(\begin{array}{ccc|ccc} 1 & -1 & 1 & 1 & 0 & 0 \\ 0 & 2 & -1 & 0 & 1 & 0 \\ 2 & 1 & 0 & 0 & 0 & 1 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - 2S_1} \left(\begin{array}{ccc|ccc} 1 & -1 & 1 & 1 & 0 & 0 \\ 0 & 2 & -1 & 0 & 1 & 0 \\ 0 & 3 & -2 & -2 & 0 & 1 \end{array}\right)$$
+  $$\xrightarrow{S_2 \leftarrow \frac{1}{2} S_2} \left(\begin{array}{ccc|ccc} 1 & -1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -\frac{1}{2} & 0 & \frac{1}{2} & 0 \\ 0 & 3 & -2 & -2 & 0 & 1 \end{array}\right) \xrightarrow{S_3 \leftarrow S_3 - 3S_2} \left(\begin{array}{ccc|ccc} 1 & -1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -\frac{1}{2} & 0 & \frac{1}{2} & 0 \\ 0 & 0 & -\frac{1}{2} & -2 & -\frac{3}{2} & 1 \end{array}\right)$$
+  $$\xrightarrow{S_3 \leftarrow -2 S_3} \left(\begin{array}{ccc|ccc} 1 & -1 & 1 & 1 & 0 & 0 \\ 0 & 1 & -\frac{1}{2} & 0 & \frac{1}{2} & 0 \\ 0 & 0 & 1 & 4 & 3 & -2 \end{array}\right) \xrightarrow{\substack{S_2 \leftarrow S_2 + \frac{1}{2}S_3 \\ S_1 \leftarrow S_1 - S_3}} \left(\begin{array}{ccc|ccc} 1 & -1 & 0 & -3 & -3 & 2 \\ 0 & 1 & 0 & 2 & 2 & -1 \\ 0 & 0 & 1 & 4 & 3 & -2 \end{array}\right)$$
+  $$\xrightarrow{S_1 \leftarrow S_1 + S_2} \left(\begin{array}{ccc|ccc} 1 & 0 & 0 & -1 & -1 & 1 \\ 0 & 1 & 0 & 2 & 2 & -1 \\ 0 & 0 & 1 & 4 & 3 & -2 \end{array}\right).$$
+  Tehát:
+  $$M^{-1} = \begin{pmatrix} -1 & -1 & 1 \\ 2 & 2 & -1 \\ 4 & 3 & -2 \end{pmatrix}.$$
+
+- **A ferde kifejtési tétel képletével:**
+  Először a determináns (1. sor szerint kifejtve):
+  $$\det M = 1\cdot\begin{vmatrix} 2 & -1 \\ 1 & 0 \end{vmatrix} - (-1)\cdot\begin{vmatrix} 0 & -1 \\ 2 & 0 \end{vmatrix} + 1\cdot\begin{vmatrix} 0 & 2 \\ 2 & 1 \end{vmatrix} = 1\cdot 1 + 1\cdot 2 + 1\cdot(-4) = -1.$$
+  Az $M^*_{ij} = (-1)^{i+j} M_{ij}$ előjeles aldeterminánsok:
+  - $M^*_{11} = +\begin{vmatrix} 2 & -1 \\ 1 & 0 \end{vmatrix} = 1$, $\quad M^*_{12} = -\begin{vmatrix} 0 & -1 \\ 2 & 0 \end{vmatrix} = -2$, $\quad M^*_{13} = +\begin{vmatrix} 0 & 2 \\ 2 & 1 \end{vmatrix} = -4$,
+  - $M^*_{21} = -\begin{vmatrix} -1 & 1 \\ 1 & 0 \end{vmatrix} = 1$, $\quad M^*_{22} = +\begin{vmatrix} 1 & 1 \\ 2 & 0 \end{vmatrix} = -2$, $\quad M^*_{23} = -\begin{vmatrix} 1 & -1 \\ 2 & 1 \end{vmatrix} = -3$,
+  - $M^*_{31} = +\begin{vmatrix} -1 & 1 \\ 2 & -1 \end{vmatrix} = -1$, $\quad M^*_{32} = -\begin{vmatrix} 1 & 1 \\ 0 & -1 \end{vmatrix} = 1$, $\quad M^*_{33} = +\begin{vmatrix} 1 & -1 \\ 0 & 2 \end{vmatrix} = 2$.
+  Transzponálva és osztva $\det M = -1$-gyel:
+  $$M^{-1} = \frac{1}{-1}\begin{pmatrix} 1 & 1 & -1 \\ -2 & -2 & 1 \\ -4 & -3 & 2 \end{pmatrix} = \begin{pmatrix} -1 & -1 & 1 \\ 2 & 2 & -1 \\ 4 & 3 & -2 \end{pmatrix}.$$
+
+- **Ellenőrzés:**
+  $$\begin{pmatrix} 1 & -1 & 1 \\ 0 & 2 & -1 \\ 2 & 1 & 0 \end{pmatrix}\begin{pmatrix} -1 & -1 & 1 \\ 2 & 2 & -1 \\ 4 & 3 & -2 \end{pmatrix} = \begin{pmatrix} -1-2+4 & -1-2+3 & 1+1-2 \\ 0+4-4 & 0+4-3 & 0-2+2 \\ -2+2+0 & -2+2+0 & 2-1+0 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}. \quad \checkmark$$
+
+---
+
+### 5. $U = \begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$
+
+- **Gauss-elimináció:** Mivel $U$ már felső háromszög alakú és főátlójában $1$-esek állnak, azonnal alulról felfelé nullázunk:
+  $$\left(\begin{array}{ccc|ccc} 1 & -1 & 2 & 1 & 0 & 0 \\ 0 & 1 & -3 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right) \xrightarrow{\substack{S_2 \leftarrow S_2 + 3S_3 \\ S_1 \leftarrow S_1 - 2S_3}} \left(\begin{array}{ccc|ccc} 1 & -1 & 0 & 1 & 0 & -2 \\ 0 & 1 & 0 & 0 & 1 & 3 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right) \xrightarrow{S_1 \leftarrow S_1 + S_2} \left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 & 1 & 3 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right).$$
+  Tehát:
+  $$U^{-1} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}.$$
+- **Ellenőrzés:**
+  $$\begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1-1 & 1-3+2 \\ 0 & 1 & 3-3 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}. \quad \checkmark$$
 
 ::: elmelet
-**Elméleti háttér — inverz Gauss-eliminációval és adjungálttal.** Ha az $[A \mid I]$ mátrixot sorműveletekkel $[I \mid X]$ alakra hozzuk, akkor $X = A^{-1}$ (a sorműveletek elemi mátrixokkal való balról szorzások, és $EA = I \Rightarrow E = A^{-1}$). Másik út a **ferde kifejtési tétel**: $\sum_j a_{ij}A_{kj} = \delta_{ik}\det A$, amiből $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$, ahol $\operatorname{adj}(A)$ az előjeles aldeterminánsok mátrixának **transzponáltja**. $A$ pontosan akkor invertálható, ha $\det A \ne 0$.
+**Elméleti háttér és bizonyítás — miért működik a Gauss–Jordan-invertálás és a ferde kifejtési képlet?**
+
+1. **Gauss–Jordan-módszer ($[A \mid I] \to [I \mid A^{-1}]$):**
+   Minden elemi sorművelet megfelel egy invertálható elemi mátrixszal való **balról** szorzásnak. Ha a sorműveletek sorozata (amelyek szorzata egy $E$ invertálható mátrix) az $A$ blokkot $I$-be viszi át, akkor egyrészt $EA = I \implies E = A^{-1}$, másrészt a jobb oldali $I$ blokkból $EI = E = A^{-1}$ lesz!
+   *(Szemléletesen: az $A\mathbf{x} = \mathbf{y}$ egyenletet oldjuk meg egyszerre az $\mathbf{y} = \mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n$ jobb oldali egységvektorokra — a megoldások éppen $A^{-1}$ oszlopai.)*
+2. **Az adjungált-képlet ($\frac{1}{\det A}\operatorname{adj} A$) bizonyítása:**
+   A Laplace-féle kifejtési és ferde kifejtési tétel együtt kimondja, hogy bármely $i, k \in \{1, \dots, n\}$-re:
+   $$\sum_{j=1}^n a_{ij} A^*_{kj} = \delta_{ik} \det A = \begin{cases} \det A, & \text{ha } i = k, \\ 0, & \text{ha } i \neq k. \end{cases}$$
+   Mivel $(\operatorname{adj} A)_{jk} = A^*_{kj}$, a bal oldal pontosan az $A \cdot (\operatorname{adj} A)$ mátrixszorzat $(i, k)$-edik eleme! Így $A \cdot (\operatorname{adj} A) = (\det A) I_n$. Ha $\det A \neq 0$, leosztva $\det A$-val kapjuk, hogy $A \cdot \left(\frac{1}{\det A}\operatorname{adj} A\right) = I_n$ (és oszlop szerinti kifejtéssel ugyanígy bal oldali inverz is). $\blacksquare$
 :::
+
+---
 
 ## 14. feladat
 
@@ -305,15 +723,41 @@ Bizonyítsuk be, hogy invertálható mátrixok szorzata is invertálható. Adjun
 
 **Megoldás.**
 
-Ha $A$ és $B$ invertálható ($n \times n$-es), akkor
-$$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I, \qquad (B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = I,$$
-tehát $AB$ invertálható, és $(AB)^{-1} = B^{-1}A^{-1}$.
+### 1. Invertálható mátrixok szorzata invertálható
 
-**Ellenpélda az összegre:** $I$ és $-I$ invertálható, de $I + (-I) = 0$ nem.
+Legyenek $A, B \in \mathbb{R}^{n \times n}$ invertálható mátrixok. Ekkor definíció szerint léteznek az $A^{-1}$ és $B^{-1}$ inverz mátrixok úgy, hogy:
+$$A A^{-1} = A^{-1} A = I_n \qquad \text{és} \qquad B B^{-1} = B^{-1} B = I_n.$$
+
+Mutassuk meg, hogy az $AB$ szorzatmátrix inverze a **fordított sorrendben** vett $B^{-1} A^{-1}$ mátrix! A mátrixszorzás asszociativitását használva ellenőrizzük mindkét oldalról:
+- **Jobbról szorozva:**
+  $$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = A A^{-1} = I_n.$$
+- **Balról szorozva:**
+  $$(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1} I_n B = B^{-1} B = I_n.$$
+
+Tehát $AB$ invertálható, és **$(AB)^{-1} = B^{-1} A^{-1}$**. $\blacksquare$
+
+### 2. Ellenpélda az összegre
+
+Az állítás, miszerint invertálható mátrixok összege is invertálható, **hamis**.
+- **Legegyzerűbb ellenpélda:** Legyen $A = I_n$ és $B = -I_n$ ($n \ge 1$, pl. $n = 2$: $A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$).
+  Mindkettő invertálható (saját maguk inverzei: $I_n^2 = I_n$ és $(-I_n)^2 = I_n$), de összegük a nullmátrix:
+  $$A + B = I_n + (-I_n) = 0,$$
+  amely nem invertálható (hiszen $0 \cdot X = 0 \neq I_n$ minden $X$-re).
+- **Nem nulla összegű ellenpélda ($2 \times 2$):**
+  $$A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad B = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \implies A + B = \begin{pmatrix} 0 & 0 \\ 0 & 2 \end{pmatrix}.$$
+  Mind $A$ ($\det A = 1$), mind $B$ ($\det B = -1$) invertálható, összegük azonban nem invertálható ($\det(A + B) = 0$).
 
 ::: elmelet
-**Elméleti háttér — invertálható mátrixok csoportja.** Az invertálható $n \times n$-es mátrixok szorzásra **csoportot** alkotnak ($GL_n$): zárt a szorzásra, $(AB)^{-1} = B^{-1}A^{-1}$ (fordított sorrend — mint a ruha felvétele és levétele), és van egységelem. Összeadásra viszont nem zárt: az invertálhatóság nem lineáris tulajdonság, egy ellenpélda elég.
+**Elméleti háttér és bizonyítás — az inverz egyértelműsége és az általános lineáris csoport ($GL_n$).**
+
+1. **Tétel (Az inverz egyértelműsége):** *Ha egy $A$ mátrixnak létezik $X$ és $Y$ inverze is, akkor $X = Y$.*
+   *Bizonyítás:* $X = X I = X(AY) = (XA)Y = IY = Y$. $\blacksquare$
+2. **„Zokni–cipő szabály” ($(AB)^{-1} = B^{-1}A^{-1}$):**
+   Ha reggel előbb felvesszük a zoknit ($B$), majd a cipőt ($A$), akkor este a műveletsort fordított sorrendben kell visszacsinálni: előbb a cipőt vesszük le ($A^{-1}$), majd a zoknit ($B^{-1}$). Ugyanez igaz bármely csoportban két elem szorzatának inverzére (és tetszőleges hosszú szorzatra: $(A_1 A_2 \cdots A_k)^{-1} = A_k^{-1} \cdots A_2^{-1} A_1^{-1}$).
+3. **A $GL_n(\mathbb{R})$ csoport:** Az invertálható $n \times n$-es valós mátrixok halmaza a mátrixszorzásra nézve **csoportot** alkot (zárt a szorzásra, asszociatív, van $I_n$ egységelem, minden elemnek van inverze). Az összeadás viszont kilép ebből a halmazból (nem lineáris tulajdonság az invertálhatóság).
 :::
+
+---
 
 ## 15. feladat
 
@@ -321,14 +765,41 @@ Bizonyítsuk be, hogy $(AB)^T = B^T A^T$, és ha $A \in \mathbb{R}^{n \times n}$
 
 **Megoldás.**
 
-$$((AB)^T)_{ij} = (AB)_{ji} = \sum_k a_{jk}b_{ki} = \sum_k (B^T)_{ik}(A^T)_{kj} = (B^TA^T)_{ij}.$$
-Ha $A$ invertálható, akkor ezt felhasználva
-$$A^T(A^{-1})^T = (A^{-1}A)^T = I^T = I, \qquad (A^{-1})^TA^T = (AA^{-1})^T = I,$$
-tehát $A^T$ invertálható, és $(A^T)^{-1} = (A^{-1})^T$. $\blacksquare$
+### 1. Az $(AB)^T = B^T A^T$ azonosság bizonyítása
+
+Legyen $A \in \mathbb{R}^{n \times m}$ és $B \in \mathbb{R}^{m \times k}$ úgy, hogy az $AB$ szorzat értelmezett legyen.
+- **Méretek ellenőrzése:**
+  - $AB$ mérete $n \times k$, ezért $(AB)^T$ mérete **$k \times n$**.
+  - $B^T$ mérete $k \times m$, $A^T$ mérete $m \times n$, ezért $B^T A^T$ értelmezett és mérete szintén **$k \times n$**.
+- **Elemenkénti egyenlőség:**
+  Legyen $1 \le i \le k$ és $1 \le j \le n$ tetszőleges indexpár. A transzponálás definíciója szerint $(X^T)_{ij} = X_{ji}$:
+  $$\big((AB)^T\big)_{ij} = (AB)_{ji} = \sum_{r=1}^{m} a_{jr} b_{ri}.$$
+  Másrészt, mivel $(B^T)_{ir} = b_{ri}$ és $(A^T)_{rj} = a_{jr}$:
+  $$\big(B^T A^T\big)_{ij} = \sum_{r=1}^{m} (B^T)_{ir} (A^T)_{rj} = \sum_{r=1}^{m} b_{ri} a_{jr} = \sum_{r=1}^{m} a_{jr} b_{ri}.$$
+  Minden $(i, j)$ helyen pontosan ugyanaz az összeg áll, tehát **$(AB)^T = B^T A^T$**. $\blacksquare$
+
+### 2. Az $(A^T)^{-1} = (A^{-1})^T$ azonosság bizonyítása
+
+Tegyük fel, hogy $A \in \mathbb{R}^{n \times n}$ invertálható, tehát $A A^{-1} = A^{-1} A = I_n$.
+Vegyük mindkét egyenlőség transzponáltját, használva az imént igazolt $(XY)^T = Y^T X^T$ szabályt és azt, hogy $I_n^T = I_n$:
+- $(A^{-1} A)^T = I_n^T \implies A^T (A^{-1})^T = I_n$,
+- $(A A^{-1})^T = I_n^T \implies (A^{-1})^T A^T = I_n$.
+
+Ez pontosan azt jelenti, hogy az $(A^{-1})^T$ mátrix kétoldali inverze az $A^T$ mátrixnak! Tehát $A^T$ valóban invertálható, és **$(A^T)^{-1} = (A^{-1})^T$**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — transzponálás és szorzás.** $(AB)^T = B^TA^T$ (fordított sorrend), ami elemenként a $\sum_k a_{jk}b_{ki}$ összeg kétféle olvasata. Ebből az inverz is „átvihető”: egy mátrix inverzének ellenőrzéséhez elég megmutatni, hogy mindkét oldalról szorozva az egységmátrixot adja, és a transzponálás az egységmátrixot önmagába viszi.
+**Elméleti háttér — az involutív anti-automorfizmus és következményei.**
+
+A $T \colon \mathbb{R}^{n \times n} \to \mathbb{R}^{n \times n}$ transzponálás a következő alaptulajdonságokkal rendelkezik:
+1. Lineáris: $(A + B)^T = A^T + B^T$ és $(cA)^T = c A^T$;
+2. Involutív: $(A^T)^T = A$;
+3. Megfordítja a szorzás sorrendjét (**anti-homomorfizmus**): $(AB)^T = B^T A^T$.
+
+**Fontos következmény a lineáris algebra későbbi részéhez:**
+A transzponált determinánsa megegyezik az eredetiével ($\det A^T = \det A$), és $A$ invertálhatósága ekvivalens $A^T$ invertálhatóságával. Ez a mélyebb oka annak, hogy egy négyzetes mátrix sorai pontosan akkor lineárisan függetlenek, ha az oszlopai függetlenek (és általánosabban: a sorrang egyenlő az oszlopranggal)!
 :::
+
+---
 
 ## 16. feladat
 
@@ -336,13 +807,46 @@ Egy mátrix első két sorát megcseréljük. Hogyan változik meg az inverze?
 
 **Megoldás.**
 
-Az első két sor cseréje balról szorzás a $P$ permutációmátrixszal (az egységmátrix első két sorát cseréljük fel): $A' = PA$. Nyilván $P^2 = I$, így $P^{-1} = P$, és
-$$(A')^{-1} = (PA)^{-1} = A^{-1}P^{-1} = A^{-1}P.$$
-Jobbról $P$-vel szorozva az oszlopok cserélődnek: **az inverz első két oszlopa cserélődik fel.**
+**Válasz: az inverz mátrix első két oszlopa cserélődik fel.**
+
+**Részletes levezetés:**
+Legyen $A \in \mathbb{R}^{n \times n}$ ($n \ge 2$) egy invertálható mátrix, és jelölje $A'$ azt a mátrixot, amelyet $A$-ból az első két sorának felcserélésével kapunk.
+
+1. **A sorcsere felírása mátrixszorzással:**
+   Tekintsük az $I_n$ egységmátrixból az első két sor felcserélésével kapott $P$ **elemi permutációmátrixot**:
+   $$P = \begin{pmatrix} 0 & 1 & 0 & \dots & 0 \\ 1 & 0 & 0 & \dots & 0 \\ 0 & 0 & 1 & \dots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \dots & 1 \end{pmatrix}.$$
+   Ha egy mátrixot **balról** megszorzunk $P$-vel, akkor az első két sora felcserélődik, a többi sora változatlan marad:
+   $$A' = PA.$$
+   Másrészt kétszer felcserélve az első két sort visszakapjuk az eredeti mátrixot, vagyis $P^2 = I_n$. Ebből következik, hogy $P$ invertálható, és inverze önmaga: **$P^{-1} = P$**.
+
+2. **Az inverz kiszámítása:**
+   A 14. feladatban igazolt $(XY)^{-1} = Y^{-1} X^{-1}$ szorzatinverz-szabály alapján mivel $P$ és $A$ is invertálható, $A' = PA$ is invertálható, és:
+   $$(A')^{-1} = (PA)^{-1} = A^{-1} P^{-1} = A^{-1} P.$$
+
+3. **Mit tesz a jobbról $P$-vel szorzás?**
+   Ha egy $B = A^{-1}$ mátrixot **jobbról** megszorzunk $P$-vel, akkor a $j$-edik oszlopba $B$ oszlopainak a $P$ $j$-edik oszlopa szerinti kombinációja kerül:
+   - az 1. oszlopba $B$ 2. oszlopa,
+   - a 2. oszlopba $B$ 1. oszlopa,
+   - a $j \ge 3$. oszlopba $B$ $j$-edik oszlopa.
+   Vagyis a $(A')^{-1} = A^{-1} P$ mátrix pontosan úgy keletkezik az $A^{-1}$ mátrixból, hogy **felcseréljük az első két oszlopát**!
+
+*Ellenőrzés közvetlen szorzással (konkrét $2 \times 2$-es példán is):*
+Ha $A = \begin{pmatrix} s_1 \\ s_2 \end{pmatrix}$ és $A^{-1} = \begin{pmatrix} o_1 & o_2 \end{pmatrix}$, akkor $A' = \begin{pmatrix} s_2 \\ s_1 \end{pmatrix}$ és $B' = \begin{pmatrix} o_2 & o_1 \end{pmatrix}$. Szorzatuk:
+$$A' B' = \begin{pmatrix} s_2 \cdot o_2 & s_2 \cdot o_1 \\ s_1 \cdot o_2 & s_1 \cdot o_1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2,$$
+mert $s_i \cdot o_j = \delta_{ij}$!
 
 ::: elmelet
-**Elméleti háttér — elemi mátrixok.** Minden elemi sorművelet egy **elemi mátrixszal** való balról szorzás (az egységmátrixon végrehajtott ugyanazon művelet). A sorcsere mátrixa $P$, és $P^{-1} = P$. Mivel $(PA)^{-1} = A^{-1}P^{-1}$, és jobbról szorzás **oszlopműveletet** jelent, a sorcsere az inverzben a megfelelő oszlopok cseréjét okozza.
+**Elméleti háttér — az elemi sor- és oszlopműveletek hatása az inverzre.**
+
+Általánosan igaz a következő „duális” összefüggés: bármely invertálható $E$ elemi mátrixra:
+$$(EA)^{-1} = A^{-1} E^{-1}.$$
+Mivel a balról való szorzás **sorműveletet**, a jobbról való szorzás pedig **oszlopműveletet** jelent, egy $A$-n végrehajtott elemi **sor**művelet az $A^{-1}$ inverzben az inverz műveletnek megfelelő **oszlop**műveletet idéz elő:
+- **1. és 2. sor cseréje** ($P^{-1} = P$) $\longrightarrow$ az inverzben az **1. és 2. oszlop cseréje**.
+- **Az $i$-edik sor $c \neq 0$-val való szorzása** $\longrightarrow$ az inverzben az **$i$-edik oszlop $\frac{1}{c}$-vel való szorzása**.
+- **Az $i$-edik sorhoz a $j$-edik sor $\lambda$-szorosának hozzáadása** ($E_{ij}(\lambda)^{-1} = E_{ij}(-\lambda)$) $\longrightarrow$ az inverzben a **$j$-edik oszlophoz az $i$-edik oszlop $(-\lambda)$-szorosának hozzáadása** (vigyázat: a szerepek $i$ és $j$ között is felcserélődnek!).
 :::
+
+---
 
 ## 17. feladat
 
@@ -358,19 +862,64 @@ Döntsük el, melyek igazak az alábbi következtetések közül.
 
 **Megoldás.**
 
-**(a) Igaz.** Ha $\mathbf{x}_1 \neq \mathbf{x}_2$ megoldások, akkor $A(\mathbf{x}_1 - \mathbf{x}_2) = \mathbf{b} - \mathbf{b} = \mathbf{0}$, és $\mathbf{x}_1 - \mathbf{x}_2 \neq \mathbf{0}$.
+### (a) **IGAZ**
+Ha az $A\mathbf{x} = \mathbf{b}$ rendszernek van két különböző megoldása, $\mathbf{x}_1 \neq \mathbf{x}_2$, akkor $A\mathbf{x}_1 = \mathbf{b}$ és $A\mathbf{x}_2 = \mathbf{b}$. Kivonva a kettőt egymásból, és használva a mátrixszorzás linearitását:
+$$A(\mathbf{x}_1 - \mathbf{x}_2) = A\mathbf{x}_1 - A\mathbf{x}_2 = \mathbf{b} - \mathbf{b} = \mathbf{0}.$$
+Mivel $\mathbf{x}_1 \neq \mathbf{x}_2$, azért $\mathbf{v} = \mathbf{x}_1 - \mathbf{x}_2 \neq \mathbf{0}$, tehát $\mathbf{v}$ valóban nemtriviális megoldása az $A\mathbf{x} = \mathbf{0}$ homogén rendszernek. $\blacksquare$
 
-**(b) Hamis.** Az $A\mathbf{x} = \mathbf{b}$ rendszernek lehet, hogy egyáltalán nincs megoldása: $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, $\mathbf{b} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$; a homogén rendszernek $(1, -1)$ nemtriviális megoldása, de $x + y = 1$ és $x + y = 2$ ellentmondó. (Ha $A\mathbf{x} = \mathbf{b}$ megoldható, akkor igaz.)
+---
 
-**(c) Igaz.** Az egyértelműség miatt a homogén rendszernek csak a triviális megoldása van (különben az (a)-beli gondolatmenet fordítottjával két megoldás volna), így $A$ oszlopai lineárisan függetlenek, $\operatorname{rang} A = 5$. Négyzetes mátrixról lévén szó, $A$ invertálható, és $\mathbf{x} = A^{-1}\mathbf{c}$ megoldás minden $\mathbf{c}$-re.
+### (b) **HAMIS**
+A csapda az, hogy $A\mathbf{x} = \mathbf{b}$ esetleg **egyáltalán nem megoldható** (ellentmondásos)!
+- *Konkrét ellenpélda:* Legyen
+  $$A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad \mathbf{b} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}.$$
+  - Az $A\mathbf{x} = \mathbf{0}$ homogén rendszer ($x + y = 0$, $x + y = 0$) rendelkezik nemtriviális megoldással, például $(1, -1)^T$-vel.
+  - Ezzel szemben az $A\mathbf{x} = \mathbf{b}$ rendszer ($x + y = 1$ és $x + y = 2$) ellentmondásos, így **$0$ megoldása van** (nem pedig egynél több!).
+*(Megjegyzés: ha hozzátesszük azt a plusz feltételt, hogy $A\mathbf{x} = \mathbf{b}$ legalább egy $\mathbf{x}_0$ megoldással rendelkezik, akkor már igaz, mert $\mathbf{x}_0 + \mathbf{v}$ egy második megoldás.)*
 
-**(d) Hamis.** $A$ képtere legfeljebb 5 dimenziós altere $\mathbb{R}^6$-nak, tehát nem minden $\mathbf{c}$ áll elő. Pl. $A = \begin{pmatrix} I_5 \\ \mathbf{0}^T \end{pmatrix}$ (az utolsó sor nulla), $\mathbf{b} = \mathbf{0}$: a megoldás egyértelmű ($\mathbf{x} = \mathbf{0}$), de $\mathbf{c} = \mathbf{e}_6$-ra nincs megoldás.
+---
+
+### (c) **IGAZ**
+Az egyértelműség két dolgot jelent: az $A\mathbf{x} = \mathbf{b}$ rendszernek *létezik* megoldása, és az *egyetlen*.
+1. Az (a) rész gondolatmenete miatt az $A\mathbf{x} = \mathbf{0}$ homogén rendszernek nem lehet nemtriviális megoldása (ha lenne $\mathbf{v} \neq \mathbf{0}$ megoldása, akkor az $\mathbf{x}_0$ megoldáshoz $\mathbf{x}_0 + \mathbf{v} \neq \mathbf{x}_0$ egy második megoldás lenne).
+2. Mivel $A\mathbf{x} = \mathbf{0}$-nak csak a $\mathbf{0}$ megoldása van, a Gauss-elimináció után az $5 \times 5$-ös $A$ mátrix lépcsős alakjában nem maradhat szabad ismeretlen, tehát minden oszlopban (és így mind az $5$ sorban!) van vezérelem ($\operatorname{rang}(A) = 5$).
+3. A redukált lépcsős alak tehát $I_5$ (az $A$ mátrix **invertálható**, $\det A \neq 0$). Ezért **bármely** $\mathbf{c} \in \mathbb{R}^5$ jobb oldalra létezik (sőt, egyértelmű) megoldás: $\mathbf{x} = A^{-1}\mathbf{c}$. $\blacksquare$
+
+---
+
+### (d) **HAMIS**
+Itt a rendszernek $6$ egyenlete van, de csak $5$ ismeretlene! Az $5$ darab oszlopvektor legfeljebb $5$-dimenziós alteret tud kifeszíteni $\mathbb{R}^6$-ban, tehát nem töltheti ki az egész $\mathbb{R}^6$-ot (biztosan létezik olyan $\mathbf{c} \in \mathbb{R}^6$, amely nincs benne $A$ oszlopainak generált alterében).
+- *Konkrét ellenpélda:* Legyen $A = \begin{pmatrix} I_5 \\ \mathbf{0}^T \end{pmatrix} \in \mathbb{R}^{6 \times 5}$ (az első $5$ sor az egységmátrix, a $6$. sor csupa nulla), és legyen $\mathbf{b} = \mathbf{0} \in \mathbb{R}^6$.
+  - Az $A\mathbf{x} = \mathbf{0}$ rendszer ($x_1 = 0, \dots, x_5 = 0, 0 = 0$) egyértelműen megoldható: az egyetlen megoldás $\mathbf{x} = (0, 0, 0, 0, 0)^T$.
+  - Ha viszont $\mathbf{c} = (0, 0, 0, 0, 0, 1)^T$, akkor az $A\mathbf{x} = \mathbf{c}$ rendszer utolsó egyenlete $0 = 1$, így **nincs megoldása**.
 
 ::: elmelet
-**Elméleti háttér — a megoldáshalmaz szerkezete.** Az $A\mathbf x = \mathbf b$ megoldáshalmaza — ha nem üres — egy partikuláris megoldás és a homogén rendszer megoldásainak (a **magtérnek**) összege: $\mathbf x_0 + \operatorname{Ker} A$. Ezért egyértelműség $\iff$ $\operatorname{Ker} A = \{\mathbf 0\}$ (de létezést nem garantál). Négyzetes mátrixnál $\operatorname{Ker} A = \{\mathbf 0\} \iff A$ invertálható $\iff$ minden $\mathbf c$-re megoldható; nem négyzetes ($6 \times 5$) mátrix képtere legfeljebb $5$ dimenziós, így nem lehet egész $\mathbb R^6$ (rang–nullitás tétel).
+**Elméleti háttér és bizonyítás — az $A\mathbf{x} = \mathbf{b}$ megoldáshalmazának szerkezete és a négyzetes/nem négyzetes eset különbsége.**
+
+1. **Tétel (Az inhomogén rendszer megoldáshalmazának szerkezete):** *Ha $\mathbf{x}_0$ az $A\mathbf{x} = \mathbf{b}$ rendszer egy rögzített (partikuláris) megoldása, akkor a rendszer teljes megoldáshalmaza:*
+   $$\mathcal{M} = \mathbf{x}_0 + \operatorname{Ker}(A) = \{ \mathbf{x}_0 + \mathbf{v} \mid A\mathbf{v} = \mathbf{0} \},$$
+   *ahol $\operatorname{Ker}(A) = \{\mathbf{v} \in \mathbb{R}^m \mid A\mathbf{v} = \mathbf{0}\}$ a homogén rendszer megoldástere (a **magtér**).*
+   *Bizonyítás:* Ha $A\mathbf{x} = \mathbf{b}$, akkor $A(\mathbf{x} - \mathbf{x}_0) = \mathbf{b} - \mathbf{b} = \mathbf{0}$, tehát $\mathbf{v} = \mathbf{x} - \mathbf{x}_0 \in \operatorname{Ker}(A)$, azaz $\mathbf{x} = \mathbf{x}_0 + \mathbf{v}$. Megfordítva, bármely $\mathbf{v} \in \operatorname{Ker}(A)$-ra $A(\mathbf{x}_0 + \mathbf{v}) = A\mathbf{x}_0 + A\mathbf{v} = \mathbf{b} + \mathbf{0} = \mathbf{b}$. $\blacksquare$
+
+2. **Miért más az (c) ($5 \times 5$) és a (d) ($6 \times 5$) eset?**
+   - Egy $A \in \mathbb{R}^{n \times m}$ mátrixnál az „egyértelmű megoldhatóság egy adott $\mathbf{b}$-re” ekvivalens azzal, hogy a homogén rendszernek csak $\mathbf{0}$ a megoldása ($\operatorname{Ker} A = \{\mathbf{0}\}$, vagyis $\operatorname{rang}(A) = m$, azaz a lineáris leképezés **injektív**).
+   - A „minden $\mathbf{c} \in \mathbb{R}^n$-re van megoldás” pedig azzal ekvivalens, hogy $\operatorname{Im}(A) = \mathbb{R}^n$ ($\operatorname{rang}(A) = n$, azaz a leképezés **szürjektív**).
+   - **Négyzetes mátrix ($n = m$) esetén** a két feltétel ekvivalens ($\operatorname{rang}(A) = n \iff A$ invertálható).
+   - **Álló mátrix ($n > m$, itt $6 > 5$) esetén** $\operatorname{rang}(A) \le m < n$, tehát a leképezés lehet injektív ($\operatorname{rang}(A) = 5$), de **soha nem lehet szürjektív**!
 :::
 
 # Algebra és számelmélet – 2. feladatsor – megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Teljes indukció elve:** Ha egy $P(n)$ állítás teljesül az alapesetre ($n = n_0$, tipikusan $n_0 = 1$), és minden $n \ge n_0$-ra a $P(n)$ indukciós feltevésből következik $P(n + 1)$ (indukciós lépés), akkor $P(n)$ minden $n \ge n_0$ egész számra igaz.
+- **Oszthatóság ($\mathbb{Z}$-ben és $\mathbb{R}[x]$-ben):** $a \mid b$ pontosan akkor áll fenn, ha létezik olyan $q$ elem az adott struktúrában, amelyre $b = a \cdot q$. Alaptulajdonságok: reflexív ($a \mid a$), tranzitív ($a \mid b$ és $b \mid c \implies a \mid c$), és lineáris kombinációra zárt ($d \mid a$ és $d \mid b \implies d \mid xa + yb$).
+- **Prímszám és összetett szám:** Egy $p > 1$ egész szám **prímszám**, ha csak $1$ és $p$ a pozitív osztói (különben **összetett**). Az **Euklideszi lemma** szerint ha $p$ prím és $p \mid ab$, akkor $p \mid a$ vagy $p \mid b$. A **számelmélet alaptétele** szerint minden $n > 1$ egész egyértelműen felírható prímszámok szorzataként (a sorrendtől eltekintve).
+- **Nevezetes hatványkülönbség- és összeg-azonosságok:**
+  $$a^n - b^n = (a - b)\sum_{j=0}^{n-1} a^{n-1-j} b^j \qquad (\forall n \ge 1),$$
+  $$a^n + b^n = (a + b)\sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j \qquad (\text{ha } n \ge 1 \text{ páratlan}).$$
+- **Kongruencia és oszthatósági szabályok:** $a \equiv b \pmod m \iff m \mid a - b$. Tízes számrendszerben: $8$-cal az utolsó $3$ jegy, $5$-tel az utolsó jegy, $3$-mal és $9$-cel a jegyösszeg ($10 \equiv 1$), $11$-gyel a váltakozó előjelű jegyösszeg ($10 \equiv -1 \pmod{11}$) dönt.
+
+---
 
 ## 1. feladat
 
@@ -378,13 +927,44 @@ Mutassuk meg, hogy $1^2 + 2^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}$.
 
 **Megoldás.**
 
-Teljes indukció. $n = 1$: $1 = \frac{1 \cdot 2 \cdot 3}{6}$. Ha $n$-re igaz, akkor
-$$\frac{n(n+1)(2n+1)}{6} + (n+1)^2 = \frac{(n+1)\big(n(2n+1) + 6(n+1)\big)}{6} = \frac{(n+1)(2n^2 + 7n + 6)}{6} = \frac{(n+1)(n+2)(2n+3)}{6},$$
-ami éppen az állítás $n + 1$-re. $\blacksquare$
+**1. bizonyítás (teljes indukcióval $n \ge 1$-re):**
+Jelölje $P(n)$ a bizonyítandó egyenlőséget.
+
+1. **Alapeset ($n = 1$):**
+   A bal oldal $1^2 = 1$, a jobb oldal $\dfrac{1 \cdot (1+1) \cdot (2\cdot 1 + 1)}{6} = \dfrac{1 \cdot 2 \cdot 3}{6} = 1$. Az állítás $n = 1$-re igaz.
+2. **Indukciós feltevés:**
+   Tegyük fel, hogy valamely rögzített $n \ge 1$ egész számra teljesül:
+   $$1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}.$$
+3. **Indukciós lépés ($n \to n + 1$):**
+   Adjunk hozzá mindkét oldalhoz $(n + 1)^2$-et, és használjuk az indukciós feltevést:
+   $$\begin{aligned}
+   \big(1^2 + 2^2 + \dots + n^2\big) + (n + 1)^2 &= \frac{n(n+1)(2n+1)}{6} + (n + 1)^2 \\
+   &= \frac{(n + 1)\big[n(2n + 1) + 6(n + 1)\big]}{6} \\
+   &= \frac{(n + 1)(2n^2 + 7n + 6)}{6}.
+   \end{aligned}$$
+   Bontsuk szorzattá a $2n^2 + 7n + 6$ másodfokú kifejezést (vagy ellenőrizzük, hogy $n = -2$ gyöke):
+   $$2n^2 + 7n + 6 = 2n^2 + 4n + 3n + 6 = 2n(n + 2) + 3(n + 2) = (n + 2)(2n + 3).$$
+   Beírva:
+   $$1^2 + 2^2 + \dots + (n + 1)^2 = \frac{(n + 1)(n + 2)(2n + 3)}{6} = \frac{(n + 1)\big((n + 1) + 1\big)\big(2(n + 1) + 1\big)}{6},$$
+   ami pontosan $P(n + 1)$.
+
+A teljes indukció elve alapján a képlet minden $n \ge 1$ pozitív egészre igaz. $\blacksquare$
+
+**2. bizonyítás (közvetlen levezetés teleszkopikus összeggel — honnan származik a képlet?):**
+Írjuk fel a $(k + 1)^3 - k^3 = 3k^2 + 3k + 1$ azonosságot $k = 1, 2, \dots, n$-re, és adjuk össze a $n$ darab egyenlőséget! A bal oldalon a tagok teleszkopikusan kiejtik egymást:
+$$(n + 1)^3 - 1^3 = \sum_{k=1}^n \big((k + 1)^3 - k^3\big) = 3\sum_{k=1}^n k^2 + 3\sum_{k=1}^n k + \sum_{k=1}^n 1.$$
+Mivel $\sum_{k=1}^n k = \frac{n(n+1)}{2}$ és $\sum_{k=1}^n 1 = n$, fejezzük ki $\sum_{k=1}^n k^2$-et:
+$$3\sum_{k=1}^n k^2 = (n + 1)^3 - 1 - \frac{3n(n+1)}{2} - n = \frac{2(n^3 + 3n^2 + 3n) - 3n(n+1) - 2n}{2} = \frac{2n^3 + 3n^2 + n}{2} = \frac{n(n+1)(2n+1)}{2}.$$
+Mindkét oldalt $3$-mal elosztva azonnal megkapjuk a képletet. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — teljes indukció összegképletre.** Kezdőlépés ($n = 1$) és indukciós lépés: az $n$-re feltett zárt alakhoz hozzáadjuk az $(n+1)$-edik tagot, és algebrai átalakítással (kiemelés, szorzattá bontás) a zárt alak $n+1$-es értékét kapjuk. Gyakori fogás a **közös tényező kiemelése** ($(n+1)$), hogy a maradékot könnyen szorzattá bonthassuk.
+**Elméleti háttér — teljes indukció és a hatványösszegek (Faulhaber-képletek).**
+
+1. **Indukciós technika:** Összegképletek indukciós bizonyításánál **soha ne bontsuk fel** az összes zárójelet a közös nevezőre hozás előtt! Mindig emeljük ki a közös $(n + 1)$-es tényezőt (vagy $(n+1)^2$-et), mert ekkor csak egy alacsonyabb fokú maradékpolinomot kell szorzattá bontani.
+2. **Általánosítás (teleszkopikus módszer):** A $(k + 1)^{m+1} - k^{m+1}$ különbségek összeadásával az $\sum_{k=1}^n k^m$ hatványösszeg rekurzívan kifejezhető a kisebb kitevőjű hatványösszegekből — így születnek a **Faulhaber-féle** képletek (például $m = 1$-re $\frac{n(n+1)}{2}$, $m = 2$-re $\frac{n(n+1)(2n+1)}{6}$, $m = 3$-ra $\left(\frac{n(n+1)}{2}\right)^2$). Mindegyik egy $(m + 1)$-edfokú polinomja $n$-nek!
 :::
+
+---
 
 ## 2. feladat
 
@@ -392,12 +972,35 @@ Bizonyítsuk be, hogy $1^3 + 2^3 + \dots + n^3 = (1 + 2 + \dots + n)^2$.
 
 **Megoldás.**
 
-Tudjuk, hogy $1 + 2 + \dots + n = \frac{n(n+1)}{2}$, tehát azt kell igazolni, hogy $1^3 + \dots + n^3 = \frac{n^2(n+1)^2}{4}$. Indukció: $n = 1$-re $1 = 1$. Ha $n$-re igaz, akkor
-$$\frac{n^2(n+1)^2}{4} + (n+1)^3 = \frac{(n+1)^2(n^2 + 4n + 4)}{4} = \frac{(n+1)^2(n+2)^2}{4}. \qquad \blacksquare$$
+Először írjuk át a jobb oldalt a számtani sorozat (Gauss-féle összeg) ismert zárt alakjával:
+$$1 + 2 + \dots + n = \frac{n(n + 1)}{2}.$$
+A bizonyítandó állítás tehát azzal ekvivalens, hogy minden $n \ge 1$ pozitív egészre:
+$$1^3 + 2^3 + \dots + n^3 = \left(\frac{n(n + 1)}{2}\right)^2 = \frac{n^2 (n + 1)^2}{4}.$$
+
+**Bizonyítás teljes indukcióval:**
+1. **Alapeset ($n = 1$):**
+   Bal oldal: $1^3 = 1$. Jobb oldal: $\dfrac{1^2 \cdot (1 + 1)^2}{4} = \dfrac{4}{4} = 1$. Teljesül.
+2. **Indukciós feltevés:**
+   Tegyük fel, hogy valamely $n \ge 1$-re igaz:
+   $$1^3 + 2^3 + \dots + n^3 = \frac{n^2 (n + 1)^2}{4}.$$
+3. **Indukciós lépés ($n \to n + 1$):**
+   Adjuk hozzá a $(n + 1)^3$ tagot, és emeljük ki a közös $(n + 1)^2$ tényezőt:
+   $$\begin{aligned}
+   \big(1^3 + 2^3 + \dots + n^3\big) + (n + 1)^3 &= \frac{n^2 (n + 1)^2}{4} + (n + 1)^3 \\
+   &= \frac{(n + 1)^2 \big[n^2 + 4(n + 1)\big]}{4} \\
+   &= \frac{(n + 1)^2 (n^2 + 4n + 4)}{4} \\
+   &= \frac{(n + 1)^2 (n + 2)^2}{4} = \left(\frac{(n + 1)(n + 2)}{2}\right)^2.
+   \end{aligned}$$
+   Mivel $\frac{(n + 1)(n + 2)}{2} = 1 + 2 + \dots + (n + 1)$, ez pontosan az állítás $(n + 1)$-re. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — indukció ismert képletre visszavezetve.** Ha az állítás egy másik ismert zárt alakkal fogalmazható át ($1 + \dots + n = \frac{n(n+1)}{2}$), először ezt tesszük, hogy a bizonyítandó állítás tisztán polinomazonosság legyen; utána a szokásos indukció megy. Az indukciós lépésben itt is az $(n+1)^2$ kiemelése a kulcs.
+**Elméleti háttér — Nikomakhosz tétele és a kombinatorikus jelentés.**
+
+A fenti azonosság az ókori görög matematika óta ismert **Nikomakhosz-tétel** ($\sum_{k=1}^n k^3 = \left(\sum_{k=1}^n k\right)^2$).
+- **Kombinatorikus/geometriai értelmezés:** Tekintsünk egy $(1 + 2 + \dots + n) \times (1 + 2 + \dots + n)$ oldalú négyzetet, és osszuk fel $n$ darab L-alakú („gnómon”) sávra úgy, hogy a $k$-adik sáv szélessége $k$ legyen! A $k$-adik sáv pontosan egy $k \times k$-as saroknégyzetből és két $(1 + 2 + \dots + k-1) \times k$-as téglalapból áll (vagy figyeljük meg, hogy a sáv területe $k^2 + 2k \cdot \frac{(k-1)k}{2} = k^3$!). Így a teljes négyzet területe egyrészt $(1 + \dots + n)^2$, másrészt az $n$ darab sáv területének összege: $1^3 + 2^3 + \dots + n^3$.
 :::
+
+---
 
 ## 3. feladat
 
@@ -405,15 +1008,43 @@ Igazoljuk, hogy minden $n \in \mathbb{N}^+$ esetén $27 \mid 10^n + 18n - 1$.
 
 **Megoldás.**
 
-Legyen $a_n = 10^n + 18n - 1$. Indukció: $a_1 = 27$. A lépéshez:
-$$a_{n+1} - 10a_n = 10^{n+1} + 18n + 17 - 10^{n+1} - 180n + 10 = 27 - 162n = 27(1 - 6n),$$
-tehát $a_{n+1} = 10a_n + 27(1 - 6n)$, és ha $27 \mid a_n$, akkor $27 \mid a_{n+1}$. $\blacksquare$
+Jelölje $a_n = 10^n + 18n - 1$ ($n \ge 1$). Három különböző módon is belátjuk, hogy $27 \mid a_n$.
 
-*Másik bizonyítás:* $10^n - 1 = 9R_n$, ahol $R_n = 11\dots1$ ($n$ darab egyes). A jegyösszeg miatt $R_n \equiv n \pmod 3$, így $10^n - 1 + 18n = 9(R_n + 2n)$, és $R_n + 2n \equiv 3n \equiv 0 \pmod 3$.
+**1. bizonyítás (teljes indukcióval):**
+- **Alapeset ($n = 1$):**
+  $a_1 = 10^1 + 18 \cdot 1 - 1 = 27$, ami osztható $27$-tel ($27 \mid 27$).
+- **Indukciós lépés ($n \to n + 1$):**
+  Tegyük fel, hogy $27 \mid a_n$. Fejezzük ki $a_{n+1}$-et $a_n$ segítségével! Mivel $10^{n+1} = 10 \cdot 10^n$, célszerű az $a_{n+1} - 10 a_n$ különbséget venni, hogy a $10^{n+1}$ exponenciális tag kiessen:
+  $$\begin{aligned}
+  a_{n+1} - 10a_n &= \big(10^{n+1} + 18(n + 1) - 1\big) - 10\big(10^n + 18n - 1\big) \\
+  &= 10^{n+1} + 18n + 17 - 10^{n+1} - 180n + 10 \\
+  &= 27 - 162n = 27(1 - 6n).
+  \end{aligned}$$
+  Átrendezve:
+  $$a_{n+1} = 10 a_n + 27(1 - 6n).$$
+  Az indukciós feltevés miatt $27 \mid a_n$, a második tag pedig nyilvánvalóan $27$ többszöröse, így $27 \mid a_{n+1}$. $\blacksquare$
+
+*(Megjegyzés: ugyanígy működik az $a_{n+1} - a_n$ különbség is: $a_{n+1} - a_n = 9 \cdot 10^n + 18 = 9(10^n + 2)$. Mivel $10 \equiv 1 \pmod 3$, ezért $10^n + 2 \equiv 1 + 2 = 3 \equiv 0 \pmod 3$, tehát $3 \mid 10^n + 2 \implies 27 \mid 9(10^n + 2)$!)*
+
+**2. bizonyítás (a binomiális tétellel — indukció nélkül!):**
+Írjuk fel $10^n$-t $(1 + 9)^n$-ként a binomiális tétellel:
+$$10^n = (1 + 9)^n = 1 + \binom{n}{1} 9 + \sum_{k=2}^n \binom{n}{k} 9^k = 1 + 9n + 81 \sum_{k=2}^n \binom{n}{k} 9^{k-2}.$$
+Mivel $81 = 3 \cdot 27$, az utolsó összeg osztható $27$-tel: $10^n \equiv 1 + 9n \pmod{27}$.
+Így:
+$$10^n + 18n - 1 \equiv (1 + 9n) + 18n - 1 = 27n \equiv 0 \pmod{27}. \quad \blacksquare$$
+
+**3. bizonyítás (a 9-es maradékszabállyal):**
+$10^n - 1 = \underbrace{99\dots 9}_{n\text{ db}} = 9 \cdot \underbrace{11\dots 1}_{n\text{ db}}$. Jelölje $R_n = \underbrace{11\dots 1}_{n\text{ db}}$. Ekkor $a_n = 9(R_n + 2n)$. Mivel egy szám 3-mal osztva ugyanazt a maradékot adja, mint a számjegyeinek összege, $R_n \equiv \underbrace{1 + \dots + 1}_{n\text{ db}} = n \pmod 3$, így $R_n + 2n \equiv 3n \equiv 0 \pmod 3$, vagyis $27 = 9 \cdot 3 \mid 9(R_n + 2n) = a_n$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — oszthatóság indukcióval.** Oszthatósági állításnál az indukciós lépésben $a_{n+1}$-et úgy írjuk fel, mint $a_n$ egy többszörösét plusz egy nyilvánvalóan osztható maradékot: ha $d \mid a_n$ és $d \mid a_{n+1} - c\,a_n$, akkor $d \mid a_{n+1}$. A második bizonyítás a **9-es (illetve 3-as) oszthatósági szabályt** használja: egy szám maradéka 3-mal (9-cel) osztva ugyanaz, mint a jegyösszegéé.
+**Elméleti háttér — oszthatósági indukció és az $a_{n+1} - c \cdot a_n$ trükk.**
+
+Ha $a_n = c^n + P(n)$ alakú kifejezésről kell igazolni, hogy $d \mid a_n$, a legtisztább indukciós módszer az $a_{n+1} - c \cdot a_n$ kifejezés kiszámítása, hiszen ebben a $c^{n+1}$ exponenciális tag teljesen kiesik, és csak egy polinom marad:
+$$a_{n+1} = c \cdot a_n + \big(P(n+1) - c P(n)\big).$$
+Ha a kapott polinom minden $n$-re osztható $d$-vel (és $d \mid a_1$), az állítás azonnal következik! A binomiális tétel alkalmazása ($10^n = (1 + 9)^n \pmod{9^2}$) szintén klasszikus és nagyon gyors eszköz $p^k$-os oszthatóságoknál, ha az alap $\equiv 1 \pmod p$.
 :::
+
+---
 
 ## 4. feladat
 
@@ -421,13 +1052,37 @@ Igazoljuk, hogy minden pozitív egész $n$ esetén $2^n \mid (n+1)(n+2) \cdots (
 
 **Megoldás.**
 
-$(n+1)(n+2)\cdots(2n) = \dfrac{(2n)!}{n!}$. A $(2n)!$ szorzatot páros és páratlan tényezőkre bontva:
-$$(2n)! = (2 \cdot 4 \cdots 2n)\cdot(1 \cdot 3 \cdots (2n-1)) = 2^n\,n! \cdot (1 \cdot 3 \cdots (2n-1)).$$
-Így $(n+1)(n+2)\cdots(2n) = 2^n \cdot 1 \cdot 3 \cdots (2n - 1)$, ami osztható $2^n$-nel (sőt a $2$ kitevője pontosan $n$). $\blacksquare$
+Jelölje $P_n = (n + 1)(n + 2) \cdots (2n)$. Két szép bizonyítást adunk.
+
+**1. bizonyítás (közvetlen, a $(2n)!$ páros és páratlan tényezőinek szétválasztásával):**
+Bővítsük a szorzatot $n!$-sal, azaz írjuk fel törtként:
+$$P_n = (n + 1)(n + 2) \cdots (2n) = \frac{1 \cdot 2 \cdots n \cdot (n+1) \cdots (2n)}{1 \cdot 2 \cdots n} = \frac{(2n)!}{n!}.$$
+Most bontsuk szét a $(2n)!$ szorzatot a **páros** és a **páratlan** tényezők szorzatára:
+$$(2n)! = \underbrace{(2 \cdot 4 \cdot 6 \cdots 2n)}_{n\text{ db páros tényező}} \cdot \underbrace{\big(1 \cdot 3 \cdot 5 \cdots (2n - 1)\big)}_{n\text{ db páratlan tényező}}.$$
+Minden egyes páros tényezőből emeljünk ki egy $2$-est ($2k = 2 \cdot k$): mivel $n$ darab páros tényező van, összesen $2^n$ emelhető ki, a maradék pedig éppen $1 \cdot 2 \cdots n = n!$:
+$$2 \cdot 4 \cdot 6 \cdots 2n = (2\cdot 1)(2\cdot 2)(2\cdot 3)\cdots(2\cdot n) = 2^n \cdot n!.$$
+Helyettesítsük vissza ezt a $P_n = \frac{(2n)!}{n!}$ képletbe, és egyszerűsítsünk $n!$-sal:
+$$P_n = \frac{2^n \cdot n! \cdot \big(1 \cdot 3 \cdot 5 \cdots (2n - 1)\big)}{n!} = 2^n \cdot \big(1 \cdot 3 \cdot 5 \cdots (2n - 1)\big).$$
+Mivel $1 \cdot 3 \cdot 5 \cdots (2n - 1)$ egész szám, **$2^n \mid P_n$**! (Sőt, mivel ez a második tényező csupa páratlan szám szorzata, tehát páratlan, a $2$ prím kitevője $P_n$-ben **pontosan** $n$.) $\blacksquare$
+
+**2. bizonyítás (teljes indukcióval $n \ge 1$-re):**
+- **Alapeset ($n = 1$):** $P_1 = 2$, és $2^1 \mid 2$ igaz.
+- **Indukciós lépés ($n \to n + 1$):** Tegyük fel, hogy $2^n \mid P_n$, azaz $P_n = 2^n \cdot k$ valamely $k \in \mathbb{Z}$-re. Vizsgáljuk meg $P_{n+1}$ és $P_n$ viszonyát:
+  $$P_{n+1} = (n + 2)(n + 3)\cdots (2n)(2n + 1)(2n + 2) = \frac{P_n}{n + 1} \cdot (2n + 1) \cdot 2(n + 1) = 2(2n + 1) P_n.$$
+  Behelyettesítve $P_n = 2^n \cdot k$-t:
+  $$P_{n+1} = 2(2n + 1) \cdot 2^n k = 2^{n+1} \cdot (2n + 1)k,$$
+  ami osztható $2^{n+1}$-nel. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — prímkitevők számolása.** Egy szorzatban egy prím kitevőjét úgy követhetjük, hogy a tényezőket ügyesen csoportosítjuk: a $(2n)!$ páros tényezőiből kiemelhető $2^n$, és ami marad, az $n!$ és a páratlan számok szorzata. Így $\frac{(2n)!}{n!} = 2^n \cdot (2n-1)!!$, ahol a második tényező páratlan.
+**Elméleti háttér — a $p$-adikus értékelés ($v_p$) és a Legendre-formula előképe.**
+
+Az 1. bizonyítás valójában kiszámolja a $2$-es prímszám pontos kitevőjét ($v_2$) a $\frac{(2n)!}{n!}$ hányadosban: $v_2\big((2n)!\big) - v_2(n!) = n$.
+Ugyanez a $v_2\left(\binom{2n}{n}\right)$ középső binomiális együtthatóban is felbukkan:
+$$\binom{2n}{n} = \frac{(2n)!}{(n!)^2} = 2^n \cdot \frac{1 \cdot 3 \cdots (2n - 1)}{n!}.$$
+Ebből látszik, hogy $\binom{2n}{n}$ $2$-es kitevője $n - v_2(n!)$ (amely a $n$ kettes számrendszerbeli $1$-eseinek száma, Kummer tétele szerint!).
 :::
+
+---
 
 ## 5. feladat
 
@@ -435,13 +1090,39 @@ Legyenek $a$ és $b$ tetszőleges, egymástól különböző egész számok. Biz
 
 **Megoldás.**
 
-Az azonosság
-$$a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \dots + ab^{n-2} + b^{n-1})$$
-(a jobb oldalt kibontva teleszkopikusan kiesnek a tagok) szerint $a^n - b^n$ az $a - b$ egész számszorosa. (Indukcióval is: $a^{n+1} - b^{n+1} = a(a^n - b^n) + b^n(a - b)$.) $\blacksquare$
+*(Megjegyzés: az $a \neq b$ feltétel biztosítja, hogy $a - b \neq 0$, így elkerüljük a $0$-val való osztás definíciós kérdését.)*
+
+**1. bizonyítás (a nevezetes algebrai azonossággal):**
+Tetszőleges $n \ge 1$ esetén igaz az alábbi azonosság:
+$$a^n - b^n = (a - b)\left(a^{n-1} + a^{n-2}b + a^{n-3}b^2 + \dots + ab^{n-2} + b^{n-1}\right) = (a - b) \sum_{j=0}^{n-1} a^{n-1-j} b^j.$$
+*Ellenőrzés a jobb oldal kibontásával (teleszkopikus összeg):*
+$$\begin{aligned}
+(a - b) \sum_{j=0}^{n-1} a^{n-1-j} b^j &= a \sum_{j=0}^{n-1} a^{n-1-j} b^j - b \sum_{j=0}^{n-1} a^{n-1-j} b^j \\
+&= \sum_{j=0}^{n-1} a^{n-j} b^j - \sum_{j=0}^{n-1} a^{n-1-j} b^{j+1} \\
+&= \left(a^n + \sum_{j=1}^{n-1} a^{n-j} b^j\right) - \left(\sum_{k=1}^{n-1} a^{n-k} b^k + b^n\right) = a^n - b^n,
+\end{aligned}$$
+ahol a második összegben a $k = j + 1$ indexeltolást végeztük el, így a két belső összeg tagról tagra kiejtette egymást.
+Mivel $a, b \in \mathbb{Z}$, a második zárójelben álló $\sum_{j=0}^{n-1} a^{n-1-j} b^j$ kifejezés egész számok szorzatainak összege, tehát **egész szám**. Így $a^n - b^n$ az $(a - b)$ egész számszorosa, vagyis **$a - b \mid a^n - b^n$**. $\blacksquare$
+
+**2. bizonyítás (teljes indukcióval $n \ge 1$-re):**
+- *Alapeset ($n = 1$):* $a - b \mid a - b$ nyilvánvaló.
+- *Indukciós lépés ($n \to n + 1$):* Tegyük fel, hogy $a - b \mid a^n - b^n$. Adjuk hozzá és vonjuk le az $a b^n$ (vagy $a^n b$) tagot:
+  $$a^{n+1} - b^{n+1} = a^{n+1} - a b^n + a b^n - b^{n+1} = a(a^n - b^n) + b^n(a - b).$$
+  A jobb oldal első tagja az indukciós feltevés miatt osztható $(a - b)$-vel, a második tag pedig nyilvánvalóan tartalmazza $(a - b)$-t, tehát $a - b \mid a^{n+1} - b^{n+1}$. $\blacksquare$
+
+**3. bizonyítás (kongruenciával):**
+Mivel $(a - b) \mid (a - b)$, fennáll $a \equiv b \pmod{a - b}$. Mivel a kongruencia tetszőleges pozitív egész hatványra emelhető, $a^n \equiv b^n \pmod{a - b}$, ami definíció szerint pontosan azt jelenti, hogy $a - b \mid a^n - b^n$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — az $a^n - b^n$ szorzattá bontása.** $a^n - b^n = (a - b)\sum_{j=0}^{n-1} a^{n-1-j}b^j$ egész számokra (sőt bármely kommutatív gyűrűben). Ebből $a - b \mid a^n - b^n$; ugyanez kongruenciákkal: $a \equiv b \pmod{a - b}$, és kongruenciák hatványozhatók, így $a^n \equiv b^n$.
+**Elméleti háttér — az $a^n - b^n$ azonosság szerepe az algebrában és számelméletben.**
+
+1. **Polinomként:** A fenti azonosság $\mathbb{Z}[a, b]$-ben (tetszőleges kommutatív gyűrűben) teljesül, sőt $x = a$, $y = b$ esetén $x - y \mid x^n - y^n$. Ha egyváltozós polinomként $b$ helyére $c$-t írunk, az $(x - c) \mid (x^n - c^n)$ oszthatóság pontosan a **Bézout-tétel** (gyöktényező kiemelhetősége) alapja, hiszen egy $v(x) = \sum c_k x^k$ polinomra:
+   $$v(x) - v(c) = \sum c_k (x^k - c^k),$$
+   amelyben minden tag osztható $(x - c)$-vel!
+2. **Számelméletben:** Speciálisan $a - b \mid v(a) - v(b)$ minden egész együtthatós $v \in \mathbb{Z}[x]$ polinomra (ld. a 3. feladatsor 15. feladatát), és $b = 1$-re $a - 1 \mid a^n - 1$.
 :::
+
+---
 
 ## 6. feladat
 
@@ -449,13 +1130,34 @@ Ha $2^n - 1$ prímszám, akkor $n$ prímszám.
 
 **Megoldás.**
 
-Ha $n = 1$, akkor $2^1 - 1 = 1$ nem prím. Ha $n$ összetett, $n = rs$, $1 < r, s < n$, akkor az előző feladat szerint
-$$2^{rs} - 1 = (2^r)^s - 1^s = (2^r - 1)\left(2^{r(s-1)} + \dots + 2^r + 1\right),$$
-és $1 < 2^r - 1 < 2^n - 1$, tehát $2^n - 1$ összetett. Így ha $2^n - 1$ prím, akkor $n$ prím. $\blacksquare$ (A megfordítás nem igaz: $2^{11} - 1 = 2047 = 23 \cdot 89$. A $2^p - 1$ alakú prímek a Mersenne-prímek.)
+*(Az állítás nyilvánvalóan $n \ge 1$ pozitív egészekre vonatkozik.)*
+Használjunk **indirekt bizonyítást** (kontrapozíciót: ha $n$ nem prímszám, akkor $2^n - 1$ sem prímszám)!
+
+1. **1. eset: $n = 1$.**
+   Ekkor $2^1 - 1 = 1$, amely definíció szerint **nem prímszám**.
+2. **2. eset: $n$ összetett szám.**
+   Ekkor $n$ felírható $n = r \cdot s$ szorzatként, ahol $r, s \in \mathbb{Z}$ és $1 < r < n$, $1 < s < n$ (tehát $r \ge 2$ és $s \ge 2$).
+   Írjuk át a $2^n - 1$ számot a hatványozás azonosságával, majd alkalmazzuk az 5. feladatban bizonyított $a - b \mid a^s - b^s$ tételt az $a = 2^r$, $b = 1$ választással:
+   $$2^n - 1 = 2^{rs} - 1 = (2^r)^s - 1^s = (2^r - 1)\left((2^r)^{s-1} + (2^r)^{s-2} + \dots + 2^r + 1\right).$$
+   Ellenőrizzük, hogy ez valódi (nemtriviális) szorzatfelbontás-e:
+   - Mivel $r \ge 2$, az első tényező $2^r - 1 \ge 2^2 - 1 = 3 > 1$.
+   - Mivel $r < n$, azért $2^r - 1 < 2^n - 1$.
+   (Ugyanígy a második tényező is szigorúan nagyobb $1$-nél, hiszen $s \ge 2 \implies 2^r + \dots + 1 \ge 2^2 + 1 = 5 > 1$.)
+   Tehát $2^n - 1$ osztható a nála kisebb, $1$-nél nagyobb $2^r - 1$ egész számmal, vagyis **$2^n - 1$ összetett szám**.
+
+Összefoglalva: ha $n$ nem prím, akkor $2^n - 1$ sem prím. Így ha $2^n - 1$ prímszám, akkor $n$ szükségszerűen prímszám! $\blacksquare$
+
+*(Fontos megjegyzés: az állítás **megfordítása nem igaz**! Például $n = 11$ prímszám, mégis $2^{11} - 1 = 2047 = 23 \cdot 89$ összetett!)*
 
 ::: elmelet
-**Elméleti háttér — Mersenne-számok.** Ha $n = rs$ összetett, akkor $2^r - 1 \mid 2^{rs} - 1$ (az előző feladat $a = 2^r$, $b = 1$ esettel), és ez valódi osztó. Egy szám prímségének cáfolatához elég egy **valódi osztót** mutatni. A megfordítás hamis, egy ellenpélda elég.
+**Elméleti háttér — Mersenne-prímek és tökéletes számok.**
+
+1. Az $M_n = 2^n - 1$ alakú számokat **Mersenne-számoknak**, a köztük lévő prímeket **Mersenne-prímeknek** nevezzük (pl. $M_2 = 3$, $M_3 = 7$, $M_5 = 31$, $M_7 = 127$, $M_{13} = 8191$). Mivel a fenti tétel szerint csak prímszám kitevő esetén lehet prím $M_n$, elég csak az $M_p = 2^p - 1$ számokat vizsgálni.
+2. **Kapcsolat a tökéletes számokkal (Eukleidész–Euler-tétel):** Egy pozitív egész szám *tökéletes*, ha valódi pozitív osztóinak összege egyenlő önmagával (azaz $\sigma(N) = 2N$). Az Eukleidész–Euler-tétel szerint egy **páros** $N$ szám pontosan akkor tökéletes, ha $N = 2^{p-1}(2^p - 1)$ alakú, ahol $2^p - 1$ Mersenne-prím! (Pl. $6 = 2^1 \cdot 3$, $28 = 2^2 \cdot 7$, $496 = 2^4 \cdot 31$.)
+3. Máig nyitott kérdés, hogy végtelen sok Mersenne-prím létezik-e. (A valaha ismert legnagyobb konkrét prímszámok szinte mind Mersenne-prímek, mert létezik egy gyors, $O(p^3)$ idejű teszt rájuk, a Lucas–Lehmer-teszt.)
 :::
+
+---
 
 ## 7. feladat
 
@@ -463,13 +1165,34 @@ Ha $2^n + 1$ prímszám, akkor $n$ kettőhatvány.
 
 **Megoldás.**
 
-Tegyük fel, hogy $n$-nek van $m > 1$ páratlan osztója: $n = mk$. Páratlan $m$-re $x^m + y^m = (x + y)(x^{m-1} - x^{m-2}y + \dots + y^{m-1})$, így
-$$2^n + 1 = (2^k)^m + 1^m$$
-osztható $2^k + 1$-gyel, és $1 < 2^k + 1 < 2^n + 1$. Tehát $2^n + 1$ összetett. Ha tehát $2^n + 1$ prím, akkor $n$-nek nincs $1$-nél nagyobb páratlan osztója, azaz $n$ kettőhatvány. $\blacksquare$ (A $2^{2^k} + 1$ alakú prímek a Fermat-prímek.)
+*(Az állítás $n \ge 1$ pozitív egészekre vonatkozik: $n = 1 = 2^0$ esetén $2^1 + 1 = 3$ prím. Megjegyezzük, hogy $n = 0$-ra $2^0 + 1 = 2$ szintén prím, bár $0$ nem kettőhatvány.)*
+
+Bizonyítsunk ismét **kontrapozícióval**: tegyük fel, hogy $n \ge 1$ **nem** kettőhatvány, és mutassuk meg, hogy ekkor $2^n + 1$ összetett!
+
+1. Ha $n \ge 1$ nem $2$-hatvány, akkor a számelmélet alaptétele szerint $n$ prímtényezős felbontásában szerepel legalább egy **páratlan prímosztó** (vagyis $n = 2^a \cdot m$, ahol $a \ge 0$ és $m \ge 3$ **páratlan** egész szám).
+2. Írjuk fel $n$-t $n = m \cdot k$ alakban, ahol $k = 2^a \ge 1$ és $m \ge 3$ páratlan! Ekkor:
+   $$2^n + 1 = 2^{mk} + 1 = (2^k)^m + 1^m.$$
+3. Mivel $m$ **páratlan**, ezért $(-1)^m = -1$, így az 5. feladat $x^m - y^m$ azonosságába $x = 2^k$ és $y = -1$-et helyettesítve:
+   $$(2^k)^m + 1 = (2^k)^m - (-1)^m = (2^k + 1)\left((2^k)^{m-1} - (2^k)^{m-2} + \dots - 2^k + 1\right).$$
+4. Ellenőrizzük, hogy $2^k + 1$ valódi osztó-e:
+   - Mivel $k \ge 1$, azért $2^k + 1 \ge 2^1 + 1 = 3 > 1$.
+   - Mivel $m \ge 3$, azért $k < mk = n$, így $2^k + 1 < 2^n + 1$.
+
+Tehát $2^n + 1$ rendelkezik egy valódi pozitív osztóval, vagyis **összetett szám**!
+Következésképpen, ha $2^n + 1$ prímszám ($n \ge 1$), akkor $n$-nek nem lehet $1$-nél nagyobb páratlan osztója, azaz $n$ csak kettőhatvány ($n = 2^a$) lehet. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — páratlan kitevős összeg szorzattá bontása.** Páratlan $m$-re $x^m + y^m = (x + y)(x^{m-1} - x^{m-2}y + \dots + y^{m-1})$, mert $x \equiv -y \pmod{x + y}$, és páratlan hatványnál $(-y)^m = -y^m$. Ha $n$-nek van páratlan $m > 1$ osztója, a $2^n + 1$ szám valódi osztót kap. A kitevő tehát csak kettőhatvány lehet (Fermat-számok).
+**Elméleti háttér — Fermat-számok, Euler ellenpéldája és a szabályos sokszögek szerkeszthetősége.**
+
+1. Az $F_k = 2^{2^k} + 1$ ($k \ge 0$) számokat **Fermat-számoknak** nevezzük. Fermat sejtése az volt, hogy minden $F_k$ prím, hiszen:
+   $$F_0 = 3,\quad F_1 = 5,\quad F_2 = 17,\quad F_3 = 257,\quad F_4 = 65537$$
+   mind prímszámok! Azonban közel száz évvel később **Euler** megmutatta, hogy már az $F_5$ sem prím:
+   $$F_5 = 2^{32} + 1 = 4\,294\,967\,297 = 641 \cdot 6\,700\,417.$$
+   Azóta rengeteg $F_k$-ról derült ki, hogy összetett, és ma is az a sejtés, hogy $F_0, \dots, F_4$-en kívül nincs több Fermat-prím.
+2. **Kapcsolat a geometriával (Gauss–Wantzel-tétel):** Egy szabályos $N$-szög pontosan akkor szerkeszthető meg körzővel és vonalzóval, ha $N = 2^r p_1 p_2 \cdots p_s$ alakú, ahol $p_1, \dots, p_s$ páronként különböző **Fermat-prímek**!
 :::
+
+---
 
 ## 8. feladat
 
@@ -485,19 +1208,47 @@ Legyenek $f, g, h \in \mathbb{R}[x]$ tetszőleges valós együtthatós polinomok
 
 **Megoldás.**
 
-Definíció: $f \mid g$, ha van $h \in \mathbb{R}[x]$, hogy $g = fh$.
+Emlékezzünk az oszthatóság definíciójára az $\mathbb{R}[x]$ polinomgyűrűben: két $u, v \in \mathbb{R}[x]$ polinomra $u \mid v$ pontosan akkor teljesül, ha létezik olyan $q \in \mathbb{R}[x]$ polinom, amelyre $v = u \cdot q$.
 
-(1) $f = f \cdot 1$.
+**(1) Reflexivitás ($f \mid f$):**
+Az $\mathbb{R}[x]$ gyűrű egységeleme a $1$ konstans polinom ($1 \in \mathbb{R}[x]$). Mivel $f = f \cdot 1$, a definíció szerint (választva $q = 1$-et) teljesül, hogy $f \mid f$. *(Ez a nullpolinomra is igaz: $0 = 0 \cdot 1$, tehát $0 \mid 0$.)*
 
-(2) $g = fu$, $h = gv$ $\Rightarrow$ $h = f(uv)$.
+**(2) Tranzitivitás ($f \mid g$ és $g \mid h \implies f \mid h$):**
+A feltételek miatt léteznek olyan $u, v \in \mathbb{R}[x]$ polinomok, amelyekre:
+$$g = f \cdot u \qquad \text{és} \qquad h = g \cdot v.$$
+Helyettesítsük be $g$-t a második egyenletbe, és használjuk a polinomszorzás asszociativitását:
+$$h = (f \cdot u) \cdot v = f \cdot (u \cdot v).$$
+Mivel $\mathbb{R}[x]$ zárt a szorzásra, $q = uv \in \mathbb{R}[x]$, így $f \mid h$.
 
-(3) $g = fu$, $h = fv$ $\Rightarrow$ $g + h = f(u + v)$.
+**(3) Összegre való zártság ($f \mid g$ és $f \mid h \implies f \mid g + h$):**
+A feltételek miatt léteznek olyan $u, v \in \mathbb{R}[x]$ polinomok, amelyekre:
+$$g = f \cdot u \qquad \text{és} \qquad h = f \cdot v.$$
+Adjuk össze a két egyenletet, és használjuk a disztributivitást:
+$$g + h = fu + fv = f(u + v).$$
+Mivel $u + v \in \mathbb{R}[x]$, ezért $f \mid g + h$.
 
-(4) $g = fu$ $\Rightarrow$ $kg = f(ku)$ és $kg = (kf)u$. Megfordítva, ha $kg = (kf)u$, akkor $k(g - fu) = 0$. Mivel $\mathbb{R}[x]$ nullosztómentes (két nem nulla polinom szorzatának foka a fokszámok összege, így nem nulla), és $k \neq 0$, ezért $g - fu = 0$, azaz $f \mid g$. $\blacksquare$
+**(4) Szorzás és egyszerűsítés:**
+- **Első irány ($f \mid g \implies f \mid kg$ és $kf \mid kg$):**
+  Mivel $f \mid g$, létezik $u \in \mathbb{R}[x]$, hogy $g = fu$. Szorozzuk meg mindkét oldalt a tetszőleges $k \in \mathbb{R}[x]$ polinommal, és használjuk az $\mathbb{R}[x]$ szorzásának asszociativitását és kommutativitását:
+  $$kg = k(fu) = f(ku) \implies f \mid kg,$$
+  $$kg = k(fu) = (kf)u \implies kf \mid kg.$$
+- **Megfordítás ($k \neq 0$ és $kf \mid kg \implies f \mid g$):**
+  Mivel $kf \mid kg$, létezik $u \in \mathbb{R}[x]$, hogy $kg = (kf)u = k(fu)$.
+  Rendezzük egy oldalra és emeljük ki $k$-t:
+  $$k(g - fu) = 0.$$
+  Mivel az $\mathbb{R}[x]$ polinomgyűrű **nullosztómentes** (két nem nulla polinom szorzatának foka $\deg(AB) = \deg A + \deg B \ge 0$, tehát nem lehet a nullpolinom!), és feltételünk szerint $k \neq 0$ (nem a nullpolinom), a másik tényező szükségszerűen a nullpolinom:
+  $$g - fu = 0 \implies g = fu.$$
+  Tehát $f \mid g$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — oszthatóság integritástartományban.** Az oszthatóság definíciója ($f \mid g \iff \exists h: g = fh$) bármely kommutatív gyűrűben értelmes; a reflexivitás, tranzitivitás és a lineáris kombinációra való zártság a definícióból közvetlenül adódik. Az **egyszerűsítés** ($kf \mid kg \Rightarrow f \mid g$) a **nullosztómentességen** múlik: $\mathbb R[x]$-ben a fokszám additív ($\deg(uv) = \deg u + \deg v$), így nem nulla polinomok szorzata nem nulla.
+**Elméleti háttér — az oszthatóság előrendezési relációja és a nullosztómentesség szerepe.**
+
+1. Az (1)–(3) tulajdonságok bármely kommutatív, egységelemes gyűrűben igazak, a (4) megfordításához azonban **szükség van a nullosztómentességre** (azaz arra, hogy a gyűrű **integritási tartomány** legyen)!
+   *Ellenpélda nullosztós gyűrűben:* A $\mathbb{Z}_6$ gyűrűben $k = 2 \neq 0$, $f = 1$, $g = 4$ esetén $kf = 2$ és $kg = 8 \equiv 2 \pmod 6$, tehát $kf \mid kg$ teljesül ($2 = 2 \cdot 1$), mégis $\mathbb{Z}_6$ felett semmi nem akadályozná, ha pl. $k=2, f=3, g=1$: itt $2\cdot 3 \equiv 0$, $2\cdot 1 = 2$, az nem jó, de pl. $k=2, f=0, g=3$: $kf = 0 \mid 2\cdot 3 = 0 = kg$, holott $0 \nmid 3$! (A nem-nulla elemre példa: $\mathbb{Z}_6$-ban $2\cdot 2 = 4 \mid 2\cdot 5 = 4$, mégsem igaz, hogy $2 \mid 5$ lenne $\mathbb{Z}_6$-ban, mert $2\cdot x$ mindig páros, $5$ páratlan!)
+2. Az $\mathbb{R}[x]$ gyűrűben (mivel $\mathbb{R}$ test, tehát nullosztómentes) két nem nulla polinom fokszámára $\deg(AB) = \deg A + \deg B$, így $AB = 0 \implies A = 0$ vagy $B = 0$.
 :::
+
+---
 
 ## 9. feladat
 
@@ -505,13 +1256,56 @@ Igazoljuk, hogy végtelen sok $4k - 1$, illetve $6k - 1$ alakú prímszám van.
 
 **Megoldás.**
 
-**$4k - 1$ alakú prímek.** Tegyük fel, hogy csak véges sok van: $p_1, \dots, p_r$. Legyen $N = 4p_1 \cdots p_r - 1$. $N$ páratlan és $N \equiv 3 \pmod 4$. $N$ prímtényezői páratlanok, tehát $1$ vagy $3$ maradékúak mod 4. Ha mind $\equiv 1$ volna, a szorzatuk is $\equiv 1$ lenne; tehát van $q \mid N$ prím, $q \equiv 3 \pmod 4$. Ez nem lehet egyik $p_i$ sem, mert $p_i \mid N$ esetén $p_i \mid 4p_1\cdots p_r - N = 1$ volna. Ellentmondás.
+Mindkét állítást **indirekt módon**, Eukleidész bizonyításának módosított változatával igazoljuk.
 
-**$6k - 1$ alakú prímek.** Ugyanígy $N = 6p_1 \cdots p_r - 1 \equiv 5 \pmod 6$. $N$ relatív prím $6$-hoz, így minden prímtényezője $\equiv \pm 1 \pmod 6$; ha mind $\equiv 1$ volna, $N \equiv 1$ lenne. Tehát van $q \equiv -1 \pmod 6$ prímtényező, és ez az előzőhöz hasonlóan nem lehet egyik $p_i$ sem. $\blacksquare$
+### 1. Végtelen sok $4k - 1$ (azaz $4k + 3$) alakú prímszám van
+
+Tegyük fel indirekt módon, hogy csak **véges sok** $4k - 1$ alakú prímszám létezik; soroljuk fel mindet:
+$$p_1 = 3,\; p_2 = 7,\; p_3 = 11,\; \dots,\; p_r.$$
+*(Legalább egy van köztük, pl. a $3 = 4 \cdot 1 - 1$, tehát $r \ge 1$.)*
+
+Képezzük a következő $N$ egész számot:
+$$N = 4 \cdot p_1 p_2 \cdots p_r - 1.$$
+
+Vizsgáljuk meg az $N$ szám tulajdonságait:
+1. **Nagysága:** Mivel $r \ge 1$ és $p_1 = 3$, ezért $N \ge 4 \cdot 3 - 1 = 11 > 1$, így $N$-nek a számelmélet alaptétele szerint van prímfelbontása.
+2. **Maradéka modulo $4$:** $N = 4(p_1 \cdots p_r - 1) + 3$, vagyis $N \equiv 3 \equiv -1 \pmod 4$. Speciálisan $N$ **páratlan**, tehát $2 \nmid N$.
+3. **Prímtényezői modulo $4$:** Mivel $2 \nmid N$, az $N$ minden $q$ prímosztója páratlan, így $q \equiv 1 \pmod 4$ vagy $q \equiv 3 \pmod 4$.
+   Állítjuk, hogy $N$-nek **van** legalább egy $q \equiv 3 \pmod 4$ (azaz $4k - 1$ alakú) prímosztója!
+   Valóban: ha $N = q_1 q_2 \cdots q_s$ prímfelbontásában minden tényező $q_j \equiv 1 \pmod 4$ volna, akkor szorzatukra is:
+   $$N = q_1 q_2 \cdots q_s \equiv 1 \cdot 1 \cdots 1 = 1 \pmod 4$$
+   teljesülne, ami ellentmond annak, hogy $N \equiv 3 \pmod 4$!
+4. **Ellentmondás:** Legyen $q$ az $N$ egy $4k - 1$ alakú prímosztója. Mivel feltételeztük, hogy $p_1, \dots, p_r$ az *összes* ilyen prím, szükségszerűen $q = p_i$ valamely $i \in \{1, \dots, r\}$-re.
+   Ekkor azonban $p_i \mid N$ és $p_i \mid 4p_1 \cdots p_r$ is igaz, ezért a különbségüket is osztja:
+   $$p_i \mid 4p_1 \cdots p_r - N = 1,$$
+   ami lehetetlen, hiszen $p_i \ge 3$.
+
+Ez az ellentmondás bizonyítja, hogy **végtelen sok $4k - 1$ alakú prímszám van**. $\blacksquare$
+
+---
+
+### 2. Végtelen sok $6k - 1$ (azaz $6k + 5$) alakú prímszám van
+
+Tegyük fel indirekt módon, hogy csak **véges sok** $6k - 1$ alakú prímszám létezik: $p_1 = 5, p_2 = 11, \dots, p_r$ ($r \ge 1$).
+Képezzük a következő számot:
+$$N = 6 \cdot p_1 p_2 \cdots p_r - 1.$$
+
+1. **Nagysága és maradéka modulo $6$:** $N \ge 6 \cdot 5 - 1 = 29 > 1$, és $N \equiv -1 \equiv 5 \pmod 6$.
+2. **Prímtényezői modulo $6$:** Mivel $N = 6(p_1 \cdots p_r) - 1$, nyilván $(N, 6) = 1$, tehát sem a $2$, sem a $3$ nem osztja $N$-et. Minden $2$-től és $3$-tól különböző prímszám $6$-tal osztva csak $1$ vagy $5$ ($-1$) maradékot adhat (mert a $0, 2, 4$ párosak, a $3$ pedig $3$-mal osztható).
+   Ha $N$ minden prímosztója $6k + 1$ alakú lenne ($q_j \equiv 1 \pmod 6$), akkor a szorzatuk is $N \equiv 1 \pmod 6$ lenne, ami ellentmond az $N \equiv 5 \pmod 6$ ténynek!
+3. **Ellentmondás:** Tehát $N$-nek van legalább egy $q \equiv 5 \equiv -1 \pmod 6$ (azaz $6k - 1$ alakú) prímosztója. A feltevés szerint $q = p_i$ valamely $i$-re, amiből $p_i \mid 6p_1 \cdots p_r - N = 1$, lehetetlen.
+
+Tehát **végtelen sok $6k - 1$ alakú prímszám is van**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — Euklidesz-típusú bizonyítás maradékosztályokkal.** Feltesszük, hogy véges sok adott alakú prím van, és ezekből olyan $N$ számot képezünk, amely (1) a vizsgált maradékosztályba esik, (2) egyik feltételezett prímmel sem osztható. Ha egy szám $\equiv -1 \pmod 4$ (vagy $6$), akkor nem lehet minden prímtényezője $\equiv 1$, mert az $\equiv 1$ osztály zárt a szorzásra — így van „új” $-1$ maradékú prímtényező.
+**Elméleti háttér — miért működik az Eukleidész-trükk $4k - 1$-re, és miért NEM működik közvetlenül $4k + 1$-re?**
+
+1. **A zárt részcsoport szerepe:** A szorzásra zárt $\equiv 1 \pmod m$ maradékosztály az oka annak, hogy egy $\not\equiv 1 \pmod m$ (és $m$-hez relatív prím) számnak kötelezően van legalább egy $\not\equiv 1 \pmod m$ prímosztója! Mivel mod $4$-ben és mod $6$-ban csak két redukált maradékosztály van ($\pm 1$), ez a „nem $1$” osztály éppen a $-1$ maradékosztály!
+2. **Mi a helyzet a $4k + 1$ prímekkel?** Ha itt $4p_1\cdots p_r + 1$-et vennénk, ez $\equiv 1 \pmod 4$, de két $4k - 1$ alakú prím szorzata is $\equiv (-1)(-1) = +1 \pmod 4$! Így az Eukleidész-trükk közvetlenül nem zárja ki, hogy a szorzat két $4k - 1$-es prím szorzata legyen. ($4k + 1$-re $(2p_1\cdots p_r)^2 + 1$ kell, ahol az $x^2 \equiv -1 \pmod q$ feltétel kizárja a $4k - 1$ prímosztókat, ld. a 6. feladatsor 9. feladatát!)
+3. **Dirichlet tétele:** Általánosan (1837), ha $\operatorname{lnko}(a, m) = 1$, akkor az $mk + a$ számtani sorozatban mindig **végtelen sok** prímszám található.
 :::
+
+---
 
 ## 10. feladat
 
@@ -525,20 +1319,69 @@ Határozzuk meg az $x$ és $y$ számjegyeket úgy, hogy teljesüljön az alábbi
 
 **Megoldás.**
 
-**(1)** $72 = 8 \cdot 9$, $(8, 9) = 1$. A 8-cal való oszthatóság az utolsó három jegytől függ: $570 + y \equiv 2 + y \pmod 8$, tehát $y = 6$. A 9-cel való oszthatóság: $4 + x + 5 + 7 + 6 = 22 + x$ osztható 9-cel, tehát $x = 5$. **Egyetlen megoldás: $45576 = 72 \cdot 633$.**
+Mindhárom feladatban az osztót két **relatív prím** tényezőre bontjuk ($m = m_1 m_2$, ahol $(m_1, m_2) = 1$), mert ekkor $m \mid N \iff m_1 \mid N$ és $m_2 \mid N$. Az $x, y \in \{0, 1, \dots, 9\}$ számjegyek.
 
-**(2)** $45 = 5 \cdot 9$. Az 5-tel való oszthatóság miatt $y \in \{0, 5\}$. A jegyösszeg $8 + x + y$.
+### (1) $72 \mid \overline{4x57y}$
 
-- $y = 0$: $8 + x \equiv 0 \pmod 9 \Rightarrow x = 1$: $51120$.
-- $y = 5$: $13 + x \equiv 0 \pmod 9 \Rightarrow x = 5$: $51525$.
+Bontsuk fel: $72 = 8 \cdot 9$, és $(8, 9) = 1$.
 
-**Megoldások: $51120$ és $51525$.**
+1. **Oszthatóság $8$-cal:** Mivel $1000$ osztható $8$-cal ($1000 = 8 \cdot 125$), egy szám pontosan akkor osztható $8$-cal, ha az utolsó három jegyéből álló szám ($\overline{57y}$) osztható $8$-cal:
+   $$\overline{57y} = 570 + y = 8 \cdot 71 + 2 + y \equiv 2 + y \pmod 8.$$
+   Mivel $0 \le y \le 9$, a $8 \mid 2 + y$ feltételből egyetlen számjegy adódik: **$y = 6$** (ellenőrzés: $576 = 8 \cdot 72$).
+2. **Oszthatóság $9$-cel:** A számjegyek összege osztható kell legyen $9$-cel:
+   $$4 + x + 5 + 7 + 6 = 22 + x \equiv 4 + x \equiv 0 \pmod 9.$$
+   Mivel $0 \le x \le 9$, innen egyetlen érték lehetséges: **$x = 5$** ($22 + 5 = 27$).
 
-**(3)** $99 = 9 \cdot 11$. 9-cel: $8 + x + 3 + 4 + y + 2 = 17 + x + y$ osztható 9-cel, tehát $x + y \in \{1, 10\}$. 11-gyel (váltakozó jegyösszeg jobbról): $2 - y + 4 - 3 + x - 8 = x - y - 5$ osztható 11-gyel, tehát $x - y \in \{5, -6\}$. Mivel $x + y$ és $x - y$ azonos paritású, csak az $(x + y, x - y) = (1, 5)$ és $(10, -6)$ párok jöhetnek szóba; az elsőből $y = -2$ adódna, ami nem számjegy, a másodikból $x = 2$, $y = 8$. **Egyetlen megoldás: $823482 = 99 \cdot 8318$.**
+*Ellenőrzés:* $45576 = 72 \cdot 633$.
+**Egyetlen megoldás:** **$x = 5,\; y = 6$** (a szám **$45576$**).
+
+---
+
+### (2) $45 \mid \overline{51x2y}$
+
+Bontsuk fel: $45 = 5 \cdot 9$, és $(5, 9) = 1$.
+
+1. **Oszthatóság $5$-tel:** Az utolsó jegy $0$ vagy $5$ lehet, tehát **$y \in \{0, 5\}$**.
+2. **Oszthatóság $9$-cel:** A számjegyek összege $5 + 1 + x + 2 + y = 8 + x + y$ osztható kell legyen $9$-cel. Vizsgáljuk meg a két esetet:
+   - **Ha $y = 0$:** $8 + x \equiv 0 \pmod 9$. Mivel $0 \le x \le 9$, az egyetlen megoldás **$x = 1$** ($8 + 1 = 9$). A szám: $51120$ ($= 45 \cdot 1136$).
+   - **Ha $y = 5$:** $8 + x + 5 = 13 + x \equiv 0 \pmod 9$. Mivel $0 \le x \le 9$, az egyetlen megoldás **$x = 5$** ($13 + 5 = 18$). A szám: $51525$ ($= 45 \cdot 1145$).
+
+**Két megoldás van:** **$(x, y) = (1, 0)$** ($51120$) és **$(x, y) = (5, 5)$** ($51525$).
+
+---
+
+### (3) $99 \mid \overline{8x34y2}$
+
+Bontsuk fel: $99 = 9 \cdot 11$, és $(9, 11) = 1$.
+
+1. **Oszthatóság $9$-cel:** A jegyek összege:
+   $$8 + x + 3 + 4 + y + 2 = 17 + x + y.$$
+   Mivel $0 \le x + y \le 18$, ezért $17 \le 17 + x + y \le 35$. Ebben az intervallumban a $9$ többszörösei a $18$ és a $27$, így:
+   $$x + y \in \{1, 10\}.$$
+2. **Oszthatóság $11$-gyel:** Jobbról balra haladva a váltakozó előjelű jegyösszeg ($10^k \equiv (-1)^k \pmod{11}$):
+   $$2 - y + 4 - 3 + x - 8 = x - y - 5.$$
+   Mivel $-9 \le x - y \le 9$, ezért $-14 \le x - y - 5 \le 4$. Ebben az intervallumban a $11$ többszörösei a $-11$ és a $0$, tehát:
+   $$x - y - 5 \in \{-11, 0\} \iff x - y \in \{-6, 5\}.$$
+3. **A két feltétel egyeztetése (paritási szűrővel!):**
+   Vegyük észre, hogy $(x + y) + (x - y) = 2x$ mindig **páros**, ezért $x + y$ és $x - y$ **azonos paritású** kell legyen!
+   - Ha $x + y = 1$ (páratlan): csak a páratlan $x - y = 5$ jöhet szóba. Összeadva: $2x = 6 \implies x = 3$, de akkor $y = 1 - 3 = -2 < 0$, nem számjegy!
+   - Ha $x + y = 10$ (páros): csak a páros $x - y = -6$ jöhet szóba. Összeadva: $2x = 4 \implies x = 2$, és $y = 10 - 2 = 8$. Mindkettő érvényes számjegy ($0 \le 2, 8 \le 9$)!
+
+*(Gyors ellenőrzés a 99-es kétjegyű-blokkos szabállyal, mivel $100 \equiv 1 \pmod{99}$: $\overline{8x} + \overline{34} + \overline{y2} = 82 + 34 + 82 = 198 = 2 \cdot 99$. És $823482 = 99 \cdot 8318$.)*
+
+**Egyetlen megoldás:** **$x = 2,\; y = 8$** (a szám **$823482$**).
 
 ::: elmelet
-**Elméleti háttér — oszthatósági szabályok és relatív prím tényezők.** Ha $m = m_1m_2$ és $(m_1, m_2) = 1$, akkor $m \mid N \iff m_1 \mid N$ és $m_2 \mid N$. A szabályok: $8$-cal az utolsó három jegy, $5$-tel az utolsó jegy, $9$-cel a jegyösszeg, $11$-gyel a **váltakozó jegyösszeg** dönt (mert $10 \equiv -1 \pmod{11}$, $10 \equiv 1 \pmod 9$, $1000 \equiv 0 \pmod 8$). Paritási megfontolások szűkítik a lehetséges párokat.
+**Elméleti háttér — az oszthatósági szabályok származtatása kongruenciával.**
+
+Minden tízes számrendszerbeli oszthatósági szabály a $N = \sum_{k=0}^r d_k 10^k$ alak modulo $m$ vizsgálatából adódik:
+1. **$2^a$ és $5^a$:** $10^a = 2^a 5^a \equiv 0 \pmod{2^a}$, így az $a$-adik hatvány feletti helyiértékek eltűnnek modulo $2^a$ (vagy $5^a$) — elég az utolsó $a$ jegyet nézni.
+2. **$3$ és $9$:** $10 \equiv 1 \pmod 9 \implies 10^k \equiv 1 \pmod 9$, így $N \equiv \sum d_k \pmod 9$ (és mod $3$).
+3. **$11$:** $10 \equiv -1 \pmod{11} \implies 10^k \equiv (-1)^k \pmod{11}$, így $N \equiv d_0 - d_1 + d_2 - d_3 + \dots \pmod{11}$.
+4. **Miért kell $(m_1, m_2) = 1$?** Ha $m_1 \mid N$ és $m_2 \mid N$, akkor $\operatorname{lkkt}(m_1, m_2) \mid N$. Csak relatív prím tényezőknél igaz, hogy $\operatorname{lkkt}(m_1, m_2) = m_1 m_2$! (Például $6 \mid N$ és $4 \mid N$-ből csak $12 \mid N$ következik, nem $24 \mid N$!)
 :::
+
+---
 
 ## 11. feladat
 
@@ -546,12 +1389,29 @@ Egy hatjegyű szám alakja $\overline{abcabc}$ (ahol $a \neq 0$). Mutassuk meg, 
 
 **Megoldás.**
 
-$$\overline{abcabc} = 1000 \cdot \overline{abc} + \overline{abc} = 1001 \cdot \overline{abc} = 7 \cdot 11 \cdot 13 \cdot \overline{abc},$$
-tehát a szám osztható 7-tel, 11-gyel és 13-mal. $\blacksquare$
+Írjuk fel az $\overline{abcabc}$ hatjegyű számot helyiértékes alakban úgy, hogy különválasztjuk az első három és az utolsó három számjegyet alkotó $\overline{abc} = 100a + 10b + c$ háromjegyű számot:
+$$\begin{aligned}
+\overline{abcabc} &= 100\,000a + 10\,000b + 1\,000c + 100a + 10b + c \\
+&= 1000(100a + 10b + c) + (100a + 10b + c) \\
+&= 1000 \cdot \overline{abc} + 1 \cdot \overline{abc} \\
+&= 1001 \cdot \overline{abc}.
+\end{aligned}$$
+Most bontsuk prímtényezőkre az $1001$ számot:
+$$1001 = 7 \cdot 143 = 7 \cdot 11 \cdot 13.$$
+Behelyettesítve:
+$$\overline{abcabc} = 7 \cdot 11 \cdot 13 \cdot \overline{abc}.$$
+Mivel $\overline{abc}$ egész szám, az $\overline{abcabc}$ szám mindig többszöröse $7$-nek, $11$-nek és $13$-nak is (sőt, az $1001$-nek is!), függetlenül az $a, b, c$ számjegyek értékétől. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — helyiértékes írás algebrai alakja.** Egy ismétlődő jegysorozat a helyiérték szerint szorzatként írható: $\overline{abcabc} = 1001 \cdot \overline{abc}$. Így elég a $1001$ prímtényezős felbontását ismerni ($7 \cdot 11 \cdot 13$), és az oszthatóság a jegyektől függetlenül adódik.
+**Elméleti háttér — az $1001$ bűvös felbontása és a hármas blokkok oszthatósági szabálya.**
+
+1. Mivel $1000 = 1001 - 1 \equiv -1 \pmod{7, 11, 13}$, minden $1000^k$ hatványra $1000^k \equiv (-1)^k \pmod{1001}$ teljesül!
+2. **Általános oszthatósági szabály $7$-re, $11$-re és $13$-ra egyszerre:** Egy tetszőleges többjegyű számot hátulról hármas blokkokra vágva ($N = B_0 + 1000 B_1 + 1000^2 B_2 + \dots$),
+   $$N \equiv B_0 - B_1 + B_2 - B_3 + \dots \pmod{1001}.$$
+   Tehát egy szám pontosan akkor osztható $7$-tel (ill. $11$-gyel vagy $13$-mal), ha a hármas blokkjainak váltakozó előjelű összege osztható $7$-tel (ill. $11$-gyel vagy $13$-mal)! Az $\overline{abcabc}$ számban $B_0 = B_1 = \overline{abc}$, így a különbség $B_0 - B_1 = 0$, ami mindhárom számmal osztható.
 :::
+
+---
 
 ## 12. feladat
 
@@ -559,16 +1419,40 @@ Egy sokszög átlóinak száma prímszám. Hány oldalú a sokszög?
 
 **Megoldás.**
 
-Egy $n$-szög átlóinak száma $\frac{n(n-3)}{2}$ ($n \ge 4$-re pozitív). Legyen ez a $p$ prím: $n(n-3) = 2p$.
+Egy $n$ oldalú (konvex, ill. egyszerű) sokszög $n$ darab csúcsa közül bármelyik kettőt összekötve összesen $\binom{n}{2} = \frac{n(n-1)}{2}$ szakaszt kapunk; ebből $n$ darab a sokszög oldala, a többi átló. Így az átlók száma:
+$$d(n) = \frac{n(n - 1)}{2} - n = \frac{n(n - 3)}{2} \qquad (n \ge 3).$$
+*(Ellenőrzés kis értékekre: $n = 3$-ra $0$ átló — nem prím; tehát $n \ge 4$.)*
 
-- Ha $n$ páros: $\frac n2 \cdot (n - 3) = p$, így vagy $\frac n2 = 1$ ($n = 2$, nem sokszög), vagy $n - 3 = 1$, azaz $n = 4$: $2$ átló, prím. ✓
-- Ha $n$ páratlan: $n \cdot \frac{n-3}{2} = p$, így $\frac{n-3}{2} = 1$, azaz $n = 5$: $5$ átló, prím. ✓ (Az $n = 1$ eset értelmetlen.)
+A feladat feltétele szerint ez egy $p$ prímszám:
+$$\frac{n(n - 3)}{2} = p \iff n(n - 3) = 2p.$$
 
-**A sokszög négyszög vagy ötszög.**
+Vizsgáljuk meg $n$ paritása szerint a két esetet (mivel az egyik tényező páros, vagy $n$, vagy $n - 3$ páratlan és a másik páros):
+
+1. **1. eset: $n$ páros** ($n = 2k$, ahol $k \ge 2$, mert $n \ge 4$).
+   Osszuk el az egyenletet $2$-vel:
+   $$\frac{n}{2} \cdot (n - 3) = p.$$
+   Itt két pozitív egész szám szorzata egyenlő a $p$ prímszámmal ($\frac{n}{2} = k \ge 2$ és $n - 3 \ge 1$). Mivel a $p$ prímszámnak csak az $1$ és a $p$ a pozitív osztója, az egyik tényező szükségszerűen $1$!
+   Mivel $\frac{n}{2} \ge 2 > 1$, csak a második tényező lehet $1$:
+   $$n - 3 = 1 \implies \mathbf{n = 4}.$$
+   *Ellenőrzés:* A négyszög átlóinak száma $\frac{4 \cdot 1}{2} = 2$, ami prímszám! ✓
+
+2. **2. eset: $n$ páratlan** ($n \ge 5$, mert $n \ge 4$).
+   Ekkor $n - 3$ páros, így $\frac{n - 3}{2} \ge 1$ egész szám, és az egyenlet:
+   $$n \cdot \frac{n - 3}{2} = p.$$
+   Ismét két pozitív egész szorzata a $p$ prím. Mivel $n \ge 5 > 1$, csak a másik tényező lehet $1$:
+   $$\frac{n - 3}{2} = 1 \implies n - 3 = 2 \implies \mathbf{n = 5}.$$
+   *Ellenőrzés:* Az ötszög átlóinak száma $\frac{5 \cdot 2}{2} = 5$, ami prímszám! ✓
+
+**A sokszög csak négyszög ($n = 4$) vagy ötszög ($n = 5$) lehet.**
 
 ::: elmelet
-**Elméleti háttér — prím mint szorzat.** Ha egy prím két pozitív egész szorzata, akkor az egyik tényező $1$ (a prím definíciója: csak $1$ és önmaga az osztója). A feladat egy szorzatra bontott diofantoszi egyenlet, ahol a paritás szerint szétválasztva derül ki, melyik tényező lehet $1$.
+**Elméleti háttér — miért olyan ritka, hogy egy négyzetes polinom prímszámot adjon?**
+
+Ha egy $Q(n)$ egész vagy fél-egész együtthatós polinom felírható két nemkonstans polinomiális tényező szorzataként (mint itt $\frac{n(n-3)}{2}$), akkor a prímszám definíciója miatt egyetlen értékben lehet prím: pontosan ott, ahol a kisebbik tényező $\pm 1$-et vesz fel (és a nagyobbik prím)!
+Ezért az olyan diofantoszi egyenletek, mint a $P(n) = p$, azonnal megoldhatók, ha $P(n)$ felbontható szorzattá! (Ezt látjuk a 13. és 14. feladatban is!)
 :::
+
+---
 
 ## 13. feladat
 
@@ -576,12 +1460,37 @@ Határozzuk meg azokat a pozitív egész $n$ számokat, amelyekre az $n^4 + n^2 
 
 **Megoldás.**
 
-$$n^4 + n^2 + 1 = (n^2 + 1)^2 - n^2 = (n^2 - n + 1)(n^2 + n + 1).$$
-Mindkét tényező pozitív, és $n^2 - n + 1 < n^2 + n + 1$. Prím csak akkor lehet, ha $n^2 - n + 1 = 1$, azaz $n = 1$ (pozitív $n$-re). Ekkor az érték $3$, prím. **Egyetlen megoldás: $n = 1$.**
+Első ránézésre $n^4 + n^2 + 1$ nem tűnik felbonthatónak, de **teljes négyzetté kiegészítéssel** (a Sophie Germain-azonosság módszerével) két négyzet különbségére hozható! Adjunk hozzá és vonjunk ki $n^2$-et:
+$$\begin{aligned}
+n^4 + n^2 + 1 &= (n^4 + 2n^2 + 1) - n^2 \\
+&= (n^2 + 1)^2 - n^2 \\
+&= \big((n^2 + 1) - n\big)\big((n^2 + 1) + n\big) \\
+&= (n^2 - n + 1)(n^2 + n + 1).
+\end{aligned}$$
+
+Vizsgáljuk meg a két tényezőt $n \in \mathbb{N}^+$ ($n \ge 1$) esetén:
+- Mindkét tényező pozitív egész: $n^2 - n + 1 = n(n - 1) + 1 \ge 1$, és $n^2 + n + 1 \ge 1 + 1 + 1 = 3$.
+- Továbbá $n \ge 1$ miatt $n^2 - n + 1 < n^2 + n + 1$.
+
+Ahhoz, hogy két pozitív egész szorzata prímszám legyen, a kisebbik tényezőnek szükségképpen $1$-nek kell lennie:
+$$n^2 - n + 1 = 1 \iff n^2 - n = 0 \iff n(n - 1) = 0.$$
+Mivel $n \ge 1$ pozitív egész, csak az **$n = 1$** jöhet szóba!
+- *Ellenőrzés ($n = 1$):* $1^4 + 1^2 + 1 = 3$, amely valóban prímszám! ✓
+- Ha $n \ge 2$, akkor $n^2 - n + 1 \ge 3$ és $n^2 + n + 1 \ge 7$, tehát a szorzat két $1$-nél nagyobb szám szorzata, vagyis összetett.
+
+**Egyetlen ilyen pozitív egész van: $n = 1$.**
 
 ::: elmelet
-**Elméleti háttér — szorzattá bontás „négyzetkiegészítéssel”.** $n^4 + n^2 + 1 = (n^2 + 1)^2 - n^2$ két négyzet különbsége, tehát $(n^2 - n + 1)(n^2 + n + 1)$. Prím csak akkor lehet, ha a kisebbik tényező $1$. Ez a „Sophie Germain-szerű” átalakítás a negyedfokú kifejezések klasszikus trükkje.
+**Elméleti háttér — szorzattá bontás „középső tag igazításával” és a Sophie Germain-azonosság.**
+
+1. **A trükk mechanizmusa:** A $x^4 + ax^2 + b^2$ alakú páros kitevős kifejezéseknél kiegészítjük $(x^2 + b)^2 = x^4 + 2bx^2 + b^2$-re:
+   $$x^4 + ax^2 + b^2 = (x^2 + b)^2 - (2b - a)x^2.$$
+   Ha $2b - a$ négyzetszám (itt $b = 1, a = 1 \implies 2b - a = 1 = 1^2$), azonnal két négyzet különbsége adódik!
+2. **Híres rokona — a Sophie Germain-azonosság:** Az $a^4 + 4b^4$ kifejezés hasonlóan bontódik fel $(a^2 + 2b^2)^2 - (2ab)^2 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)$ alakra (ezért $n^4 + 4$ csak $n = 1$-re prím!).
+3. **Polinomként $\mathbb{C}$ fölött:** Az $x^4 + x^2 + 1 = \frac{x^6 - 1}{x^2 - 1} = \Phi_3(x)\Phi_6(x)$ a harmadik és hatodik körosztási polinom szorzata ($\Phi_3(x) = x^2 + x + 1$, $\Phi_6(x) = x^2 - x + 1$)!
 :::
+
+---
 
 ## 14. feladat
 
@@ -589,11 +1498,29 @@ Melyek azok a $p$ prímszámok, amelyek felírhatók $p = n^3 - 1$ alakban, ahol
 
 **Megoldás.**
 
-$n^3 - 1 = (n - 1)(n^2 + n + 1)$. $n \ge 2$-re $n^2 + n + 1 \ge 7 > 1$, így prím csak $n - 1 = 1$, azaz $n = 2$ esetén lehet: $p = 7$. ($n = 0, 1$ nem ad prímet.) **Egyetlen ilyen prím: $p = 7$.**
+Az $n^3 - 1$ kifejezés az 5. feladat azonossága szerint szorzattá bontható:
+$$n^3 - 1 = (n - 1)(n^2 + n + 1).$$
+
+Vizsgáljuk meg $n \in \mathbb{N}$ értékeit ($n = 0, 1, 2, \dots$):
+- Ha $n = 0$: $0^3 - 1 = -1$ (nem prímszám).
+- Ha $n = 1$: $1^3 - 1 = 0$ (nem prímszám).
+- Ha $n \ge 2$: mindkét tényező pozitív egész, és:
+  $$n - 1 \ge 1, \qquad n^2 + n + 1 \ge 2^2 + 2 + 1 = 7 > 1.$$
+  Mivel két pozitív egész szorzata csak úgy lehet $p$ prímszám, ha a kisebbik tényező $1$, ezért szükségképpen:
+  $$n - 1 = 1 \implies n = 2.$$
+  Ekkor $p = 2^3 - 1 = 7$, amely valóban prímszám! ✓
+
+*(Ha $n \ge 3$, akkor $n - 1 \ge 2$ és $n^2 + n + 1 \ge 13$, így $n^3 - 1$ összetett.)*
+
+**Egyetlen ilyen prímszám létezik: $p = 7$** (amely $n = 2$-re adódik).
 
 ::: elmelet
-**Elméleti háttér — $n^3 - 1$ szorzattá bontása.** $n^3 - 1 = (n - 1)(n^2 + n + 1)$ (az 5. feladat azonossága). Prímnél az egyik tényező $1$; mivel a második mindig nagy, az elsőnek kell $1$-nek lennie.
+**Elméleti háttér — az $n^k - 1$ alakú prímek.**
+
+Általánosan, ha $p = n^k - 1$ prímszám ($k \ge 2$, $n \in \mathbb{N}$), akkor $n - 1 \mid n^k - 1$ miatt vagy $n - 1 = 1$ (azaz $n = 2$, és akkor Mersenne-prímet kapunk: $p = 2^k - 1$), vagy $n - 1 = p$, de $n \ge 2$ esetén $n^k - 1 > n - 1$ minden $k \ge 2$-re! Tehát $k \ge 2$-re az $n^k - 1$ alakú prímek **kizárólag** a $2^k - 1$ Mersenne-prímek lehetnek!
 :::
+
+---
 
 ## 15. feladat
 
@@ -601,18 +1528,41 @@ Adjuk meg az összes olyan $n$ természetes számot, amelyre az $n^2 + 5n + 13$ 
 
 **Megoldás.**
 
-Legyen $E = n^2 + 5n + 13$, $n \ge 0$. Ekkor
-$$E - (n+2)^2 = n + 9 > 0, \qquad (n+3)^2 - E = n - 4, \qquad (n+4)^2 - E = 3n + 3 > 0.$$
+Jelölje $E(n) = n^2 + 5n + 13$, ahol $n \in \mathbb{N}$ ($n \ge 0$). Két klasszikus módszert is mutatunk: a szomszédos négyzetszámok közé szorítást és a szorzattá bontást!
 
-- Ha $n > 4$: $(n+2)^2 < E < (n+3)^2$, két szomszédos négyzetszám közé esik, nem négyzetszám.
-- Ha $n < 4$: $(n+3)^2 < E < (n+4)^2$, szintén nem négyzetszám.
-- Ha $n = 4$: $E = 49 = 7^2$. ✓
+**1. módszer (szomszédos négyzetszámok közé szorítással):**
+Vegyük észre, hogy $(n + 2)^2 = n^2 + 4n + 4$ és $(n + 3)^2 = n^2 + 6n + 9$ nagyon közel állnak $E(n) = n^2 + 5n + 13$-hoz! Hasonlítsuk össze $E(n)$-t $(n + 2)^2$-tel, $(n + 3)^2$-tel és $(n + 4)^2$-tel:
+$$\begin{aligned}
+E(n) - (n + 2)^2 &= (n^2 + 5n + 13) - (n^2 + 4n + 4) = n + 9, \\
+(n + 3)^2 - E(n) &= (n^2 + 6n + 9) - (n^2 + 5n + 13) = n - 4, \\
+(n + 4)^2 - E(n) &= (n^2 + 8n + 16) - (n^2 + 5n + 13) = 3n + 3.
+\end{aligned}$$
+Mivel $n \ge 0$:
+- Mindig $n + 9 > 0$ és $3n + 3 > 0$, tehát minden $n \ge 0$-ra $(n + 2)^2 < E(n) < (n + 4)^2$.
+- Ebből rögtön következik, hogy ha $E(n)$ négyzetszám, akkor az $n + 2$ és $n + 4$ közötti egyetlen egész négyzetével, vagyis **csak $(n + 3)^2$-nel lehet egyenlő**!
+  *(Vagy esetszétválasztással: ha $n > 4$, akkor $(n+2)^2 < E(n) < (n+3)^2$, két szomszédos négyzetszám közé esik; ha $0 \le n < 4$, akkor $(n+3)^2 < E(n) < (n+4)^2$, szintén két szomszédos négyzetszám közé esik!)*
+- Az egyetlen lehetséges eset tehát $E(n) = (n + 3)^2 \iff n - 4 = 0 \iff \mathbf{n = 4}$.
+- *Ellenőrzés:* $n = 4$-re $E(4) = 4^2 + 5 \cdot 4 + 13 = 16 + 20 + 13 = 49 = 7^2$. ✓
 
-**Egyetlen megoldás: $n = 4$.**
+**2. módszer (teljes négyzetté kiegészítéssel és szorzattá bontással):**
+Legyen $n^2 + 5n + 13 = k^2$ ($k \ge 0$ egész). Szorozzuk meg az egyenletet $4$-gyel, hogy elkerüljük a törteket, és alakítsuk teljes négyzetté:
+$$4n^2 + 20n + 52 = 4k^2 \iff (2n + 5)^2 + 27 = (2k)^2 \iff (2k - 2n - 5)(2k + 2n + 5) = 27.$$
+Mivel $n \ge 0$ és $k \ge 0$, a második tényező biztosan pozitív: $2k + 2n + 5 \ge 5$, és nagyobb az elsőnél ($2k - 2n - 5 < 2k + 2n + 5$). A $27$ pozitív szorzatfelbontásai ($A \cdot B = 27$, $A < B$):
+1. $2k - 2n - 5 = 1$, $2k + 2n + 5 = 27$: kivonva $4n + 10 = 26 \implies n = 4$ ($k = 7$). ✓
+2. $2k - 2n - 5 = 3$, $2k + 2n + 5 = 9$: kivonva $4n + 10 = 6 \implies n = -1 \notin \mathbb{N}$.
+*(Megjegyzés: ha negatív $n$-eket is megengednénk az egész számok körében, $n = -1$-re $9 = 3^2$, $n = -4$-re $9 = 3^2$, $n = -9$-re $49 = 7^2$ adódna.)*
+
+**Egyetlen természetes szám megoldás van: $n = 4$.**
 
 ::: elmelet
-**Elméleti háttér — négyzetszámok közé szorítás.** Ha egy egész kifejezés két szomszédos négyzetszám **közé esik** ($k^2 < E < (k+1)^2$), akkor nem lehet négyzetszám. Ezért összehasonlítjuk $(n + c)^2$-tel különböző $c$-kre, és csak véges sok kivételes $n$ marad, amelyeket egyenként ellenőrzünk.
+**Elméleti háttér — négyzetszámok közötti távolság és kvadratikus diofantoszi egyenletek.**
+
+Két szomszédos négyzetszám, $m^2$ és $(m + 1)^2$ különbsége $2m + 1$, ami $m \to \infty$-nel a végtelenbe tart. Emiatt egy $n^2 + bn + c$ főegyütthatós másodfokú kifejezés $n$ nagy értékeire **szükségszerűen** két szomszédos négyzetszám közé szorul, hacsak nem azonosan teljes négyzet ($D = b^2 - 4c = 0$)!
+- A **szorításos módszer** $n$ nagy értékeit egyetlen csapással kizárja.
+- A **$4$-gyel szorzás és $(2k)^2 - (2n+b)^2 = 4c - b^2$ szorzatfelbontás** pedig azért működik mindig $a = 1$-re, mert a két tényező különbsége vagy összege kiküszöböli $k$-t, és a konstans véges sok osztópárra bontása **minden** $n \in \mathbb{Z}$ megoldást megtalál!
 :::
+
+---
 
 ## 16. feladat
 
@@ -620,17 +1570,36 @@ Bizonyítsuk be, hogy $30 \mid n^5 - n$ minden $n$ egész számra.
 
 **Megoldás.**
 
-$n^5 - n = n(n^4 - 1) = (n - 1)n(n + 1)(n^2 + 1)$.
+Bontsuk $30$-at páronként relatív prím tényezőkre:
+$$30 = 2 \cdot 3 \cdot 5.$$
+Mivel $2, 3, 5$ páronként relatív prímek, elég külön-külön belátnunk, hogy $2 \mid n^5 - n$, $3 \mid n^5 - n$ és $5 \mid n^5 - n$.
 
-- **2-vel osztható:** $n(n-1)$ két szomszédos egész szorzata.
-- **3-mal osztható:** $(n-1)n(n+1)$ három szomszédos egész szorzata.
-- **5-tel osztható:** ha $n \equiv 0, \pm1 \pmod 5$, akkor $n$, $n - 1$ vagy $n + 1$ osztható 5-tel; ha $n \equiv \pm 2$, akkor $n^2 + 1 \equiv 5 \equiv 0$. (Vagy a kis Fermat-tétel: $n^5 \equiv n \pmod 5$.)
+Alakítsuk szorzattá az $n^5 - n$ kifejezést:
+$$n^5 - n = n(n^4 - 1) = n(n^2 - 1)(n^2 + 1) = (n - 1)n(n + 1)(n^2 + 1).$$
 
-Mivel $2, 3, 5$ páronként relatív prímek, $30 \mid n^5 - n$. $\blacksquare$
+1. **Oszthatóság $2$-vel:**
+   A szorzat tartalmazza az $n(n - 1)$ tényezőt, amely két egymást követő egész szám szorzata; ezek közül egyik biztosan páros, így $2 \mid n^5 - n$.
+2. **Oszthatóság $3$-mal:**
+   A szorzat tartalmazza az $(n - 1)n(n + 1)$ három egymást követő egész szám szorzatát; három szomszédos egész között pontosan egy osztható $3$-mal, így $3 \mid n^5 - n$.
+3. **Oszthatóság $5$-tel:**
+   *1. út (maradékosztályokkal):* Vizsgáljuk meg $n$ lehetséges maradékait $5$-tel osztva ($n \equiv 0, \pm 1, \pm 2 \pmod 5$):
+   - Ha $n \equiv 0 \pmod 5$, akkor $5 \mid n$.
+   - Ha $n \equiv 1 \pmod 5$, akkor $5 \mid n - 1$.
+   - Ha $n \equiv -1 \pmod 5$, akkor $5 \mid n + 1$.
+   - Ha $n \equiv \pm 2 \pmod 5$, akkor $n^2 + 1 \equiv (\pm 2)^2 + 1 = 5 \equiv 0 \pmod 5$, tehát $5 \mid n^2 + 1$.
+   Minden lehetséges maradék esetén a négy tényező valamelyike osztható $5$-tel, így $5 \mid n^5 - n$.
+   *(2. út — kis Fermat-tétel: mivel $5$ prím, minden $n \in \mathbb{Z}$-re $n^5 \equiv n \pmod 5$.)*
+
+Mivel a $2$, a $3$ és az $5$ is osztja $n^5 - n$-et, és $(2, 3) = (2, 5) = (3, 5) = 1$, a szorzatuk is osztja: **$30 \mid n^5 - n$**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — oszthatóság relatív prím tényezőkre bontva.** $30 = 2 \cdot 3 \cdot 5$, és páronként relatív prím számokkal való oszthatóságból a szorzattal való oszthatóság következik. Egymást követő egészek szorzatában mindig van $k$-val osztható ($k$ szomszédos egész között). Az $5$-tel való oszthatósághoz maradékosztályonkénti vizsgálat vagy a **kis Fermat-tétel** ($n^p \equiv n \pmod p$) kell.
+**Elméleti háttér — az $n^p - n$ oszthatósága és a kis Fermat-tétel.**
+
+1. Mivel $n^5 - n = n(n - 1)(n + 1)(n^2 + 1)$, ha $5 \nmid n^2 + 1$ (vagyis maradékosztályok nélkül nézzük): $5$ egymást követő szám közül valamelyik osztható $5$-tel; ha az nem $n-1, n, n+1$, akkor $n \equiv \pm 2 \pmod 5$, de ekkor $(n-2)(n+2) = n^2 - 4 \equiv n^2 + 1 \pmod 5$ osztható $5$-tel! (Vagyis $n^5 - n \equiv (n-2)(n-1)n(n+1)(n+2) \pmod 5$, öt szomszédos egész szorzata!)
+2. **Általánosítás (kis Fermat-tétel):** Minden $p$ prímszámra és minden $n \in \mathbb{Z}$-re $p \mid n^p - n$. Speciálisan ha egy számra csak páronként különböző $p_i$ prímek szorzata, $M = \prod p_i$ az osztó, akkor $M \mid n^k - n$ pontosan akkor teljesül minden $n$-re, ha $(p_i - 1) \mid (k - 1)$ minden $i$-re (itt $k = 5$: $1 \mid 4$, $2 \mid 4$, $4 \mid 4$, ezért osztja a $2 \cdot 3 \cdot 5 = 30$ minden $n$-re az $n^5 - n$-et!).
 :::
+
+---
 
 ## 17. feladat
 
@@ -638,12 +1607,38 @@ Igazoljuk, hogy ha $17 \mid 2a + 3b$, akkor $17 \mid 9a + 5b$ is teljesül.
 
 **Megoldás.**
 
+Célunk, hogy a $9a + 5b$ kifejezést előállítsuk $(2a + 3b)$ egy egész többszörösének és egy $17$-tel osztható tagnak az összegeként (vagy különbségeként)!
+
+**Hogyan találjuk meg a megfelelő $c$ szorzót?**
+Olyan $c \in \mathbb{Z}$ számot keresünk, amelyre $c(2a + 3b) \equiv 9a + 5b \pmod{17}$ minden $a, b$-re, azaz:
+$$2c \equiv 9 \pmod{17} \qquad \text{és} \qquad 3c \equiv 5 \pmod{17}.$$
+- Az első kongruenciából: $9 \equiv 9 + 17 = 26 \pmod{17}$, így $2c \equiv 26 \pmod{17} \implies c \equiv 13 \pmod{17}$ (mivel $(2, 17) = 1$, oszthatunk $2$-vel).
+- Ellenőrizzük a második kongruenciát $c = 13$-ra: $3 \cdot 13 = 39 = 2 \cdot 17 + 5 \equiv 5 \pmod{17}$! Teljesül! (Vagy $c = -4$-et is választhatunk, mert $13 \equiv -4 \pmod{17}$.)
+
+**A konkrét azonosság:**
+Számoljuk ki $13(2a + 3b)$ és $9a + 5b$ különbségét:
+$$13(2a + 3b) - (9a + 5b) = (26a + 39b) - (9a + 5b) = 17a + 34b = 17(a + 2b).$$
+Átrendezve:
 $$9a + 5b = 13(2a + 3b) - 17(a + 2b).$$
-(Ellenőrzés: $26a - 17a = 9a$, $39b - 34b = 5b$.) Ha $17 \mid 2a + 3b$, akkor a jobb oldal mindkét tagja osztható 17-tel, tehát $17 \mid 9a + 5b$. $\blacksquare$ (A $13$ szorzót úgy kapjuk, hogy $13 \cdot 2 \equiv 9$ és $13 \cdot 3 \equiv 5 \pmod{17}$.)
+*(Alternatív felírás $c = -4$-gyel: $9a + 5b = -4(2a + 3b) + 17(a + b)$!)*
+
+Ha tehát $17 \mid 2a + 3b$, akkor a jobb oldal mindkét tagja osztható $17$-tel, így a különbségük is osztható $17$-tel: **$17 \mid 9a + 5b$**. $\blacksquare$
+
+*(Megjegyzés: az implikáció megfordítása is igaz! Mivel $(13, 17) = 1$, pontosan akkor osztható $17$-tel a $9a + 5b$, ha $2a + 3b$ az. Például $2(9a + 5b) + 7(2a + 3b)$ helyett $-9(9a+5b) = -81a - 45b \equiv 4a + 6b = 2(2a+3b) \pmod{17}$, vagy egyszerűen $4(9a + 5b) = 36a + 20b = (2a + 3b) + 17(2a + b)$, és $(4, 17) = 1$!)*
 
 ::: elmelet
-**Elméleti háttér — lineáris kombináció és kongruencia.** Ha $d \mid x$ és $d \mid y$, akkor $d$ osztja $x$ és $y$ minden egész együtthatós lineáris kombinációját. A szorzót úgy keressük meg, hogy modulo $17$ számolunk: olyan $c$ kell, amelyre $c(2a + 3b) \equiv 9a + 5b \pmod{17}$, azaz $2c \equiv 9$ és $3c \equiv 5$ — ez a $2$ inverzével ($9$) megoldható, és a két feltétel konzisztens.
+**Elméleti háttér — lineáris kifejezések ekvivalens oszthatósága modulo $p$.**
+
+Legyen $p$ prím (itt $p = 17$). Két $A a + B b$ és $C a + D b$ lineáris kifejezés pontosan akkor adja ugyanazt az oszthatósági feltételt modulo $p$ minden $(a, b)$-re (azaz $p \mid Aa + Bb \iff p \mid Ca + Db$), ha a két vektor $(\overline{A}, \overline{B})$ és $(\overline{C}, \overline{D})$ a $\mathbb{Z}_p^2$ kétdimenziós térben arányos egymással (és egyik sem a nullvektor), vagyis ha az együtthatók determinánsa osztható $p$-vel:
+$$\begin{vmatrix} A & B \\ C & D \end{vmatrix} = AD - BC \equiv 0 \pmod p.$$
+Ellenőrizzük itt:
+$$2 \cdot 5 - 3 \cdot 9 = 10 - 27 = -17 \equiv 0 \pmod{17}!$$
+Pontosabban látszik is a bizonyítás egyből ebből a determinánsból:
+$$2(9a + 5b) - 9(2a + 3b) = -17b \implies 2(9a + 5b) = 9(2a + 3b) - 17b!$$
+Mivel $17 \mid 2(9a + 5b)$ és $\operatorname{lnko}(2, 17) = 1$, az Euklideszi lemma miatt azonnal következik $17 \mid 9a + 5b$! Ez a determináns-trükk minden hasonló feladatot másodpercek alatt megold.
 :::
+
+---
 
 ## 18. feladat
 
@@ -651,13 +1646,31 @@ Bizonyítsuk be, hogy ha $37 \mid \overline{abc}$, akkor $37 \mid \overline{bca}
 
 **Megoldás.**
 
-$\overline{abc} = 100a + 10b + c$ és $\overline{bca} = 100b + 10c + a$. Ekkor
-$$10 \cdot \overline{abc} = 1000a + 100b + 10c = 999a + \overline{bca}.$$
-Mivel $999 = 27 \cdot 37$, ezért $\overline{bca} = 10 \cdot \overline{abc} - 999a$ osztható 37-tel, ha $\overline{abc}$ az. $\blacksquare$
+Írjuk fel mindkét háromjegyű számot helyiértékes alakban:
+$$\overline{abc} = 100a + 10b + c, \qquad \overline{bca} = 100b + 10c + a.$$
+
+Szorozzuk meg $\overline{abc}$-t $10$-zel, hogy a $b$ és $c$ jegyek pontosan a $\overline{bca}$-beli helyiértékükre kerüljenek:
+$$10 \cdot \overline{abc} = 1000a + 100b + 10c.$$
+Vegyük észre, hogy $1000a = 999a + a$, így:
+$$10 \cdot \overline{abc} = 999a + (100b + 10c + a) = 999a + \overline{bca}.$$
+Számoljuk ki $999$ és $37$ kapcsolatát:
+$$999 = 9 \cdot 111 = 9 \cdot (3 \cdot 37) = 27 \cdot 37.$$
+Fejezzük ki tehát $\overline{bca}$-t:
+$$\overline{bca} = 10 \cdot \overline{abc} - 27 \cdot 37 \cdot a.$$
+Ha $37 \mid \overline{abc}$, akkor a jobb oldal mindkét tagja osztható $37$-tel, következésképpen a különbségük is osztható $37$-tel, azaz **$37 \mid \overline{bca}$**. $\blacksquare$
+
+*(Ugyanezt az eltolást még egyszer megismételve $37 \mid \overline{cab}$ is következik, tehát a számjegyek bármely ciklikus permutációja megőrzi a $37$-tel való oszthatóságot — például $37 \mid 148 \implies 37 \mid 481$ és $37 \mid 814$, sőt $37 \mid 037 \implies 37 \mid 370 \implies 37 \mid 703 = 37 \cdot 19$.)*
 
 ::: elmelet
-**Elméleti háttér — ciklikus jegyeltolás.** A helyiértékekkel: $10 \cdot \overline{abc} = 1000a + \overline{bca}$, és $1000 \equiv 1 \pmod{37}$ (mert $999 = 27 \cdot 37$). Így $\overline{bca} \equiv 10 \cdot \overline{abc} \pmod{37}$, és az oszthatóság öröklődik. Általában: ha $10^k \equiv 1 \pmod m$, akkor a $k$ jegyű számok ciklikus eltolása megtartja az $m$-mel való oszthatóságot.
+**Elméleti háttér — miért működik ez a 37-tel (és 27-tel) 3 jegyű számokra?**
+
+1. A $3$-jegyű számok ciklikus eltolása matematikailag a $10$-zel való szorzás modulo $999$:
+   $$\overline{bca} \equiv 10 \cdot \overline{abc} \pmod{999}.$$
+   Ezért **minden** olyan $m$ osztóra, amely osztja $999 = 3^3 \cdot 37$-et (vagyis $m \in \{3, 9, 27, 37, 111, 333, 999\}$), teljesül, hogy $m \mid \overline{abc} \implies m \mid \overline{bca}$! (Sőt, mivel $(10, 999) = 1$, pontosan ekvivalens: $m \mid \overline{abc} \iff m \mid \overline{bca}$.)
+2. Általában: $k$-jegyű számok ciklikus eltolása pontosan azoknál az $m$ osztóknál őrzi meg az $m$-mel való oszthatóságot, amelyek osztják $10^k - 1$-et (vagy ha csak az egyirányú implikáció kell, a $10$ relatív prímsége nélkül is elég $m \mid 10^k - 1$).
 :::
+
+---
 
 ## 19. feladat
 
@@ -665,11 +1678,31 @@ Mely $p$ pozitív egész számokra lehet $p$, $p + 2$ és $p + 4$ egyszerre prí
 
 **Megoldás.**
 
-A $p$, $p + 2$, $p + 4$ számok mod 3 maradékai $p$, $p + 2$, $p + 1$ – ezek az összes maradékot kiadják, így pontosan egyikük osztható 3-mal. Hogy mindhárom prím legyen, az az egyik csak a $3$ lehet: $p = 3$ (ekkor $3, 5, 7$ – mind prím), $p + 2 = 3$ esetén $p = 1$ nem prím, $p + 4 = 3$ lehetetlen. **Egyetlen megoldás: $p = 3$.**
+Vizsgáljuk meg a $p$, $p + 2$ és $p + 4$ számok **$3$-as osztási maradékait**!
+Mivel $2 \equiv 2 \pmod 3$ és $4 \equiv 1 \pmod 3$, a három szám maradéka modulo $3$:
+- ha $p \equiv 0 \pmod 3$, akkor a maradékok: $0, 2, 1$;
+- ha $p \equiv 1 \pmod 3$, akkor a maradékok: $1, 0, 2$;
+- ha $p \equiv 2 \pmod 3$, akkor a maradékok: $2, 1, 0$.
+
+Tehát bármely $p$ egész számra a $p, p + 2, p + 4$ számok teljes maradékrendszert alkotnak modulo $3$, azaz **pontosan az egyikük osztható $3$-mal**!
+
+Ha egy prímszám osztható $3$-mal, akkor az a prímszám szükségképpen csak maga a **$3$** lehet (mert a $3$-nál nagyobb többszörösei összetettek). Így három lehetőség van:
+1. **$p = 3$:** Ekkor a három szám $3, 5, 7$, amelyek **mind prímszámok**! ✓
+2. **$p + 2 = 3$:** Ekkor $p = 1$, ami **nem prímszám**. ✗
+3. **$p + 4 = 3$:** Ekkor $p = -1$, ami nem pozitív egész (és nem prím). ✗
+
+**Egyetlen ilyen szám van: $p = 3$** (a prímhármas: $3, 5, 7$).
 
 ::: elmelet
-**Elméleti háttér — teljes maradékrendszer.** Három szám, amelyek $3$-mal osztva különböző maradékot adnak, közül pontosan egy osztható $3$-mal. Ha mindháromnak prímnek kell lennie, az a szám csak a $3$ lehet. Ilyen „maradékosztályos” érvelés sok prímes feladat kulcsa.
+**Elméleti háttér — teljes maradékrendszerek és prímszám-konstellációk.**
+
+1. Általános elv: ha $a_1, a_2, \dots, a_m$ egy teljes maradékrendszert alkot modulo $p$ ($p$ prím), akkor közülük pontosan egy osztható $p$-vel. Ha tehát mind prímszámok, akkor annak az egynek egyenlőnek kell lennie $p$-vel.
+2. **Ikerprímek és prímhármasok:**
+   - $(p, p+2)$ ikerprímeknél nincs akadály mod $3$ (mindkettő lehet $\equiv \pm 1 \pmod 3$, pl. $p = 6k - 1 \implies p+2 = 6k+1$); máig híres nyitott sejtés, hogy végtelen sok ikerprím van-e.
+   - $(p, p+2, p+4)$-ből azért csak egy van, mert a $0, 2, 4$ eltolások mod $3$ lefedik az összes maradékosztályt. Ezzel szemben $(p, p+2, p+6)$ vagy $(p, p+4, p+6)$ már *nem* fedi le a $0$ maradékosztályt (ha $p \equiv 1$ ill. $p \equiv 1$), így ezekből a valódi prímhármasokból a sejtés szerint végtelen sok van (pl. $5, 7, 11$; $11, 13, 17$; $17, 19, 23$).
 :::
+
+---
 
 ## 20. feladat
 
@@ -677,16 +1710,40 @@ Halhatatlan kapitánynak három halhatatlan unokája van, akiknek az életkora h
 
 **Megoldás.**
 
-Legyenek a korok $p < q < r$ különböző prímek, és $p^2 + q^2 + r^2$ prím.
+Jelölje a három unoka életkorát $p < q < r$ (három különböző prímszám). A feltétel szerint:
+$$S = p^2 + q^2 + r^2 \quad \text{szintén prímszám.}$$
 
-- **Egyik sem 2:** ha valamelyik 2 lenne, a másik kettő páratlan, és $4 + \text{páratlan} + \text{páratlan}$ páros és $2$-nél nagyobb – nem prím.
-- **Valamelyik 3:** ha egyik sem osztható 3-mal, akkor mindhárom négyzet $\equiv 1 \pmod 3$, így az összeg osztható 3-mal és nagyobb 3-nál – nem prím.
+Vizsgáljuk meg $S$ oszthatóságát $2$-vel és $3$-mal!
 
-Tehát mindhárom páratlan, és az egyik a $3$, ami a legkisebb páratlan prím. **A legkisebb unoka 3 éves.** (Ilyen hármas létezik: $3^2 + 5^2 + 7^2 = 83$ prím.)
+1. **Egyik unoka sem $2$ éves (a paritás vizsgálata):**
+   Tegyük fel indirekt módon, hogy a legkisebb prím $p = 2$. Mivel $p < q < r$ különböző prímek, azért $q \ge 3$ és $r \ge 5$, tehát $q$ és $r$ is **páratlan**. Ekkor négyzeteik is páratlanok ($q^2$ és $r^2$ páratlan), így:
+   $$S = 2^2 + q^2 + r^2 = 4 + \text{páratlan} + \text{páratlan} = \text{páros},$$
+   és nyilván $S \ge 2^2 + 3^2 + 5^2 = 38 > 2$. Egy $2$-nél nagyobb páros szám viszont **összetett**, nem lehet prím!
+   Tehát mindhárom prím **páratlan**: $3 \le p < q < r$.
+
+2. **Az egyik unoka kötelezően $3$ éves (a $3$-as maradék vizsgálata):**
+   Tegyük fel indirekt módon, hogy egyik prím sem $3$ (azaz $p, q, r > 3$). Ekkor egyikük sem osztható $3$-mal, tehát mindegyik $p, q, r \equiv \pm 1 \pmod 3$.
+   Négyzetre emelve minden ilyen prím négyzete $1$-et ad maradékul $3$-mal osztva:
+   $$p^2 \equiv 1 \pmod 3, \qquad q^2 \equiv 1 \pmod 3, \qquad r^2 \equiv 1 \pmod 3.$$
+   Összeadva őket:
+   $$S = p^2 + q^2 + r^2 \equiv 1 + 1 + 1 = 3 \equiv 0 \pmod 3.$$
+   Mivel pedig $S \ge 5^2 + 7^2 + 11^2 = 195 > 3$, az $S$ szám osztható $3$-mal és nagyobb $3$-nál, tehát **összetett** — ellentmondás!
+
+Következésképpen a három különböző prím egyikének szükségszerűen a **$3$**-nak kell lennie. Mivel $3$ a legkisebb páratlan prímszám, és $2$ nem szerepelhet közöttük, a legkisebb unoka életkora kötelezően **$p = 3$**.
+
+*(Létrehozhatóság ellenőrzése: például $3, 5, 7$ esetén $3^2 + 5^2 + 7^2 = 9 + 25 + 49 = 83$, ami valóban prímszám!)*
+
+**A kapitány legkisebb unokája $3$ éves.**
 
 ::: elmelet
-**Elméleti háttér — négyzetek maradékai.** Egy négyzetszám $3$-mal osztva $0$ vagy $1$ maradékot ad ($(\pm1)^2 \equiv 1$), $2$-vel pedig a szám paritását örökli. Ha három négyzet egyike sem osztható $3$-mal, az összegük $\equiv 3 \equiv 0 \pmod 3$; paritással pedig kizárható a $2$. Így a prímség csak a $3$ jelenlétével lehetséges.
+**Elméleti háttér — a kicsi prímszámok kizárása vagy kikényszerítése maradékokkal.**
+
+Prímszámokra vonatkozó egyenleteknél az alábbi két szűrő szinte mindig az első lépés:
+1. **Modulo $2$ (paritás):** A $2$ az egyetlen páros prím. Ha a tagok összege páros (és $> 2$), valamelyik páratlannak gondolt prímnek mégis $2$-nek kell lennie (vagy kizárható, hogy pontosan egy $2$-es legyen köztük).
+2. **Modulo $3$ (négyzetszámok maradékai):** Egy $3$-mal nem osztható szám négyzete mindig $\equiv 1 \pmod 3$. Így ha $k$ darab $3$-mal nem osztható prímet négyzetre emelünk és összeadunk, az összeg $\equiv k \pmod 3$. Ha $3 \mid k$ (mint itt $k = 3$-nál!), az összeg $3$-mal osztható lesz — tehát $S > 3$ csak úgy lehet prím, ha **legalább egy** (és mivel $1 + 1 + 0 \equiv 2 \not\equiv 0$, akár pontosan egy vagy kettő!) tag osztható $3$-mal!
 :::
+
+---
 
 ## 21. feladat
 
@@ -694,11 +1751,40 @@ Oldjuk meg a prímszámok körében a $p^2 - 6q^2 = 1$ egyenletet.
 
 **Megoldás.**
 
-$p^2 = 6q^2 + 1$ páratlan, tehát $p$ páratlan, és $(p - 1)(p + 1) = 6q^2$. $p - 1$ és $p + 1$ szomszédos páros számok, így egyikük 4-gyel is osztható, szorzatuk osztható 8-cal. Tehát $8 \mid 6q^2$, azaz $4 \mid 3q^2$, így $2 \mid q$, és $q = 2$. Ekkor $p^2 = 25$, $p = 5$. **Egyetlen megoldás: $p = 5$, $q = 2$.**
+Keressük az összes $(p, q)$ párt, ahol $p$ és $q$ prímszámok, és $p^2 - 6q^2 = 1$.
+
+1. **Rendezzük át és bontsuk szorzattá a bal oldalt:**
+   $$p^2 - 1 = 6q^2 \iff (p - 1)(p + 1) = 6q^2.$$
+
+2. **A $p$ prím paritása:**
+   A $p^2 = 6q^2 + 1$ egyenletből látszik, hogy $p^2$ páratlan, ezért **$p$ páratlan** ($p \ge 3$).
+   Mivel $p$ páratlan, a $p - 1$ és a $p + 1$ **két egymást követő páros egész szám** ($p - 1 = 2k$, $p + 1 = 2k + 2 = 2(k+1)$).
+
+3. **Oszthatóság $8$-cal:**
+   Két egymást követő páros szám közül az egyik osztható $4$-gyel, a másik $2$-vel (hiszen $k$ és $k + 1$ közül az egyik páros!), ezért szorzatuk osztható $8$-cal:
+   $$8 \mid (p - 1)(p + 1) = 6q^2.$$
+   Írjuk fel: $6q^2 = 8m$ valamely $m \in \mathbb{Z}$-re. Mindkét oldalt $2$-vel egyszerűsítve:
+   $$3q^2 = 4m \implies 4 \mid 3q^2.$$
+   Mivel $\operatorname{lnko}(4, 3) = 1$, az Euklideszi lemma szerint $4 \mid q^2 \implies 2 \mid q$.
+
+4. **A megoldás meghatározása:**
+   Mivel $q$ prímszám és páros ($2 \mid q$), kizárólag **$q = 2$** lehet!
+   Helyettesítsük vissza $q = 2$-t az eredeti egyenletbe:
+   $$p^2 = 6 \cdot 2^2 + 1 = 24 + 1 = 25 \implies p = 5$$
+   (mivel $p > 0$ prímszám), és az $5$ valóban prímszám! ✓
+
+*Ellenőrzés:* $5^2 - 6 \cdot 2^2 = 25 - 24 = 1$.
+
+**Egyetlen megoldás létezik a prímszámok körében: $p = 5$, $q = 2$.**
 
 ::: elmelet
-**Elméleti háttér — szorzattá bontás és 2-es kitevő.** $p^2 - 1 = (p - 1)(p + 1)$, és két szomszédos páros szám szorzata osztható $8$-cal (az egyik $4$-gyel is osztható). Ezt a jobb oldal $2$-es kitevőjével összevetve ($6q^2 = 2 \cdot 3 \cdot q^2$) kiderül, hogy $q$ páros, vagyis $q = 2$.
+**Elméleti háttér — Pell-egyenlet vs. prímszám-feltétel.**
+
+1. Az $x^2 - 6y^2 = 1$ egy ún. **Pell-egyenlet**, amelynek az összes *egész* számok körében **végtelen sok** pozitív megoldása létezik (az alapsorozat $(5, 2)$, $(49, 20)$, $(485, 198)$, $\dots$, az $(5 + 2\sqrt{6})^k$ hatványokból generálva!).
+2. A prímszám-feltétel azért szűkíti le egyetlen megoldásra a végtelen családot, mert $(p-1)(p+1) = 6q^2$-ben a $p$ páratlansága azonnal $8$-cal való oszthatóságot ad a bal oldalon, és $6 = 2 \cdot 3$-ban csak egy $2$-es van, így a többi $2$-esnek $q^2$-ből kell jönnie — amiből $q = 2$! (Sőt, ha $p \ge 5$, akkor $3 \mid p^2 - 1$ is automatikus, mert $3 \nmid p$, így itt $q$-tól függetlenül $24 \mid p^2 - 1$, vagyis $24 \mid 6q^2 \implies 4 \mid q^2 \implies 2 \mid q$!)
 :::
+
+---
 
 ## 22. feladat
 
@@ -706,15 +1792,56 @@ Adjunk meg végtelen sok olyan $n$-et, amelyre $17 \mid 3^n + 5^n$.
 
 **Megoldás.**
 
-Számoljunk mod 17. $3^4 = 81 \equiv 13$ és $5^4 = 625 \equiv 13 \pmod{17}$. Így $n = 4k + 2$ esetén
-$$3^{4k+2} + 5^{4k+2} \equiv 13^k \cdot 9 + 13^k \cdot 25 = 13^k \cdot 34 \equiv 0 \pmod{17}.$$
-**Minden $n = 4k + 2$ ($k \ge 0$) megfelel**, pl. $n = 2$: $9 + 25 = 34 = 2 \cdot 17$. (Más $n$ nem jó: $5 \cdot 3^{-1} \equiv 13 \equiv -4$, és $(-4)^n \equiv -1 \pmod{17}$ pontosan akkor, ha $n \equiv 2 \pmod 4$.)
+Számoljunk modulo $17$! Mivel $17$ prímszám, a kongruenciák minden lépése gyors és tiszta.
+
+### 1. Megoldás megtalálása és perióduskeresés
+
+Számoljuk ki a $3$ és az $5$ első néhány hatványát modulo $17$:
+- $n = 1$: $3^1 + 5^1 = 8 \not\equiv 0 \pmod{17}$.
+- $n = 2$: $3^2 + 5^2 = 9 + 25 = 34 = 2 \cdot 17 \equiv 0 \pmod{17}$! ✓ Tehát $n = 2$ jó!
+
+Nézzük meg, mekkora hatványon viselkedik „szépen” a $3$ és az $5$ modulo $17$:
+- **Gyors (kis Fermat-tételes) út:** Mivel $(3, 17) = 1$ és $(5, 17) = 1$, a kis Fermat-tétel szerint:
+  $$3^{16} \equiv 1 \pmod{17} \qquad \text{és} \qquad 5^{16} \equiv 1 \pmod{17}.$$
+  Ezért minden $n = 16k + 2$ ($k \in \mathbb{N}$) számra:
+  $$3^{16k+2} + 5^{16k+2} = (3^{16})^k \cdot 3^2 + (5^{16})^k \cdot 5^2 \equiv 1^k \cdot 9 + 1^k \cdot 25 = 34 \equiv 0 \pmod{17}.$$
+  Már ez a sorozat ($n = 2, 18, 34, 50, \dots$) is **végtelen sok** megfelelő $n$-et ad!
+
+- **Még pontosabb út (az összes megfelelő $n$ meghatározása):**
+  Számoljuk ki a $4$. hatványokat modulo $17$:
+  $$3^4 = 81 = 4 \cdot 17 + 13 \equiv 13 \pmod{17},$$
+  $$5^4 = (5^2)^2 = 25^2 \equiv 8^2 = 64 = 3 \cdot 17 + 13 \equiv 13 \pmod{17}.$$
+  Mivel $3^4 \equiv 5^4 \equiv 13 \pmod{17}$, bármely **$n = 4k + 2$ ($k \in \mathbb{N}$)** esetén:
+  $$3^{4k+2} + 5^{4k+2} = (3^4)^k \cdot 3^2 + (5^4)^k \cdot 5^2 \equiv 13^k \cdot 9 + 13^k \cdot 25 = 13^k \cdot 34 \equiv 0 \pmod{17}.$$
+  *(Ellenőrizzük, hogy más $n$-ek nem jók: a maradékok $n = 0, 1, 2, 3$-ra $1+1=2$, $3+5=8$, $9+25=34\equiv 0$, $27+125=152\equiv 16\equiv -1 \pmod{17}$, és a továbbiakban minden érték szorozva lesz $13^k \not\equiv 0$-val! Így $17 \mid 3^n + 5^n$ **pontosan akkor** teljesül, ha $n \equiv 2 \pmod 4$.)*
+
+**Végtelen sok megfelelő kitevő:** például minden **$n = 4k + 2$ ($k = 0, 1, 2, \dots$)** (speciálisan minden $n = 16k + 2$ is megfelelő).
 
 ::: elmelet
-**Elméleti háttér — hatványok rendje modulo $p$.** Modulo prím számolva a hatványok periodikusak (kis Fermat: $a^{p-1} \equiv 1$). Az $a^n + b^n \equiv 0 \pmod p$ feltétel ekvivalens $(ab^{-1})^n \equiv -1$-gyel; ha az $ab^{-1}$ elem **rendje** $2r$, akkor ez pontosan $n \equiv r \pmod{2r}$ esetén teljesül. Itt $-4$ rendje $4$ modulo $17$, így $n \equiv 2 \pmod 4$.
+**Elméleti háttér — az $a^n + b^n \equiv 0 \pmod p$ kongruencia és a hatványok rendje.**
+
+1. Ha $p$ prímszám és $p \nmid a, b$, akkor a $b$ elemnek létezik multiplikatív inverze modulo $p$, ezért:
+   $$a^n + b^n \equiv 0 \pmod p \iff a^n \equiv -b^n \pmod p \iff (a \cdot b^{-1})^n \equiv -1 \pmod p.$$
+2. Legyen $u \equiv a b^{-1} \pmod p$, és jelölje $d = o_p(u)$ az $u$ elem **rendjét** modulo $p$ (a legkisebb pozitív kitevő, amelyre $u^d \equiv 1 \pmod p$).
+   - Ha $d$ páratlan, akkor $u^n \equiv -1$ nem lehetséges, mert különben $u^{2n} \equiv 1 \implies d \mid 2n \implies d \mid n \implies u^n \equiv 1 \not\equiv -1$ ($p > 2$).
+   - Ha $d = 2r$ páros, akkor $u^r \equiv -1 \pmod p$ (mivel $u^r$ négyzetgyöke $1$-nek mod $p$, és $u^r \not\equiv 1$), így $u^n \equiv -1 \pmod p \iff n \equiv r \pmod{2r}$!
+   - Jelen feladatban $3 \cdot 5^{-1} \equiv 3 \cdot 7 = 21 \equiv 4 \pmod{17}$. Mivel $4^2 = 16 \equiv -1 \pmod{17}$, a $4$ rendje $d = 4 = 2 \cdot 2$, így pontosan az $n \equiv 2 \pmod 4$ kitevők adnak megoldást!
 :::
 
 # Algebra és számelmélet – 3. feladatsor – megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Szumma- ($\Sigma$) és produktum- ($\Pi$) jelölés:**
+  $$\sum_{i=m}^{n} a_i = a_m + a_{m+1} + \dots + a_n, \qquad \prod_{i=m}^{n} a_i = a_m \cdot a_{m+1} \cdots a_n$$
+  (üres összeg $= 0$, üres szorzat $= 1$). Véges összegekre érvényes a linearitás, az indexeltolás és a kettős összegek felcserélhetősége.
+- **Nevezetes összegek és a binomiális tétel:**
+  $$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}, \qquad \sum_{j=0}^{n} q^j = \frac{q^{n+1} - 1}{q - 1} \;\; (q \neq 1), \qquad (a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k.$$
+- **Polinom fokszáma ($\deg f$):** Nem nulla $f(x) = a_n x^n + \dots + a_0$ ($a_n \neq 0$) polinomra $\deg f = n$ (a nullapolinom foka $-\infty$). Test (pl. $\mathbb{R}, \mathbb{C}, \mathbb{Q}$) felett $\deg(f + g) \le \max\{\deg f, \deg g\}$ és $\deg(fg) = \deg f + \deg g$.
+- **Maradéktétel, Bézout-tétel és Horner-elrendezés:** Bármely $f \in K[x]$ polinomra és $c \in K$ számra $f(x) = (x - c)q(x) + f(c)$. Így $c$ pontosan akkor gyöke $f$-nek ($f(c) = 0$), ha $(x - c) \mid f(x)$. A **Horner-elrendezés** egyszerre adja meg a $q(x)$ hányados együtthatóit és a $f(c)$ maradékot, iteráltan alkalmazva pedig a gyök multiplicitását és a $(x - c)$ szerinti Taylor-kifejtést.
+- **Gyök multiplicitása:** A $c$ szám pontosan **$k$-szoros gyöke** $f$-nek ($k \ge 1$), ha $(x - c)^k \mid f(x)$, de $(x - c)^{k+1} \nmid f(x)$, vagyis $f(x) = (x - c)^k f_1(x)$, ahol $f_1(c) \neq 0$.
+- **Racionális gyökteszt:** Ha $\frac{p}{q} \in \mathbb{Q}$ ($\operatorname{lnko}(p, q) = 1$) gyöke az $a_n x^n + \dots + a_0 \in \mathbb{Z}[x]$ polinomnak, akkor $p \mid a_0$ és $q \mid a_n$.
+
+---
 
 ## 1. feladat
 
@@ -728,29 +1855,100 @@ $\displaystyle\sum_{i=0}^{252} \binom{252}{i}$, $\displaystyle\sum_{i=0}^{87} 2^
 
 **Megoldás.**
 
-A $\sum 2j + 1$ alakokat $\sum (2j + 1)$-ként értelmezzük.
+*(Megjegyzés: a feladatlapban szereplő $\sum 2j + 1$ jelölést a szokásos módon $\sum (2j + 1)$-ként értelmezzük.)*
 
-- $\sum_{i=3}^{10} (-1)^i = -1 + 1 - 1 + 1 - 1 + 1 - 1 + 1 = 0$ (8 tag, páronként kiesnek).
-- $\sum_{i=0}^{n} (-1)^i = \frac{1 + (-1)^n}{2}$, azaz $1$, ha $n$ páros, és $0$, ha $n$ páratlan.
-- $\sum_{j=1}^{5} (2j + 1) = 3 + 5 + 7 + 9 + 11 = 35$.
-- $\sum_{j=1}^{n} (2j + 1) = 2 \cdot \frac{n(n+1)}{2} + n = n^2 + 2n$.
-- $\sum_{1 < p \le 7,\ p \text{ prím}} p^2 = 2^2 + 3^2 + 5^2 + 7^2 = 87$.
-- $\sum_{2 < j < k < 6} jk$: a $j < k$ párok a $\{3, 4, 5\}$ halmazból: $3 \cdot 4 + 3 \cdot 5 + 4 \cdot 5 = 47$.
-- $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
-- $\prod_{i=1}^{n} 2^i = 2^{1 + 2 + \dots + n} = 2^{n(n+1)/2}$.
-- $\sum_{i=1}^{93}\sum_{j=1}^{21} ij - \sum_{j=1}^{21}\sum_{i=1}^{93} ij = 0$, mert véges összegben az összegzés sorrendje felcserélhető.
-- $\sum_{j=0}^{n} q^j = \frac{q^{n+1} - 1}{q - 1}$, ha $q \neq 1$, és $n + 1$, ha $q = 1$.
-- $\prod_{j=0}^{n} q^{r^j} = q^{\sum_{j=0}^n r^j} = q^{\frac{r^{n+1} - 1}{r - 1}}$, ha $r \neq 1$, és $q^{n+1}$, ha $r = 1$.
-- $(a - b)\sum_{i=0}^{n-1} a^i b^{n-i-1} = a^n - b^n$ (kibontva a tagok teleszkopikusan kiesnek).
-- $\sum_{i=0}^{252} \binom{252}{i} = (1 + 1)^{252} = 2^{252}$ (binomiális tétel).
-- $\sum_{i=0}^{87} 2^i\binom{87}{i} = (1 + 2)^{87} = 3^{87}$.
-- $\sum_{i=0}^{471} (-1)^i\binom{471}{i} = (1 - 1)^{471} = 0$.
-- $\sum_{i=0}^{100} \binom{100}{2i} = 2^{99}$: ($i > 50$-re a tagok nullák) a páros indexű binomiális együtthatók összege, és $(1+1)^{100} + (1-1)^{100} = 2\sum_{k \text{ páros}}\binom{100}{k}$, tehát az összeg $\frac{2^{100}}{2} = 2^{99}$.
-- $\left(\sum_{i=1}^{n} a_i\right)\left(\sum_{j=1}^{k} b_j\right) = \sum_{i=1}^{n}\sum_{j=1}^{k} a_i b_j$ (disztributivitás).
+1. **$\displaystyle\sum_{i=3}^{10} (-1)^i$:**
+   Írjuk ki a tagokat $i = 3$-tól $10$-ig (ez $10 - 3 + 1 = 8$ tag, amelyek két-két szomszédos párban kiejtik egymást):
+   $$\sum_{i=3}^{10} (-1)^i = (-1 + 1) + (-1 + 1) + (-1 + 1) + (-1 + 1) = \mathbf{0}.$$
+
+2. **$\displaystyle\sum_{i=0}^{n} (-1)^i$ ($n \in \mathbb{N}$):**
+   A tagok felváltva $+1$ és $-1$: $1 - 1 + 1 - 1 + \dots + (-1)^n$.
+   - Ha $n$ **páros**, az $i = 0$ és az összes többi páratlan–páros pár ($i = 1, 2$; $3, 4$; stb.) közül az első $+1$ megmarad (összesen páratlan sok, $n + 1$ tag van), az összeg **$1$**.
+   - Ha $n$ **páratlan**, páros sok ($n + 1$) tag van, amelyek mind párokban kiejtik egymást, az összeg **$0$**.
+   Egyetlen zárt formulával:
+   $$\sum_{i=0}^{n} (-1)^i = \frac{1 + (-1)^n}{2} = \begin{cases} 1, & \text{ha } n \text{ páros}, \\ 0, & \text{ha } n \text{ páratlan}. \end{cases}$$
+
+3. **$\displaystyle\sum_{j=1}^{5} (2j + 1)$:**
+   Az első öt $3$-tól kezdődő páratlan szám összege:
+   $$\sum_{j=1}^{5} (2j + 1) = 3 + 5 + 7 + 9 + 11 = \mathbf{35}.$$
+
+4. **$\displaystyle\sum_{j=1}^{n} (2j + 1)$:**
+   Bontsuk szét az összeget a linearitás segítségével, majd használjuk a $\sum_{j=1}^n j = \frac{n(n+1)}{2}$ képletet:
+   $$\sum_{j=1}^{n} (2j + 1) = 2\sum_{j=1}^{n} j + \sum_{j=1}^{n} 1 = 2 \cdot \frac{n(n + 1)}{2} + n = n(n + 1) + n = \mathbf{n^2 + 2n}.$$
+   *(Ellenőrzés $n = 5$-re: $5^2 + 2 \cdot 5 = 35$, egyezik!)*
+
+5. **$\displaystyle\sum_{\substack{1 < p \le 7 \\ p \text{ prím}}} p^2$:**
+   Az $1 < p \le 7$ intervallumban fekvő prímszámok a $2, 3, 5, 7$:
+   $$2^2 + 3^2 + 5^2 + 7^2 = 4 + 9 + 25 + 49 = \mathbf{87}.$$
+
+6. **$\displaystyle\sum_{2 < j < k < 6} jk$:**
+   A $2 < j < k < 6$ feltételnek eleget tevő $j, k$ egészek csak a $\{3, 4, 5\}$ halmazból kerülhetnek ki, mégpedig $j < k$ sorrendben. Három ilyen $(j, k)$ pár létezik: $(3, 4)$, $(3, 5)$ és $(4, 5)$. Így:
+   $$\sum_{2 < j < k < 6} jk = 3 \cdot 4 + 3 \cdot 5 + 4 \cdot 5 = 12 + 15 + 20 = \mathbf{47}.$$
+
+7. **$\displaystyle\sum_{i=1}^{n} i$:**
+   Az első $n$ pozitív egész összege (Gauss-féle trükkel kétszer felírva előre és visszafelé, $n$ darab $(n+1)$-et kapunk):
+   $$\sum_{i=1}^{n} i = \mathbf{\frac{n(n + 1)}{2}}.$$
+
+8. **$\displaystyle\prod_{i=1}^{n} 2^i$:**
+   Azonos alapú hatványok szorzatakor a kitevők összeadódnak:
+   $$\prod_{i=1}^{n} 2^i = 2^1 \cdot 2^2 \cdots 2^n = 2^{1 + 2 + \dots + n} = \mathbf{2^{\frac{n(n+1)}{2}}}.$$
+
+9. **$\displaystyle\sum_{i=1}^{93}\sum_{j=1}^{21} ij - \sum_{j=1}^{21}\sum_{i=1}^{93} ij$:**
+   Véges kettős összegben az összegzés sorrendje felcserélhető, ezért a két kettős összeg értéke pontosan ugyanaz, különbségük pedig **$\mathbf{0}$**.
+
+10. **$\displaystyle\sum_{j=0}^{n} q^j$ (mértani sorozat részletösszege):**
+    - Ha $q = 1$: mind a $n + 1$ darab tag $1$, így az összeg **$\mathbf{n + 1}$**.
+    - Ha $q \neq 1$: jelölje $S = 1 + q + \dots + q^n$. Ekkor $qS - S = q^{n+1} - 1$, ahonnan:
+      $$\sum_{j=0}^{n} q^j = \mathbf{\frac{q^{n+1} - 1}{q - 1}}.$$
+
+11. **$\displaystyle\prod_{j=0}^{n} q^{r^j}$:**
+    A hatványok szorzásakor a kitevők összeadódnak, a kitevőben pedig egy mértani sorozat részletösszege jelenik meg:
+    $$\prod_{j=0}^{n} q^{r^j} = q^{\sum_{j=0}^{n} r^j} = \begin{cases} \mathbf{q^{\frac{r^{n+1} - 1}{r - 1}}}, & \text{ha } r \neq 1, \\[4pt] \mathbf{q^{n+1}}, & \text{ha } r = 1. \end{cases}$$
+
+12. **$\displaystyle(a - b)\sum_{i=0}^{n-1} a^i b^{n-i-1}$:**
+    Szorozzuk be tagonként $a$-val, illetve $-b$-vel (teleszkopikus összeg):
+    $$\begin{aligned}
+    (a - b)\sum_{i=0}^{n-1} a^i b^{n-i-1} &= \sum_{i=0}^{n-1} a^{i+1} b^{n-i-1} - \sum_{i=0}^{n-1} a^i b^{n-i} \\
+    &= \big(a b^{n-1} + a^2 b^{n-2} + \dots + a^{n-1} b + a^n\big) - \big(b^n + a b^{n-1} + \dots + a^{n-1} b\big) \\
+    &= \mathbf{a^n - b^n}.
+    \end{aligned}$$
+
+13. **$\displaystyle\sum_{i=0}^{252} \binom{252}{i}$:**
+    Alkalmazzuk a binomiális tételt $(a + b)^n = \sum_{i=0}^n \binom{n}{i} a^{n-i} b^i$ az $a = 1$, $b = 1$, $n = 252$ választással:
+    $$\sum_{i=0}^{252} \binom{252}{i} = \sum_{i=0}^{252} \binom{252}{i} 1^{252-i} 1^i = (1 + 1)^{252} = \mathbf{2^{252}}.$$
+
+14. **$\displaystyle\sum_{i=0}^{87} 2^i \binom{87}{i}$:**
+    A binomiális tételt $a = 1$, $b = 2$, $n = 87$-re alkalmazva:
+    $$\sum_{i=0}^{87} \binom{87}{i} 1^{87-i} 2^i = (1 + 2)^{87} = \mathbf{3^{87}}.$$
+
+15. **$\displaystyle\sum_{i=0}^{471} (-1)^i \binom{471}{i}$:**
+    A binomiális tételt $a = 1$, $b = -1$, $n = 471$-re alkalmazva:
+    $$\sum_{i=0}^{471} \binom{471}{i} 1^{471-i} (-1)^i = (1 - 1)^{471} = 0^{471} = \mathbf{0}.$$
+
+16. **$\displaystyle\sum_{i=0}^{100} \binom{100}{2i}$:**
+    Mivel $i > 50$ esetén $2i > 100$, így $\binom{100}{2i} = 0$, a szumma valójában a $100$-adik Pascal-sor **páros indexű** binomiális együtthatóinak összege: $\sum_{i=0}^{50} \binom{100}{2i}$.
+    Írjuk fel a $(1 + 1)^{100}$ és az $(1 - 1)^{100}$ kifejtéseket:
+    $$\begin{aligned}
+    2^{100} = (1 + 1)^{100} &= \binom{100}{0} + \binom{100}{1} + \binom{100}{2} + \binom{100}{3} + \dots + \binom{100}{100}, \\
+    0 = (1 - 1)^{100} &= \binom{100}{0} - \binom{100}{1} + \binom{100}{2} - \binom{100}{3} + \dots + \binom{100}{100}.
+    \end{aligned}$$
+    Adjuk össze a két egyenletet! A páratlan indexű tagok kiejtik egymást, a páros indexűek pedig megduplázódnak:
+    $$2^{100} + 0 = 2 \sum_{i=0}^{50} \binom{100}{2i} \implies \sum_{i=0}^{100} \binom{100}{2i} = \frac{2^{100}}{2} = \mathbf{2^{99}}.$$
+
+17. **$\displaystyle\left(\sum_{i=1}^{n} a_i\right) \cdot \left(\sum_{j=1}^{k} b_j\right)$:**
+    A szorzás disztributivitása miatt minden $a_i$-t minden $b_j$-vel összeszorzunk:
+    $$\left(\sum_{i=1}^{n} a_i\right)\left(\sum_{j=1}^{k} b_j\right) = \mathbf{\sum_{i=1}^{n} \sum_{j=1}^{k} a_i b_j}.$$
 
 ::: elmelet
-**Elméleti háttér — a $\Sigma$ és $\Pi$ jelölés szabályai.** Véges összegeknél: (1) az összegzés sorrendje felcserélhető (kettős összegek); (2) konstans kiemelhető, összeg szétbontható; (3) a hatványok szorzata a kitevők összegével számolható. Nevezetes összegek: számtani sor $\frac{n(n+1)}{2}$, mértani sor $\frac{q^{n+1}-1}{q-1}$, binomiális tétel $\sum_i \binom ni a^ib^{n-i} = (a+b)^n$. A páros indexű binomiális együtthatók összegét az $(1+1)^n + (1-1)^n$ kombinációból kapjuk.
+**Elméleti háttér — miért egyenlő a páros és páratlan részhalmazok száma ($2^{n-1}$)?**
+
+A 16. feladatban kapott $\sum_{k \text{ páros}} \binom{n}{k} = 2^{n-1}$ eredmény mögött egy gyönyörű **kombinatorikus bijekció** áll (minden $n \ge 1$-re):
+- Egy $n$ elemű $H = \{1, 2, \dots, n\}$ halmaznak $2^n$ részhalmaza van.
+- Rögzítsük az $1$-es elemet, és párosítsuk össze a $H$ részhalmazait az $A \mapsto A \triangle \{1\}$ művelettel (vagyis ha $1 \in A$, elvesszük belőle az $1$-et; ha $1 \notin A$, betesszük az $1$-et).
+- Ez a leképezés bijekció a páros elemszámú és a páratlan elemszámú részhalmazok között (hiszen a paritás minden párban megfordul)! Tehát az összes $2^n$ részhalmaz pontosan fele ($\frac{2^n}{2} = 2^{n-1}$) páros elemszámú, fele pedig páratlan elemszámú.
 :::
+
+---
 
 ## 2. feladat
 
@@ -758,13 +1956,35 @@ Alakítsuk szorzattá az $a^3 + b^3$ kifejezést. Általánosan, mi lesz $a^n + 
 
 **Megoldás.**
 
-$$a^3 + b^3 = (a + b)(a^2 - ab + b^2).$$
-Páratlan $n$-re $a^n + b^n = a^n - (-b)^n$, így az $x^n - y^n = (x - y)\sum_{i=0}^{n-1}x^{n-1-i}y^i$ azonosságot $x = a$, $y = -b$-re alkalmazva
-$$a^n + b^n = (a + b)\left(a^{n-1} - a^{n-2}b + a^{n-3}b^2 - \dots - ab^{n-2} + b^{n-1}\right).$$
+### 1. Az $a^3 + b^3$ szorzattá alakítása
+
+Írjuk át az összeget különbségként: $a^3 + b^3 = a^3 - (-b)^3$, és alkalmazzuk a $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$ azonosságot $x = a$, $y = -b$ helyettesítéssel:
+$$a^3 + b^3 = \big(a - (-b)\big)\big(a^2 + a(-b) + (-b)^2\big) = \mathbf{(a + b)(a^2 - ab + b^2)}.$$
+*Ellenőrzés kibontással:* $(a + b)(a^2 - ab + b^2) = a^3 - a^2 b + a b^2 + a^2 b - a b^2 + b^3 = a^3 + b^3$.
+
+### 2. Általános szorzatalak páratlan $n \ge 1$ esetén
+
+Ha $n$ **páratlan** pozitív egész ($n = 2k + 1$), akkor $(-b)^n = (-1)^n b^n = -b^n$, tehát:
+$$a^n + b^n = a^n - (-b)^n.$$
+Alkalmazzuk az $x^n - y^n = (x - y)\sum_{j=0}^{n-1} x^{n-1-j} y^j$ azonosságot az $x = a$ és $y = -b$ választással:
+$$\begin{aligned}
+a^n + b^n &= \big(a - (-b)\big) \sum_{j=0}^{n-1} a^{n-1-j} (-b)^j \\
+&= (a + b) \sum_{j=0}^{n-1} (-1)^j a^{n-1-j} b^j \\
+&= \mathbf{(a + b)\left(a^{n-1} - a^{n-2}b + a^{n-3}b^2 - \dots - ab^{n-2} + b^{n-1}\right)}.
+\end{aligned}$$
+*(Mivel $n$ páratlan, $n - 1$ páros, így az utolsó tag előjele $(-1)^{n-1} = +1$, tehát $+b^{n-1}$-gyel zárul a váltakozó előjelű összeg.)*
 
 ::: elmelet
-**Elméleti háttér — nevezetes azonosságok.** $x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + \dots + y^{n-1})$ minden $n$-re; páratlan $n$-re $y \mapsto -y$ helyettesítéssel $x^n + y^n = (x + y)(x^{n-1} - x^{n-2}y + \dots + y^{n-1})$. Az azonosság teleszkopikus kibontással ellenőrizhető.
+**Elméleti háttér — miért csak páratlan $n$-re emelhető ki az $(a + b)$ tényező?**
+
+Tekintsük az $f(a) = a^n + b^n$ kifejezést az $a$ változó polinomjaként (rögzített $b \neq 0$ mellett). A Bézout-tétel szerint $(a + b) = \big(a - (-b)\big)$ pontosan akkor osztja az $a^n + b^n$ polinomot, ha $a = -b$ gyöke $f$-nek:
+$$f(-b) = (-b)^n + b^n = \big((-1)^n + 1\big) b^n = 0 \iff (-1)^n = -1 \iff n \text{ páratlan!}$$
+- Ha **$n$ páratlan**, akkor $f(-b) = 0$, így $a + b \mid a^n + b^n$.
+- Ha **$n$ páros**, akkor $f(-b) = 2b^n \neq 0$, így az $(a + b)$ tényező **nem** emelhető ki (pl. $a^2 + b^2$ nem bontható fel valós együtthatós elsőfokú tényezőkre)!
+*(Megjegyzés: ha $n$ összetett páratlan szám, pl. $n = 9$, vagy ha $n$ kettővel osztható, de nem kettőhatvány, pl. $n = 6 = 2 \cdot 3$, akkor $a^6 + b^6 = (a^2)^3 + (b^2)^3 = (a^2 + b^2)(a^4 - a^2 b^2 + b^4)$ szintén bontható magasabb fokú tényezőkkel!)*
 :::
+
+---
 
 ## 3. feladat
 
@@ -773,18 +1993,40 @@ $$\frac{\sqrt{5} - \sqrt{2}}{\sqrt{5} + \sqrt{2}}, \quad \frac{2}{\sqrt[3]{3} + 
 
 **Megoldás.**
 
-- $\dfrac{\sqrt5 - \sqrt2}{\sqrt5 + \sqrt2} = \dfrac{(\sqrt5 - \sqrt2)^2}{5 - 2} = \dfrac{7 - 2\sqrt{10}}{3}$.
-- $\dfrac{2}{\sqrt[3]{3} + 1}$: az $a^3 + 1 = (a + 1)(a^2 - a + 1)$ azonossággal ($a = \sqrt[3]{3}$):
-$$\frac{2(\sqrt[3]{9} - \sqrt[3]{3} + 1)}{3 + 1} = \frac{\sqrt[3]{9} - \sqrt[3]{3} + 1}{2}.$$
-- $\dfrac{4}{\sqrt[3]{9} - \sqrt[3]{3} + 1}$: ugyanazzal az azonossággal:
-$$\frac{4(\sqrt[3]{3} + 1)}{3 + 1} = \sqrt[3]{3} + 1.$$
-- $\dfrac{3}{\sqrt[3]{25} + \sqrt[3]{10} + \sqrt[3]{4}}$: $a = \sqrt[3]{5}$, $b = \sqrt[3]{2}$ esetén a nevező $a^2 + ab + b^2$, és $(a - b)(a^2 + ab + b^2) = a^3 - b^3 = 3$. Így a tört értéke $\sqrt[3]{5} - \sqrt[3]{2}$.
-- $\dfrac{1}{\sqrt2 + \sqrt3 + \sqrt5}$: bővítsünk $(\sqrt2 + \sqrt3 - \sqrt5)$-tel: a nevező $(\sqrt2 + \sqrt3)^2 - 5 = 2\sqrt6$. Majd $\sqrt6$-tal bővítve:
-$$\frac{\sqrt2 + \sqrt3 - \sqrt5}{2\sqrt6} = \frac{(\sqrt2 + \sqrt3 - \sqrt5)\sqrt6}{12} = \frac{2\sqrt3 + 3\sqrt2 - \sqrt{30}}{12}.$$
+A nevező gyöktelenítéséhez minden tört számlálóját és nevezőjét megszorozzuk egy olyan (nem nulla) kifejezéssel, amely nevezetes szorzat-azonosság révén eltünteti a gyököket a nevezőből.
+
+1. **$\dfrac{\sqrt{5} - \sqrt{2}}{\sqrt{5} + \sqrt{2}}$:**
+   Bővítsünk a nevező konjugáltjával, $(\sqrt{5} - \sqrt{2})$-vel, az $(a + b)(a - b) = a^2 - b^2$ azonosságot használva:
+   $$\frac{\sqrt{5} - \sqrt{2}}{\sqrt{5} + \sqrt{2}} = \frac{(\sqrt{5} - \sqrt{2})(\sqrt{5} - \sqrt{2})}{(\sqrt{5} + \sqrt{2})(\sqrt{5} - \sqrt{2})} = \frac{5 - 2\sqrt{10} + 2}{5 - 2} = \mathbf{\frac{7 - 2\sqrt{10}}{3}}.$$
+
+2. **$\dfrac{2}{\sqrt[3]{3} + 1}$:**
+   Legyen $a = \sqrt[3]{3}$ és $b = 1$. Az $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ azonosság szerint a $(\sqrt[3]{3} + 1)$ kifejezést a $(\sqrt[3]{3})^2 - \sqrt[3]{3}\cdot 1 + 1^2 = \sqrt[3]{9} - \sqrt[3]{3} + 1$ tényezővel érdemes megszorozni:
+   $$\frac{2}{\sqrt[3]{3} + 1} = \frac{2(\sqrt[3]{9} - \sqrt[3]{3} + 1)}{(\sqrt[3]{3} + 1)(\sqrt[3]{9} - \sqrt[3]{3} + 1)} = \frac{2(\sqrt[3]{9} - \sqrt[3]{3} + 1)}{(\sqrt[3]{3})^3 + 1^3} = \frac{2(\sqrt[3]{9} - \sqrt[3]{3} + 1)}{3 + 1} = \mathbf{\frac{\sqrt[3]{9} - \sqrt[3]{3} + 1}{2}}.$$
+
+3. **$\dfrac{4}{\sqrt[3]{9} - \sqrt[3]{3} + 1}$:**
+   Itt pont a fordított eset áll fenn: a nevező $a^2 - ab + b^2$ alakú ($a = \sqrt[3]{3}, b = 1$), ezért az $(a + b) = (\sqrt[3]{3} + 1)$ tényezővel bővítünk:
+   $$\frac{4}{\sqrt[3]{9} - \sqrt[3]{3} + 1} = \frac{4(\sqrt[3]{3} + 1)}{(\sqrt[3]{3} + 1)(\sqrt[3]{9} - \sqrt[3]{3} + 1)} = \frac{4(\sqrt[3]{3} + 1)}{3 + 1} = \mathbf{\sqrt[3]{3} + 1}.$$
+
+4. **$\dfrac{3}{\sqrt[3]{25} + \sqrt[3]{10} + \sqrt[3]{4}}$:**
+   Vegyük észre, hogy $\sqrt[3]{25} = (\sqrt[3]{5})^2$, $\sqrt[3]{10} = \sqrt[3]{5}\cdot\sqrt[3]{2}$ és $\sqrt[3]{4} = (\sqrt[3]{2})^2$! Tehát a nevező $a^2 + ab + b^2$ alakú az $a = \sqrt[3]{5}$, $b = \sqrt[3]{2}$ választással. Bővítsünk $(a - b) = (\sqrt[3]{5} - \sqrt[3]{2})$-vel:
+   $$\frac{3}{\sqrt[3]{25} + \sqrt[3]{10} + \sqrt[3]{4}} = \frac{3(\sqrt[3]{5} - \sqrt[3]{2})}{(\sqrt[3]{5} - \sqrt[3]{2})(\sqrt[3]{25} + \sqrt[3]{10} + \sqrt[3]{4})} = \frac{3(\sqrt[3]{5} - \sqrt[3]{2})}{(\sqrt[3]{5})^3 - (\sqrt[3]{2})^3} = \frac{3(\sqrt[3]{5} - \sqrt[3]{2})}{5 - 2} = \mathbf{\sqrt[3]{5} - \sqrt[3]{2}}.$$
+
+5. **$\dfrac{1}{\sqrt{2} + \sqrt{3} + \sqrt{5}}$:**
+   Három négyzetgyök esetén két lépésben gyöktelenítünk!
+   - *1. lépés:* Csoportosítsuk úgy, hogy $(\sqrt{2} + \sqrt{3}) + \sqrt{5}$, és bővítsünk $(\sqrt{2} + \sqrt{3}) - \sqrt{5}$-tel:
+     $$\frac{1}{(\sqrt{2} + \sqrt{3}) + \sqrt{5}} = \frac{\sqrt{2} + \sqrt{3} - \sqrt{5}}{(\sqrt{2} + \sqrt{3})^2 - (\sqrt{5})^2} = \frac{\sqrt{2} + \sqrt{3} - \sqrt{5}}{(2 + 2\sqrt{6} + 3) - 5} = \frac{\sqrt{2} + \sqrt{3} - \sqrt{5}}{2\sqrt{6}}.$$
+   - *2. lépés:* Bővítsünk $\sqrt{6}$-tal (mivel $\sqrt{6}\cdot\sqrt{6} = 6$):
+     $$\frac{(\sqrt{2} + \sqrt{3} - \sqrt{5})\sqrt{6}}{2 \cdot 6} = \frac{\sqrt{12} + \sqrt{18} - \sqrt{30}}{12} = \mathbf{\frac{2\sqrt{3} + 3\sqrt{2} - \sqrt{30}}{12}}.$$
 
 ::: elmelet
-**Elméleti háttér — gyöktelenítés konjugálttal.** A nevezőt olyan kifejezéssel bővítjük, amellyel szorozva egy nevezetes azonosság racionális számot ad: négyzetgyököknél $(a - b)(a + b) = a^2 - b^2$, köbgyököknél $(a \pm b)(a^2 \mp ab + b^2) = a^3 \pm b^3$. Több tagnál lépésenként haladunk (először két tagot csoportosítunk, a maradék gyököt egy újabb lépésben távolítjuk el).
+**Elméleti háttér — az algebrai testbővítések ($\mathbb{Q}(\alpha)$) inverzelemei.**
+
+A nevező gyöktelenítése mélyebbről nézve pontosan az **inverz kiszámítása egy algebrai számtestben**!
+- A $\mathbb{Q}(\sqrt{d}) = \{a + b\sqrt{d}\}$ testben az $a + b\sqrt{d}$ elem inverzét a minimálpolinom gyöktársával (a Galois-konjugáltjával), $a - b\sqrt{d}$-vel való szorzással kapjuk, mert szorzatuk a $a^2 - db^2 \in \mathbb{Q}$ racionális **norma**.
+- Hasonlóan, a $\mathbb{Q}(\sqrt[3]{3}) = \{a + b\sqrt[3]{3} + c\sqrt[3]{9}\}$ háromdimenziós testben minden nem nulla elemnek létezik racionális nevezőjű inverze! A $u^3 - v^3 = (u - v)(u^2 + uv + v^2)$ azonosság pontosan az $a + b\sqrt[3]{d}$ (vagy $a^2 \pm ab + b^2$) elemek konjugáltját adja meg.
 :::
+
+---
 
 ## 4. feladat
 
@@ -792,13 +2034,39 @@ Oldjuk meg az $x^3 + 3x^2 + 3x + 1 = 0$, $x^3 - 3x^2 + 3x - 1 = 0$, $x^3 + 3x^2 
 
 **Megoldás.**
 
-- $x^3 + 3x^2 + 3x + 1 = (x + 1)^3 = 0$: $x = -1$ (háromszoros gyök).
-- $x^3 - 3x^2 + 3x - 1 = (x - 1)^3 = 0$: $x = 1$ (háromszoros gyök).
-- $x^3 + 3x^2 + 3x + 2 = (x + 1)^3 + 1 = 0$, azaz $(x + 1)^3 = -1$. A valós megoldás $x + 1 = -1$, $x = -2$. Szorzattá alakítva $(x + 2)(x^2 + x + 1) = 0$, és $x^2 + x + 1$-nek nincs valós gyöke (diszkrimináns $-3$); a komplex gyökök $x = \frac{-1 \pm i\sqrt3}{2}$.
+Mindhárom egyenletben ismerjük fel az $(x \pm 1)^3 = x^3 \pm 3x^2 + 3x \pm 1$ teljes köb képletet!
+
+1. **$x^3 + 3x^2 + 3x + 1 = 0$:**
+   A bal oldal pontosan az $(x + 1)^3$ kifejtése:
+   $$(x + 1)^3 = 0 \implies x + 1 = 0 \implies \mathbf{x = -1}$$
+   (háromszoros gyök mind $\mathbb{R}$-ben, mind $\mathbb{C}$-ben).
+
+2. **$x^3 - 3x^2 + 3x - 1 = 0$:**
+   A bal oldal pontosan az $(x - 1)^3$ kifejtése:
+   $$(x - 1)^3 = 0 \implies x - 1 = 0 \implies \mathbf{x = 1}$$
+   (háromszoros gyök mind $\mathbb{R}$-ben, mind $\mathbb{C}$-ben).
+
+3. **$x^3 + 3x^2 + 3x + 2 = 0$:**
+   Válasszuk le az $1$-est a $+2$-ből, hogy teljes köb keletkezzen:
+   $$(x^3 + 3x^2 + 3x + 1) + 1 = 0 \iff (x + 1)^3 + 1 = 0 \iff (x + 1)^3 = -1.$$
+   - **A valós számok ($\mathbb{R}$) körében:** A valós köbgyökvonás egyértelmű, így $x + 1 = \sqrt[3]{-1} = -1 \implies \mathbf{x = -2}$.
+   - **A komplex számok ($\mathbb{C}$) körében (teljes gyökkeresés):**
+     Alakítsuk szorzattá az $(x + 1)^3 + 1^3$ köbösszeget az $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ azonossággal ($a = x + 1$, $b = 1$):
+     $$\big((x + 1) + 1\big)\big((x + 1)^2 - (x + 1) + 1\big) = (x + 2)(x^2 + x + 1) = 0.$$
+     Az első tényezőből $x_1 = -2$. A második tényezőből ($x^2 + x + 1 = 0$):
+     $$D = 1^2 - 4 \cdot 1 \cdot 1 = -3 < 0,$$
+     így valós megoldás ebből nincs, a komplex gyökök pedig:
+     $$x_{2,3} = \frac{-1 \pm \sqrt{-3}}{2} = \mathbf{\frac{-1 \pm i\sqrt{3}}{2}}.$$
+   *(Megjegyzés: ugyanez adódik a $-1 = \cos\pi + i\sin\pi$ komplex harmadik gyökeiből is: $x + 1 \in \{-1,\ \frac{1 + i\sqrt{3}}{2},\ \frac{1 - i\sqrt{3}}{2}\}$!)*
 
 ::: elmelet
-**Elméleti háttér — teljes köbbé alakítás.** $x^3 \pm 3x^2 + 3x \pm 1 = (x \pm 1)^3$ (binomiális tétel $n = 3$-ra). Ha egy harmadfokú egyenletben ez a minta látszik, $y = x \pm 1$ helyettesítéssel tiszta $y^3 = c$ egyenletet kapunk. Egy talált gyök után a gyöktényező kiemelése a maradékot másodfokúvá teszi, amelynek gyökei a megoldóképletből jönnek.
+**Elméleti háttér — az általános harmadfokú egyenlet első lépése (Tschirnhaus-eltolás).**
+
+Egy tetszőleges $x^3 + ax^2 + bx + c = 0$ harmadfokú egyenletből a négyzetes tag mindig eltüntethető az $x = y - \frac{a}{3}$ eltolással (hiszen $\left(y - \frac{a}{3}\right)^3 + a\left(y - \frac{a}{3}\right)^2 = y^3 - ay^2 + \dots + ay^2 + \dots$, tehát az $y^2$ tag kiesik!).
+Jelen feladatban $a = \pm 3$, így az eltolás $x = y \mp 1$: az $x^3 + 3x^2 + 3x + 2 = 0$ egyenletből $(y - 1)$ behelyettesítésével nemcsak a négyzetes, hanem az elsőfokú tag is eltűnik, így marad a tiszta $y^3 + 1 = 0$ egyenlet!
 :::
+
+---
 
 ## 5. feladat
 
@@ -806,16 +2074,42 @@ Alakítsuk szorzattá az $x^2 - 7x + 10$ kifejezést. Adjuk meg az $u + v = 7$, 
 
 **Megoldás.**
 
-$x^2 - 7x + 10 = (x - 2)(x - 5)$.
+### 1. Az $x^2 - 7x + 10$ szorzattá alakítása
 
-A Viète-formulák szerint $u + v = s$, $uv = p$ pontosan akkor, ha $u$ és $v$ a $t^2 - st + p = 0$ egyenlet gyökei.
+Olyan két számot keresünk, amelyek összege $7$, szorzata $10$; ezek a $2$ és az $5$:
+$$x^2 - 7x + 10 = x^2 - 2x - 5x + 10 = x(x - 2) - 5(x - 2) = \mathbf{(x - 2)(x - 5)}.$$
+*(Megoldóképlettel is: $x_{1,2} = \frac{7 \pm \sqrt{49 - 40}}{2} = \frac{7 \pm 3}{2}$, azaz $5$ és $2$.)*
 
-- $u + v = 7$, $uv = 10$: $t^2 - 7t + 10 = (t - 2)(t - 5)$, így **$(u, v) = (2, 5)$ vagy $(5, 2)$**.
-- $u + v = 6$, $uv = 9$: $t^2 - 6t + 9 = (t - 3)^2$, így **egyetlen megoldás: $u = v = 3$**.
+### 2. Az $u + v = 7$, $uv = 10$ egyenletrendszer megoldása
+
+- **1. módszer (Viète-formulákkal):**
+  Tekintsük azt a másodfokú polinomot, amelynek gyökei $u$ és $v$:
+  $$(t - u)(t - v) = t^2 - (u + v)t + uv = t^2 - 7t + 10.$$
+  Az 1. rész szerint ez pontosan $(t - 2)(t - 5)$, amelynek gyökei a $2$ és az $5$. Mivel $u$ és $v$ szerepe felcserélhető, a lehetséges párok:
+  $$\mathbf{(u, v) = (2, 5)} \qquad \text{vagy} \qquad \mathbf{(u, v) = (5, 2)}.$$
+
+- **2. módszer (behelyettesítéssel):**
+  $v = 7 - u$-t beírva $u(7 - u) = 10 \iff u^2 - 7u + 10 = 0 \implies u \in \{2, 5\}$, ahonnan $v \in \{5, 2\}$.
+
+### 3. Az $u + v = 6$, $uv = 9$ egyenletrendszer megoldása
+
+A Viète-formulák alapján $u$ és $v$ a
+$$t^2 - 6t + 9 = 0$$
+egyenlet gyökei. Mivel $t^2 - 6t + 9 = (t - 3)^2$, a polinomnak egyetlen (kétszeres) gyöke van, a $t = 3$.
+Így az egyenletrendszernek **egyetlen megoldása** van:
+$$\mathbf{(u, v) = (3, 3)}.$$
 
 ::: elmelet
-**Elméleti háttér — Viète-formulák.** A $t^2 - st + p$ polinom gyökei $u, v$ pontosan akkor, ha $u + v = s$ és $uv = p$ (a $(t - u)(t - v)$ kibontásából). Így egy „összeg–szorzat” egyenletrendszer egy másodfokú egyenletre vezet, és **minden** megoldását (a gyökök sorrendjeit) megkapjuk.
+**Elméleti háttér és bizonyítás — Viète-formulák és szimmetrikus egyenletrendszerek.**
+
+**Tétel (Viète-formulák másodfokra):** *Két $u, v$ szám pontosan akkor elégíti ki az $u + v = s$, $uv = p$ egyenletrendszert, ha $(t - u)(t - v) = t^2 - st + p$, azaz $u$ és $v$ a $t^2 - st + p = 0$ másodfokú egyenlet két (nem feltétlenül különböző) gyöke.*
+
+*Megjegyzés a megoldhatósági feltételről:* Mivel a $t^2 - st + p = 0$ egyenletnek pontosan akkor van valós megoldása, ha diszkriminánsa $D = s^2 - 4p \ge 0$, ez azonnali bizonyítást ad a **számtani–mértani közép közötti egyenlőtlenségre** ($u, v \ge 0$ esetén):
+$$\left(\frac{u + v}{2}\right)^2 \ge uv \iff \frac{u + v}{2} \ge \sqrt{uv},$$
+és az egyenlőség ($s^2 = 4p$) pontosan $u = v$-nél áll fenn (mint a 3. részben: $6^2 = 4 \cdot 9 \implies u = v = 3$)!
 :::
+
+---
 
 ## 6. feladat
 
@@ -823,12 +2117,36 @@ Végezzük el az alábbi műveleteket a polinomok körében, és állapítsuk me
 
 **Megoldás.**
 
-- $(2x^4 - x^2 + 5) - (2x^4 + 3x^3 - x) = -3x^3 - x^2 + x + 5$, **foka 3** (a negyedfokú tagok kiestek).
-- $(x^3 - 2x + 1)(2x^2 + x) = 2x^5 + x^4 - 4x^3 - 2x^2 + 2x^2 + x = 2x^5 + x^4 - 4x^3 + x$, **foka 5** $= 3 + 2$.
+1. **Kivonás: $(2x^4 - x^2 + 5) - (2x^4 + 3x^3 - x)$**
+   Bontsuk fel a zárójeleket, majd vonjuk össze az azonos fokú tagokat csökkenő hatványrendben:
+   $$\begin{aligned}
+   (2x^4 - x^2 + 5) - (2x^4 + 3x^3 - x) &= 2x^4 - x^2 + 5 - 2x^4 - 3x^3 + x \\
+   &= (2 - 2)x^4 - 3x^3 - x^2 + x + 5 \\
+   &= \mathbf{-3x^3 - x^2 + x + 5}.
+   \end{aligned}$$
+   A negyedfokú főtagok kiejtették egymást, a legnagyobb megmaradó nem nulla együtthatójú tag a $-3x^3$, így az eredmény **foka: $\mathbf{3}$**.
+
+2. **Szorzás: $(x^3 - 2x + 1)(2x^2 + x)$**
+   Alkalmazzuk a disztributivitást tagonként, majd rendezzük a tagokat:
+   $$\begin{aligned}
+   (x^3 - 2x + 1)(2x^2 + x) &= x^3(2x^2 + x) - 2x(2x^2 + x) + 1(2x^2 + x) \\
+   &= (2x^5 + x^4) - (4x^3 + 2x^2) + (2x^2 + x) \\
+   &= 2x^5 + x^4 - 4x^3 + (-2 + 2)x^2 + x \\
+   &= \mathbf{2x^5 + x^4 - 4x^3 + x}.
+   \end{aligned}$$
+   A legmagasabb fokú tag a $2x^5$, így az eredmény **foka: $\mathbf{5}$** (ami megegyezik a tényezők fokának összegével: $3 + 2 = 5$).
 
 ::: elmelet
-**Elméleti háttér — fokszám összegnél és szorzatnál.** $\deg(f + g) \le \max\{\deg f, \deg g\}$ (egyenlőtlenség, mert a főtagok kiejthetik egymást); $\deg(fg) = \deg f + \deg g$ (test feletti, sőt integritástartomány feletti polinomokra, mert a főegyütthatók szorzata nem nulla).
+**Elméleti háttér — a fokszám viselkedése összeadásnál és szorzásnál.**
+
+Legyen $K$ test (vagy általánosabban integritási tartomány, pl. $\mathbb{R}, \mathbb{Q}, \mathbb{C}, \mathbb{Z}$), és $f, g \in K[x]$:
+1. **Összeadás / kivonás:** $\deg(f \pm g) \le \max\{\deg f, \deg g\}$.
+   - Ha $\deg f \neq \deg g$, akkor mindig **egyenlőség** áll fenn: $\deg(f \pm g) = \max\{\deg f, \deg g\}$.
+   - Ha $\deg f = \deg g = n$, akkor a főegyütthatók kiejthetik egymást ($a_n \pm b_n = 0$), így a fokszám lecsökkenhet (mint az 1. részben: $4$ és $4$ különbsége $3$-adfokú lett).
+2. **Szorzás:** $\deg(fg) = \deg f + \deg g$ (megállapodva, hogy a nullapolinom foka $-\infty$, és $-\infty + d = -\infty$). Ez azért teljesül minden esetben, mert ha $a_n \neq 0$ és $b_m \neq 0$, akkor a szorzat $x^{n+m}$-es tagjának együtthatója $a_n b_m$, ami nullosztómentes gyűrűben biztosan nem nulla!
 :::
+
+---
 
 ## 7. feladat
 
@@ -836,11 +2154,32 @@ Mi lesz a 15-ödfokú tag együtthatója az $(x^8 - 3x^5 + 2)(x^{10} + 2x^7 - x^
 
 **Megoldás.**
 
-Az $x^{15}$ tag azokból a szorzatokból jön, ahol a kitevők összege 15: $x^8 \cdot 2x^7$ (együttható $2$) és $(-3x^5) \cdot x^{10}$ (együttható $-3$). **Az együttható $2 - 3 = -1$.**
+A két polinom szorzatának kiszámításához nem kell az összes $3 \cdot 4 = 12$ tagot összeszorozni: elég megkeresni azokat a tagpárokat (egy az első, egy a második zárójelből), amelyekben az $x$ kitevőinek összege **pontosan $15$**!
+
+- Az első tényező tagjainak fokszámai: **$8$, $5$, $0$**.
+- A második tényező tagjainak fokszámai: **$10$, $7$, $2$, $0$**.
+
+Vizsgáljuk meg az első tényező minden tagját, hogy a második tényezőben van-e olyan tag, amellyel együtt $15$-öt ad ki:
+1. $x^8$-hoz $x^{15 - 8} = x^7$ kell: a második tényezőben szerepel $+2x^7$, szorzatuk:
+   $$x^8 \cdot (2x^7) = 2x^{15}.$$
+2. $-3x^5$-höz $x^{15 - 5} = x^{10}$ kell: a második tényezőben szerepel $+x^{10}$, szorzatuk:
+   $$(-3x^5) \cdot x^{10} = -3x^{15}.$$
+3. $+2$-höz ($2x^0$) $x^{15}$ kellene, de a második tényező legfeljebb $10$-edfokú, tehát nincs $x^{15}$ tagja.
+
+Adjuk össze az $x^{15}$-ös tagokat:
+$$2x^{15} + (-3x^{15}) = -x^{15}.$$
+
+**A $15$-ödfokú tag együtthatója: $-1$.**
 
 ::: elmelet
-**Elméleti háttér — szorzat együtthatója (konvolúció).** $\left(\sum a_ix^i\right)\left(\sum b_jx^j\right)$-ben az $x^k$ együtthatója $\sum_{i + j = k} a_ib_j$: minden olyan tagpárt össze kell gyűjteni, amelyek kitevőinek összege $k$.
+**Elméleti háttér — a polinomszorzás konvolúciós képlete.**
+
+Ha $f(x) = \sum_{i=0}^n a_i x^i$ és $g(x) = \sum_{j=0}^m b_j x^j$, akkor szorzatuk, $(fg)(x) = \sum_{k=0}^{n+m} c_k x^k$ az $x^k$ hatvány mellett a
+$$c_k = \sum_{\substack{i + j = k \\ 0 \le i \le n,\; 0 \le j \le m}} a_i b_j = \sum_{i=0}^k a_i b_{k-i}$$
+együtthatót tartalmazza (az $a_i, b_j$ sorozatok ún. **Cauchy-szorzata** vagy diszkrét **konvolúciója**). Jelen feladatban $k = 15$-re: $c_{15} = a_8 b_7 + a_5 b_{10} = 1\cdot 2 + (-3)\cdot 1 = -1$.
 :::
+
+---
 
 ## 8. feladat
 
@@ -848,11 +2187,26 @@ Egy nyolcadfokú és egy $m$-edfokú polinom összege harmadfokú. Mik $m$ lehet
 
 **Megoldás.**
 
-Ha $m \neq 8$, akkor az összeg foka $\max\{8, m\} \ge 8$ volna. Tehát **$m = 8$**, és a két polinom főegyütthatója egymás ellentettje (sőt az $x^8, \dots, x^4$ együtthatók is kiejtik egymást).
+Jelölje a nyolcadfokú polinomot $f$ ($\deg f = 8$), a másikat pedig $g$ ($\deg g = m$). A feltétel szerint $\deg(f + g) = 3$.
+
+Vizsgáljuk meg $m$ lehetséges értékeit a $8$-hoz viszonyítva:
+- **Ha $m < 8$:** Ekkor $g$-ben nincs $x^8$-os tag (az együtthatója $0$), így $f + g$ nyolcadfokú tagjának együtthatója megegyezik $f$ főegyütthatójával, ami nem nulla. Tehát $\deg(f + g) = 8 \neq 3$, nem jó!
+- **Ha $m > 8$:** Ekkor $f$-ben nincs $x^m$-es tag, így $f + g$ $m$-edfokú főtagja megmarad, és $\deg(f + g) = m > 8 \neq 3$, nem jó!
+- **Ha $m = 8$:** Ekkor mindkét polinom nyolcadfokú, így a $8$-adfokú (sőt a $7, 6, 5, 4$-edfokú) tagok együtthatói az összeadásnál kiejthetik egymást ($a_k + b_k = 0$ minden $k = 4, 5, 6, 7, 8$-ra), miközben a $3$-adfokú tagok összege nem nulla ($a_3 + b_3 \neq 0$)!
+  *Konkrét példa:* $f(x) = x^8 + x^3$, $g(x) = -x^8$. Mindkettő nyolcadfokú, és $f(x) + g(x) = x^3$ harmadfokú! ✓
+
+**$m$ egyetlen lehetséges értéke: $m = 8$.**
 
 ::: elmelet
-**Elméleti háttér — fokszám és kiejtés.** Ha két polinom foka különböző, az összeg foka a nagyobbik (a nagyobb fokú főtag nem ejtődhet ki). Ha az összeg foka kisebb mindkettőnél, a fokuk szükségképpen egyenlő, és a főegyütthatók egymás ellentettjei.
+**Elméleti háttér — az ultrametrikus (nem-arkhimédészi) egyenlőtlenség fokszámokra.**
+
+A fokszámra vonatkozó $\deg(f + g) \le \max\{\deg f, \deg g\}$ összefüggéshez tartozik a híres **egyenlőtlenségi elv**:
+$$\text{Ha } \deg f \neq \deg g, \text{ akkor } \deg(f + g) = \max\{\deg f, \deg g\}!$$
+*(Hiszen ha pl. $\deg f > \deg g$, akkor az $f$ főegyütthatójához $0$-t adunk hozzá, így nem tűnhet el.)*
+Ennek közvetlen következménye (kontrapozíciója): valahányszor $\deg(f + g) < \max\{\deg f, \deg g\}$, a két összeadandó fokszáma **szükségszerűen egyenlő** ($\deg f = \deg g$)! (Ugyanez igaz az $p$-adikus értékelésre és bármely nem-arkhimédészi abszolút értékre is.)
 :::
+
+---
 
 ## 9. feladat
 
@@ -860,11 +2214,29 @@ Két polinom szorzata tizedfokú, az összegük pedig negyedfokú. Mennyi lehet 
 
 **Megoldás.**
 
-Legyenek a fokszámok $a$ és $b$; ekkor $a + b = 10$ (a szorzat foka a fokok összege). Ha $a \neq b$, akkor az összeg foka $\max\{a, b\}$, ami $a + b = 10$ miatt legalább $6$ – nem lehet $4$. Tehát $a = b = 5$, és az összegben a főtagok kiejtik egymást. **Mindkét polinom ötödfokú.** Példa: $f = x^5 + x^4$, $g = -x^5$: $fg = -x^{10} - x^9$, $f + g = x^4$.
+Legyen a két polinom $f, g \in \mathbb{R}[x]$ (vagy $\mathbb{C}[x]$), fokszámaik pedig $\deg f = a$ és $\deg g = b$ ($a, b \in \mathbb{N}$, hiszen szorzatuk tizedfokú, egyikük sem a nullapolinom).
+
+1. **A szorzat fokából:**
+   Mivel $\deg(fg) = \deg f + \deg g$, a feltétel szerint:
+   $$a + b = 10.$$
+2. **Az összeg fokából:**
+   A 8. feladat elméleti háttere szerint ha $a \neq b$ volna, akkor az összeg foka kötelezően a nagyobbik fokszámmal egyezne meg:
+   $$\deg(f + g) = \max\{a, b\}.$$
+   Azonban $a + b = 10$ miatt két különböző $a, b$ szám nagyobbika legalább $6$ ($\max\{a, b\} > \frac{a + b}{2} = 5 \implies \max\{a, b\} \ge 6$), ami nem lehet egyenlő $4$-gyel!
+3. **Következtetés:**
+   Szükségszerűen $a = b$, így $2a = 10 \implies a = b = 5$!
+   *(Ellenőrzés konkrét példával: legyen $f(x) = x^5 + x^4$ és $g(x) = -x^5$. Mindkettő ötödfokú, szorzatuk $f(x)g(x) = -x^{10} - x^9$ tizedfokú, összegük $f(x) + g(x) = x^4$ negyedfokú! ✓)*
+
+**Mindkét polinom pontosan $5$-ödfokú lehet.**
 
 ::: elmelet
-**Elméleti háttér — fokszám-egyenletek.** A szorzat foka meghatározza a fokok összegét ($a + b = 10$), az összeg foka pedig megköveteli a kiejtést, ami csak egyenlő fokoknál lehetséges. A két feltételből a fokok egyértelműek.
+**Elméleti háttér — miért zárja ki a fokszámtétel a többi lehetőséget?**
+
+A $\deg(fg) = 10$ egyenlet egész megoldásai ($a, b \ge 0$) a $(0, 10), (1, 9), \dots, (5, 5), \dots, (10, 0)$ párok. A $\max\{a, b\}$ minimuma $5$, és egyetlen esetben csökkenhet az összeg foka $\max\{a, b\}$ alá: ha a főtagok kiejtik egymást, ami csak $a = b$-nél lehetséges!
+*(Megjegyzés: ha a polinomok egy **nullosztós gyűrű** — pl. $\mathbb{Z}_6$ — felett lennének, akkor pl. $f(x) = 2x^{10} + x^4$ és $g(x) = 3x^{10}$ esetén $a = b = 10$, de $\deg(fg) = 14$ vagy $0$ stb. fordulhatna elő. Integritási tartomány felett viszont a megoldás egyértelműen $(5, 5)$.)*
 :::
+
+---
 
 ## 10. feladat
 
@@ -872,17 +2244,42 @@ Emeljük ki az $x - 2$ gyöktényezőt az $x^3 - 4x^2 + x + 6$ polinomból, majd
 
 **Megoldás.**
 
-Horner-elrendezés a $2$ helyen:
+Jelölje $f(x) = x^3 - 4x^2 + x + 6$. Alkalmazzuk a **Horner-elrendezést** a $c = 2$ helyen!
+A felső sorba írjuk $f(x)$ együtthatóit csökkenő hatványrendben ($1, -4, 1, 6$), az alsó sorban balról jobbra számolunk a $b_k = a_k + 2 \cdot b_{k+1}$ szabállyal:
+- Első elem (főegyüttható) lemásolva: $1$.
+- Második elem: $-4 + 2 \cdot 1 = -2$.
+- Harmadik elem: $1 + 2 \cdot (-2) = -3$.
+- Utolsó elem (maradék): $6 + 2 \cdot (-3) = 0$.
 
 |   | $1$ | $-4$ | $1$ | $6$ |
 |:---:|:---:|:---:|:---:|:---:|
-| $2$ | $1$ | $-2$ | $-3$ | $0$ |
+| $2$ | $1$ | $-2$ | $-3$ | $\mathbf{0}$ |
 
-Tehát $x^3 - 4x^2 + x + 6 = (x - 2)(x^2 - 2x - 3) = (x - 2)(x - 3)(x + 1)$. **A gyökök: $2$, $3$, $-1$.**
+A maradék $f(2) = 0$, így $x = 2$ valóban gyöke $f$-nek, a hányados polinom együtthatói pedig $1, -2, -3$, vagyis:
+$$x^3 - 4x^2 + x + 6 = \mathbf{(x - 2)(x^2 - 2x - 3)}.$$
+
+Most határozzuk meg a $x^2 - 2x - 3$ másodfokú hányados gyökeit (szorzattá bontással vagy megoldóképlettel):
+$$x^2 - 2x - 3 = (x - 3)(x + 1) = 0 \implies x_2 = 3, \quad x_3 = -1.$$
+Tehát $f(x)$ teljes gyöktényezős alakja:
+$$x^3 - 4x^2 + x + 6 = (x - 2)(x - 3)(x + 1).$$
+
+**A polinom összes gyöke: $x_1 = 2$, $x_2 = 3$, $x_3 = -1$.**
+*(Ellenőrzés: a gyökök összege $2 + 3 - 1 = 4 = -(-4)/1$, szorzata $2 \cdot 3 \cdot (-1) = -6 = -(6)/1$ — Viète-formulák szerint stimmel!)*
 
 ::: elmelet
-**Elméleti háttér — gyöktényező kiemelése (Horner).** Ha $f(c) = 0$, akkor $f(x) = (x - c)g(x)$ (gyöktényező-tétel, a maradékos osztásból: $f(x) = (x - c)g(x) + f(c)$). A **Horner-elrendezés** egyszerre adja $f(c)$-t (utolsó elem) és $g$ együtthatóit (a többi elem). A kapott másodfokú hányadost szorzattá bontva megkapjuk az összes gyököt.
+**Elméleti háttér és bizonyítás — a maradéktétel (Bézout) és a Horner-séma működése.**
+
+**Tétel (Maradéktétel):** *Tetszőleges $f \in K[x]$ polinomot $(x - c)$-vel maradékosan elosztva a maradék pontosan $f(c)$, azaz $f(x) = (x - c)q(x) + f(c)$. Speciálisan: $(x - c) \mid f(x) \iff f(c) = 0$.*
+
+**Bizonyítás:** A polinomok maradékos osztása miatt $f(x) = (x - c)q(x) + r(x)$, ahol $\deg r < \deg(x - c) = 1$, tehát $r(x) = r_0$ konstans. Behelyettesítve $x = c$-t: $f(c) = (c - c)q(c) + r_0 = r_0$. $\blacksquare$
+
+**Miért adja a Horner-séma $q(x)$-et és $f(c)$-t?**
+Legyen $f(x) = a_n x^n + \dots + a_0$ és $q(x) = b_{n-1} x^{n-1} + \dots + b_0$. Ha az $f(x) = (x - c)q(x) + r_0$ egyenlőség jobb oldalát kibontjuk és együtthatónként összevetjük $f(x)$-szel:
+$$a_n = b_{n-1}, \qquad a_k = b_{k-1} - c b_k \;\; (k = n-1, \dots, 1), \qquad a_0 = r_0 - c b_0.$$
+Átrendezve pontosan a Horner-táblázat szabályát kapjuk: $b_{n-1} = a_n$, $b_{k-1} = a_k + c b_k$, és $r_0 = a_0 + c b_0$!
 :::
+
+---
 
 ## 11. feladat
 
@@ -890,19 +2287,35 @@ A Horner-elrendezés segítségével döntsük el, hogy az $f(x) = x^6 - 3x^5 + 
 
 **Megoldás.**
 
-Az együtthatók (a hiányzó tagok $0$-val): $1, -3, 0, 2, 0, -1, 5$.
+**Fontos figyelmeztetés:** Az $f(x) = 1\cdot x^6 - 3x^5 + 0\cdot x^4 + 2x^3 + 0\cdot x^2 - 1\cdot x + 5$ polinomban hiányzik a $x^4$-es és a $x^2$-es tag — ezek helyére a Horner-táblázatban **kötelező beírni a $0$ együtthatót**!
+
+Készítsük el a Horner-táblázatot a $c = 2$ helyen ($b_{\text{új}} = a_{\text{aktuális}} + 2 \cdot b_{\text{előző}}$):
+- $x^6$ együtthatója: $1$
+- $x^5$: $-3 + 2 \cdot 1 = -1$
+- $x^4$: $0 + 2 \cdot (-1) = -2$
+- $x^3$: $2 + 2 \cdot (-2) = -2$
+- $x^2$: $0 + 2 \cdot (-2) = -4$
+- $x^1$: $-1 + 2 \cdot (-4) = -9$
+- $x^0$ (maradék): $5 + 2 \cdot (-9) = -13$
 
 |   | $1$ | $-3$ | $0$ | $2$ | $0$ | $-1$ | $5$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| $2$ | $1$ | $-1$ | $-2$ | $-2$ | $-4$ | $-9$ | $-13$ |
+| $2$ | $1$ | $-1$ | $-2$ | $-2$ | $-4$ | $-9$ | $\mathbf{-13}$ |
 
-$f(2) = -13 \neq 0$, tehát **a 2 nem gyök**, és
-$$f(x) = (x - 2)(x^5 - x^4 - 2x^3 - 2x^2 - 4x - 9) - 13.$$
-(Ellenőrzés: $f(2) = 64 - 96 + 16 - 2 + 5 = -13$.)
+Mivel az utolsó cellában kapott érték **$f(2) = -13 \neq 0$**, a $2$ szám **nem gyöke** az $f(x)$ polinomnak.
+A többi elem az $5$-ödfokú $g(x)$ hányadospolinom együtthatói, tehát:
+$$f(x) = \mathbf{(x - 2)(x^5 - x^4 - 2x^3 - 2x^2 - 4x - 9) - 13}.$$
+
+*Ellenőrzés behelyettesítéssel:*
+$f(2) = 2^6 - 3\cdot 2^5 + 2\cdot 2^3 - 2 + 5 = 64 - 96 + 16 - 2 + 5 = -13$. ✓
 
 ::: elmelet
-**Elméleti háttér — Horner-elrendezés és maradéktétel.** A Horner-séma rekurziója $b_{k} = a_k + c\,b_{k+1}$; az utolsó elem $f(c)$, a többi a $g$ hányados együtthatói, és $f(x) = (x - c)g(x) + f(c)$ (**maradéktétel**: lineáris polinommal való osztás maradéka a behelyettesítési érték). A hiányzó tagokat $0$ együtthatóval kell beírni.
+**Elméleti háttér — miért nélkülözhetetlenek a nullák a Horner-táblázatban?**
+
+A Horner-séma a fokszámok csökkenő, **hiánytalan** pozíciós reprezentációján dolgozik ($a_6, a_5, a_4, a_3, a_2, a_1, a_0$). Minden lépés egy szorzást hajt végre $c$-vel: ha egy $0$ együtthatójú tag kimaradna, a magasabb fokú együtthatók egy $c$-hatvánnyal kevesebbszer szorzódnának meg, és az egész hányados elcsúszna. A $0$-k kiírásával a művelet pontosan ekvivalens a polinomosztás algoritmusával.
 :::
+
+---
 
 ## 12. feladat
 
@@ -910,7 +2323,18 @@ Hányszoros gyöke az $x^4 + 2x^3 + 2x^2 + 2x + 1$ polinomnak a $-1$? (Iterált 
 
 **Megoldás.**
 
-Iterált Horner a $-1$ helyen:
+Jelölje $f(x) = x^4 + 2x^3 + 2x^2 + 2x + 1$.
+Alkalmazzuk a Horner-elrendezést egymás után többször (**iterált Horner**) a $c = -1$ helyen! Mindaddig folytatjuk a hányadosok újraosztását $(x + 1)$-gyel, amíg a maradék nem nulla nem lesz:
+
+1. **1. kör ($f$-et osztjuk $(x+1)$-gyel):**
+   - $1$, $\quad 2 + (-1)\cdot 1 = 1$, $\quad 2 + (-1)\cdot 1 = 1$, $\quad 2 + (-1)\cdot 1 = 1$, $\quad 1 + (-1)\cdot 1 = \mathbf{0}$.
+   - Maradék $0$: $f(x) = (x + 1)(x^3 + x^2 + x + 1)$.
+2. **2. kör (a hányadost, $x^3+x^2+x+1$-et osztjuk $(x+1)$-gyel):**
+   - $1$, $\quad 1 + (-1)\cdot 1 = 0$, $\quad 1 + (-1)\cdot 0 = 1$, $\quad 1 + (-1)\cdot 1 = \mathbf{0}$.
+   - Maradék $0$: $f(x) = (x + 1)^2(x^2 + 1)$.
+3. **3. kör (a második hányadost, $x^2+1$-et osztjuk $(x+1)$-gyel):**
+   - $1$, $\quad 0 + (-1)\cdot 1 = -1$, $\quad 1 + (-1)\cdot (-1) = \mathbf{2} \neq 0$.
+   - A maradék $2 \neq 0$, tehát $(x + 1)$ már nem emelhető ki még egyszer!
 
 |   | $1$ | $2$ | $2$ | $2$ | $1$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -918,11 +2342,21 @@ Iterált Horner a $-1$ helyen:
 | $-1$ | $1$ | $0$ | $1$ | $\mathbf{0}$ | |
 | $-1$ | $1$ | $-1$ | $\mathbf{2}$ | | |
 
-Az első két maradék $0$, a harmadik $2 \neq 0$, így **a $-1$ kétszeres gyök**: $x^4 + 2x^3 + 2x^2 + 2x + 1 = (x + 1)^2(x^2 + 1)$.
+Mivel pontosan két $0$ maradékot kaptunk egymás után (a harmadik már $2 \neq 0$), ezért a **$-1$ pontosan kétszeres ($2$-es multiplicitású) gyöke** a polinomnak!
+*(Tényezős alak: $x^4 + 2x^3 + 2x^2 + 2x + 1 = (x + 1)^2(x^2 + 1)$, a másik két gyök $\pm i$.)*
 
 ::: elmelet
-**Elméleti háttér — gyök multiplicitása iterált Hornerrel.** $c$ pontosan $k$-szoros gyök, ha $(x - c)^k \mid f$, de $(x - c)^{k+1} \nmid f$. A Horner-sémát a kapott hányadosra újra és újra alkalmazva: ahány egymás utáni maradék $0$, annyiszoros a gyök (az első nem nulla maradéknál megállunk).
+**Elméleti háttér — a gyök multiplicitásának két ekvivalens jellemzése (Horner és deriváltak).**
+
+Egy $f \in \mathbb{R}[x]$ polinomnak $c$ pontosan akkor $k$-szoros gyöke, ha:
+1. **Osztási (iterált Horner) jellemzés:** $f(x) = (x - c)^k g(x)$ és $g(c) \neq 0$. Az iterált Horner első $k$ maradéka $0$, a $(k+1)$-edik pedig éppen $g(c) \neq 0$!
+2. **Differenciálási (Taylor-) jellemzés:** $f(c) = f'(c) = \dots = f^{(k-1)}(c) = 0$, de $f^{(k)}(c) \neq 0$. Ellenőrizzük itt:
+   - $f(-1) = 1 - 2 + 2 - 2 + 1 = 0$,
+   - $f'(x) = 4x^3 + 6x^2 + 4x + 2 \implies f'(-1) = -4 + 6 - 4 + 2 = 0$,
+   - $f''(x) = 12x^2 + 12x + 4 \implies f''(-1) = 12 - 12 + 4 = 4 \neq 0$ (és $\frac{f''(-1)}{2!} = \frac{4}{2} = 2$, ami éppen a harmadik Horner-sor maradéka!).
 :::
+
+---
 
 ## 13. feladat
 
@@ -930,23 +2364,47 @@ Iterált Hornerrel írjuk fel az $f(x) = 3x^5 - 2x^4 + 4x^3 - 5x^2 + x - 4$ poli
 
 **Megoldás.**
 
-Iterált Horner a $2$ helyen; az egymás utáni maradékok adják $g$ együtthatóit (az $(x - 2)^0, (x - 2)^1, \dots$ tagokét):
+Ha $f(x) = d_5(x - 2)^5 + d_4(x - 2)^4 + d_3(x - 2)^3 + d_2(x - 2)^2 + d_1(x - 2) + d_0$, akkor az $(x - 2)$-vel való sorozatos maradékos osztás (**iterált Horner** $c = 2$-ben) az egymás utáni maradékokban **alulról felfelé (pontosabban jobbról balra a lépcső végén)** pontosan a $d_0, d_1, d_2, d_3, d_4, d_5$ együtthatókat adja meg!
+
+Végezzük el mind a $6$ lépést $c = 2$-vel (a sor elején mindig $3$ van, majd minden elem $= \text{felette lévő} + 2 \cdot \text{balra lévő}$):
 
 |   | $3$ | $-2$ | $4$ | $-5$ | $1$ | $-4$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| $2$ | $3$ | $4$ | $12$ | $19$ | $39$ | $\mathbf{74}$ |
-| $2$ | $3$ | $10$ | $32$ | $83$ | $\mathbf{205}$ | |
-| $2$ | $3$ | $16$ | $64$ | $\mathbf{211}$ | | |
-| $2$ | $3$ | $22$ | $\mathbf{108}$ | | | |
-| $2$ | $3$ | $\mathbf{28}$ | | | | |
-| $2$ | $\mathbf{3}$ | | | | | |
+| $2$ | $3$ | $4$ | $12$ | $19$ | $39$ | $\mathbf{74}$ ($= d_0$) |
+| $2$ | $3$ | $10$ | $32$ | $83$ | $\mathbf{205}$ ($= d_1$) | |
+| $2$ | $3$ | $16$ | $64$ | $\mathbf{211}$ ($= d_2$) | | |
+| $2$ | $3$ | $22$ | $\mathbf{108}$ ($= d_3$) | | | |
+| $2$ | $3$ | $\mathbf{28}$ ($= d_4$) | | | | |
+| $2$ | $\mathbf{3}$ ($= d_5$) | | | | | |
 
-$$\begin{aligned} f(x) &= 3(x-2)^5 + 28(x-2)^4 + 108(x-2)^3 \\ &\quad + 211(x-2)^2 + 205(x-2) + 74, \end{aligned}$$
-azaz $g(y) = 3y^5 + 28y^4 + 108y^3 + 211y^2 + 205y + 74$. (Ellenőrzés: $g(1) = 629 = f(3)$, és $g(0) = 74 = f(2)$.)
+Ellenőrizzük a sorok számolását lépésről lépésre:
+1. $4 = -2 + 2\cdot 3$, $12 = 4 + 2\cdot 4$, $19 = -5 + 2\cdot 12$, $39 = 1 + 2\cdot 19$, $74 = -4 + 2\cdot 39$.
+2. $10 = 4 + 2\cdot 3$, $32 = 12 + 2\cdot 10$, $83 = 19 + 2\cdot 32$, $205 = 39 + 2\cdot 83$.
+3. $16 = 10 + 2\cdot 3$, $64 = 32 + 2\cdot 16$, $211 = 83 + 2\cdot 64$.
+4. $22 = 16 + 2\cdot 3$, $108 = 64 + 2\cdot 22$.
+5. $28 = 22 + 2\cdot 3$.
+6. A főegyüttható marad $3$.
+
+Az $(x - 2)$ szerinti felírás tehát:
+$$f(x) = 3(x - 2)^5 + 28(x - 2)^4 + 108(x - 2)^3 + 211(x - 2)^2 + 205(x - 2) + 74,$$
+vagyis a keresett $g(y)$ polinom (ha $y = x - 2$):
+$$\mathbf{g(y) = 3y^5 + 28y^4 + 108y^3 + 211y^2 + 205y + 74}.$$
+
+*Ellenőrzés:*
+- $x = 2$-re ($y = 0$): $f(2) = 3(32) - 2(16) + 4(8) - 5(4) + 2 - 4 = 96 - 32 + 32 - 20 - 2 = 74 = g(0)$. ✓
+- $x = 3$-ra ($y = 1$): $f(3) = 3(243) - 2(81) + 4(27) - 5(9) + 3 - 4 = 729 - 162 + 108 - 45 - 1 = 629$, és $g(1) = 3 + 28 + 108 + 211 + 205 + 74 = 629$. ✓
 
 ::: elmelet
-**Elméleti háttér — Taylor-alak iterált Hornerrel.** Bármely $f$ polinom egyértelműen felírható $\sum_k d_k(x - c)^k$ alakban. Az iterált Horner-séma egymás utáni maradékai éppen $d_0, d_1, d_2, \dots$, mert $f = (x - c)q_1 + d_0$, $q_1 = (x - c)q_2 + d_1$ stb. (Ezek a $\frac{f^{(k)}(c)}{k!}$ Taylor-együtthatók.)
+**Elméleti háttér és bizonyítás — miért adja az iterált Horner a Taylor-polinomot?**
+
+Legyen $f(x) = \sum_{k=0}^n d_k (x - c)^k$. Osszuk el $f(x)$-et maradékosan $(x - c)$-vel:
+$$f(x) = (x - c)\Big(d_n(x - c)^{n-1} + \dots + d_2(x - c) + d_1\Big) + d_0.$$
+Ebből látszik, hogy az első Horner-lépés maradéka $d_0$, a hányadosa pedig $q_1(x) = \sum_{k=1}^n d_k (x - c)^{k-1}$.
+Ha most $q_1(x)$-et osztjuk el $(x - c)$-vel, a maradék $d_1$, a hányados $q_2(x) = \sum_{k=2}^n d_k (x - c)^{k-2}$, és így tovább!
+Indukcióval tehát a $k$-adik osztási lépés maradéka ($k = 0, 1, \dots, n$) pontosan $d_k$ — és mivel $\mathbb{R}[x]$-ben az $f(x) = \sum_{k=0}^n \frac{f^{(k)}(c)}{k!}(x - c)^k$ Taylor-formula ugyanilyen alakú, ez minden $k$-ra megadja a $d_k = \frac{f^{(k)}(c)}{k!}$ Taylor-együtthatót (tetszőleges test felett, akár deriválás nélkül is)! $\blacksquare$
 :::
+
+---
 
 ## 14. feladat
 
@@ -954,15 +2412,43 @@ Az $n$-edfokú $f(x)$ polinomba behelyettesítjük a $b$ számot. Hány szorzás
 
 **Megoldás.**
 
-Legyen $f(x) = a_nx^n + \dots + a_1x + a_0$.
+Legyen az $n$-edfokú polinom általános alakja:
+$$f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_2 x^2 + a_1 x + a_0.$$
+Számoljuk össze az általános esetben (amikor minden $a_k$ nem nulla és tetszőleges) elvégzett szorzások számát!
 
-- **Trükközés nélkül:** az $a_kb^k$ tag $k$ szorzás ($k - 1$ a hatványhoz, $1$ az együtthatóval), összesen $1 + 2 + \dots + n = \frac{n(n+1)}{2}$ szorzás.
-- **A hatványokat előre kiszámolva:** $b^2, \dots, b^n$ összesen $n - 1$ szorzás ($b^{k} = b^{k-1} \cdot b$), majd az $n$ együtthatóval való szorzás: összesen $2n - 1$.
-- **Horner-elrendezéssel:** $f(b) = (\dots((a_nb + a_{n-1})b + a_{n-2})b + \dots)b + a_0$, összesen **$n$ szorzás** (és $n$ összeadás).
+1. **Ha egyáltalán nem trükközünk (minden tagot külön-külön számolunk ki):**
+   - Az $a_0$ taghoz $0$ szorzás kell.
+   - Az $a_1 b$ taghoz $1$ szorzás kell ($a_1 \cdot b$).
+   - Az $a_2 b^2 = a_2 \cdot b \cdot b$ taghoz $2$ szorzás kell.
+   - Általánosan az $a_k b^k = a_k \cdot \underbrace{b \cdot b \cdots b}_{k\text{ db}}$ taghoz $k - 1$ szorzás kell a $b^k$ kiszámításához, és $1$ szorzás az $a_k$-val való szorzáshoz, tehát összesen **$k$ szorzás** ($k = 1, 2, \dots, n$).
+   - Összesen:
+     $$1 + 2 + 3 + \dots + n = \mathbf{\frac{n(n + 1)}{2}}\text{ szorzás}.$$
+   *(Ez a fokszámmal négyzetesen nő: $n = 100$-ra már $5050$ szorzás!)*
+
+2. **Ha a $b$ hatványait előre kiszámoljuk (eltároljuk):**
+   - Először kiszámítjuk sorban $b^2 = b \cdot b$, $b^3 = b^2 \cdot b$, $\dots$, $b^n = b^{n-1} \cdot b$: ehhez **$n - 1$ szorzás** szükséges ($n \ge 1$ esetén; $b^1 = b$ adott).
+   - Ezután az $a_1 b, a_2 b^2, \dots, a_n b^n$ szorzatok elkészítése további **$n$ szorzás**.
+   - Összesen:
+     $$(n - 1) + n = \mathbf{2n - 1}\text{ szorzás} \qquad (n \ge 1).$$
+
+3. **Ha a Horner-elrendezést használjuk:**
+   A Horner-elrendezés az alábbi beágyazott zárójelezésnek felel meg:
+   $$f(b) = \big(\dots((a_n b + a_{n-1})b + a_{n-2})b + \dots + a_1\big)b + a_0.$$
+   A táblázatban balról jobbra haladva minden egyes lépésben (az $a_{n-1}$-től $a_0$-ig, összesen $n$ alkalommal) pontosan **1 szorzást** ($b$-vel) és **1 összeadást** végzünk!
+   - Összesen: **$\mathbf{n}$ szorzás** (és $n$ összeadás).
 
 ::: elmelet
-**Elméleti háttér — műveletigény.** A Horner-séma az $f(b) = (\dots(a_nb + a_{n-1})b + \dots)b + a_0$ zárójelezés, amelyben minden együtthatóhoz pontosan egy szorzás és egy összeadás tartozik: $n$ szorzás, és ez optimális általános polinomra. A naiv módszer $\Theta(n^2)$, a hatványok tárolásával $2n - 1$ szorzás kell.
+**Elméleti háttér — a Horner-séma optimális műveletigénye.**
+
+Összefoglalva ($n = 1000$-re látványos a különbség):
+- Naiv módszer: $\frac{n(n+1)}{2} = \Theta(n^2)$ ($500\,500$ szorzás);
+- Előre számolt hatványok: $2n - 1$ ($1\,999$ szorzás, plusz $O(n)$ tárhely);
+- Horner-módszer: **$n$ szorzás** ($1\,000$ szorzás, $O(1)$ plusz tárhely)!
+
+**Tétel (Ostrovszkij–Pan-tétel, 1954/1966):** *Általános együtthatós $n$-edfokú polinom kiértékeléséhez minden olyan algoritmusnak, amely csak összeadást, kivonást, szorzást és osztást használ, legalább $n$ szorzásra (vagy osztásra) és $n$ összeadásra/kivonásra van szüksége!* Tehát a Horner-séma a szorzások számát tekintve **bizonyíthatóan optimális**!
 :::
+
+---
 
 ## 15. feladat
 
@@ -970,11 +2456,33 @@ Bizonyítsuk be, hogy nem létezik olyan egész együtthatós $v(x)$ polinom, am
 
 **Megoldás.**
 
-Egész együtthatós $v$-re és egész $a, b$-re $a - b \mid v(a) - v(b)$, mert $v(a) - v(b) = \sum_k c_k(a^k - b^k)$, és $a - b \mid a^k - b^k$. Itt $11 - 7 = 4$ kellene, hogy osztója legyen $v(11) - v(7) = 13 - 11 = 2$-nek – ez hamis. Tehát nincs ilyen polinom. $\blacksquare$
+Tegyük fel indirekt módon, hogy létezik ilyen $v(x) = \sum_{k=0}^n c_k x^k \in \mathbb{Z}[x]$ egész együtthatós polinom ($c_k \in \mathbb{Z}$).
+
+Használjuk az egész együtthatós polinomok alapvető oszthatósági tulajdonságát! Tetszőleges $a, b \in \mathbb{Z}$ ($a \neq b$) egész számokra:
+$$v(a) - v(b) = \sum_{k=0}^n c_k a^k - \sum_{k=0}^n c_k b^k = \sum_{k=1}^n c_k (a^k - b^k).$$
+A 2. feladatsor 5. feladata szerint minden $k \ge 1$ egészre $a - b \mid a^k - b^k$. Mivel a $c_k$ együtthatók is egészek, az összeg minden tagja osztható $(a - b)$-vel, tehát:
+$$a - b \mid v(a) - v(b).$$
+
+Alkalmazzuk ezt az összefüggést az $a = 11$ és $b = 7$ számokra:
+$$11 - 7 \mid v(11) - v(7).$$
+Helyettesítsük be a megadott értékeket ($v(11) = 13$ és $v(7) = 11$):
+$$4 \mid 13 - 11 \iff 4 \mid 2,$$
+ami nyilvánvalóan **hamis** ($2$ nem osztható $4$-gyel)!
+
+Ez az ellentmondás igazolja, hogy **nem létezik ilyen egész együtthatós polinom**. $\blacksquare$
+
+*(Megjegyzés: racionális együtthatós polinom viszont létezik, például az elsőfokú $v(x) = \frac{1}{2}x + \frac{15}{2}$ teljesíti a feltételt: $v(7) = 11$, $v(11) = 13$!)*
 
 ::: elmelet
-**Elméleti háttér — $a - b \mid v(a) - v(b)$.** Egész együtthatós polinomra minden egész $a, b$-re $a - b \mid v(a) - v(b)$, mert $v(a) - v(b) = \sum_k c_k(a^k - b^k)$, és minden tag osztható $a - b$-vel. Ez kongruenciával: $a \equiv b \pmod m \Rightarrow v(a) \equiv v(b) \pmod m$. Egyetlen sérülő oszthatóság elég a lehetetlenség igazolásához.
+**Elméleti háttér — az $a - b \mid v(a) - v(b)$ tétel és kongruencia-alakja.**
+
+**Tétel:** *Bármely $v \in \mathbb{Z}[x]$ egész együtthatós polinomra, minden $a, b \in \mathbb{Z}$-re és minden $m \in \mathbb{N}^+$ modulusra:*
+$$a - b \mid v(a) - v(b), \qquad \text{vagyis} \qquad a \equiv b \pmod m \implies v(a) \equiv v(b) \pmod m.$$
+Ennek oka, hogy a modulo $m$ maradékképzés **gyűrűhomomorfizmus** ($\mathbb{Z} \to \mathbb{Z}_m$), vagyis kompatibilis az összeadással és a szorzással: ha egy polinomot behelyettesítünk $a$-val, majd $b$-vel, ahol $a \equiv b \pmod m$, az eredmények is ugyanabba a maradékosztályba esnek!
+*(Szép alkalmazás: ha egy $\mathbb{Z}[x]$-beli polinomra $v(0)$ és $v(1)$ is páratlan, akkor $v$-nek biztosan nincs egész gyöke! Miért? Mert minden $n$ egész vagy $\equiv 0 \pmod 2$, vagy $\equiv 1 \pmod 2$, így $v(n)$ ugyanazt a maradékot adja mod $2$, mint $v(0)$ vagy $v(1)$ — mindkettő páratlan, tehát $v(n)$ soha nem lehet $0$!)*
 :::
+
+---
 
 ## 16. feladat
 
@@ -982,11 +2490,38 @@ Bizonyítsuk be, hogy egyetlen nem konstans, egész együtthatós $v(x)$ polinom
 
 **Megoldás.**
 
-Tegyük fel, hogy $v$ nem konstans, egész együtthatós, és minden egész helyen prímet vesz fel. Legyen $a$ egész és $p = v(a)$ (prím). Minden $k$ egészre $(a + kp) - a = kp \mid v(a + kp) - v(a)$, így $p \mid v(a + kp)$. Mivel $v(a + kp)$ prím és osztható $p$-vel, $v(a + kp) = p$ (illetve negatív prímeket is megengedve $\pm p$). Tehát $v - p$ (vagy $v + p$) végtelen sok helyen nulla, így azonosan nulla, azaz $v$ konstans – ellentmondás. $\blacksquare$
+Tegyük fel indirekt módon, hogy létezik olyan nem konstans $v(x) \in \mathbb{Z}[x]$ polinom ($\deg v \ge 1$), amely minden $x \in \mathbb{Z}$ egész számra prímszámot vesz fel értékül.
+
+1. **Válasszunk egy tetszőleges egész helyet**, mondjuk $a = 0$-t (vagy bármely olyan $a \in \mathbb{Z}$-t, amelyre $|v(a)| > 1$ — mivel minden prím abszolút értéke $\ge 2$, bármely $a \in \mathbb{Z}$ jó!).
+   Legyen $p = v(a)$ (amely a feltevés szerint prímszám, tehát $p \ge 2$).
+
+2. **Vizsgáljuk a $v$ értékeit az $x = a + kp$ ($k \in \mathbb{Z}$) helyeken:**
+   A 15. feladatban igazolt $x - a \mid v(x) - v(a)$ tulajdonság szerint minden $k \in \mathbb{Z}$ egész számra:
+   $$(a + kp) - a \mid v(a + kp) - v(a) \implies kp \mid v(a + kp) - p \implies p \mid v(a + kp) - p.$$
+   Mivel $p \mid p$, ebből következik, hogy $p$ osztja $v(a + kp)$-t:
+   $$p \mid v(a + kp) \qquad (\text{minden } k \in \mathbb{Z}\text{-re}).$$
+
+3. **Ellentmondás a gyökök számával:**
+   Mivel a feltevésünk szerint $v(a + kp)$ minden $k \in \mathbb{Z}$-re **prímszám**, és egyetlen olyan pozitív prímszám van, amely osztható a $p$ prímmel — maga a $p$ (ha negatív prímet is megengedünk, akkor $\pm p$):
+   $$v(a + kp) = p \qquad (\text{vagy } \pm p) \qquad \text{minden } k \in \mathbb{Z}\text{-re!}$$
+   Tehát a $v(x) - p$ polinomnak (vagy két polinom, $v(x) - p$ és $v(x) + p$ valamelyikének) **végtelen sok gyöke** van!
+   Ez azonban **lehetetlen**: mivel $v(x)$ nem konstans ($\deg v = d \ge 1$), a $v(x) \mp p$ polinom szintén $d \ge 1$ fokú, nem nulla polinom, így az alaptétel szerint **legfeljebb $d$ darab gyöke lehet**!
+
+Ez az ellentmondás bizonyítja, hogy egyetlen nem konstans egész együtthatós polinom sem vehet fel minden egész helyen prímszám értéket. $\blacksquare$
+
+*(Megjegyzés: ugyanez a bizonyítás akkor is működik, ha a feltételt csak minden $x \in \mathbb{N}$ természetes számra tesszük fel, hiszen ekkor is elég minden $k \in \mathbb{N}^+$-ra az $a + kp \ge 0$ helyeket venni, ha $a \ge 0$.)*
 
 ::: elmelet
-**Elméleti háttér — polinom gyökeinek száma.** Egy nem nulla, $d$-edfokú polinomnak legfeljebb $d$ gyöke van (test felett). Ha tehát egy polinom végtelen sok helyen felvesz egy értéket, akkor konstans. A $v(a + kp) \equiv v(a) \equiv 0 \pmod p$ kongruencia (az előző feladat elve) a végtelen sok egyenlő értéket kikényszeríti.
+**Elméleti háttér — Euler nevezetes „prímtermelő” polinomja ($x^2 + x + 41$).**
+
+Bár minden egész helyen prímszámot adó nemkonstans polinom **nem létezik**, léteznek polinomok, amelyek meglepően sok egymást követő helyen adnak prímet! A leghíresebb **Euler polinomja** (1772):
+$$v(x) = x^2 + x + 41.$$
+Ez a polinom $x = 0, 1, 2, \dots, 39$ esetén (mind a **40** egymást követő természetes számra!) **kizárólag prímszámokat** ad ($41, 43, 47, 53, \dots, 1601$)!
+Az $x = 40$ helyen viszont pontosan a fenti bizonyítás mechanizmusa üt be ($a = 0$, $p = v(0) = 41$, és $v(40) = 40^2 + 40 + 41 = 40\cdot 41 + 41 = 41^2$ összetett!), ahogy $x = 41$-re is $41^2 + 41 + 41 = 41 \cdot 43$!
+*(Egyébként egy $v(x) = a_d x^d + \dots + a_0$ polinom már $x = a_0$ helyen is biztosan osztható $a_0$-val, ha $a_0 \ge 2$!)*
 :::
+
+---
 
 ## 17. feladat
 
@@ -994,17 +2529,51 @@ Tegyük fel, hogy $v$ nem konstans, egész együtthatós, és minden egész hely
 
 **Megoldás.**
 
-Legyen $v(x) = c_dx^d + \dots + c_1x + c_0$, $d \ge 1$.
+*(Megjegyzés: a $0$ minden prímnek többszöröse, tehát ha valamelyik $v(n) = 0$ lenne, már az az egyetlen érték is az összes prímet osztójaként hordozná; értelemszerűen a nem nulla $v(n)$-ek prímosztóiról van szó, és a bizonyításunkban elég nagy $x$-ekre $v(x) \neq 0$ garantált.)*
 
-**1. eset: $c_0 \neq 0$.** Tegyük fel, hogy csak véges sok prím, $p_1, \dots, p_k$ osztja valamelyik $v(n)$-t ($n \ge 1$), és legyen $P = p_1 \cdots p_k$. Pozitív egész $t$-re
-$$v(|c_0|Pt) = c_0 + \sum_{j \ge 1} c_j(|c_0|Pt)^j = c_0\left(1 + Pt\,w(t)\right)$$
-valamely $w \in \mathbb{Z}[t]$-vel, mert minden $j \ge 1$-re a tag osztható $c_0Pt$-vel. Mivel $v$ nem konstans, $|v(x)| \to \infty$, így elég nagy $t$-re $|1 + Pt\,w(t)| > 1$, tehát van $q$ prímosztója. De $1 + Pt\,w(t) \equiv 1 \pmod{p_i}$ minden $i$-re, így $q$ egyik $p_i$-vel sem egyenlő, mégis osztja $v(|c_0|Pt)$-t – ellentmondás.
+Írjuk fel a nem konstans $v \in \mathbb{Z}[x]$ polinomot:
+$$v(x) = c_d x^d + c_{d-1} x^{d-1} + \dots + c_1 x + c_0 \qquad (d \ge 1,\; c_d \neq 0,\; c_i \in \mathbb{Z}).$$
 
-**2. eset: $c_0 = 0$.** Írjuk $v(x) = x^mu(x)$ alakba, $u(0) \neq 0$. Ha $u$ konstans, akkor $v(p) = u \cdot p^m$ minden $p$ prímre osztható $p$-vel – végtelen sok prímosztó. Ha $u$ nem konstans, akkor az 1. eset szerint az $u(n)$ értékeknek végtelen sok prímosztója van, és ezek $v(n)$-t is osztják. $\blacksquare$
+Bontsuk két esetre a konstans tag ($c_0 = v(0)$) értéke szerint:
+
+### 1. eset: $c_0 \neq 0$
+Tegyük fel indirekt módon, hogy a $v(1), v(2), v(3), \dots$ sorozat elemeinek összesen csak **véges sok** különböző prímosztójuk van: jelölje ezeket $p_1, p_2, \dots, p_k$, szorzatukat pedig:
+$$P = p_1 p_2 \cdots p_k$$
+*(ha egyáltalán nem lenne prímosztó, pl. $P = 1$, de akkor $|v(n)| \le 1$ minden $n$-re, ami ellentmond a nemkonstansságnak).*
+
+Tekintsük $v(x)$-et az $x = |c_0| \cdot P \cdot t$ helyeken, ahol $t \in \mathbb{N}^+$ pozitív egész!
+Mivel minden $j \ge 1$ tagban szerepel az $x^j$ hatvány, amelyből kiemelhető $x = |c_0| P t$ (és $c_0 = \pm |c_0|$), emeljük ki $c_0$-t a teljes kifejezésből:
+$$v(|c_0| P t) = c_0 + \sum_{j=1}^d c_j (|c_0| P t)^j = c_0 \cdot \big(1 + P t \cdot w(t)\big),$$
+ahol $w(t) = \pm \sum_{j=1}^d c_j |c_0|^{j-1} P^{j-1} t^{j-1} \in \mathbb{Z}[t]$ egész együtthatós kifejezés (a $c_0 = \pm |c_0|$ előjel szerint).
+
+Vizsgáljuk meg a $M(t) = 1 + P t \cdot w(t) \in \mathbb{Z}$ egész számot nagy $t$ esetén:
+1. **Nagysága:** Mivel $v(x)$ nem konstans ($d \ge 1, c_d \neq 0$), ezért $\lim_{x \to \infty} |v(x)| = \infty$. Így választható olyan elég nagy $t \in \mathbb{N}^+$ pozitív egész, amelyre $|v(|c_0|Pt)| > |c_0|$, vagyis:
+   $$|M(t)| = \left|\frac{v(|c_0|Pt)}{c_0}\right| > 1.$$
+2. **Prímosztója:** Mivel $|M(t)| > 1$ egész szám, létezik legalább egy $q$ prímszám, amely osztja $M(t)$-t ($q \mid M(t)$), és így $q \mid c_0 M(t) = v(|c_0| P t)$.
+3. **Ellentmondás:** Mivel $|c_0| P t \in \mathbb{N}^+$, a $q$ prím osztója a $v(|c_0| P t)$ értéknek, így az indirekt feltevésünk szerint $q \in \{p_1, \dots, p_k\}$, tehát **$q \mid P$**!
+   Másrészt viszont $M(t) = 1 + P t \cdot w(t) \equiv 1 \pmod P$, és mivel $q \mid P$, ezért:
+   $$M(t) \equiv 1 \pmod q \implies q \nmid M(t),$$
+   ami **ellentmond** annak, hogy $q \mid M(t)$!
+
+---
+
+### 2. eset: $c_0 = 0$
+Ha $c_0 = 0$, emeljük ki az $x$ lehető legmagasabb hatványát ($m \ge 1$):
+$$v(x) = x^m \cdot u(x),$$
+ahol $u \in \mathbb{Z}[x]$ egész együtthatós polinom és $u(0) \neq 0$.
+- **2a. Ha $u(x)$ konstans** ($u(x) = c \neq 0$, tehát $v(x) = c x^m$): ekkor bármely $p$ prímszámra $v(p) = c \cdot p^m$ osztható $p$-vel! Így a $v(1), v(2), \dots$ értékek között az **összes** prímszám előfordul osztóként (végtelen sok).
+- **2b. Ha $u(x)$ nem konstans:** mivel $u(0) \neq 0$, az 1. eset szerint az $u(1), u(2), u(3), \dots$ értékeknek végtelen sok különböző prímosztójuk van. Mivel minden $n \ge 1$-re $u(n) \mid n^m u(n) = v(n)$, az $u(n)$-ek összes prímosztója osztója $v(n)$-nek is (sőt, itt is $p \mid v(p)$!).
+
+Mindkét esetben beláttuk, hogy a helyettesítési értékeknek **végtelen sok különböző prímosztója van**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — Schur tétele, Euklidesz-típusú érveléssel.** Feltesszük, hogy véges sok prím osztja az értékeket, és egy olyan helyet választunk ($x = |c_0|Pt$), ahol a polinom értéke $c_0(1 + P\cdot \text{valami})$ alakú: a második tényező minden feltételezett prímmel osztva $1$ maradékot ad, tehát „új” prímtényezője van. A kulcs: $v(x) - v(0)$ osztható $x$-szel, és nem konstans polinom abszolút értéke végtelenbe tart.
+**Elméleti háttér — Schur tétele mint Eukleidész tételének polinomiális általánosítása.**
+
+1. **Kapcsolat Eukleidész tételével:** Eukleidész bizonyítása ($N = p_1 \cdots p_k + 1$) valójában pontosan a **Schur-tétel** $v(x) = x + 1$ (vagy $v(x) = Px + 1$) esetének megfelelője!
+2. **Hogyan érhető el, hogy az $x = 0$-tól távolabb nézzük a „konstans tagot”?** A fenti bizonyítás egyetlen lényegi lépése az $x = |c_0|Pt$ választás volt, mert $v(x) \equiv v(0) = c_0 \pmod x$, így $v(|c_0|Pt)$ osztható $c_0$-val, és a hányados $\equiv 1 \pmod P$! (Ha egy olyan $x_0$-t választunk, ahol $v(x_0) \neq 0$, a $w(y) = v(y + x_0)$ eltolt polinom konstans tagja $v(x_0) \neq 0$, tehát a $c_0 = 0$ eset is elkerülhető ezzel az eltolással!)
 :::
+
+---
 
 ## 18. feladat
 
@@ -1012,15 +2581,41 @@ Ha a 2 (pontosan) háromszoros gyöke $f$-nek és négyszeres gyöke $g$-nek, ak
 
 **Megoldás.**
 
-Írjuk $f = (x - 2)^3 f_1$, $g = (x - 2)^4 g_1$, ahol $f_1(2) \ne 0$ és $g_1(2) \ne 0$. Ekkor
-$$f + g = (x - 2)^3\big(f_1 + (x - 2)g_1\big),$$
-és a zárójel értéke a $2$ helyen $f_1(2) \neq 0$: **$f + g$-nek a 2 pontosan háromszoros gyöke.** Hasonlóan
-$$f + g + fg = (x - 2)^3\big(f_1 + (x - 2)g_1 + (x - 2)^4f_1g_1\big),$$
-a zárójel értéke a $2$-ben ismét $f_1(2) \neq 0$: **$f + g + fg$-nek is pontosan háromszoros gyöke.**
+Definíció szerint a $2$ szám pontosan akkor $k$-szoros gyöke egy $h$ polinomnak, ha $(x - 2)^k \mid h(x)$, de $(x - 2)^{k+1} \nmid h(x)$ — ami azzal ekvivalens, hogy:
+$$h(x) = (x - 2)^k h_1(x), \qquad \text{ahol } h_1(2) \neq 0.$$
+
+A feladat feltételei alapján tehát $f$ és $g$ így írhatók fel:
+$$f(x) = (x - 2)^3 f_1(x), \qquad g(x) = (x - 2)^4 g_1(x),$$
+ahol $f_1$ és $g_1$ olyan polinomok, amelyekre **$f_1(2) \neq 0$** és **$g_1(2) \neq 0$**.
+
+### 1. A $2$ multiplicitása az $f + g$ összegben
+Emeljük ki a kisebbik közös hatványt, az $(x - 2)^3$-t:
+$$f(x) + g(x) = (x - 2)^3 f_1(x) + (x - 2)^4 g_1(x) = (x - 2)^3 \Big(f_1(x) + (x - 2) g_1(x)\Big).$$
+Jelölje $h_1(x) = f_1(x) + (x - 2)g_1(x)$ a zárójeles tényezőt. Számítsuk ki az értékét $x = 2$-ben:
+$$h_1(2) = f_1(2) + (2 - 2) g_1(2) = f_1(2) + 0 = f_1(2) \neq 0.$$
+Mivel $h_1(2) \neq 0$, az $(x - 2)$ már nem osztja $h_1(x)$-et, tehát **$f + g$-nek a $2$ pontosan háromszoros ($3$-szoros) gyöke**.
+
+### 2. A $2$ multiplicitása az $f + g + fg$ kifejezésben
+Helyettesítsük be $f$-et és $g$-t, és emeljük ki ismét a legkisebb közös $(x - 2)$-hatványt, az $(x - 2)^3$-t:
+$$\begin{aligned}
+f(x) + g(x) + f(x)g(x) &= (x - 2)^3 f_1(x) + (x - 2)^4 g_1(x) + (x - 2)^7 f_1(x)g_1(x) \\
+&= (x - 2)^3 \Big(f_1(x) + (x - 2)g_1(x) + (x - 2)^4 f_1(x)g_1(x)\Big).
+\end{aligned}$$
+Jelölje $h_2(x) = f_1(x) + (x - 2)g_1(x) + (x - 2)^4 f_1(x)g_1(x)$ a zárójeles polinomot! Az $x = 2$ helyen:
+$$h_2(2) = f_1(2) + 0 \cdot g_1(2) + 0 \cdot f_1(2)g_1(2) = f_1(2) \neq 0.$$
+Ezért **$f + g + fg$-nek is a $2$ pontosan háromszoros ($3$-szoros) gyöke**.
 
 ::: elmelet
-**Elméleti háttér — multiplicitás kiemeléssel.** $c$ pontosan $k$-szoros gyöke $f$-nek $\iff$ $f = (x - c)^kf_1$, ahol $f_1(c) \ne 0$. Összegnél és szorzatnál a legkisebb közös hatványt emeljük ki, és megnézzük, hogy a maradék tényező értéke a $c$ helyen nulla-e. Ha a multiplicitások különbözők, az összegé a kisebbik.
+**Elméleti háttér — a gyök multiplicitásának tulajdonságai (analógia a $p$-adikus értékeléssel).**
+
+Jelölje $\nu_c(f)$ a $c$ gyök multiplicitását $f$-ben ($\nu_c(f) = 0$, ha $f(c) \neq 0$; $\nu_c(0) = +\infty$). Ekkor bármely $f, g \in K[x]$ polinomokra:
+1. **Szorzat:** $\nu_c(fg) = \nu_c(f) + \nu_c(g)$ (így itt $\nu_2(fg) = 3 + 4 = 7$).
+2. **Összeg:** $\nu_c(f + g) \ge \min\{\nu_c(f), \nu_c(g)\}$, és ha **$\nu_c(f) \neq \nu_c(g)$**, akkor kötelezően **egyenlőség** teljesül:
+   $$\nu_c(f + g) = \min\{\nu_c(f), \nu_c(g)\}!$$
+   *(Figyeljük meg a teljes analógiát a 8. feladat fokszámtételével: különböző értékeknél mindig a „domináns” érték marad, itt a kisebbik multiplicitás! Ha viszont $\nu_c(f) = \nu_c(g) = 3$, akkor a kiemelés után $f_1(c) + g_1(c) = 0$ is előfordulhat, tehát a multiplicitás megnőhet — pl. $(x-2)^3 + (-(x-2)^3 + (x-2)^5) = (x-2)^5$!)*
 :::
+
+---
 
 ## 19. feladat
 
@@ -1028,13 +2623,38 @@ Igazoljuk, hogy az $x^2 + bx + c$-nek pontosan akkor van kétszeres gyöke, ha $
 
 **Megoldás.**
 
-Teljes négyzetté alakítva
-$$x^2 + bx + c = \left(x + \frac b2\right)^2 - \frac{b^2 - 4c}{4}.$$
-Ha $b^2 = 4c$, akkor $x^2 + bx + c = \left(x + \frac b2\right)^2$, tehát $-\frac b2$ kétszeres gyök. Megfordítva, ha $r$ kétszeres gyök, akkor (a polinom normált és másodfokú) $x^2 + bx + c = (x - r)^2 = x^2 - 2rx + r^2$, így $b = -2r$, $c = r^2$, és $b^2 = 4r^2 = 4c$. $\blacksquare$
+*(A bizonyítás az $\mathbb{R}[x]$ vagy $\mathbb{C}[x]$ polinomgyűrűben egyaránt érvényes — és észrevesszük majd, hogy $b^2 = 4c$ esetén valós $b, c$-re a kétszeres gyök automatikusan valós.)*
+
+Bizonyítsuk az ekvivalencia mindkét irányát!
+
+1. **Elégségesség ($\impliedby$): ha $b^2 = 4c$, akkor van kétszeres gyöke.**
+   Alakítsuk teljes négyzetté az $f(x) = x^2 + bx + c$ polinomot:
+   $$x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - \frac{b^2}{4} + c = \left(x + \frac{b}{2}\right)^2 - \frac{b^2 - 4c}{4}.$$
+   Ha $b^2 = 4c$, akkor $b^2 - 4c = 0$, így:
+   $$x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 = \left(x - \left(-\frac{b}{2}\right)\right)^2.$$
+   Mivel $\left(x + \frac{b}{2}\right)^2 \mid f(x)$ és a fokszám $2$ miatt magasabb hatvány nem oszthatja, az $r = -\frac{b}{2}$ szám pontosan **kétszeres gyöke** $f$-nek!
+
+2. **Szükségesség ($\implies$): ha van kétszeres gyöke, akkor $b^2 = 4c$.**
+   Tegyük fel, hogy az $f(x) = x^2 + bx + c$ polinomnak létezik egy $r$ kétszeres gyöke.
+   Ekkor definíció szerint $(x - r)^2 \mid x^2 + bx + c$, tehát létezik olyan $q(x)$ polinom, amelyre:
+   $$x^2 + bx + c = (x - r)^2 \cdot q(x).$$
+   Mivel mindkét oldal másodfokú ($\deg(x^2 + bx + c) = 2$ és $\deg((x - r)^2) = 2$), a fokszámtétel miatt $\deg q = 0$, vagyis $q(x) = k$ konstans. A főegyütthatók (az $x^2$ együtthatói) összevetésével $1 = 1 \cdot k \implies k = 1$, tehát:
+   $$x^2 + bx + c = (x - r)^2 = x^2 - 2rx + r^2.$$
+   Két polinom pontosan akkor egyenlő, ha minden együtthatójuk megegyezik:
+   $$b = -2r \qquad \text{és} \qquad c = r^2.$$
+   Ebből:
+   $$b^2 = (-2r)^2 = 4r^2 = 4c.$$
+
+Mindkét irányt igazoltuk: $x^2 + bx + c$-nek pontosan akkor van kétszeres gyöke, ha $b^2 = 4c$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — teljes négyzetté alakítás és diszkrimináns.** $x^2 + bx + c = \left(x + \frac b2\right)^2 - \frac{D}{4}$, ahol $D = b^2 - 4c$ a **diszkrimináns**. $D = 0$ esetén a polinom teljes négyzet, tehát kétszeres gyöke van; megfordítva egy normált másodfokú polinom kétszeres gyök esetén $(x - r)^2$, és az együtthatók összevetése $D = 0$-t ad.
+**Elméleti háttér — diszkrimináns és közös gyök a deriválttal.**
+
+1. **A diszkrimináns szerepe:** Az $ax^2 + bx + c$ ($a \neq 0$) polinom két gyöke $\mathbb{C}$ felett $x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}$, ahol $D = b^2 - 4ac$ a **diszkrimináns**. A két gyök pontosan akkor esik egybe ($x_1 = x_2$, azaz kétszeres gyök), ha $D = 0$, hiszen $D = a^2(x_1 - x_2)^2$.
+2. **Általánosítás magasabb fokszámra (deriváltteszt):** Egy $f \in \mathbb{R}[x]$ polinomnak pontosan akkor van $r$ többszörös ($\ge 2$-szeres) gyöke, ha $r$ közös gyöke $f$-nek és $f'$-nek, azaz $\operatorname{lnko}(f, f') \neq 1$. Itt $f(x) = x^2 + bx + c$ és $f'(x) = 2x + b$: az $f'$-nek egyetlen gyöke $r = -\frac{b}{2}$, és $f(-b/2) = \frac{b^2}{4} - \frac{b^2}{2} + c = c - \frac{b^2}{4} = 0 \iff b^2 = 4c$!
 :::
+
+---
 
 ## 20. feladat
 
@@ -1042,13 +2662,40 @@ Ha $b^2 = 4c$, akkor $x^2 + bx + c = \left(x + \frac b2\right)^2$, tehát $-\fra
 
 **Megoldás.**
 
-$f\left(\frac pq\right) = 0$-t $q^n$-nel szorozva:
-$$a_np^n + a_{n-1}p^{n-1}q + \dots + a_1pq^{n-1} + a_0q^n = 0.$$
-Az $a_0q^n$ kivételével minden tag osztható $p$-vel, így $p \mid a_0q^n$. Mivel $(p, q) = 1$, $(p, q^n) = 1$, tehát $p \mid a_0$. Ugyanígy az $a_np^n$ kivételével minden tag osztható $q$-val, így $q \mid a_np^n$, és $(q, p^n) = 1$ miatt $q \mid a_n$. $\blacksquare$
+*(Megjegyzés: feltehetjük, hogy $q > 0$, illetve ha $p = 0$, akkor $f(0) = a_0 = 0$, és $0 \mid 0$, továbbá $q = \pm 1 \mid a_n$ is teljesül; a továbbiakban feltételezhetjük, hogy $a_n \neq 0$, és ha $p \neq 0$, a $0$-val való osztás sem merül fel.)*
+
+Mivel $x = \frac{p}{q}$ gyöke az $f(x)$ polinomnak, behelyettesítve $0$-t kapunk:
+$$f\left(\frac{p}{q}\right) = a_n \left(\frac{p}{q}\right)^n + a_{n-1} \left(\frac{p}{q}\right)^{n-1} + \dots + a_1 \left(\frac{p}{q}\right) + a_0 = 0.$$
+
+Szorozzuk meg az egyenlet mindkét oldalát $q^n \neq 0$-nal, hogy megszabaduljunk a nevezőktől és minden tag egész szám legyen:
+$$a_n p^n + a_{n-1} p^{n-1} q + a_{n-2} p^{n-2} q^2 + \dots + a_1 p q^{n-1} + a_0 q^n = 0.$$
+
+1. **Igazoljuk, hogy $p \mid a_0$:**
+   Hagyjuk az utolsó ($a_0 q^n$) tagot az egyik oldalon, és vigyük át a többi tagot a másik oldalra! Vegyük észre, hogy az összes többi tagban szerepel legalább az első hatványon a $p$ tényező, így $p$ kiemelhető belőlük:
+   $$a_0 q^n = -p \cdot \big(a_n p^{n-1} + a_{n-1} p^{n-2} q + \dots + a_1 q^{n-1}\big).$$
+   Mivel az $a_i, p, q$ számok mind egészek, a zárójeles kifejezés egész szám, tehát:
+   $$p \mid a_0 q^n.$$
+   Feltevésünk szerint $p$ és $q$ relatív prímek: $\operatorname{lnko}(p, q) = 1$. Ebből következik, hogy $p$ és $q^n$ is relatív prímek ($\operatorname{lnko}(p, q^n) = 1$, hiszen $p$-nek és $q$-nak nincs közös prímosztója, és a hatványozás nem hoz be új prímosztót).
+   Az **Euklideszi lemma** általánosítása ($p \mid AB$ és $\operatorname{lnko}(p, B) = 1 \implies p \mid A$) alapján tehát:
+   $$\mathbf{p \mid a_0}.$$
+
+2. **Igazoljuk, hogy $q \mid a_n$:**
+   Most hagyjuk az első ($a_n p^n$) tagot az egyik oldalon, és vigyük át az összes többi tagot (amelyek mindegyike tartalmaz legalább egy $q$ tényezőt) a másik oldalra:
+   $$a_n p^n = -q \cdot \big(a_{n-1} p^{n-1} + a_{n-2} p^{n-2} q + \dots + a_0 q^{n-1}\big).$$
+   A jobb oldal $q$ egész többszöröse, tehát:
+   $$q \mid a_n p^n.$$
+   Mivel $\operatorname{lnko}(q, p) = 1$, azért $\operatorname{lnko}(q, p^n) = 1$ is igaz, így az Euklideszi lemma miatt:
+   $$\mathbf{q \mid a_n}. \quad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — racionális gyökteszt.** Ha $\frac pq$ (egyszerűsített tört) gyöke az egész együtthatós $f$-nek, akkor $p \mid a_0$ és $q \mid a_n$. A bizonyítás: a nevezővel felszorzunk, és minden tag osztható $p$-vel (illetve $q$-val), egy kivételével; a kivételes tagra az **Euklideszi lemma** ($p \mid ab$, $(p, b) = 1 \Rightarrow p \mid a$) alkalmazható.
+**Elméleti háttér — miért nélkülözhetetlen a $\operatorname{lnko}(p, q) = 1$ feltétel, és mit mond a tétel a normált polinomokról?**
+
+1. **A relatív prímség szerepe:** Ha a tört nem lenne egyszerűsítve (pl. az $x - \frac{1}{2}$ vagy $2x - 1$ polinom gyöke $\frac{1}{2} = \frac{3}{6}$), a $3$ és a $6$ nem osztja a $-1$-et és a $2$-t! Az Euklideszi lemma pontosan az egyszerűsített alak miatt alkalmazható.
+2. **Fontos következmény normált polinomokra ($a_n = 1$):**
+   Ha egy egész együtthatós polinom főegyütthatója $a_n = 1$ (pl. $x^2 - 2$, $x^3 - 5$, $x^m - N$), akkor $q \mid 1 \implies q = \pm 1$, vagyis **egy normált egész együtthatós polinom minden racionális gyöke szükségképpen egész szám!** (Ez azonnal bizonyítja például, hogy $\sqrt{2}, \sqrt[3]{5}, \sqrt[m]{N}$ — ha nem egész — biztosan irracionális, hiszen gyöke az $x^m - N = 0$ normált egyenletnek!)
 :::
+
+---
 
 ## 21. feladat
 
@@ -1056,21 +2703,70 @@ A racionális gyökteszt segítségével soroljuk fel a lehetséges racionális 
 
 **Megoldás.**
 
-$a_0 = 6$, $a_3 = 2$; a lehetséges racionális gyökök $\frac pq$, ahol $p \mid 6$ és $q \mid 2$ ($q > 0$):
-$$\pm1,\ \pm2,\ \pm3,\ \pm6,\ \pm\frac12,\ \pm\frac32.$$
-Próbálgatással $f(3) = 54 - 27 - 33 + 6 = 0$. Horner:
+Az $f(x) = 2x^3 - 3x^2 - 11x + 6$ polinom egész együtthatós, konstans tagja $a_0 = 6$, főegyütthatója $a_3 = 2$.
+
+### 1. A lehetséges racionális gyökök felsorolása
+
+A 20. feladatban igazolt racionális gyökteszt szerint ha $x = \frac{p}{q} \in \mathbb{Q}$ ($\operatorname{lnko}(p, q) = 1$, $q > 0$) gyöke $f$-nek, akkor $p \mid 6$ és $q \mid 2$:
+- A számláló ($p \mid 6$) lehetséges értékei: $\pm 1, \pm 2, \pm 3, \pm 6$.
+- A nevező ($q \mid 2$, $q > 0$) lehetséges értékei: $1, 2$.
+
+Képezzük az összes $\frac{p}{q}$ törtet (elhagyva a már szereplő egyszerűsíthetőket, pl. $\frac{2}{2} = 1$, $\frac{6}{2} = 3$):
+- $q = 1$-gyel: $\pm 1,\; \pm 2,\; \pm 3,\; \pm 6$.
+- $q = 2$-vel (csak a páratlan $p$-kből jön új tört): $\pm \frac{1}{2},\; \pm \frac{3}{2}$.
+
+**A lehetséges racionális gyökök (összesen $12$ jelölt):**
+$$\pm 1,\quad \pm 2,\quad \pm 3,\quad \pm 6,\quad \pm \frac{1}{2},\quad \pm \frac{3}{2}.$$
+
+### 2. A valódi gyökök megkeresése
+
+Teszteljük a jelölteket behelyettesítéssel (kezdjük a legegyszerűbbekkel):
+- $f(1) = 2 - 3 - 11 + 6 = -6 \neq 0$,
+- $f(-1) = -2 - 3 + 11 + 6 = 12 \neq 0$,
+- $f(2) = 16 - 12 - 22 + 6 = -12 \neq 0$,
+- $f(-2) = 2(-8) - 3(4) - 11(-2) + 6 = -16 - 12 + 22 + 6 = \mathbf{0}$! ✓
+
+Megtaláltuk az egyik gyököt: **$x_1 = -2$** (ugyanígy $x = 3$-mal is kezdhettük volna: $f(3) = 54 - 27 - 33 + 6 = 0$).
+
+Osszuk el $f(x)$-et $(x + 2)$-vel Horner-elrendezéssel ($c = -2$):
 
 |   | $2$ | $-3$ | $-11$ | $6$ |
 |:---:|:---:|:---:|:---:|:---:|
-| $3$ | $2$ | $3$ | $-2$ | $0$ |
+| $-2$ | $2$ | $-7$ | $3$ | $\mathbf{0}$ |
 
-$f(x) = (x - 3)(2x^2 + 3x - 2) = (x - 3)(2x - 1)(x + 2)$. **A racionális gyökök: $3$, $\frac12$, $-2$** (és ez az összes gyök).
+Tehát:
+$$f(x) = (x + 2)(2x^2 - 7x + 3).$$
+
+Oldjuk meg a $2x^2 - 7x + 3 = 0$ másodfokú egyenletet:
+$$x_{2,3} = \frac{7 \pm \sqrt{(-7)^2 - 4 \cdot 2 \cdot 3}}{2 \cdot 2} = \frac{7 \pm \sqrt{49 - 24}}{4} = \frac{7 \pm 5}{4} \implies x_2 = \frac{12}{4} = \mathbf{3}, \quad x_3 = \frac{2}{4} = \mathbf{\frac{1}{2}}.$$
+
+Így a teljes gyöktényezős alak:
+$$f(x) = 2(x + 2)(x - 3)\left(x - \frac{1}{2}\right) = (x + 2)(x - 3)(2x - 1).$$
+
+**Az $f(x)$ polinom összes racionális (és egyben összes komplex) gyöke:**
+$$x_1 = -2, \qquad x_2 = \frac{1}{2}, \qquad x_3 = 3.$$
 
 ::: elmelet
-**Elméleti háttér — racionális gyökök keresése.** A racionális gyökteszt véges jelöltlistát ad ($\pm \frac{a_0 \text{ osztói}}{a_n \text{ osztói}}$). Egy talált gyököt Hornerrel kiemelünk, és a hányadosra (amely már alacsonyabb fokú) folytatjuk; másodfokú hányadosnál a megoldóképlet vagy szorzattá bontás befejezi a munkát.
+**Elméleti háttér — gyorsító szűrők a racionális gyöktesztnél.**
+
+Ha sok osztója van $a_0$-nak és $a_n$-nek, több okos szűrővel is gyorsíthatjuk a keresést:
+1. **$f(1)$ és $f(-1)$ trükk:** Ha $x = \frac{p}{q}$ ($\operatorname{lnko}(p, q) = 1$) gyöke $f$-nek, akkor $f(x) = (qx - p)h(x)$ (Gauss lemmája miatt egész együtthatós $h(x)$-szel!). Ebből $x = 1$ és $x = -1$ behelyettesítésével:
+   $$(q - p) \mid f(1) \qquad \text{és} \qquad (q + p) \mid f(-1)!$$
+   Itt $f(1) = -6$ és $f(-1) = 12$. Ellenőrizzük pl. a $6$ jelöltet ($p = 6, q = 1$): $q - p = -5 \nmid -6$, tehát a $6$ azonnal kiesik! A $-6$-ra $q + p = -5 \nmid 12$, az is kiesik!
+2. **Hornerrel osztás az első találat után:** Mihelyt egy gyököt találunk, mindig osszuk ki Hornerrel, mert az alacsonyabb fokú hányadosnak már kisebb a konstans tagja (itt $6 \to 3$), így a jelöltlista azonnal felére-negyedére szűkül!
 :::
 
 # Algebra és számelmélet – 4. feladatsor – megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Kongruencia és maradékosztályok:** Rögzített $m \ge 1$ modulusra $a \equiv b \pmod m \iff m \mid (a - b)$. A kongruencia kompatibilis az összeadással, kivonással, szorzással és természetes kitevőjű hatványozással.
+- **Legnagyobb közös osztó és legkisebb közös többszörös:** Az $a, b \in \mathbb{Z}$ számok legnagyobb közös osztóját $(a, b)$ (vagy $\operatorname{lnko}(a, b)$), legkisebb közös többszörösét $[a, b]$ (vagy $\operatorname{lkkt}(a, b)$) jelöli. Ha $(a, b) = 1$, a két szám **relatív prím**. Alapösszefüggés pozitív egészekre: $(a, b) \cdot [a, b] = ab$.
+- **Euklideszi algoritmus és Bézout-azonosság:** Mivel $(a, b) = (b, a - qb)$ minden $q \in \mathbb{Z}$-re, a sorozatos maradékos osztás utolsó nem nulla maradéka adja $(a, b)$-t. Az egyenlőségeket visszafelé helyettesítve léteznek $u, v \in \mathbb{Z}$ egészek úgy, hogy:
+  $$ua + vb = (a, b).$$
+- **Euklideszi lemma:** Ha $c \mid ab$ és $(c, a) = 1$, akkor $c \mid b$. Speciálisan ha $p$ prím és $p \mid ab$, akkor $p \mid a$ vagy $p \mid b$.
+- **Számelmélet alaptétele és kanonikus alak:** Minden $n > 1$ pozitív egész egyértelműen felírható $n = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$ alakban. A $p$ prímszám kitevőjét az $n$ felbontásában $v_p(n)$ jelöli.
+
+---
 
 ## 1. feladat
 
@@ -1078,19 +2774,62 @@ Milyen maradékot adhat egy négyzetszám 3-mal, 4-gyel, 5-tel, 8-cal, illetve 9
 
 **Megoldás.**
 
-Elég az összes maradékosztály egy-egy reprezentánsát négyzetre emelni:
+Ha $n \equiv r \pmod m$, akkor a kongruencia szorzással való kompatibilitása miatt $n^2 \equiv r^2 \pmod m$. Ezért elegendő minden $m$ modulusra végignézni a lehetséges maradékosztályok ($0, 1, \dots, m - 1$) négyzeteit! Ráadásul mivel $(-r)^2 = r^2$, az $r$ és $m - r$ maradékok négyzete mindig megegyezik, így elég $0$-tól $\lfloor m/2 \rfloor$-ig számolni.
 
-| modulus | $0^2, 1^2, 2^2, \dots$ maradékai | lehetséges maradékok |
+1. **Modulo $3$:**
+   - $0^2 = 0 \equiv 0$,
+   - $(\pm 1)^2 = 1 \equiv 1$ (vagyis $1^2 \equiv 1$ és $2^2 = 4 \equiv 1$).
+   **Lehetséges maradékok mod $3$:** **$\mathbf{0, 1}$**.
+
+2. **Modulo $4$:**
+   - $0^2 = 0 \equiv 0$,
+   - $(\pm 1)^2 = 1 \equiv 1$ ($1^2 \equiv 1, 3^2 = 9 \equiv 1$),
+   - $2^2 = 4 \equiv 0$.
+   **Lehetséges maradékok mod $4$:** **$\mathbf{0, 1}$**.
+   *(Szavakkal: páros szám négyzete osztható $4$-gyel, páratlan szám négyzete $4$-gyel osztva $1$-et ad maradékul!)*
+
+3. **Modulo $5$:**
+   - $0^2 = 0 \equiv 0$,
+   - $(\pm 1)^2 = 1 \equiv 1$ ($1^2 \equiv 1, 4^2 = 16 \equiv 1$),
+   - $(\pm 2)^2 = 4 \equiv 4$ ($2^2 \equiv 4, 3^2 = 9 \equiv 4$).
+   **Lehetséges maradékok mod $5$:** **$\mathbf{0, 1, 4}$**.
+
+4. **Modulo $8$:**
+   - Páros számok ($0, 2, 4, 6 \equiv -2$): $0^2 = 0 \equiv 0$, $(\pm 2)^2 = 4 \equiv 4$, $4^2 = 16 \equiv 0$.
+   - Páratlan számok ($1, 3, 5 \equiv -3, 7 \equiv -1$): $(\pm 1)^2 = 1 \equiv 1$, $(\pm 3)^2 = 9 \equiv 1$.
+   **Lehetséges maradékok mod $8$:** **$\mathbf{0, 1, 4}$**.
+   *(Nagyon fontos tulajdonság: **minden páratlan szám négyzete $\equiv 1 \pmod 8$**!)*
+
+5. **Modulo $9$:**
+   - $0^2 = 0 \equiv 0$,
+   - $(\pm 1)^2 = 1 \equiv 1$ ($1^2, 8^2 \equiv 1$),
+   - $(\pm 2)^2 = 4 \equiv 4$ ($2^2, 7^2 \equiv 4$),
+   - $(\pm 3)^2 = 9 \equiv 0$ ($3^2, 6^2 \equiv 0$),
+   - $(\pm 4)^2 = 16 \equiv 7$ ($4^2, 5^2 \equiv 7$).
+   **Lehetséges maradékok mod $9$:** **$\mathbf{0, 1, 4, 7}$**.
+
+**Összefoglaló táblázat:**
+
+| modulus ($m$) | $0^2, 1^2, \dots, (m-1)^2 \bmod m$ | lehetséges maradékok |
 |:---:|:---|:---:|
-| 3 | $0, 1, 1$ | $0, 1$ |
-| 4 | $0, 1, 0, 1$ | $0, 1$ |
-| 5 | $0, 1, 4, 4, 1$ | $0, 1, 4$ |
-| 8 | $0, 1, 4, 1, 0, 1, 4, 1$ | $0, 1, 4$ |
-| 9 | $0, 1, 4, 0, 7, 7, 0, 4, 1$ | $0, 1, 4, 7$ |
+| $3$ | $0, 1, 1$ | **$0, 1$** |
+| $4$ | $0, 1, 0, 1$ | **$0, 1$** |
+| $5$ | $0, 1, 4, 4, 1$ | **$0, 1, 4$** |
+| $8$ | $0, 1, 4, 1, 0, 1, 4, 1$ | **$0, 1, 4$** |
+| $9$ | $0, 1, 4, 0, 7, 7, 0, 4, 1$ | **$0, 1, 4, 7$** |
 
 ::: elmelet
-**Elméleti háttér — kongruenciák és maradékosztályok.** $a \equiv b \pmod m$, ha $m \mid a - b$; a kongruencia összeadással, szorzással és hatványozással kompatibilis. Ezért egy kifejezés ($x^2$) maradéka csak $x$ maradékától függ, és elég a $0, 1, \dots, m-1$ reprezentánsokat végignézni. (Szimmetria: $(-x)^2 = x^2$, így elég a „fél” maradékrendszer.)
+**Elméleti háttér — kvadratikus maradékok és az $n^2$ páratlan számra $\equiv 1 \pmod 8$.**
+
+1. **Miért ad minden páratlan négyzetszám $1$-et mod $8$?**
+   Ha $n = 2k + 1$ páratlan, akkor $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 4k(k + 1) + 1$. Mivel $k$ és $k + 1$ két egymást követő egész szám, szorzatuk páros ($2 \mid k(k+1)$), így $8 \mid 4k(k + 1)$, tehát $n^2 \equiv 1 \pmod 8$!
+2. **Alkalmazás diofantoszi egyenletekhez:** A fenti táblázat a leghatékonyabb eszköz annak igazolására, hogy bizonyos egyenleteknek **nincs** egész megoldásuk. Például:
+   - $x^2 + y^2 = 4z + 3$ lehetetlen, mert két négyzet összege mod $4$ csak $0, 1, 2$ lehet ($3$ nem!).
+   - $x^2 + y^2 + z^2 = 8k + 7$ lehetetlen, mert három négyzet összege mod $8$ nem lehet $7$ (hiszen $\{0, 1, 4\}$ hármas összegeiből $0, 1, 2, 3, 4, 5, 6$ kapható, $7$ nem!).
+   - $x^2 - 5y^2 = 2$ vagy $3$ lehetetlen mod $5$, mert $x^2 \not\equiv 2, 3 \pmod 5$.
 :::
+
+---
 
 ## 2. feladat
 
@@ -1098,11 +2837,33 @@ Határozzuk meg a $3^{2026}$ utolsó számjegyét.
 
 **Megoldás.**
 
-$3$ hatványainak utolsó jegye 4-es periódussal ismétlődik: $3, 9, 7, 1, 3, \dots$ (mert $3^4 = 81 \equiv 1 \pmod{10}$). Mivel $2026 = 4 \cdot 506 + 2$, $3^{2026} \equiv 3^2 = 9 \pmod{10}$. **Az utolsó jegy 9.**
+Egy pozitív egész szám tízes számrendszerbeli utolsó számjegye megegyezik a $10$-zel való osztási maradékával! Számoljunk tehát modulo $10$.
+
+1. **A $3$ hatványainak periódusa modulo $10$:**
+   Számoljuk ki a $3$ kis hatványainak utolsó jegyét:
+   $$3^1 = 3 \equiv 3 \pmod{10},$$
+   $$3^2 = 9 \equiv 9 \pmod{10},$$
+   $$3^3 = 27 \equiv 7 \pmod{10},$$
+   $$3^4 = 81 \equiv 1 \pmod{10}.$$
+   Mivel $3^4 \equiv 1 \pmod{10}$, ettől kezdve a hatványok utolsó számjegye $4$-es periódussal ismétlődik: $3, 9, 7, 1, 3, 9, 7, 1, \dots$
+
+2. **A $2026$ kitevő redukálása modulo $4$:**
+   Osszuk el $2026$-ot maradékosan $4$-gyel ($4 \mid 2000$, és $26 = 4 \cdot 6 + 2$):
+   $$2026 = 4 \cdot 506 + 2.$$
+   Helyettesítsük be ezt a hatványba, és használjuk a $3^4 \equiv 1 \pmod{10}$ kongruenciát:
+   $$3^{2026} = 3^{4 \cdot 506 + 2} = (3^4)^{506} \cdot 3^2 \equiv 1^{506} \cdot 9 = 9 \pmod{10}.$$
+
+**A $3^{2026}$ utolsó számjegye a $9$.**
 
 ::: elmelet
-**Elméleti háttér — hatványok periodicitása.** Egy szám hatványainak maradéka modulo $m$ periodikus (véges sok maradék van, és a következő tag csak az előzőtől függ). Ha $a^k \equiv 1 \pmod m$, akkor $a^n \equiv a^{n \bmod k} \pmod m$, így elég a kitevő maradékát ismerni ($k$-val osztva). Utolsó jegy = maradék $10$-zel osztva.
+**Elméleti háttér — az utolsó számjegy és az Euler–Fermat-tétel.**
+
+Ha $(a, 10) = 1$ (azaz $a$ utolsó jegye $1, 3, 7$ vagy $9$), akkor az Euler–Fermat-tétel szerint:
+$$a^{\varphi(10)} = a^4 \equiv 1 \pmod{10},$$
+hiszen $\varphi(10) = \varphi(2)\varphi(5) = 1 \cdot 4 = 4$. Tehát **minden** $10$-hez relatív prím szám $4$-edik hatványa $1$-re végződik ($1^4 = 1$, $3^4 = 81$, $7^4 = 2401$, $9^4 = 6561$), így az $a^n \bmod 10$ számolásnál a kitevő helyettesíthető az $n \bmod 4$ maradékkal (ha $n \ge 1$).
 :::
+
+---
 
 ## 3. feladat
 
@@ -1110,11 +2871,36 @@ Milyen számjegyre végződik a $4^{100} + 5^{100}$ összeg?
 
 **Megoldás.**
 
-$4^{100} = 16^{50}$, és $6$-ra végződő szám minden hatványa $6$-ra végződik. $5^{100}$ $5$-re végződik. $6 + 5 = 11$, így **az összeg 1-re végződik.**
+Határozzuk meg külön-külön a két tag utolsó számjegyét (modulo $10$ maradékát), majd adjuk össze őket!
+
+1. **A $4^{100}$ utolsó számjegye:**
+   Vizsgáljuk a $4$ hatványait modulo $10$:
+   $$4^1 = 4 \equiv 4 \pmod{10}, \qquad 4^2 = 16 \equiv 6 \pmod{10}, \qquad 4^3 = 64 \equiv 4 \pmod{10}, \dots$$
+   Mivel $6 \cdot 6 = 36 \equiv 6 \pmod{10}$, a $6$ minden pozitív egész hatványa $6$-ra végződik! Írjuk át $4^{100}$-at:
+   $$4^{100} = (4^2)^{50} = 16^{50} \equiv 6^{50} \equiv 6 \pmod{10}.$$
+   *(Általánosan: $4^{\text{páratlan}} \equiv 4$, $4^{\text{páros}} \equiv 6 \pmod{10}$.)*
+
+2. **Az $5^{100}$ utolsó számjegye:**
+   Mivel $5 \cdot 5 = 25 \equiv 5 \pmod{10}$, indukcióval az $5$ minden pozitív egész hatványa $5$-re végződik:
+   $$5^{100} \equiv 5 \pmod{10}.$$
+
+3. **Az összeg utolsó számjegye:**
+   A kongruenciák összeadhatók:
+   $$4^{100} + 5^{100} \equiv 6 + 5 = 11 \equiv 1 \pmod{10}.$$
+
+**A $4^{100} + 5^{100}$ összeg $1$-re végződik.**
 
 ::: elmelet
-**Elméleti háttér — utolsó jegy kongruenciával.** Az utolsó jegy a $10$-es maradék, és a kongruenciák összeadhatók. Bizonyos jegyek „fixpontok” a hatványozásra ($0, 1, 5, 6$ minden hatványa ugyanarra végződik), ezért a kitevőt alkalmasan átírva ($4^{100} = 16^{50}$) a maradék azonnal látszik.
+**Elméleti háttér — az Euler–Fermat-tétel csapdája, ha $(a, m) \neq 1$!**
+
+Vigyázat: itt $\operatorname{lnko}(4, 10) = 2 \neq 1$ és $\operatorname{lnko}(5, 10) = 5 \neq 1$, tehát **nem igaz**, hogy $4^4 \equiv 1$ vagy $5^4 \equiv 1 \pmod{10}$! Az Euler–Fermat-tétel csak relatív prím alapokra érvényes.
+Ha mégis szisztematikusan akarjuk kezelni a $10$-zel nem relatív prím alapokat, a **kínai maradéktétel** alapján bontsuk szét mod $2$-re és mod $5$-re:
+- Mod $2$: $4^{100} + 5^{100} \equiv 0 + 1 = 1 \pmod 2$ (páratlan).
+- Mod $5$: $4 \equiv -1 \pmod 5 \implies 4^{100} \equiv (-1)^{100} = 1 \pmod 5$, és $5^{100} \equiv 0 \pmod 5$, így az összeg $\equiv 1 \pmod 5$.
+A mod $2$ és mod $5$ egyaránt $1$ maradékot adó egyetlen mod $10$ osztály az **$1$**!
 :::
+
+---
 
 ## 4. feladat
 
@@ -1122,11 +2908,37 @@ Lehet-e $1! + 2! + 3! + \dots + 2026!$ egy egész szám négyzete?
 
 **Megoldás.**
 
-**Nem.** $1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33$, és $k \ge 5$-re $k!$ osztható 10-zel. Így az összeg $3$-ra végződik. Négyzetszám viszont csak $0, 1, 4, 5, 6, 9$-re végződhet (az $0^2, \dots, 9^2$ utolsó jegyei). (Ugyanez mod 5: az összeg $\equiv 3$, a négyzetek $\equiv 0, 1, 4$.)
+**Nem lehet.**
+
+**Részletes indoklás:**
+Jelölje $S = 1! + 2! + 3! + \dots + 2026!$. Vizsgáljuk meg $S$ utolsó számjegyét (vagyis $S$ maradékát modulo $10$)!
+
+1. **A nagy faktoriálisok eltűnnek modulo $10$:**
+   Minden $k \ge 5$ egészre a $k! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 \cdots k$ szorzat tartalmazza a $2$ és az $5$ tényezőket is, így $2 \cdot 5 = 10 \mid k!$, vagyis:
+   $$k! \equiv 0 \pmod{10} \qquad (\text{minden } k \ge 5\text{-re}).$$
+2. **Az első négy tag összege adja a maradékot:**
+   $$1! + 2! + 3! + 4! = 1 + 2 + 6 + 24 = 33.$$
+   Tehát:
+   $$S = (1! + 2! + 3! + 4!) + \sum_{k=5}^{2026} k! \equiv 33 + 0 \equiv 3 \pmod{10}.$$
+   Eszerint az $S$ szám tízes számrendszerbeli utolsó számjegye **$3$**.
+3. **Összehasonlítás a négyzetszámok lehetséges utolsó jegyeivel:**
+   Egy egész szám négyzetének utolsó számjegye csak a $0^2, 1^2, \dots, 9^2$ értékek utolsó jegye lehet:
+   $$0^2 = 0,\; 1^2 = 1,\; 2^2 = 4,\; 3^2 = 9,\; 4^2 = 16,\; 5^2 = 25,\; 6^2 = 36,\; 7^2 = 49,\; 8^2 = 64,\; 9^2 = 81.$$
+   Egy négyzetszám tehát csak **$0, 1, 4, 5, 6$ vagy $9$** jegyre végződhet — **$3$-ra soha**!
+   *(Ugyanerre jutunk modulo $5$ is: $S \equiv 3 \pmod 5$, miközben az 1. feladat szerint négyzetszám mod $5$ csak $0, 1, 4$ lehet.)*
+
+Következésképpen $S$ nem lehet egy egész szám négyzete. *(Sőt, ugyanezzel az érveléssel $1! + 2! + \dots + n!$ egyetlen $n \ge 4$-re sem négyzetszám! Az egyedüli megoldások az első három eset között vannak: $1! = 1 = 1^2$, $1! + 2! = 3$ nem, $1! + 2! + 3! = 9 = 3^2$.)*
 
 ::: elmelet
-**Elméleti háttér — négyzetszámok kizárása maradékkal.** Egy szám nem négyzetszám, ha olyan maradékot ad valamely modulus szerint, amelyet négyzetszám nem adhat (kvadratikus maradékok). A faktoriálisok egy indextől kezdve oszthatók a modulussal, így az összeg maradéka csak az első néhány tagtól függ.
+**Elméleti háttér — miért pont mod $5$ vagy mod $10$ működik, és miért nem működik mod $3$ vagy mod $4$?**
+
+Faktoriálisos összegeknél az $m$ modulus akkor jó szűrő, ha kis $k$-tól kezdve $m \mid k!$:
+- **Mod $3$:** $k \ge 3$-ra $3 \mid k!$, marad $1! + 2! = 3 \equiv 0 \pmod 3$. Sajnos a $0$ lehetséges négyzetmaradék mod $3$, így nem zár ki semmit.
+- **Mod $4$:** $k \ge 4$-re $4 \mid k!$, marad $1! + 2! + 3! = 9 \equiv 1 \pmod 4$. Az $1$ szintén lehetséges négyzetmaradék mod $4$!
+- **Mod $5$ (és mod $10$):** $k \ge 5$-re $5 \mid k!$, marad $1! + 2! + 3! + 4! = 33 \equiv 3 \pmod 5$, és mivel $3$ **kvadratikus nemmaradék** modulo $5$, ez azonnal kizárja a négyzetszámot!
 :::
+
+---
 
 ## 5. feladat
 
@@ -1134,11 +2946,28 @@ Igazoljuk, hogy három egymást követő egész szám négyzetösszege 3-mal osz
 
 **Megoldás.**
 
-$$(n - 1)^2 + n^2 + (n + 1)^2 = 3n^2 + 2 \equiv 2 \pmod 3. \qquad \blacksquare$$
+**1. bizonyítás (szimmetrikus jelöléssel):**
+Jelölje a három egymást követő egész közül a középsőt $n \in \mathbb{Z}$; ekkor a három szám $n - 1$, $n$ és $n + 1$.
+Számítsuk ki négyzetösszegüket:
+$$\begin{aligned}
+(n - 1)^2 + n^2 + (n + 1)^2 &= (n^2 - 2n + 1) + n^2 + (n^2 + 2n + 1) \\
+&= 3n^2 + 2.
+\end{aligned}$$
+Mivel $n \in \mathbb{Z}$, a $3n^2$ tag osztható $3$-mal, tehát:
+$$3n^2 + 2 \equiv 2 \pmod 3.$$
+Így a három szám négyzetösszege $3$-mal osztva valóban mindig $2$-t ad maradékul! $\blacksquare$
+
+**2. bizonyítás (a $3$-as maradékosztályokkal):**
+Bármely három egymást követő egész szám $3$-mal osztva három különböző maradékot ad, vagyis valamilyen sorrendben kongruensek a $0, 1, 2$ számokkal modulo $3$. Ezért négyzetösszegük kongruens:
+$$0^2 + 1^2 + 2^2 = 0 + 1 + 4 = 5 \equiv 2 \pmod 3. \quad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — szimmetrikus változóválasztás.** Három egymást követő számot $n - 1, n, n + 1$ alakban írva a lineáris tagok kiesnek, és a kifejezés egyszerű: $3n^2 + 2$. A maradék ebből leolvasható (a $3n^2$ tag osztható $3$-mal).
+**Elméleti háttér — miért érdemes szimmetrikusan felvenni egymást követő számokat?**
+
+Ha három egymást követő számot $n, n + 1, n + 2$ alakban írunk fel, akkor $n^2 + (n+1)^2 + (n+2)^2 = 3n^2 + 6n + 5 = 3(n^2 + 2n + 1) + 2$, ami hosszabb számolással szintén $2 \pmod 3$-at ad. Az $n - 1, n, n + 1$ **szimmetrikus** választás azonban azonnal kiejti a lineáris $-2n$ és $+2n$ tagokat, és ugyanezt a fogást érdemes használni páratlan számú egymást követő egész összegénél, szorzatánál vagy hatványösszegénél (pl. $5$ szomszédos szám: $n-2, n-1, n, n+1, n+2$).
 :::
+
+---
 
 ## 6. feladat
 
@@ -1146,16 +2975,51 @@ Számítsuk ki az euklideszi algoritmus segítségével a $(420, 154)$ értéket
 
 **Megoldás.**
 
-Euklideszi algoritmus:
-$$420 = 2 \cdot 154 + 112, \quad 154 = 1 \cdot 112 + 42, \quad 112 = 2 \cdot 42 + 28, \quad 42 = 1 \cdot 28 + 14, \quad 28 = 2 \cdot 14.$$
-Tehát **$(420, 154) = 14$**. Visszafelé helyettesítve:
-$$14 = 42 - 28 = 42 - (112 - 2 \cdot 42) = 3 \cdot 42 - 112 = 3(154 - 112) - 112 = 3 \cdot 154 - 4 \cdot 112,$$
-$$14 = 3 \cdot 154 - 4(420 - 2 \cdot 154) = 11 \cdot 154 - 4 \cdot 420.$$
-(Ellenőrzés: $1694 - 1680 = 14$.)
+### 1. A $(420, 154)$ kiszámítása az euklideszi algoritmussal
+
+Hajtsunk végre sorozatos maradékos osztást addig, amíg a maradék $0$ nem lesz:
+$$\begin{aligned}
+420 &= 2 \cdot 154 + 112 \qquad &(420 - 308 = 112) \\
+154 &= 1 \cdot 112 + 42 \qquad &(154 - 112 = 42) \\
+112 &= 2 \cdot 42 + 28 \qquad &(112 - 84 = 28) \\
+42 &= 1 \cdot 28 + \mathbf{14} \qquad &(42 - 28 = 14) \\
+28 &= 2 \cdot 14 + 0.
+\end{aligned}$$
+Az utolsó nem nulla maradék a $14$, ezért:
+$$\mathbf{(420, 154) = 14}.$$
+
+### 2. A $14$ kifejezése $420$ és $154$ lineáris kombinációjaként (visszahelyettesítés)
+
+Fejezzük ki a maradékokat a fenti egyenlőségekből alulról felfelé haladva, és helyettesítsük be őket az utolsó nem nulla maradék egyenletébe:
+- Az előző lépések átrendezve:
+  1. $14 = 42 - 1 \cdot 28$,
+  2. $28 = 112 - 2 \cdot 42$,
+  3. $42 = 154 - 1 \cdot 112$,
+  4. $112 = 420 - 2 \cdot 154$.
+- Haladjunk alulról felfelé:
+  $$\begin{aligned}
+  14 &= 42 - 28 \\
+  &= 42 - (112 - 2 \cdot 42) = 3 \cdot 42 - 1 \cdot 112 \\
+  &= 3 \cdot (154 - 1 \cdot 112) - 1 \cdot 112 = 3 \cdot 154 - 4 \cdot 112 \\
+  &= 3 \cdot 154 - 4 \cdot (420 - 2 \cdot 154) \\
+  &= \mathbf{(-4) \cdot 420 + 11 \cdot 154}.
+  \end{aligned}$$
+
+*Ellenőrzés:* $(-4) \cdot 420 + 11 \cdot 154 = -1680 + 1694 = 14$. ✓
+
+*(Megjegyzés: ez a lineáris kombináció nem egyértelmű! Mivel $\frac{420}{14} = 30$ és $\frac{154}{14} = 11$, az összes megoldás: $u = -4 + 11t$, $v = 11 - 30t$, $t \in \mathbb{Z}$, pl. $t = 1$-re $7 \cdot 420 - 19 \cdot 154 = 2940 - 2926 = 14$.)*
 
 ::: elmelet
-**Elméleti háttér — euklideszi algoritmus és Bézout-azonosság.** $(a, b) = (b, a \bmod b)$, mert a közös osztók ugyanazok; az ismételt maradékos osztás véges sok lépésben megáll, és az utolsó nem nulla maradék a legnagyobb közös osztó. Az egyenlőségeket visszafelé behelyettesítve $(a, b) = ua + vb$ alakot kapunk (**Bézout-azonosság**, „kibővített euklideszi algoritmus”).
+**Elméleti háttér és bizonyítás — az euklideszi algoritmus és a Bézout-tétel.**
+
+**1. Tétel (Az euklideszi algoritmus helyessége):** *Ha $a = q b + r$, akkor $(a, b) = (b, r)$.*
+*Bizonyítás:* Ha $d \mid a$ és $d \mid b$, akkor $d \mid a - qb = r$, tehát $d$ közös osztója $b$-nek és $r$-nek is. Megfordítva, ha $d \mid b$ és $d \mid r$, akkor $d \mid qb + r = a$, tehát $d$ közös osztója $a$-nak és $b$-nek is. Mivel a $\{a, b\}$ és $\{b, r\}$ számpárok közös osztóinak halmaza pontosan ugyanaz, a legnagyobb elemük is megegyezik! A maradékok szigorúan csökkenő nemnegatív egészek ($b > r_1 > r_2 > \dots \ge 0$), így az algoritmus véges lépésben eléri a $0$-t, és az utolsó nem nulla maradék $r_k$-ra $(r_k, 0) = r_k = (a, b)$. $\blacksquare$
+
+**2. Tétel (Bézout-azonosság):** *Minden $a, b \in \mathbb{Z}$-re léteznek $u, v \in \mathbb{Z}$ egészek, amelyekre $ua + vb = (a, b)$.*
+A kibővített euklideszi algoritmus visszafelé helyettesítése konstruktív bizonyítást ad erre a tételre (és alapja a lineáris kongruenciák, valamint az RSA-titkosítás inverzképzésének is).
 :::
+
+---
 
 ## 7. feladat
 
@@ -1163,12 +3027,30 @@ Bizonyítsuk be, hogy minden $n \in \mathbb{N}$ esetén $(2n + 1, 9n + 4) = 1$.
 
 **Megoldás.**
 
-$$2(9n + 4) - 9(2n + 1) = -1,$$
-így bármely közös osztó osztja $1$-et: $(2n + 1, 9n + 4) = 1$. $\blacksquare$
+Két módon is igazoljuk (mindkettő ugyanazt az alapelvet használja: az ismeretlen $n$ kiküszöbölését).
+
+**1. bizonyítás (lineáris kombinációval):**
+Jelölje $d = (2n + 1, 9n + 4)$ a két szám legnagyobb közös osztóját ($d \ge 1$).
+Mivel $d \mid 2n + 1$ és $d \mid 9n + 4$, ezért $d$ osztja a két szám bármely egész együtthatós lineáris kombinációját is. Válasszuk a szorzókat úgy ($9$-et és $2$-t), hogy a $18n$ tag kiessen:
+$$2(9n + 4) - 9(2n + 1) = (18n + 8) - (18n + 9) = -1.$$
+Így $d \mid -1$, amiből (mivel $d \ge 1$ pozitív egész) kizárólag **$d = 1$** következik! $\blacksquare$
+
+**2. bizonyítás (euklideszi algoritmussal):**
+Alkalmazzuk a $(a, b) = (a, b - qa)$ lépést, amely csökkenti a szorzókat $n$ előtt:
+$$(2n + 1,\; 9n + 4) = \big(2n + 1,\; (9n + 4) - 4(2n + 1)\big) = (2n + 1,\; n).$$
+Majd vonjuk ki $n$ kétszeresét az első számból:
+$$(2n + 1,\; n) = \big((2n + 1) - 2n,\; n\big) = (1,\; n) = \mathbf{1}. \quad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — lnko lineáris kombinációval.** Ha $d \mid x$ és $d \mid y$, akkor $d$ osztja $x$ és $y$ minden egész lineáris kombinációját. Ha találunk olyan kombinációt, amely $\pm 1$, akkor a közös osztó csak $1$ lehet: a két szám relatív prím. A kombinációt úgy keressük, hogy a változó ($n$) kiessen.
+**Elméleti háttér — az $(an + b, cn + d)$ kifejezések legnagyobb közös osztója.**
+
+Általánosan, ha $an + b$ és $cn + d$ két lineáris kifejezés egész együtthatókkal, akkor a $c(an + b) - a(cn + d) = bc - ad$ lineáris kombináció **független $n$-től**!
+- Így $d = (an + b, cn + d)$ minden $n$-re osztója a $\Delta = ad - bc$ determinánsnak!
+- Ha $\Delta = \pm 1$ (mint itt: $2 \cdot 4 - 1 \cdot 9 = -1$), akkor $(an + b, cn + d) = 1$ **minden** $n \in \mathbb{Z}$-re!
+- Ha $|\Delta| > 1$, akkor az lnko $\Delta$ valamelyik osztója lehet (attól függően, milyen maradékot ad $n$ modulo $|\Delta|$).
 :::
+
+---
 
 ## 8. feladat
 
@@ -1176,12 +3058,48 @@ Határozzuk meg a $(3n + 5, 2n + 3)$ és a $(n^2 + n, 2n + 1)$ értékét, ha $n
 
 **Megoldás.**
 
-- $3(2n + 3) - 2(3n + 5) = -1$, tehát **$(3n + 5, 2n + 3) = 1$**.
-- $(n, 2n + 1) = (n, 1) = 1$ és $(n + 1, 2n + 1) = (n + 1, 2n + 1 - 2(n+1)) = (n + 1, -1) = 1$. Mivel $2n + 1$ relatív prím $n$-hez és $n + 1$-hez is, a szorzatukhoz is: **$(n^2 + n, 2n + 1) = 1$**.
+### 1. A $(3n + 5, 2n + 3)$ meghatározása
+
+- **Lineáris kombinációval:**
+  Szorozzuk meg az elsőt $2$-vel, a másodikat $3$-mal, hogy a $6n$ tag kiessen:
+  $$3(2n + 3) - 2(3n + 5) = (6n + 9) - (6n + 10) = -1.$$
+  Minden közös osztó osztja $-1$-et, így:
+  $$\mathbf{(3n + 5, 2n + 3) = 1}.$$
+- **Euklideszi lépésekkel (ellenőrzés):**
+  $$(3n + 5, 2n + 3) = (n + 2, 2n + 3) = (n + 2, n + 1) = (1, n + 1) = 1.$$
+
+---
+
+### 2. A $(n^2 + n, 2n + 1)$ meghatározása
+
+Bontsuk szorzattá az első számot: $n^2 + n = n(n + 1)$.
+
+- **1. módszer (relatív prímség a tényezőkhöz):**
+  Vizsgáljuk meg $2n + 1$ legnagyobb közös osztóját külön-külön $n$-nel és $(n + 1)$-gyel:
+  1. $(n, 2n + 1) = (n, (2n + 1) - 2n) = (n, 1) = 1$,
+  2. $(n + 1, 2n + 1) = (n + 1, (2n + 1) - 2(n + 1)) = (n + 1, -1) = 1$.
+  Mivel $2n + 1$ relatív prím mind $n$-hez, mind $(n + 1)$-hez, ezért relatív prím a szorzatukhoz, $n(n + 1) = n^2 + n$-hez is! (Ha ugyanis lenne egy közös $p$ prímosztójuk, akkor $p \mid n(n+1) \implies p \mid n$ vagy $p \mid n + 1$, ami ellentmond annak, hogy $(n, 2n+1) = 1$ és $(n+1, 2n+1) = 1$.)
+  Tehát:
+  $$\mathbf{(n^2 + n, 2n + 1) = 1}.$$
+
+- **2. módszer (közvetlen polinomiális/egész lineáris kombinációval):**
+  Vegyük észre, hogy $(2n + 1)^2 = 4n^2 + 4n + 1 = 4(n^2 + n) + 1$, tehát:
+  $$(2n + 1)(2n + 1) - 4(n^2 + n) = 1!$$
+  Ez egyetlen sorban megadja, hogy $(n^2 + n, 2n + 1) \mid 1$, vagyis **$(n^2 + n, 2n + 1) = 1$**!
 
 ::: elmelet
-**Elméleti háttér — relatív prímség és szorzat.** Ha $(a, c) = 1$ és $(b, c) = 1$, akkor $(ab, c) = 1$ (mert egy közös prímosztó $a$-t vagy $b$-t osztaná). Lineáris kifejezések lnko-jánál az euklideszi lépésekkel ($(a, b) = (a, b - ka)$) a változót kiküszöböljük.
+**Elméleti háttér — az $(ab, c) = 1 \iff (a, c) = 1 \text{ és } (b, c) = 1$ tétel.**
+
+**Tétel:** *Bármely $a, b, c \in \mathbb{Z}$ számokra $(ab, c) = 1$ pontosan akkor teljesül, ha $(a, c) = 1$ és $(b, c) = 1$.*
+**Bizonyítás:**
+- $(\implies)$ Ha $(ab, c) = 1$, akkor $a$ és $c$ minden közös osztója osztja $ab$-t és $c$-t is, így csak $\pm 1$ lehet: $(a, c) = 1$ (és ugyanígy $(b, c) = 1$).
+- $(\impliedby)$ Ha $(a, c) = 1$ és $(b, c) = 1$, akkor a Bézout-tétel szerint léteznek $u_1, v_1, u_2, v_2 \in \mathbb{Z}$ úgy, hogy $u_1 a + v_1 c = 1$ és $u_2 b + v_2 c = 1$. Szorozzuk össze a két egyenletet:
+  $$(u_1 u_2)(ab) + (u_1 a v_2 + v_1 u_2 b + v_1 v_2 c) c = 1.$$
+  Tehát $1$ kifejezhető $ab$ és $c$ egész lineáris kombinációjaként, amiből $(ab, c) = 1$! $\blacksquare$
+*(És a második módszer polinomiális háttere: $(n^2+n)$ és $(2n+1)$ polinomokként is relatív prímek $\mathbb{Q}[x]$-ben, méghozzá az eredményük $1$ maradékot ad $4$-es szorzóval $\mathbb{Z}[x]$-ben is!)*
 :::
+
+---
 
 ## 9. feladat
 
@@ -1189,16 +3107,35 @@ Határozzuk meg a $p(x) = x^4 - 2x^3 + 2x - 1$ és a $q(x) = x^3 - x^2 - x + 1$ 
 
 **Megoldás.**
 
-Szorzattá alakítva:
-$$q(x) = x^2(x - 1) - (x - 1) = (x - 1)(x^2 - 1) = (x - 1)^2(x + 1),$$
-$$p(x) = (x^2 - 1)(x^2 - 2x + 1) = (x - 1)^3(x + 1).$$
-(Ellenőrzés: $(x^2 - 1)(x^2 - 2x + 1) = x^4 - 2x^3 + 2x - 1$.) A kitüntetett (normált) legnagyobb közös osztó
-$$(p, q) = (x - 1)^2(x + 1) = x^3 - x^2 - x + 1 = q(x).$$
-Az euklideszi algoritmus egy lépésben ugyanezt adja: $p(x) = (x - 1)\,q(x) + 0$.
+A „kitüntetett közös osztó” (kitüntetett legnagyobb közös osztó) azt az $1$ főegyütthatójú (**normált**) legnagyobb közös osztó polinomot jelenti, amely egyértelműen meghatározott $\mathbb{R}[x]$-ben. Két úton is meghatározzuk.
+
+**1. módszer (polinomok euklideszi algoritmusával — mindig működik!):**
+Osszuk el maradékosan $p(x)$-et $q(x)$-szel!
+- A főtagok hányadosa: $\frac{x^4}{x^3} = x$.
+  $$p(x) - x \cdot q(x) = (x^4 - 2x^3 + 2x - 1) - (x^4 - x^3 - x^2 + x) = -x^3 + x^2 + x - 1.$$
+- A maradék $-x^3 + x^2 + x - 1$ főtagja $-x^3$, osztva $q(x)$ főtagjával ($x^3$): $-1$.
+  $$(-x^3 + x^2 + x - 1) - (-1)(x^3 - x^2 - x + 1) = 0!$$
+Tehát a maradék azonnal $0$:
+$$p(x) = (x - 1) \cdot q(x) + 0.$$
+Mivel $q(x)$ osztója $p(x)$-nek, és $q(x) = x^3 - x^2 - x + 1$ már **normált** ($x^3$ együtthatója $1$), a kitüntetett legnagyobb közös osztó maga $q(x)$:
+$$(p, q) = \mathbf{x^3 - x^2 - x + 1}.$$
+
+**2. módszer (gyöktényezős felbontással):**
+Bontsuk szorzattá mindkét polinomot csoportosítással:
+- $q(x) = (x^3 - x^2) - (x - 1) = x^2(x - 1) - (x - 1) = (x - 1)(x^2 - 1) = (x - 1)^2(x + 1)$.
+- $p(x) = (x^4 - 1) - 2x(x^2 - 1) = (x^2 - 1)(x^2 + 1) - 2x(x^2 - 1) = (x^2 - 1)(x^2 - 2x + 1) = (x - 1)(x + 1)(x - 1)^2 = (x - 1)^3(x + 1)$.
+Mindkét polinom szorzatában szereplő közös gyöktényezők a kisebbik multiplicitással: $(x - 1)^2 (x + 1) = x^3 - x^2 - x + 1$.
+
+**A kitüntetett legnagyobb közös osztó:** **$(p, q) = x^3 - x^2 - x + 1 = (x - 1)^2(x + 1)$**.
 
 ::: elmelet
-**Elméleti háttér — polinomok lnko-ja.** $K[x]$-ben is van maradékos osztás, így euklideszi algoritmus és legnagyobb közös osztó; ez csak konstans szorzó erejéig egyértelmű, a **kitüntetett** (normált, főegyüttható $1$) változatot választjuk. Ha a polinomok gyöktényezős alakja ismert, az lnko a közös gyöktényezők a kisebbik multiplicitással (mint egészeknél a prímkitevők minimuma).
+**Elméleti háttér — euklideszi gyűrűk és a „kitüntetett” (normált) lnko.**
+
+1. Egy $K$ test feletti $K[x]$ polinomgyűrűben bármely $p, q \in K[x]$ ($q \neq 0$) polinomra létezik maradékos osztás ($p = kq + r$, ahol $\deg r < \deg q$). Emiatt $K[x]$-ben is működik az euklideszi algoritmus és teljesül a Bézout-tétel: $(p, q) = u(x)p(x) + v(x)q(x)$.
+2. **Miért kell a „kitüntetett” jelző?** Az egész számok körében a $-d$ és $+d$ közül a pozitív $d$-t választjuk „kitüntetett” legnagyobb közös osztónak. Polinomoknál bármely $c \neq 0$ valós számmal megszorozva egy közös osztót újabb azonos fokú közös osztót kapunk (az egységek halmaza $\mathbb{R}^\times = \mathbb{R} \setminus \{0\}$). Az egyértelműség érdekében a **normált** (vagyis $1$ főegyütthatójú) közös osztót nevezzük **kitüntetett** legnagyobb közös osztónak.
 :::
+
+---
 
 ## 10. feladat
 
@@ -1206,11 +3143,35 @@ Tegyük fel, hogy az $a$ és $b$ egész számok relatív prímek, azaz $(a, b) =
 
 **Megoldás.**
 
-Legyen $d = (a + b, a - b)$. Ekkor $d \mid (a + b) + (a - b) = 2a$ és $d \mid (a + b) - (a - b) = 2b$, így $d \mid (2a, 2b) = 2(a, b) = 2$. Tehát **$d \in \{1, 2\}$**, és mindkettő előfordul: $a = 2, b = 1$: $(3, 1) = 1$; $a = 3, b = 1$: $(4, 2) = 2$. ($d = 2$ pontosan akkor, ha $a$ és $b$ mindkettő páratlan.)
+Jelölje $d = (a + b, a - b)$ a keresett legnagyobb közös osztót ($d \ge 1$).
+
+1. **Felső korlát $d$-re (mely számok osztója lehet?):**
+   Mivel $d \mid a + b$ és $d \mid a - b$, ezért $d$ osztja mind az összegüket, mind a különbségüket:
+   $$d \mid (a + b) + (a - b) = 2a,$$
+   $$d \mid (a + b) - (a - b) = 2b.$$
+   Mivel $d$ közös osztója $2a$-nak és $2b$-nek, osztója a legnagyobb közös osztójuknak is:
+   $$d \mid (2a, 2b).$$
+   Használva a $(ca, cb) = |c| \cdot (a, b)$ tulajdonságot és az $(a, b) = 1$ feltételt:
+   $$d \mid 2(a, b) = 2 \cdot 1 = 2.$$
+   Mivel $d \ge 1$ pozitív osztója a $2$-nek, $d$ lehetséges értékei kizárólag **$1$ vagy $2$** lehetnek ($d \in \{1, 2\}$).
+
+2. **Valóban előfordul-e mindkét érték? (Példák és pontos jellemzés):**
+   - **$d = 1$ előfordul:** Legyen például $a = 2$, $b = 1$. Ekkor $(2, 1) = 1$, és $(2 + 1, 2 - 1) = (3, 1) = 1$. ✓
+   - **$d = 2$ előfordul:** Legyen például $a = 3$, $b = 1$. Ekkor $(3, 1) = 1$, és $(3 + 1, 3 - 1) = (4, 2) = 2$. ✓
+   *(Pontosabban: mivel $(a, b) = 1$, $a$ és $b$ nem lehet egyszerre páros. Ha az egyik páros, a másik páratlan, akkor $a + b$ és $a - b$ páratlanok, így $d = 1$; ha mindkettő páratlan, akkor $a + b$ és $a - b$ párosak, így $d = 2$.)*
+
+**Az $(a + b, a - b)$ lehetséges értékei: $1$ és $2$.**
 
 ::: elmelet
-**Elméleti háttér — a közös osztó mindkét számot „örökli”.** $d = (a + b, a - b)$ osztja az összegüket és különbségüket ($2a$, $2b$), tehát $d \mid (2a, 2b) = 2(a, b) = 2$. A lehetséges értékeket példákkal igazoljuk. (Általában: invertálható egész együtthatós lineáris transzformáció — itt determináns $-2$ — legfeljebb a determináns osztóival változtatja az lnko-t.)
+**Elméleti háttér — az $(a + b, a - b)$ általánosítása tetszőleges $(a, b)$-re és lineáris transzformációkra.**
+
+1. Ha nem tesszük fel, hogy $(a, b) = 1$, pontosan ugyanez a levezetés megmutatja, hogy $(a + b, a - b)$ mindig vagy $(a, b)$, vagy $2(a, b)$!
+2. Általánosan, ha $u = p a + q b$ és $v = r a + s b$ (egész $p, q, r, s$ együtthatókkal), akkor $\Delta = ps - qr$ determinánssal kifejezhető:
+   $$\Delta a = s u - q v, \qquad \Delta b = -r u + p v.$$
+   Így $(u, v) \mid (\Delta a, \Delta b) = |\Delta| (a, b)$! Itt $u = a + b, v = a - b$ esetén a mátrix $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ determinánsa $\Delta = -2$, pontosan ezért lehet a közös osztó legfeljebb $2$-szerese $(a, b)$-nek!
 :::
+
+---
 
 ## 11. feladat
 
@@ -1218,12 +3179,43 @@ Keressük meg az összes olyan $x, y$ természetes számokból álló párt, ame
 
 **Megoldás.**
 
-Legyen $x = 14a$, $y = 14b$, ahol $(a, b) = 1$. Ekkor $[x, y] = 14ab = 168$, azaz $ab = 12$. A relatív prím felbontások: $1 \cdot 12$, $3 \cdot 4$ (a $2 \cdot 6$ nem jó). **A megoldások:**
-$$(x, y) \in \{(14, 168),\ (168, 14),\ (42, 56),\ (56, 42)\}.$$
+*(Mivel $[x, y] = 168 > 0$, sem $x$, sem $y$ nem lehet $0$, tehát $x, y \in \mathbb{N}^+$.)*
+
+1. **Átírás relatív prím változókra:**
+   Mivel $(x, y) = 14$, az $x$ és $y$ számok kiemelhető közös osztója pontosan $14$, vagyis felírhatók:
+   $$x = 14a, \qquad y = 14b, \qquad \text{ahol } a, b \in \mathbb{N}^+ \text{ és } \mathbf{(a, b) = 1}.$$
+   *(Az $(a, b) = 1$ feltétel nélkülözhetetlen: ha $a$-nak és $b$-nek lenne $1$-nél nagyobb közös osztója, akkor $(x, y)$ nagyobb lenne $14$-nél!)*
+
+2. **A legkisebb közös többszörös feltétele:**
+   Használjuk a $[14a, 14b] = 14 [a, b]$ és a relatív prím számokra érvényes $[a, b] = ab$ összefüggést (vagy az $(x, y)[x, y] = xy$ tételt):
+   $$[x, y] = 14ab = 168 \implies ab = \frac{168}{14} = 12.$$
+
+3. **A $12$ szorzatfelbontásai relatív prím tényezőkre:**
+   Soroljuk fel $12$ összes pozitív osztópárját ($ab = 12$), és tartsuk meg csak azokat, amelyekre $(a, b) = 1$:
+   - $a = 1, b = 12$: $(1, 12) = 1$ ✓ $\implies x = 14 \cdot 1 = 14,\; y = 14 \cdot 12 = 168$.
+   - $a = 2, b = 6$: $(2, 6) = 2 \neq 1$ ✗ *(ez $(x, y) = 28$-at és $[x, y] = 84$-et adna!)*.
+   - $a = 3, b = 4$: $(3, 4) = 1$ ✓ $\implies x = 14 \cdot 3 = 42,\; y = 14 \cdot 4 = 56$.
+   - $a = 4, b = 3$: $(4, 3) = 1$ ✓ $\implies x = 56,\; y = 42$.
+   - $a = 6, b = 2$: $(6, 2) = 2 \neq 1$ ✗.
+   - $a = 12, b = 1$: $(12, 1) = 1$ ✓ $\implies x = 168,\; y = 14$.
+
+*Ellenőrzés $(42, 56)$-ra:* $42 = 2 \cdot 3 \cdot 7$, $56 = 2^3 \cdot 7$, így $(42, 56) = 2 \cdot 7 = 14$ és $[42, 56] = 2^3 \cdot 3 \cdot 7 = 168$. ✓
+
+**A keresett $(x, y)$ párok:**
+$$(x, y) \in \big\{(14, 168),\; (168, 14),\; (42, 56),\; (56, 42)\big\}.$$
 
 ::: elmelet
-**Elméleti háttér — lnko és lkkt kapcsolata.** $(x, y)\,[x, y] = xy$, és ha $d = (x, y)$, akkor $x = da$, $y = db$, ahol $(a, b) = 1$, és $[x, y] = dab$. Így a feladat a $\frac{[x,y]}{(x,y)}$ szám **relatív prím** tényezőpárokra bontására vezet (egy prímhatvány nem oszolhat meg $a$ és $b$ között).
+**Elméleti háttér és bizonyítás — az $(x, y) \cdot [x, y] = xy$ tétel és a megoldáspárok száma.**
+
+1. **Tétel:** *Minden $x, y \in \mathbb{N}^+$ számra $(x, y) \cdot [x, y] = xy$.*
+   *Bizonyítás a kanonikus prímfelbontásból:* Legyen $x = \prod_i p_i^{\alpha_i}$ és $y = \prod_i p_i^{\beta_i}$ ($\alpha_i, \beta_i \ge 0$). Ekkor minden $p_i$ prímre:
+   $$v_{p_i}\big((x, y)\big) = \min(\alpha_i, \beta_i), \qquad v_{p_i}\big([x, y]\big) = \max(\alpha_i, \beta_i).$$
+   Mivel két szám minimumának és maximumának összege megegyezik a két szám összegével ($\min(\alpha_i, \beta_i) + \max(\alpha_i, \beta_i) = \alpha_i + \beta_i$), minden $p_i$-re ugyanaz a kitevő szerepel $(x, y)[x, y]$-ban és $xy$-ban! $\blacksquare$
+2. **Hány megoldása van az $(x, y) = d$, $[x, y] = m$ rendszernek?**
+   Ha $d \nmid m$, akkor $0$ megoldás. Ha $d \mid m$, és $k = \omega(m/d)$ a $\frac{m}{d}$ hányados különböző prímosztóinak száma, akkor pontosan $2^k$ darab rendezett $(x, y)$ megoldás van (minden prímhatványt egyben kell $a$-ba vagy $b$-be tenni)! Itt $\frac{168}{14} = 12 = 2^2 \cdot 3$, $k = 2$, tehát $2^2 = 4$ megoldás létezik!
 :::
+
+---
 
 ## 12. feladat
 
@@ -1231,11 +3223,42 @@ Mely pozitív egész $n$ számok esetén teljesül, hogy $n + 3 \mid n^2 + 7$?
 
 **Megoldás.**
 
-$n^2 + 7 = (n + 3)(n - 3) + 16$, tehát $n + 3 \mid n^2 + 7 \iff n + 3 \mid 16$. Mivel $n + 3 \ge 4$: $n + 3 \in \{4, 8, 16\}$, azaz **$n \in \{1, 5, 13\}$**. (Ellenőrzés: $4 \mid 8$, $8 \mid 32$, $16 \mid 176$.)
+A feladat trükkje, hogy a változós $n^2 + 7$ kifejezést maradékosan elosztjuk az $n + 3$ polinommal, így az $n$-től függő oszthatóság egy **konstans** oszthatóságára redukálódik!
+
+Osszuk el $n^2 + 7$-et $(n + 3)$-mal (vagy használjunk szorzat-kiegészítést):
+$$n^2 + 7 = (n^2 - 9) + 16 = (n - 3)(n + 3) + 16.$$
+*(Ellenőrzés: $(n + 3)(n - 3) + 16 = n^2 - 9 + 16 = n^2 + 7$.)*
+
+Mivel az $(n - 3)(n + 3)$ tag mindig osztható $(n + 3)$-mal, az összeg pontosan akkor osztható $(n + 3)$-mal, ha a maradék is osztható $(n + 3)$-mal:
+$$n + 3 \mid n^2 + 7 \iff n + 3 \mid 16.$$
+
+Mivel $n \in \mathbb{N}^+$ ($n \ge 1$) pozitív egész, az $n + 3$ osztóra teljesül:
+$$n + 3 \ge 1 + 3 = 4.$$
+Soroljuk fel a $16$ összes olyan pozitív osztóját, amely legalább $4$ (a $16$ összes pozitív osztója: $1, 2, 4, 8, 16$):
+- $n + 3 = 4 \implies \mathbf{n = 1}$,
+- $n + 3 = 8 \implies \mathbf{n = 5}$,
+- $n + 3 = 16 \implies \mathbf{n = 13}$.
+
+*Ellenőrzés:*
+- $n = 1$: $n + 3 = 4$, $n^2 + 7 = 8$, és $4 \mid 8$. ✓
+- $n = 5$: $n + 3 = 8$, $n^2 + 7 = 32$, és $8 \mid 32$. ✓
+- $n = 13$: $n + 3 = 16$, $n^2 + 7 = 176 = 16 \cdot 11$, és $16 \mid 176$. ✓
+
+**A keresett pozitív egész számok:** **$n \in \{1, 5, 13\}$**.
 
 ::: elmelet
-**Elméleti háttér — polinomosztás és oszthatóság.** Ha $n^2 + 7 = (n + 3)q(n) + r$ (maradékos osztás polinomként, egész maradékkal), akkor $n + 3 \mid n^2 + 7 \iff n + 3 \mid r$. Így a végtelen sok $n$-re vonatkozó kérdés egy rögzített szám ($16$) osztóinak felsorolására redukálódik.
+**Elméleti háttér — az $n + c \mid P(n)$ feladatok univerzális módszere (maradéktétel).**
+
+Bármely $P(n) \in \mathbb{Z}[n]$ egész együtthatós polinomot elosztva $(n - a)$-val (itt $a = -3$), a Bézout-féle maradéktétel szerint:
+$$P(n) = (n - a)Q(n) + P(a),$$
+ahol $Q(n) \in \mathbb{Z}[n]$ egész együtthatós hányadospolinom, $P(a) \in \mathbb{Z}$ pedig egész konstans!
+Ezért **minden** $n \neq a$ egészre:
+$$n - a \mid P(n) \iff n - a \mid P(a)!$$
+Így ha $P(a) \neq 0$, a feladat mindig véges sok lépésben megoldható a $P(a)$ konstans osztóinak megkeresésével! (Itt $a = -3$, $P(-3) = (-3)^2 + 7 = 16$.)
+*(Ha $P(a) = 0$ volna, akkor $(n - a)$ azonosan osztja $P(n)$-et, tehát minden $n \neq a$ megoldás lenne.)*
 :::
+
+---
 
 ## 13. feladat
 
@@ -1247,15 +3270,44 @@ Melyik igaz az alábbi állítások közül:
 
 **Megoldás.**
 
-**(1) Igaz.** $x$ és $y$ kifejezhető a két számból egész együtthatókkal:
-$$x = (7x + 2y) - 2(3x + y), \qquad y = 7(3x + y) - 3(7x + 2y).$$
-(Az együttható-mátrix determinánsa $7 - 6 = 1$.)
+*(Megjegyzés: $d, x, y \in \mathbb{Z}$ egész számok.)*
 
-**(2) Hamis.** Itt a determináns $4 \cdot 1 - 3 \cdot 2 = -2$, és valóban: $d = 2$, $x = 1$, $y = 0$ esetén $4x + 3y = 4$ és $2x + y = 2$ osztható 2-vel, de $x = 1$ nem.
+### (1) **IGAZ**
+Fejezzük ki $x$-et és $y$-t a $7x + 2y$ és $3x + y$ kifejezések **egész együtthatós** lineáris kombinációjaként (kiküszöböléssel):
+- **Az $y$ kiküszöbölése ($x$ kifejezése):**
+  $$(7x + 2y) - 2(3x + y) = 7x + 2y - 6x - 2y = x.$$
+  Mivel $d \mid 7x + 2y$ és $d \mid 3x + y$, ezért $d$ osztja a lineáris kombinációjukat, vagyis **$d \mid x$**.
+- **Az $x$ kiküszöbölése ($y$ kifejezése):**
+  $$7(3x + y) - 3(7x + 2y) = 21x + 7y - 21x - 6y = y.$$
+  Ugyanezért **$d \mid y$** is teljesül! $\blacksquare$
+
+*(Még rövidebben: ha már tudjuk, hogy $d \mid x$, akkor $d \mid (3x + y) - 3x = y$ is azonnal adódik!)*
+
+---
+
+### (2) **HAMIS**
+Számítsuk ki az együtthatók által alkotott $2 \times 2$-es mátrix determinánsát:
+$$\begin{vmatrix} 4 & 3 \\ 2 & 1 \end{vmatrix} = 4 \cdot 1 - 3 \cdot 2 = -2.$$
+Mivel $|\det| = 2 \neq 1$, a $d = 2$ osztó „átcsúszhat” az állításon! Keressünk ellenpéldát $d = 2$-vel:
+- **Ellenpélda:** Legyen **$d = 2$, $x = 1$, $y = 0$**.
+  Ekkor:
+  - $4x + 3y = 4 \cdot 1 + 3 \cdot 0 = 4$, amely osztható $2$-vel ($2 \mid 4$),
+  - $2x + y = 2 \cdot 1 + 0 = 2$, amely szintén osztható $2$-vel ($2 \mid 2$),
+  - ugyanakkor $2 \nmid x = 1$!
+  *(Vagy ha nem nulla $y$-t szeretnénk: $d = 2$, $x = 1$, $y = 2$-re $4x + 3y = 10$ és $2x + y = 4$ is páros, mégsem osztható $x = 1$ kettővel.)*
 
 ::: elmelet
-**Elméleti háttér — unimoduláris transzformáció.** Ha $(u, v) = (x, y)M$ egy egész mátrixszal, akkor $x$ és $y$ pontosan akkor fejezhető ki egész együtthatókkal $u$-ból és $v$-ből, ha $\det M = \pm 1$ (az inverz mátrix is egész). Ekkor a közös osztók halmaza ugyanaz. Ha $|\det M| > 1$, a determináns prímosztói „elrejthetnek” osztót — erre ellenpéldát keresünk.
+**Elméleti háttér — unimoduláris mátrixok ($SL_2(\mathbb{Z})$ / $GL_2(\mathbb{Z})$) és az egész invertálhatóság.**
+
+Tekintsük az $\begin{pmatrix} u \\ v \end{pmatrix} = \begin{pmatrix} a & b \\ c & e \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = M \begin{pmatrix} x \\ y \end{pmatrix}$ leképezést egész számokon!
+- Ha $d \mid x$ és $d \mid y$, akkor nyilván $d \mid u$ és $d \mid v$ (mert $u, v$ egész lineáris kombinációi $x$-nek és $y$-nak).
+- **Mikor igaz a fordítottja minden $d, x, y$-ra?** Pontosan akkor, ha $x$ és $y$ is kifejezhető $u$-ból és $v$-ből **egész** együtthatókkal, vagyis az $M^{-1}$ inverz mátrix **egész elemű**!
+- A 8. feladatsor 10. feladatából ismert tétel szerint egy egész elemű $M$ mátrix inverze pontosan akkor egész elemű, ha **$\det M = \pm 1$** (ilyenkor $M$ **unimoduláris**):
+  - Az (1) esetben $\det\begin{pmatrix} 7 & 2 \\ 3 & 1 \end{pmatrix} = 7 - 6 = 1$, így $M^{-1} = \begin{pmatrix} 1 & -2 \\ -3 & 7 \end{pmatrix}$ egész!
+  - A (2) esetben $\det\begin{pmatrix} 4 & 3 \\ 2 & 1 \end{pmatrix} = -2$, így $M^{-1} = \begin{pmatrix} -1/2 & 3/2 \\ 1 & -2 \end{pmatrix}$ tört elemű, és minden $d \mid \det M$ ($d = 2$) esetén adódik ellenpélda (egyszerűen válasszuk $x, y$-t úgy, hogy $(x, y)^T$ nem egész, hanem a fele valamely egész vektornak, ill. $M^{-1}\begin{pmatrix} 2 \\ 0 \end{pmatrix}$... pontosabban $(u, v)^T = (4, 2)^T \implies (x, y)^T = (1, 0)^T$!).
 :::
+
+---
 
 ## 14. feladat
 
@@ -1263,13 +3315,35 @@ Legyen $F_n$ az $n$-edik Fibonacci-szám ($F_1 = 1$, $F_2 = 1$, $F_{n+1} = F_n +
 
 **Megoldás.**
 
-Az euklideszi lépés $(a, b) = (a, b - a)$ szerint
-$$(F_n, F_{n+1}) = (F_n, F_{n+1} - F_n) = (F_n, F_{n-1}) = (F_{n-1}, F_n) = \dots = (F_1, F_2) = (1, 1) = 1.$$
-(Formálisan: indukció $n$ szerint.) $\blacksquare$
+Két elegáns bizonyítást adunk: az egyik az euklideszi algoritmus és a teljes indukció kombinációja, a másik egy közvetlen algebrai azonosság.
+
+**1. bizonyítás (euklideszi lépéssel és teljes indukcióval $n \ge 1$-re):**
+- **Alapeset ($n = 1$):** $(F_1, F_2) = (1, 1) = 1$, igaz.
+- **Indukciós lépés ($n \to n + 1$):** Tegyük fel, hogy valamely $n \ge 1$-re már igaz, hogy $(F_n, F_{n+1}) = 1$.
+  Vizsgáljuk a $(F_{n+1}, F_{n+2})$ legnagyobb közös osztót! A Fibonacci-rekurzió szerint $F_{n+2} = F_{n+1} + F_n$, így az $(a, b) = (a, b - a)$ euklideszi lépést alkalmazva:
+  $$(F_{n+1},\; F_{n+2}) = (F_{n+1},\; F_{n+2} - F_{n+1}) = (F_{n+1},\; F_n) = (F_n,\; F_{n+1}).$$
+  Az indukciós feltevés szerint ez pontosan $1$!
+  *(Vagy rövidebben, ellentmondással: ha lenne egy $d > 1$ közös osztója $F_n$-nek és $F_{n+1}$-nek, akkor a rekurzióból visszafelé lépkedve $d \mid F_{n+1} - F_n = F_{n-1}$, majd $d \mid F_{n-2}$, $\dots$, végül $d \mid F_1 = 1$, ami lehetetlen!)*
+
+A teljes indukció elve alapján minden $n \ge 1$-re $(F_n, F_{n+1}) = 1$. $\blacksquare$
+
+**2. bizonyítás (Cassini-azonossággal):**
+Tekintsük a $Q = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ Fibonacci-mátrixot! Indukcióval könnyen ellenőrizhető, hogy minden $n \ge 1$-re:
+$$Q^n = \begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix} \qquad (F_0 = 0).$$
+Vegyük mindkét oldal determinánsát! Mivel $\det Q = 1 \cdot 0 - 1 \cdot 1 = -1$ és $\det(Q^n) = (\det Q)^n$:
+$$F_{n+1} F_{n-1} - F_n^2 = (-1)^n.$$
+Mivel $1$ vagy $-1$ kifejezhető $F_n$ és $F_{n+1}$ egész együtthatós lineáris kombinációjaként ($F_{n-1} \cdot F_{n+1} - F_n \cdot F_n = \pm 1$), bármely közös osztójuk osztja $1$-et, így $(F_n, F_{n+1}) = 1$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — euklideszi lépés Fibonacci-számokon.** $(a, b) = (a, b - a)$, és a Fibonacci-rekurzió szerint $F_{n+1} - F_n = F_{n-1}$: az euklideszi algoritmus a Fibonacci-sorozaton visszafelé lépked, amíg $(1, 1) = 1$-hez ér. (Ez a legrosszabb eset az euklideszi algoritmusban: Lamé tétele.)
+**Elméleti háttér — az euklideszi algoritmus legrosszabb esete (Lamé tétele).**
+
+Figyeljük meg, mi történik, ha két egymást követő Fibonacci-számon, $F_{n+1}$-en és $F_n$-en futtatjuk az euklideszi algoritmust ($n \ge 3$):
+$$F_{n+1} = 1 \cdot F_n + F_{n-1}, \qquad F_n = 1 \cdot F_{n-1} + F_{n-2}, \qquad \dots, \qquad F_3 = 1 \cdot F_2 + F_1.$$
+Minden egyes hányados a lehető legkisebb, azaz **$1$**, így a maradékok a lehető leglassabban csökkennek!
+**Lamé tétele (1844):** Ha $(a, b)$ ($a > b > 0$) kiszámításához az euklideszi algoritmus $k$ osztási lépést igényel, akkor szükségképpen $a \ge F_{k+2}$ és $b \ge F_{k+1}$! Ez azt jelenti, hogy a lépések száma legfeljebb a kisebbik szám tízes számrendszerbeli számjegyszámának $5$-szöröse ($O(\log b)$), és a Fibonacci-számok adják az algoritmus **legrosszabb (leglassabb) bemeneteit**.
 :::
+
+---
 
 ## 15. feladat
 
@@ -1277,16 +3351,39 @@ Bizonyítsuk be, hogy ha $p \ge 5$ prímszám, akkor a $p^2 - 1$ kifejezés oszt
 
 **Megoldás.**
 
-$p^2 - 1 = (p - 1)(p + 1)$.
+Bontsuk fel a $24$-et két relatív prím tényezőre:
+$$24 = 8 \cdot 3, \qquad (8, 3) = 1.$$
+Elég külön-külön belátnunk, hogy $8 \mid p^2 - 1$ és $3 \mid p^2 - 1$.
 
-- $p$ páratlan, így $p - 1$ és $p + 1$ két szomszédos páros szám, egyikük 4-gyel is osztható: $8 \mid p^2 - 1$.
-- $3 \nmid p$, így $p - 1, p, p + 1$ közül (három szomszédos szám) $p - 1$ vagy $p + 1$ osztható 3-mal: $3 \mid p^2 - 1$.
+Bontsuk szorzattá a kifejezést: $p^2 - 1 = (p - 1)(p + 1)$.
 
-Mivel $(8, 3) = 1$, $24 \mid p^2 - 1$. $\blacksquare$
+1. **Oszthatóság $8$-cal:**
+   Mivel $p \ge 5$ prímszám, biztosan **páratlan** ($p \neq 2$).
+   Ezért a $p - 1$ és a $p + 1$ **két egymást követő páros egész szám**. Két szomszédos páros szám közül pontosan az egyik csak $2$-vel osztható, a másik viszont **$4$-gyel is osztható**! (Hiszen $p$ mod $4$ vagy $1$, ekkor $4 \mid p - 1$ és $2 \mid p + 1$; vagy $3$, ekkor $2 \mid p - 1$ és $4 \mid p + 1$.)
+   Ezért szorzatuk osztható $2 \cdot 4 = 8$-cal:
+   $$8 \mid (p - 1)(p + 1) = p^2 - 1.$$
+
+2. **Oszthatóság $3$-mal:**
+   Tekintsük a $p - 1,\; p,\; p + 1$ három egymást követő egész számot. Három szomszédos egész közül pontosan egy osztható $3$-mal.
+   Mivel $p \ge 5$ prímszám, $p$ **nem** osztható $3$-mal ($3 \nmid p$). Ezért vagy $p - 1$, vagy $p + 1$ osztható $3$-mal, következésképpen szorzatuk is:
+   $$3 \mid (p - 1)(p + 1) = p^2 - 1.$$
+
+Mivel $8 \mid p^2 - 1$, $3 \mid p^2 - 1$ és $(8, 3) = 1$, a szorzatuk is osztja: **$24 \mid p^2 - 1$**. $\blacksquare$
+
+*(Alternatív bizonyítás modulo $6$: minden $p \ge 5$ prím relatív prím $6$-hoz, így $6$-tal osztva csak $1$ vagy $5 \equiv -1$ maradékot adhat: $p = 6k \pm 1$. Ekkor $p^2 - 1 = (6k \pm 1)^2 - 1 = 36k^2 \pm 12k = 12k(3k \pm 1)$. Mivel $k$ és $3k \pm 1$ ellentétes paritásúak, egyikük páros, tehát $2 \mid k(3k \pm 1)$, amiből $24 \mid 12k(3k \pm 1) = p^2 - 1$!)*
 
 ::: elmelet
-**Elméleti háttér — oszthatóság relatív prím tényezőkre bontva.** $24 = 8 \cdot 3$, $(8, 3) = 1$. $8$-cal: két szomszédos páros szám szorzata (az egyik $4$-gyel is osztható). $3$-mal: három egymást követő szám közül egy osztható $3$-mal, és ez nem $p$ (mert $p \ge 5$ prím). Kongruenciával: $p \equiv \pm 1 \pmod 6$, így $p^2 \equiv 1 \pmod{24}$.
+**Elméleti háttér — az $\mathbb{Z}_{24}^\times$ egységcsoport különleges tulajdonsága.**
+
+Miért teljesül $p^2 \equiv 1 \pmod{24}$ *minden* $(p, 24) = 1$ számra (nemcsak prímekre!)?
+Nézzük meg a $24$-hez relatív prím maradékosztályokat ($\varphi(24) = \varphi(8)\varphi(3) = 4 \cdot 2 = 8$ darab):
+$$\mathbb{Z}_{24}^\times = \{\pm 1,\; \pm 5,\; \pm 7,\; \pm 11\}.$$
+Számoljuk ki minden elem négyzetét modulo $24$:
+$$(\pm 1)^2 = 1,\quad (\pm 5)^2 = 25 \equiv 1,\quad (\pm 7)^2 = 49 \equiv 1,\quad (\pm 11)^2 = 121 \equiv 1 \pmod{24}!$$
+Vagyis a $\mathbb{Z}_{24}^\times$ csoportban **minden egyes elem rendje legfeljebb $2$** ($\mathbb{Z}_{24}^\times \cong \mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2$)! És a $24$ a **legnagyobb** olyan modulus, amelyre minden redukált maradékosztály négyzete $1$!
 :::
+
+---
 
 ## 16. feladat
 
@@ -1294,13 +3391,38 @@ Igazoljuk, hogy egy pozitív egész szám pozitív osztóinak száma pontosan ak
 
 **Megoldás.**
 
-Párosítsuk az $n$ szám $d$ osztóját az $\frac nd$ osztóval. Ez a párosítás involúció; egy osztó akkor és csak akkor van párban önmagával, ha $d = \frac nd$, azaz $d^2 = n$. A többi osztó kételemű párokba rendeződik. Tehát az osztók száma pontosan akkor páratlan, ha van $d$, amelyre $d^2 = n$, vagyis ha $n$ négyzetszám. $\blacksquare$
+Két teljesen különböző, egyaránt nagyon fontos bizonyítási módot mutatunk be!
 
-(Képlettel: $n = \prod p_i^{\alpha_i}$ esetén az osztók száma $\prod(\alpha_i + 1)$, ami pontosan akkor páratlan, ha minden $\alpha_i$ páros.)
+**1. bizonyítás (osztópárosítással — elemi, prímtényezős felbontás nélkül):**
+Legyen $n \in \mathbb{N}^+$. Jelölje $D(n) = \{d \in \mathbb{N}^+ : d \mid n\}$ az $n$ pozitív osztóinak halmazát.
+Rendeljük hozzá minden $d \in D(n)$ osztóhoz az $\frac{n}{d}$ osztót ($f(d) = \frac{n}{d}$).
+- Ez a leképezés **önmaga inverze** (involúció), mert $f(f(d)) = \frac{n}{n/d} = d$.
+- Mikor képez egy $d$ osztó párt *önmagával* (azaz mikor fixpontja $f$-nek)?
+  $$d = \frac{n}{d} \iff d^2 = n.$$
+  Nyilvánvalóan legfeljebb egyetlen pozitív $d$ lehet ilyen (a $\sqrt{n}$)!
+- A többi ($d \neq \frac{n}{d}$) osztó mind **kételemű párokba** $\{d, \frac{n}{d}\}$ rendeződik, így ezek száma biztosan **páros**.
+
+Következésképpen $|D(n)|$:
+- **páratlan**, ha létezik fixpont ($d^2 = n$), vagyis ha $n$ **négyzetszám** ($|D(n)| = 2k + 1$),
+- **páros**, ha nincs fixpont, vagyis ha $n$ **nem négyzetszám** ($|D(n)| = 2k$). $\blacksquare$
+
+**2. bizonyítás (a $d(n)$ osztószám-függvény képletével):**
+Ha $n = 1$, akkor $1 = 1^2$ négyzetszám és $d(1) = 1$ páratlan. Ha $n > 1$, írjuk fel a kanonikus prímfelbontását:
+$$n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k} \qquad (\alpha_i \ge 1).$$
+Egy pozitív $d$ pontosan akkor osztja $n$-et, ha $d = p_1^{\beta_1} \cdots p_k^{\beta_k}$, ahol minden $i$-re $0 \le \beta_i \le \alpha_i$. Mivel minden $\beta_i$ kitevőre $(\alpha_i + 1)$ lehetőség van egymástól függetlenül, az osztók száma:
+$$d(n) = (\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1).$$
+Egy egész számokból álló szorzat pontosan akkor páratlan, ha **minden egyes tényezője páratlan**:
+$$d(n) \text{ páratlan} \iff \forall i:\; \alpha_i + 1 \text{ páratlan} \iff \forall i:\; \alpha_i \text{ páros}.$$
+Márpedig egy $n = \prod_{i=1}^k p_i^{\alpha_i}$ szám pontosan akkor négyzetszám ($n = m^2$), ha minden prímkitevője páros ($\alpha_i = 2\gamma_i$, ekkor $m = \prod_{i=1}^k p_i^{\gamma_i}$)! $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — párosítás involúcióval.** Ha egy véges halmazon adott egy önmaga inverz leképezés ($d \mapsto \frac nd$), akkor az elemek kételemű párokba és fixpontokba rendeződnek, így a halmaz elemszámának paritása a fixpontok számának paritása. Itt fixpont csak $d = \sqrt n$ lehet. Az osztószám-függvény $d(n) = \prod(\alpha_i + 1)$ képlete ugyanezt mutatja.
+**Elméleti háttér — az $100$ zárt szekrény klasszikus feladata és az involúció elve.**
+
+1. **A szekrényes feladat:** Egy folyosón $1$-től $N$-ig számozott $N$ darab zárt szekrény áll. Az 1. tanuló minden szekrényt kinyit, a 2. minden 2.-on fordít egyet, a 3. minden 3.-on, és így tovább $N$-ig. Mely szekrények maradnak nyitva a végén? A $k$-adik szekrényhez pontosan annyiszor nyúlnak hozzá, ahány pozitív osztója van $k$-nak ($d(k)$)! Mivel kezdetben zárva voltak, pontosan azok maradnak nyitva, amelyeknél $d(k)$ páratlan — vagyis pontosan a **négyzetszámok** ($1, 4, 9, 16, \dots$)!
+2. **Az involúció elve:** A számelmélet egyik legszebb bizonyítási sémája (pl. Wilson-tétel: $(p-1)! \equiv -1 \pmod p$ párosítással $x \leftrightarrow x^{-1}$, vagy Zagier 1-mondatos bizonyítása Fermat kétnégyzet-tételére!).
 :::
+
+---
 
 ## 17. feladat
 
@@ -1310,16 +3432,48 @@ Ezt felhasználva lássuk be a $v_p(n!) < \frac{n}{p-1}$ egyenlőtlenséget.
 
 **Megoldás.**
 
-**Legendre-formula.** $v_p(n!) = \sum_{m=1}^{n} v_p(m)$, és $v_p(m)$ azon $k \ge 1$ kitevők száma, amelyekre $p^k \mid m$. Kettős leszámlálással (az $(m, k)$ párokat $k$ szerint csoportosítva):
-$$v_p(n!) = \sum_{m=1}^{n}\#\{k \ge 1 : p^k \mid m\} = \sum_{k \ge 1}\#\{m \le n : p^k \mid m\} = \sum_{k=1}^{\infty}\left\lfloor \frac{n}{p^k}\right\rfloor,$$
-hiszen $1$ és $n$ között $\lfloor n/p^k \rfloor$ darab $p^k$-val osztható szám van. Az összeg valójában véges: $p^k > n$-re a tagok nullák.
+*(Megjegyzés: az $n \in \mathbb{N}^+$ eset érdekes; $n = 0$-ra $0! = 1$, $v_p(1) = 0$, itt a szigorú egyenlőtlenség helyett $0 = 0$ állna, így a $v_p(n!) < \frac{n}{p-1}$ becslést $n \ge 1$ pozitív egészekre igazoljuk.)*
 
-**Becslés.** $\lfloor x \rfloor \le x$ miatt, és mert csak véges sok nem nulla tag van, míg a végtelen mértani sor minden tagja pozitív:
-$$v_p(n!) = \sum_{k=1}^{K}\left\lfloor \frac{n}{p^k}\right\rfloor \le \sum_{k=1}^{K}\frac{n}{p^k} < \sum_{k=1}^{\infty}\frac{n}{p^k} = \frac{n/p}{1 - 1/p} = \frac{n}{p - 1}. \qquad \blacksquare$$
+### 1. A Legendre-formula bizonyítása
+
+Az $n! = 1 \cdot 2 \cdots n$ szorzatban a $p$ prímszám kitevője az egyes tényezőkben szereplő $p$-kitevők összege (hiszen $v_p(ab) = v_p(a) + v_p(b)$):
+$$v_p(n!) = \sum_{m=1}^{n} v_p(m).$$
+
+Tekintsük bármely $m \in \{1, 2, \dots, n\}$ számra a $v_p(m)$ értéket! Ha $v_p(m) = r$, akkor a $p^1, p^2, \dots, p^r$ prímhatványok mind osztják $m$-et, míg $p^{r+1}, p^{r+2}, \dots$ már nem osztják. Tehát $v_p(m)$ pontosan megegyezik azon $k \ge 1$ pozitív egészek számával, amelyekre $p^k \mid m$:
+$$v_p(m) = \sum_{\substack{k \ge 1 \\ p^k \mid m}} 1.$$
+
+Cseréljük fel az összegzés sorrendjét (**kettős leszámlálás**): ahelyett, hogy először $m$-et rögzítenénk és $k$-t számolnánk, rögzítsük először $k \ge 1$-et, és számoljuk össze, hány $m \in \{1, 2, \dots, n\}$ szám osztható $p^k$-nal!
+$$v_p(n!) = \sum_{m=1}^{n} \sum_{\substack{k \ge 1 \\ p^k \mid m}} 1 = \sum_{k=1}^{\infty} \sum_{\substack{1 \le m \le n \\ p^k \mid m}} 1 = \sum_{k=1}^{\infty} \#\big\{1 \le m \le n : p^k \mid m\big\}.$$
+
+Az $1, 2, \dots, n$ számok között a $p^k$ pozitív többszörösei a $1 \cdot p^k,\; 2 \cdot p^k,\; \dots,\; q \cdot p^k$ számok, ahol $q$ a legnagyobb olyan egész, hogy $q p^k \le n \iff q \le \frac{n}{p^k}$, vagyis pontosan **$q = \left\lfloor \frac{n}{p^k} \right\rfloor$** darab ilyen $m$ létezik!
+*(Ha $p^k > n$, akkor $\left\lfloor \frac{n}{p^k} \right\rfloor = 0$, tehát az összeg valójában véges, csak $k \le \lfloor \log_p n \rfloor$-ig tartalmaz nem nulla tagokat.)*
+
+Ezzel igazoltuk a Legendre-formulát:
+$$v_p(n!) = \sum_{k=1}^{\infty} \left\lfloor \frac{n}{p^k} \right\rfloor. \qquad \blacksquare$$
+
+---
+
+### 2. A $v_p(n!) < \frac{n}{p - 1}$ egyenlőtlenség bizonyítása
+
+Legyen $n \ge 1$. Jelölje $K \ge 0$ a legnagyobb egész számot, amelyre $p^K \le n$ (tehát minden $k > K$-ra $\left\lfloor \frac{n}{p^k} \right\rfloor = 0$).
+Mivel minden valós számra $\lfloor x \rfloor \le x$, és a végtelen mértani sor minden további ($k > K$) tagja szigorúan pozitív ($\frac{n}{p^k} > 0$), egy szigorú becslést kapunk:
+$$v_p(n!) = \sum_{k=1}^{K} \left\lfloor \frac{n}{p^k} \right\rfloor \le \sum_{k=1}^{K} \frac{n}{p^k} < \sum_{k=1}^{\infty} \frac{n}{p^k}.$$
+
+Számoljuk ki a jobb oldalon álló konvergens (mivel $0 < \frac{1}{p} \le \frac{1}{2} < 1$) végtelen mértani sor összegét (első tag $a_1 = \frac{n}{p}$, hányados $q = \frac{1}{p}$):
+$$\sum_{k=1}^{\infty} \frac{n}{p^k} = \frac{\frac{n}{p}}{1 - \frac{1}{p}} = \frac{\frac{n}{p}}{\frac{p - 1}{p}} = \frac{n}{p - 1}.$$
+Összevetve a két lépést:
+$$v_p(n!) < \frac{n}{p - 1}. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — Legendre-formula kettős leszámlálással.** $v_p(n!) = \sum_{m \le n} v_p(m)$, és $v_p(m)$ = azon $k$-k száma, amelyekre $p^k \mid m$. Az $(m, k)$ párokat kétféleképpen számolva (előbb $m$, majd $k$ szerint) a $\sum_k \lfloor n/p^k \rfloor$ alakot kapjuk. A becsléshez $\lfloor x \rfloor \le x$ és a **mértani sor összege** ($\sum_{k \ge 1} p^{-k} = \frac{1}{p-1}$) elég.
+**Elméleti háttér — Legendre másik (számjegyes) képlete: $v_p(n!) = \frac{n - s_p(n)}{p - 1}$!**
+
+A fenti egyenlőtlenség még élesebben is megfogalmazható! Írjuk fel az $n$ számot $p$-es számrendszerben: $n = \sum_{j=0}^K d_j p^j$ ($0 \le d_j \le p - 1$), és jelölje $s_p(n) = \sum_{j=0}^K d_j$ az $n$ számjegyeinek összegét a $p$-es számrendszerben!
+Ekkor $\left\lfloor \frac{n}{p^k} \right\rfloor = \sum_{j=k}^K d_j p^{j-k}$, így kiszámolva az összeget:
+$$v_p(n!) = \sum_{k=1}^K \sum_{j=k}^K d_j p^{j-k} = \sum_{j=1}^K d_j \sum_{k=1}^j p^{j-k} = \sum_{j=0}^K d_j \frac{p^j - 1}{p - 1} = \frac{\sum d_j p^j - \sum d_j}{p - 1} = \frac{n - s_p(n)}{p - 1}!$$
+Mivel $n \ge 1 \implies s_p(n) \ge 1$, ebből azonnal adódik az élesebb $v_p(n!) \le \frac{n - 1}{p - 1} < \frac{n}{p - 1}$ egyenlőtlenség is! (Speciálisan $p = 2$-re $v_2(n!) = n - s_2(n)$, tehát $v_2(n!) = n - 1$ pontosan akkor, ha $n$ kettőhatvány!)
 :::
+
+---
 
 ## 18. feladat
 
@@ -1329,23 +3483,53 @@ egyenlőtlenség, ahol a szorzat az $x$-nél nem nagyobb prímszámokon fut vég
 
 **Megoldás.**
 
-Minden $p$ prímre a mértani sor összegképlete szerint
-$$\left(1 - \frac1p\right)^{-1} = \sum_{k=0}^{\infty}\frac{1}{p^k}.$$
-A $p \le x$ prímekre (véges sok) ezeket a nemnegatív tagú, konvergens sorokat összeszorozva, majd tagonként kifejtve:
-$$\prod_{p \le x}\left(1 - \frac1p\right)^{-1} = \sum_{k_1, \dots, k_r \ge 0}\frac{1}{p_1^{k_1}\cdots p_r^{k_r}} = \sum_{n \in S_x}\frac1n,$$
-ahol $p_1, \dots, p_r$ az $x$-nél nem nagyobb prímek, és $S_x$ azon pozitív egészek halmaza, amelyeknek minden prímtényezője $\le x$. Itt a számelmélet alaptétele miatt minden $n \in S_x$ pontosan egyszer szerepel.
+*(Pontosítás a kis $x$ értékekre: ha $1 \le x < 2$, akkor nincs $x$-nél nem nagyobb prím, így a jobb oldalon egy üres szorzat áll, amelynek értéke megállapodás szerint $1$, míg a bal oldalon $\sum_{n \le x} \frac{1}{n} = \frac{1}{1} = 1$, tehát $1 \le x < 2$-re **egyenlőség** áll fenn ($1 = 1$). A szigorú egyenlőtlenség minden **$x \ge 2$** valós számra igaz; az alábbiakban belátjuk $\le$-t minden $x \ge 1$-re, és $<$-t minden $x \ge 2$-re.)*
 
-Minden $n \le x$ prímtényezői $\le x$, így $\{1, \dots, \lfloor x \rfloor\} \subseteq S_x$, és
-$$\sum_{n \le x}\frac1n \le \sum_{n \in S_x}\frac1n = \prod_{p \le x}\left(1 - \frac1p\right)^{-1}.$$
-Ha $x \ge 2$, az egyenlőtlenség **szigorú**, mert pl. $2^k \in S_x$ minden $k$-ra, és $2^k > x$ is előfordul. $\blacksquare$
+1. **A szorzat tényezőinek sorba fejtése:**
+   Legyenek $p_1 < p_2 < \dots < p_r$ az $x$-nél nem nagyobb prímszámok ($x \ge 2$-re $r \ge 1$).
+   Minden $p_i$ prímre $0 < \frac{1}{p_i} < 1$, ezért a $\left(1 - \frac{1}{p_i}\right)^{-1} = \frac{1}{1 - 1/p_i}$ tényező egy abszolút konvergens végtelen mértani sor összegeként írható fel:
+   $$\left(1 - \frac{1}{p_i}\right)^{-1} = \sum_{k_i = 0}^{\infty} \frac{1}{p_i^{k_i}} = 1 + \frac{1}{p_i} + \frac{1}{p_i^2} + \frac{1}{p_i^3} + \dots$$
 
-*Megjegyzés:* $1 \le x < 2$ esetén nincs $x$-nél nem nagyobb prím, a szorzat üres ($= 1$), és a bal oldal is $1$ – itt egyenlőség áll, tehát a szigorú egyenlőtlenség $x \ge 2$-re igaz. *Következmény:* mivel a harmonikus sor divergens, $\prod_p (1 - 1/p)^{-1} = \infty$, amiből $\sum_p \frac1p = \infty$ is adódik.
+2. **A véges sok sor összeszorzása és a számelmélet alaptétele:**
+   Mivel csak **véges sok** ($r$ darab) pozitív tagú, abszolút konvergens sort szorzunk össze, a zárójelek tagonkénti felbontásával (Cauchy-szorzat / disztributivitás) az összegek felcserélhetők:
+   $$\prod_{i=1}^{r} \left(1 - \frac{1}{p_i}\right)^{-1} = \prod_{i=1}^{r} \left(\sum_{k_i = 0}^{\infty} \frac{1}{p_i^{k_i}}\right) = \sum_{k_1=0}^{\infty} \sum_{k_2=0}^{\infty} \dots \sum_{k_r=0}^{\infty} \frac{1}{p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}}.$$
+   Jelölje $S_x$ azon pozitív egész számok halmazát, amelyek minden prímtényezője $\le x$ (vagyis pontosan a $p_1^{k_1} \cdots p_r^{k_r}$ alakú számok, $k_i \ge 0$; az $1$ az összes $k_i = 0$-hoz tartozik).
+   A **számelmélet alaptétele** (az egyértelmű prímtényezős felbontás) miatt minden $m \in S_x$ szám **pontosan egyféle** $(k_1, \dots, k_r)$ kitevő-tuple-höz tartozik! Így a jobb oldal nem más, mint:
+   $$\prod_{p \le x} \left(1 - \frac{1}{p}\right)^{-1} = \sum_{m \in S_x} \frac{1}{m}.$$
+
+3. **Az egyenlőtlenség levezetése ($x \ge 2$ esetén szigorú):**
+   Bármely $1 \le n \le x$ pozitív egész szám minden prímosztója legfeljebb akkora, mint maga a szám, tehát $\le n \le x$! Következésképpen minden $n \le x$ pozitív egész eleme az $S_x$ halmaznak:
+   $$\{1, 2, \dots, \lfloor x \rfloor\} \subseteq S_x.$$
+   Mivel az összeg minden tagja pozitív ($\frac{1}{m} > 0$), a részhalmazon vett összeg nem lehet nagyobb a teljes összegnél:
+   $$\sum_{n \le x} \frac{1}{n} \le \sum_{m \in S_x} \frac{1}{m} = \prod_{p \le x} \left(1 - \frac{1}{p}\right)^{-1}.$$
+   Ha $x \ge 2$, akkor az $S_x$ halmaz tartalmazza például a $2^k$ számokat minden $k \ge 1$-re, amelyek közül végtelen sok (pl. az összes elég nagy $2^k > x$) nem tartozik $\{1, \dots, \lfloor x \rfloor\}$-hez! Ezek pozitív $\frac{1}{2^k} > 0$ tagokkal növelik a jobb oldalt, így az egyenlőtlenség **szigorú**:
+   $$\sum_{n \le x} \frac{1}{n} < \prod_{p \le x} \left(1 - \frac{1}{p}\right)^{-1} \qquad (\forall\, x \ge 2). \quad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — Euler-szorzat (elemi változat).** A $(1 - \frac1p)^{-1} = \sum_k p^{-k}$ mértani sorokat összeszorozva és kifejtve **minden** olyan $n$ reciproka pontosan egyszer jelenik meg, amelynek prímtényezői $\le x$ — ez a **számelmélet alaptételének** (egyértelmű prímfelbontás) következménye. Az $n \le x$ számok mind ilyenek, ezért a szorzat legalább a harmonikus részletösszeg. Mivel a harmonikus sor divergens, a prímek reciprokainak összege is divergens (Euler).
+**Elméleti háttér — az Euler-féle szorzatformula és a prímszámok végtelensége (sőt, $\sum \frac{1}{p} = \infty$).**
+
+Ez a feladat **Euler (1737) híres bizonyításának** kulcslépése arra, hogy a prímszámok reciprokösszege divergens (ami sokkal erősebb Eukleidész tételénél, és bizonyítja, hogy a prímek „sűrűbbek”, mint a négyzetszámok, hiszen $\sum \frac{1}{n^2} < \infty$):
+1. Mivel a harmonikus sor divergens ($\lim_{x\to\infty} \sum_{n \le x} \frac{1}{n} = \infty$), a fenti egyenlőtlenségből következik, hogy $\lim_{x\to\infty} \prod_{p \le x} (1 - 1/p)^{-1} = \infty$ (tehát máris látszik, hogy végtelen sok prím van!).
+2. Vegyük a logaritmusát ($-\ln(1 - t) = t + \frac{t^2}{2} + \frac{t^3}{3} + \dots < t + t^2$, ha $0 < t \le \frac{1}{2}$):
+   $$\ln\left(\sum_{n \le x} \frac{1}{n}\right) < \sum_{p \le x} -\ln\left(1 - \frac{1}{p}\right) < \sum_{p \le x} \frac{1}{p} + \sum_{p \le x} \frac{1}{p^2}.$$
+   Mivel $\sum_p \frac{1}{p^2} < \sum_{n=2}^\infty \frac{1}{n^2} < 1$ korlátos, de a bal oldal $\to \infty$, ebből azonnal adódik:
+   $$\sum_{p} \frac{1}{p} = \infty!$$
+3. Az egyenlet $\sum_{n=1}^\infty n^{-s} = \prod_p (1 - p^{-s})^{-1}$ ($\operatorname{Re} s > 1$) alakja a Riemann-féle $\zeta(s)$ függvény **Euler-szorzata**.
 :::
 
 # Algebra és számelmélet – 5. feladatsor – megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Komplex számok és algebrai alak:** A $\mathbb{C}$ komplex számok halmazának elemei $z = a + bi$ alakban írhatók ($a = \operatorname{Re} z$ a valós rész, $b = \operatorname{Im} z$ a képzetes rész, $i^2 = -1$). Műveletek: $(a + bi) \pm (c + di) = (a \pm c) + (b \pm d)i$ és $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.
+- **Konjugált és abszolút érték:** A $z = a + bi$ **komplex konjugáltja** $\overline{z} = a - bi$, **abszolút értéke (modulusa)** $|z| = \sqrt{a^2 + b^2}$. Alapazonosságok:
+  $$z + \overline{z} = 2\operatorname{Re} z, \quad z - \overline{z} = 2i\operatorname{Im} z, \quad z\overline{z} = |z|^2, \quad \frac{1}{z} = \frac{\overline{z}}{|z|^2} \;\; (z \neq 0),$$
+  $$\overline{z \pm w} = \overline{z} \pm \overline{w}, \quad \overline{zw} = \overline{z}\,\overline{w}, \quad |zw| = |z||w|, \quad |\overline{z}| = |z|.$$
+- **Trigonometrikus alak:** Minden $z \neq 0$ komplex szám egyértelműen (a $\varphi$ szög $2\pi$ többszöröséig) felírható $z = r(\cos\varphi + i\sin\varphi)$ alakban, ahol $r = |z| > 0$, $\cos\varphi = \frac{\operatorname{Re} z}{r}$ és $\sin\varphi = \frac{\operatorname{Im} z}{r}$ ($\varphi = \arg z$ az argumentum).
+- **Szorzás, osztás, Moivre-formula és $n$-edik gyökök:** Ha $z_k = r_k(\cos\varphi_k + i\sin\varphi_k)$, akkor:
+  $$z_1 z_2 = r_1 r_2 \big(\cos(\varphi_1 + \varphi_2) + i\sin(\varphi_1 + \varphi_2)\big), \qquad \frac{z_1}{z_2} = \frac{r_1}{r_2}\big(\cos(\varphi_1 - \varphi_2) + i\sin(\varphi_1 - \varphi_2)\big),$$
+  $$z^n = r^n(\cos n\varphi + i\sin n\varphi) \quad (n \in \mathbb{Z}), \qquad \sqrt[n]{z} = \left\{\sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right) \;\middle|\; k = 0, \dots, n-1\right\}.$$
+
+---
 
 ## 1. feladat
 
@@ -1353,21 +3537,53 @@ Bizonyítsuk be, hogy a komplex számok szorzása asszociatív és disztributív
 
 **Megoldás.**
 
-Legyen $x = a + bi$, $y = c + di$, $z = e + fi$; a szorzás definíciója $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.
+Írjuk fel a három tetszőleges komplex számot algebrai alakban:
+$$x = a + bi, \qquad y = c + di, \qquad z = e + fi \qquad (a, b, c, d, e, f \in \mathbb{R}).$$
+Használjuk a komplex szorzás definícióját: $(u_1 + u_2 i)(v_1 + v_2 i) = (u_1 v_1 - u_2 v_2) + (u_1 v_2 + u_2 v_1)i$.
 
-**Asszociativitás.** $xy = (ac - bd) + (ad + bc)i$, így
-$$(xy)z = (ace - bde - adf - bcf) + (acf - bdf + ade + bce)i.$$
-$yz = (ce - df) + (cf + de)i$, így
-$$x(yz) = (ace - adf - bcf - bde) + (acf + ade + bce - bdf)i.$$
-A két eredmény tagról tagra megegyezik.
+### 1. Az asszociativitás bizonyítása ($(xy)z = x(yz)$)
 
-**Disztributivitás.**
-$$x(y + z) = \big(a(c + e) - b(d + f)\big) + \big(a(d + f) + b(c + e)\big)i = \big[(ac - bd) + (ad + bc)i\big] + \big[(ae - bf) + (af + be)i\big] = xy + xz.$$
-A szorzás kommutatív (a képlet szimmetrikus $x$-ben és $y$-ban), így $(x + y)z = z(x + y) = zx + zy = xz + yz$. $\blacksquare$
+- **Számítsuk ki a bal oldalt, $(xy)z$-t:**
+  Először $xy = (ac - bd) + (ad + bc)i$. Ezt szorozzuk jobbról $z = e + fi$-vel:
+  $$\begin{aligned}
+  (xy)z &= \big[(ac - bd) + (ad + bc)i\big](e + fi) \\
+  &= \big[(ac - bd)e - (ad + bc)f\big] + \big[(ac - bd)f + (ad + bc)e\big]i \\
+  &= (ace - bde - adf - bcf) + (acf - bdf + ade + bce)i.
+  \end{aligned}$$
+- **Számítsuk ki a jobb oldalt, $x(yz)$-t:**
+  Először $yz = (ce - df) + (cf + de)i$. Ezt szorozzuk balról $x = a + bi$-vel:
+  $$\begin{aligned}
+  x(yz) &= (a + bi)\big[(ce - df) + (cf + de)i\big] \\
+  &= \big[a(ce - df) - b(cf + de)\big] + \big[a(cf + de) + b(ce - df)\big]i \\
+  &= (ace - adf - bcf - bde) + (acf + ade + bce - bdf)i.
+  \end{aligned}$$
+Mivel a valós számok összeadása kommutatív és asszociatív, a bal és a jobb oldal valós részei is ($ace - bde - adf - bcf$) és képzetes részei is ($acf - bdf + ade + bce$) tagról tagra megegyeznek! Tehát **$(xy)z = x(yz)$**.
+
+### 2. A disztributivitás bizonyítása ($x(y + z) = xy + xz$ és $(x + y)z = xz + yz$)
+
+- **Bal oldali disztributivitás ($x(y + z) = xy + xz$):**
+  Mivel $y + z = (c + e) + (d + f)i$:
+  $$\begin{aligned}
+  x(y + z) &= (a + bi)\big((c + e) + (d + f)i\big) \\
+  &= \big[a(c + e) - b(d + f)\big] + \big[a(d + f) + b(c + e)\big]i \\
+  &= \big[(ac - bd) + (ae - bf)\big] + \big[(ad + bc) + (af + be)\big]i \\
+  &= \big[(ac - bd) + (ad + bc)i\big] + \big[(ae - bf) + (af + be)i\big] \\
+  &= xy + xz.
+  \end{aligned}$$
+- **Jobb oldali disztributivitás ($(x + y)z = xz + yz$):**
+  Vegyük észre, hogy a komplex szorzás kommutatív ($uv = (u_1 v_1 - u_2 v_2) + (u_1 v_2 + u_2 v_1)i = vu$ minden $u, v \in \mathbb{C}$-re). Ezért a bal oldali disztributivitást használva:
+  $$(x + y)z = z(x + y) = zx + zy = xz + yz. \qquad \blacksquare$$
 
 ::: elmelet
-**Elméleti háttér — $\mathbb C$ mint test.** A komplex számok rendezett valós számpárok, $(a, b) \leftrightarrow a + bi$, a szorzás definíciója $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$. A testaxiómák (asszociativitás, disztributivitás stb.) a valós számok megfelelő tulajdonságaiból **komponensenkénti számolással** adódnak. Ugyanezt adja, ha $\mathbb C$-t az $\mathbb R[x]/(x^2 + 1)$ faktorgyűrűként fogjuk fel.
+**Elméleti háttér — $\mathbb{C}$ konstrukciói (rendezett párok, mátrixok, faktorgyűrű).**
+
+Miért teljesülnek ilyen „magától értetődően” a testaxiómák $\mathbb{C}$-ben? Három ekvivalens felépítés is létezik:
+1. **Rendezett számpárokként ($\mathbb{R}^2$):** Hamilton definíciója $(a, b) \cdot (c, d) = (ac - bd, ad + bc)$, ahol minden azonosság komponensenkénti ellenőrzéssel adódik (mint fent).
+2. **Valós $2 \times 2$-es mátrixokként:** Az $a + bi \longleftrightarrow \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ leképezés bijekció, amely megőrzi az összeadást és a szorzást! Mivel a mátrixszorzás eleve asszociatív és disztributív, $\mathbb{C}$ azonnal örökli ezeket (és a mátrix determinánsa $a^2 + b^2 = |z|^2$!).
+3. **Faktorgyűrűként ($\mathbb{R}[t]/(t^2 + 1)$):** A $\mathbb{C}$ gyűrű izomorf a valós polinomgyűrű $t^2 + 1$ irreducibilis polinommal vett faktorgyűrűjével ($i \leftrightarrow \overline{t}$), amelyről az általános algebrai tételek alapján tudjuk, hogy test.
 :::
+
+---
 
 ## 2. feladat
 
@@ -1375,18 +3591,49 @@ Végezzük el az alábbi műveleteket: $(2 - 3i)(1 + 4i)$, $-2/i$, $(2 + 5i)/(1 
 
 **Megoldás.**
 
-- $(2 - 3i)(1 + 4i) = 2 + 8i - 3i - 12i^2 = 14 + 5i$.
-- $-\dfrac2i = -2 \cdot \dfrac{-i}{1} = 2i$ (mert $\frac1i = -i$).
-- $\dfrac{2 + 5i}{1 - 2i} = \dfrac{(2 + 5i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \dfrac{2 + 4i + 5i - 10}{5} = \dfrac{-8 + 9i}{5}$.
-- $\left|\dfrac{\overline{3 - 2i}}{3 - 2i}\right| = \dfrac{|3 + 2i|}{|3 - 2i|} = \dfrac{\sqrt{13}}{\sqrt{13}} = 1$.
-- $\left|\dfrac{(5 - 2026i)^{50}}{(5 + 2026i)^{50}}\right| = \left(\dfrac{|5 - 2026i|}{|5 + 2026i|}\right)^{50} = 1$ (konjugáltak abszolút értéke egyenlő).
-- $(1 - i)^2 = 1 - 2i + i^2 = -2i$.
-- $(1 - i)^{1024} = \left((1 - i)^2\right)^{512} = (-2i)^{512} = 2^{512}\,i^{512} = 2^{512}$, mert $4 \mid 512$.
-- $(1 - i\sqrt3)^3 = 1 - 3i\sqrt3 + 3(i\sqrt3)^2 - (i\sqrt3)^3 = 1 - 3\sqrt3\,i - 9 + 3\sqrt3\,i = -8$. (Trigonometrikusan: $1 - i\sqrt3 = 2(\cos(-60^\circ) + i\sin(-60^\circ))$, köbe $8(\cos(-180^\circ) + i\sin(-180^\circ)) = -8$.)
+1. **$(2 - 3i)(1 + 4i)$:**
+   Alkalmazzuk a zárójelfelbontást és az $i^2 = -1$ azonosságot:
+   $$(2 - 3i)(1 + 4i) = 2\cdot 1 + 2\cdot 4i - 3i\cdot 1 - 12i^2 = 2 + 8i - 3i + 12 = \mathbf{14 + 5i}.$$
+
+2. **$-\dfrac{2}{i}$:**
+   Bővítsük a törtet a nevező konjugáltjával ($-i$-vel), vagy használjuk a $\frac{1}{i} = -i$ azonosságot (hiszen $i \cdot (-i) = -i^2 = 1$):
+   $$-\frac{2}{i} = -\frac{2 \cdot (-i)}{i \cdot (-i)} = \frac{2i}{1} = \mathbf{2i}.$$
+
+3. **$\dfrac{2 + 5i}{1 - 2i}$:**
+   Bővítsük a törtet a nevező konjugáltjával, $(1 + 2i)$-vel, hogy a nevezőben a valós $|1 - 2i|^2 = 1^2 + 2^2 = 5$ szám álljon:
+   $$\frac{2 + 5i}{1 - 2i} = \frac{(2 + 5i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \frac{2 + 4i + 5i + 10i^2}{1^2 + 2^2} = \frac{(2 - 10) + 9i}{5} = \mathbf{-\frac{8}{5} + \frac{9}{5}i}.$$
+
+4. **$\left|\dfrac{\overline{3 - 2i}}{3 - 2i}\right|$:**
+   Használjuk az abszolút érték hányadosra vonatkozó szabályát ($\left|\frac{w}{z}\right| = \frac{|w|}{|z|}$) és azt, hogy $|\overline{z}| = |z|$:
+   $$\left|\frac{\overline{3 - 2i}}{3 - 2i}\right| = \frac{|\overline{3 - 2i}|}{|3 - 2i|} = \frac{|3 + 2i|}{|3 - 2i|} = \frac{\sqrt{3^2 + 2^2}}{\sqrt{3^2 + (-2)^2}} = \frac{\sqrt{13}}{\sqrt{13}} = \mathbf{1}.$$
+
+5. **$\left|\dfrac{(5 - 2026i)^{50}}{(5 + 2026i)^{50}}\right|$:**
+   Ugyanezzel az elvvel (és $|z^n| = |z|^n$-nel), észrevéve, hogy $5 - 2026i = \overline{5 + 2026i}$:
+   $$\left|\frac{(5 - 2026i)^{50}}{(5 + 2026i)^{50}}\right| = \frac{|5 - 2026i|^{50}}{|5 + 2026i|^{50}} = \left(\frac{\sqrt{5^2 + 2026^2}}{\sqrt{5^2 + 2026^2}}\right)^{50} = 1^{50} = \mathbf{1}.$$
+
+6. **$(1 - i)^2$:**
+   $$(1 - i)^2 = 1^2 - 2\cdot 1\cdot i + i^2 = 1 - 2i - 1 = \mathbf{-2i}.$$
+
+7. **$(1 - i)^{1024}$:**
+   Használjuk fel az előző eredményt! Mivel $1024 = 2 \cdot 512$ és $512 = 4 \cdot 128$ (tehát $4 \mid 512$, így $i^{512} = (i^4)^{128} = 1$):
+   $$(1 - i)^{1024} = \big((1 - i)^2\big)^{512} = (-2i)^{512} = (-2)^{512} \cdot i^{512} = 2^{512} \cdot 1 = \mathbf{2^{512}}.$$
+   *(Trigonometrikus alakkal is: $1 - i = \sqrt{2}(\cos(-45^\circ) + i\sin(-45^\circ))$, $1024$. hatványa $(\sqrt{2})^{1024}(\cos(-46080^\circ) + i\sin(-46080^\circ)) = 2^{512}(1 + 0i) = 2^{512}$.)*
+
+8. **$(1 - i\sqrt{3})^3$:**
+   - *1. út (algebrai kifejtés az $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$ képlettel):*
+     $$(1 - i\sqrt{3})^3 = 1^3 - 3\cdot 1^2 \cdot (i\sqrt{3}) + 3\cdot 1 \cdot (i\sqrt{3})^2 - (i\sqrt{3})^3 = 1 - 3\sqrt{3}\,i + 3(-3) - (-3\sqrt{3}\,i) = 1 - 9 = \mathbf{-8}.$$
+   - *2. út (trigonometrikusan):* $1 - i\sqrt{3} = 2\big(\cos(-60^\circ) + i\sin(-60^\circ)\big)$, így a köbe $2^3\big(\cos(-180^\circ) + i\sin(-180^\circ)\big) = 8(-1 + 0i) = \mathbf{-8}$.
 
 ::: elmelet
-**Elméleti háttér — számolás algebrai és trigonometrikus alakban.** Osztásnál **a nevező konjugáltjával bővítünk**: $\frac{w}{z} = \frac{w\overline z}{|z|^2}$, mert $z\overline z = |z|^2$ valós. Az abszolút érték **multiplikatív** ($|zw| = |z||w|$, $|z^n| = |z|^n$), és $|\overline z| = |z|$. Hatványozásnál trigonometrikus alakban (Moivre) vagy kis hatványok kiszámolásával ($(1 - i)^2 = -2i$, $i^4 = 1$) haladunk.
+**Elméleti háttér — az abszolút érték multiplikativitása és a nevező valósítása.**
+
+1. Minden $z, w \in \mathbb{C}$-re $|zw| = |z||w|$ (és $w \neq 0$-ra $|z/w| = |z|/|w|$). Bizonyítása a $|u|^2 = u\overline{u}$ azonosságból azonnal adódik:
+   $$|zw|^2 = (zw)\overline{(zw)} = (z\overline{z})(w\overline{w}) = |z|^2 |w|^2.$$
+   Ebből következik, hogy bármely $z \neq 0$ komplex számra $\left|\frac{\overline{z}}{z}\right| = \frac{|\overline{z}|}{|z|} = 1$ (hiszen a konjugált az $x$-tengelyre vett tükörkép, így origótól mért távolsága változatlan).
+2. A $(1 - i)^2 = -2i$ és $(1 + i)^2 = 2i$ szorzatok gyakori trükkök nagy hatványok gyors kiszámítására trigonometrikus alak nélkül is!
 :::
+
+---
 
 ## 3. feladat
 
@@ -1394,12 +3641,28 @@ Igazoljuk, hogy $z \in \mathbb{C}$ abszolút értéke akkor és csak akkor 1, ha
 
 **Megoldás.**
 
-$z \neq 0$ esetén
-$$\frac1z = \overline z \iff z\overline z = 1 \iff |z|^2 = 1 \iff |z| = 1. \qquad \blacksquare$$
+Ahhoz, hogy $z$ reciprokáról ($\frac{1}{z}$) beszélhessünk, szükséges, hogy $z \neq 0$ legyen (márpedig ha $|z| = 1$, akkor $z \neq 0$ automatikusan teljesül, és ha $\frac{1}{z}$ létezik, akkor szintén $z \neq 0$).
+
+Használjuk a konjugált és az abszolút érték alapvető összefüggését: ha $z = a + bi$ ($a, b \in \mathbb{R}$), akkor
+$$z \cdot \overline{z} = (a + bi)(a - bi) = a^2 - (bi)^2 = a^2 + b^2 = |z|^2.$$
+
+Írjuk fel az ekvivalens átalakítások láncát ($z \neq 0$ mellett):
+$$\frac{1}{z} = \overline{z} \quad \Longleftrightarrow \quad 1 = z \cdot \overline{z} \quad \Longleftrightarrow \quad |z|^2 = 1 \quad \Longleftrightarrow \quad |z| = 1,$$
+ahol az utolsó lépésben felhasználtuk, hogy az abszolút érték definíció szerint nemnegatív valós szám ($|z| \ge 0$), ezért $|z|^2 = 1 \iff |z| = 1$.
+
+Mindkét irány igazolt: $|z| = 1 \iff \frac{1}{z} = \overline{z}$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — $z\overline z = |z|^2$.** A konjugált és az abszolút érték kapcsolata: $z\overline z = a^2 + b^2 = |z|^2$. Ebből $z \ne 0$ esetén $\frac1z = \frac{\overline z}{|z|^2}$, így a reciprok és a konjugált pontosan az egységkörön egyezik meg. (Az egységkör pontjai a szorzásra csoportot alkotnak.)
+**Elméleti háttér — az egységkör ($S^1$) csoportstruktúrája és geometriai értelmezése.**
+
+1. A $|z| = 1$ egyenletű komplex számok a komplex számsík **egységkörét** alkotják ($S^1 = \{e^{i\varphi} \mid \varphi \in \mathbb{R}\}$).
+2. Az egységkör a komplex szorzásra nézve **kommutatív csoportot** alkot ($U(1)$):
+   - ha $|z| = |w| = 1$, akkor $|zw| = |z||w| = 1$;
+   - egységeleme az $1$;
+   - minden $z = \cos\varphi + i\sin\varphi \in S^1$ elem inverze a $\overline{z} = \cos(-\varphi) + i\sin(-\varphi)$ konjugáltja (ami geometriailag a $-\varphi$ szögű visszafordítás)!
 :::
+
+---
 
 ## 4. feladat
 
@@ -1407,11 +3670,30 @@ Határozzuk meg a következő összeg algebrai alakját: $i^{123} + i^{124} + i^
 
 **Megoldás.**
 
-$i^{123} = i^{120} \cdot i^3 = -i$, $i^{124} = 1$, $i^{125} = i$, $i^{126} = -1$. Az összeg $-i + 1 + i - 1 = \mathbf{0}$. (Vagy: $i^{123}(1 + i + i^2 + i^3) = i^{123} \cdot 0$.)
+Mivel $i^4 = (i^2)^2 = (-1)^2 = 1$, az $i$ hatványai $4$-es periódussal ismétlődnek: $i^0 = 1$, $i^1 = i$, $i^2 = -1$, $i^3 = -i$.
+
+**1. módszer (külön-külön kiszámítva a kitevők $4$-es maradékával):**
+- $123 = 4 \cdot 30 + 3 \implies i^{123} = (i^4)^{30} \cdot i^3 = 1 \cdot (-i) = -i$.
+- $124 = 4 \cdot 31 + 0 \implies i^{124} = (i^4)^{31} = 1$.
+- $125 = 4 \cdot 31 + 1 \implies i^{125} = (i^4)^{31} \cdot i = i$.
+- $126 = 4 \cdot 31 + 2 \implies i^{126} = (i^4)^{31} \cdot i^2 = -1$.
+
+Összeadva:
+$$i^{123} + i^{124} + i^{125} + i^{126} = -i + 1 + i - 1 = \mathbf{0} \qquad (= 0 + 0i).$$
+
+**2. módszer (a közös tényező kiemelésével — sokkal gyorsabb!):**
+Emeljük ki a legkisebb kitevőjű hatványt, az $i^{123}$-t:
+$$i^{123} + i^{124} + i^{125} + i^{126} = i^{123}(1 + i + i^2 + i^3) = i^{123}(1 + i - 1 - i) = i^{123} \cdot 0 = \mathbf{0}.$$
 
 ::: elmelet
-**Elméleti háttér — $i$ hatványai.** $i^4 = 1$, ezért $i^n$ csak $n \bmod 4$-től függ: $1, i, -1, -i$. Négy egymást követő hatvány összege $i^m(1 + i + i^2 + i^3) = 0$ (az egységgyökök összege nulla, ld. 20. feladat).
+**Elméleti háttér — az $i$ négy egymást követő hatványának összege.**
+
+Minden $n \in \mathbb{Z}$ egész számra négy egymást követő $i$-hatvány összege $0$:
+$$i^n + i^{n+1} + i^{n+2} + i^{n+3} = i^n(1 + i + i^2 + i^3) = i^n \cdot 0 = 0.$$
+Geometriailag a négy tag a komplex számsíkon egy origó középpontú négyzet négy csúcsa (a $4$-edik egységgyökök elforgatottjai), amelyek vektoriális összege (súlypontja) az origó, vagyis $0$!
 :::
+
+---
 
 ## 5. feladat
 
@@ -1419,11 +3701,35 @@ Oldjuk meg a komplex számok halmazán az alábbi egyenletet: $3z + 2\overline{z
 
 **Megoldás.**
 
-Legyen $z = a + bi$. Ekkor $3z + 2\overline z = 3a + 3bi + 2a - 2bi = 5a + bi = 10 - 4i$, így $a = 2$, $b = -4$. **$z = 2 - 4i$.**
+**1. módszer (valós és képzetes részre bontással):**
+Írjuk fel az ismeretlen komplex számot algebrai alakban: $z = a + bi$, ahol $a, b \in \mathbb{R}$. Ekkor konjugáltja $\overline{z} = a - bi$. Helyettesítsük be az egyenletbe:
+$$3(a + bi) + 2(a - bi) = 10 - 4i.$$
+Rendezzük a bal oldalt valós és képzetes részre:
+$$(3a + 2a) + (3b - 2b)i = 10 - 4i \iff 5a + bi = 10 - 4i.$$
+Két komplex szám pontosan akkor egyenlő, ha valós részük és képzetes részük is megegyezik:
+- valós rész: $5a = 10 \implies \mathbf{a = 2}$,
+- képzetes rész: $\mathbf{b = -4}$.
+
+Tehát a megoldás: **$z = 2 - 4i$**.
+
+**2. módszer (a konjugált egyenlet segítségével — algebrai úton):**
+Vegyük az eredeti egyenlet mindkét oldalának komplex konjugáltját (felhasználva $\overline{\overline{z}} = z$-t):
+$$\overline{3z + 2\overline{z}} = \overline{10 - 4i} \implies 3\overline{z} + 2z = 10 + 4i.$$
+Így egy kétismeretlenes lineáris rendszert kapunk $z$-re és $\overline{z}$-re:
+$$\begin{cases} 3z + 2\overline{z} = 10 - 4i \\ 2z + 3\overline{z} = 10 + 4i \end{cases}$$
+Vonjuk ki a második egyenlet $2$-szeresét az első $3$-szorosából, hogy $\overline{z}$ kiessen:
+$$3(3z + 2\overline{z}) - 2(2z + 3\overline{z}) = 3(10 - 4i) - 2(10 + 4i) \iff 5z = 10 - 20i \iff \mathbf{z = 2 - 4i}.$$
+
+*Ellenőrzés:* $3(2 - 4i) + 2(2 + 4i) = (6 - 12i) + (4 + 8i) = 10 - 4i$. ✓
 
 ::: elmelet
-**Elméleti háttér — egyenlet valós és képzetes részre bontva.** Egy komplex egyenlet két valós egyenletet jelent: $u = v \iff \operatorname{Re} u = \operatorname{Re} v$ és $\operatorname{Im} u = \operatorname{Im} v$. Ha az egyenletben $\overline z$ is szerepel, az nem „komplex-lineáris”, ezért $z = a + bi$ helyettesítéssel érdemes valós rendszerre bontani.
+**Elméleti háttér — a $z$ és $\overline{z}$ függetlensége mint $\mathbb{R}$-lineáris bázis.**
+
+A $\mathbb{C}$ test kétdimenziós valós vektortér ($\mathbb{R}^2$), amelyben a $z \mapsto \operatorname{Re} z$ és $z \mapsto \operatorname{Im} z$ leképezések $\mathbb{R}$-lineárisak (de **nem** $\mathbb{C}$-lineárisak!). Ezért egy $Az + B\overline{z} = C$ alakú egyenlet az $a = \operatorname{Re} z$, $b = \operatorname{Im} z$ valós változókra egy kétismeretlenes valós lineáris rendszer.
+Egyenértékűen: a $\{z, \overline{z}\}$ és az eredeti-konjugált egyenletpár mátrixa $\begin{pmatrix} A & B \\ \overline{B} & \overline{A} \end{pmatrix}$, amelynek determinánsa $|A|^2 - |B|^2$: tehát az $Az + B\overline{z} = C$ egyenlet pontosan akkor egyértelműen megoldható minden $C$-re, ha $|A| \neq |B|$ (itt $3 \neq 2$)!
 :::
+
+---
 
 ## 6. feladat
 
@@ -1431,13 +3737,50 @@ Oldjuk meg $\mathbb{C}$-ben: $x = (4 - 3i)\overline{x}$; $x = 2i\operatorname{Im
 
 **Megoldás.**
 
-- $x = (4 - 3i)\overline x$: abszolút értéket véve $|x| = |4 - 3i|\,|\overline x| = 5|x|$, így $|x| = 0$. **Csak $x = 0$.**
-- $x = 2i\operatorname{Im}(x)$: $x = a + bi$ esetén $a + bi = 2bi$, így $a = 0$ és $b = 2b$, azaz $b = 0$. **Csak $x = 0$.**
-- $\operatorname{Im}(x) = x - \overline x$: $x - \overline x = 2bi$, így $b = 2bi$, azaz $b(1 - 2i) = 0$, tehát $b = 0$. **A megoldások a valós számok: $x \in \mathbb{R}$.**
+### 1. $x = (4 - 3i)\overline{x}$
+
+- **1. út (abszolút értékkel — egy sorban!):**
+  Vegyük az egyenlet mindkét oldalának abszolút értékét, használva a $|zw| = |z||w|$ és $|\overline{x}| = |x|$ szabályokat:
+  $$|x| = |4 - 3i| \cdot |\overline{x}| = \sqrt{4^2 + (-3)^2} \cdot |x| = \sqrt{16 + 9} \cdot |x| = 5|x|.$$
+  Átrendezve: $4|x| = 0 \implies |x| = 0$, ami kizárólag az **$x = 0$** számra teljesül!
+- **2. út (algebrai alakkal):**
+  Ha $x = a + bi$ ($a, b \in \mathbb{R}$), akkor $a + bi = (4 - 3i)(a - bi) = (4a - 3b) + (-3a - 4b)i$, ahonnan $3a - 3b = 0 \implies a = b$, és a képzetes részből $b = -3a - 4b = -7b \implies 8b = 0 \implies a = b = 0$.
+- *Ellenőrzés:* $x = 0$-ra $0 = (4 - 3i)\cdot 0 = 0$. ✓
+**Egyetlen megoldás:** **$x = 0$**.
+
+---
+
+### 2. $x = 2i\operatorname{Im}(x)$
+
+Írjuk $x$-et $a + bi$ alakban ($a, b \in \mathbb{R}$, ekkor $\operatorname{Im}(x) = b$):
+$$a + bi = 2i \cdot b = 0 + 2bi.$$
+A valós és képzetes részeket összevetve:
+$$a = 0 \qquad \text{és} \qquad b = 2b \implies b = 0.$$
+Tehát $x = 0 + 0i = \mathbf{0}$.
+*(Megjegyzés: ha abszolút értékkel is megnézzük, $|x| = 2|\operatorname{Im}(x)|$, amiből $a^2 + b^2 = 4b^2 \implies a^2 = 3b^2$, de önmagában $2i\operatorname{Im}(x)$ tisztán képzetes, így $a = 0 \implies b = 0$.)*
+
+**Egyetlen megoldás:** **$x = 0$**.
+
+---
+
+### 3. $\operatorname{Im}(x) = x - \overline{x}$
+
+Legyen $x = a + bi$ ($a, b \in \mathbb{R}$). Ekkor $\operatorname{Im}(x) = b$, míg $x - \overline{x} = (a + bi) - (a - bi) = 2bi$.
+Helyettesítsük be az egyenletbe:
+$$b = 2bi \iff b(1 - 2i) = 0 \qquad (\text{vagy valós/képzetes részekre bontva: } b = 0 \text{ és } 0 = 2b).$$
+Mivel $1 - 2i \neq 0$, szükségszerűen $b = 0$, míg $a \in \mathbb{R}$-re **semmilyen megkötés nincs**!
+Tehát pontosan a $b = 0$ képzetes részű komplex számok, vagyis az összes **valós szám** megoldás!
+- *Ellenőrzés:* bármely $x \in \mathbb{R}$ esetén $\operatorname{Im}(x) = 0$ és $x - \overline{x} = x - x = 0$. ✓
+
+**A megoldáshalmaz:** **$x \in \mathbb{R}$** (minden valós szám).
 
 ::: elmelet
-**Elméleti háttér — abszolút érték és felbontás.** Ha $z = cw$ alakú egyenletben a két oldal abszolút értékét vesszük, $|z| = |c|\,|w|$; ha $|c| \ne 1$ és $|z| = |w|$, csak a $0$ lehet megoldás. Egyébként az algebrai alakra bontás ($x = a + bi$, $\overline x = a - bi$, $x - \overline x = 2bi$) valós egyenletrendszert ad.
+**Elméleti háttér — vigyázat a valós és komplex egyenletek összekeverésével!**
+
+A 3. egyenlet ($b = 2bi$) klasszikus „becsapós” tanulsága: egy valós ($b$) és egy tisztán képzetes ($2bi$) szám **kizárólag akkor lehet egyenlő, ha mindkettő nulla** ($b = 0$)! Az $x - \overline{x}$ kifejezés értéke minden $x \in \mathbb{C}$-re tisztán képzetes (hiszen $x - \overline{x} = 2i\operatorname{Im}(x)$), míg $\operatorname{Im}(x)$ definíció szerint **valós** szám (a képzetes rész *nem* tartalmazza az $i$-t!). Tehát a valós és tisztán képzetes számok halmazának metszete pontosan $\{0\}$.
 :::
+
+---
 
 ## 7. feladat
 
@@ -1445,12 +3788,28 @@ Tegyük föl, hogy $(x + iy)^k = 12 - 5i$ (itt $x, y \in \mathbb{R}$). Mennyi le
 
 **Megoldás.**
 
-Az abszolút érték multiplikatív:
-$$(x^2 + y^2)^k = |x + iy|^{2k} = \left|(x + iy)^k\right|^2 = |12 - 5i|^2 = 144 + 25 = \mathbf{169}.$$
+*(Megjegyzés: $k \in \mathbb{Z}$ tetszőleges egész kitevő, bár nyilván $k \neq 0$, hiszen $12 - 5i \neq 1$.)*
+
+Vegyük észre, hogy $x^2 + y^2$ éppen az $x + iy$ komplex szám abszolút értékének a **négyzete**:
+$$|x + iy|^2 = x^2 + y^2.$$
+Így a keresett kifejezés:
+$$(x^2 + y^2)^k = \big(|x + iy|^2\big)^k = |x + iy|^{2k} = \left(|x + iy|^k\right)^2.$$
+Mivel az abszolút érték **multiplikatív** ($|z^k| = |z|^k$ minden $k \in \mathbb{Z}$-re, ha $z \neq 0$):
+$$|x + iy|^k = \left|(x + iy)^k\right|.$$
+Helyettesítsük be a feladat feltételét, $(x + iy)^k = 12 - 5i$:
+$$(x^2 + y^2)^k = \left|(x + iy)^k\right|^2 = |12 - 5i|^2 = 12^2 + (-5)^2 = 144 + 25 = \mathbf{169}.$$
+
+*(Észrevehetjük, hogy $(5, 12, 13)$ egy pitagoraszi számhármas, így $|12 - 5i| = 13$, és $13^2 = 169$ — anélkül, hogy magát $k$-t, $x$-et vagy $y$-t ismernünk kellene!)*
 
 ::: elmelet
-**Elméleti háttér — az abszolút érték multiplikativitása.** $|z^k| = |z|^k$ és $|x + iy|^2 = x^2 + y^2$. Így egy hatvány abszolút értéke meghatározza az alap abszolút értékét, anélkül hogy a hatványgyököt ki kellene számolni.
+**Elméleti háttér — miért hasznos az abszolút érték és a norma a hatványozásnál?**
+
+Az $N(z) = |z|^2 = z\overline{z} = x^2 + y^2$ mennyiséget a komplex szám **normájának** is nevezzük. Mivel $N(z_1 z_2) = N(z_1) N(z_2)$, a hatványozásra nézve $N(z^k) = N(z)^k$!
+- Ezért **soha nem kell** egy $z^k = w$ egyenletből $k$-adik gyököt vonnunk, ha csak $z$ abszolút értéke vagy $x^2 + y^2$ hatványa a kérdés!
+- Ugyanezt a trükköt használjuk a számelméletben (Gauss-egészek normája, ld. a 9. feladatot), illetve komplex egyenletek megoldhatóságánál (ld. 6. feladat 1. része).
 :::
+
+---
 
 ## 8. feladat
 
@@ -1459,15 +3818,42 @@ $$\begin{aligned} (1 + i)z - w &= -1 + 5i \\ 2z + (1 - i)w &= 6 + 2i \end{aligne
 
 **Megoldás.**
 
-Az első egyenletből $w = (1 + i)z + 1 - 5i$. Ezt a másodikba helyettesítve, $(1 - i)(1 + i) = 2$ és $(1 - i)(1 - 5i) = -4 - 6i$ felhasználásával:
-$$2z + 2z - 4 - 6i = 6 + 2i \iff 4z = 10 + 8i \iff z = \frac52 + 2i.$$
-Ebből $w = (1 + i)\left(\frac52 + 2i\right) + 1 - 5i = \left(\frac12 + \frac92 i\right) + 1 - 5i = \frac32 - \frac12 i$.
+A komplex számok $\mathbb{C}$ halmaza test, ezért a lineáris egyenletrendszerek megoldására pontosan ugyanúgy működik a behelyettesítés, a Gauss-elimináció vagy a Cramer-szabály, mint $\mathbb{R}$ felett!
 
-**Megoldás: $z = \frac52 + 2i$, $w = \frac32 - \frac12 i$.** (Ellenőrzés: $(1 + i)z - w = -1 + 5i$, $2z + (1 - i)w = (5 + 4i) + (1 - 2i) = 6 + 2i$.)
+**1. módszer (behelyettesítéssel / eliminációval):**
+1. Fejezzük ki $w$-t az első egyenletből:
+   $$w = (1 + i)z + 1 - 5i.$$
+2. Helyettesítsük be ezt a második egyenletbe:
+   $$2z + (1 - i)\big((1 + i)z + 1 - 5i\big) = 6 + 2i.$$
+3. Számoljuk ki a két szorzatot:
+   - $(1 - i)(1 + i) = 1^2 - i^2 = 1 + 1 = 2$,
+   - $(1 - i)(1 - 5i) = 1 - 5i - i + 5i^2 = (1 - 5) - 6i = -4 - 6i$.
+   Beírva:
+   $$2z + 2z + (-4 - 6i) = 6 + 2i \iff 4z = 10 + 8i \iff \mathbf{z = \frac{5}{2} + 2i}.$$
+4. Helyettesítsük vissza $z$-t a $w$ kifejezésébe:
+   $$w = (1 + i)\left(\frac{5}{2} + 2i\right) + 1 - 5i = \left(\frac{5}{2} + 2i + \frac{5}{2}i - 2\right) + 1 - 5i = \left(\frac{1}{2} + \frac{9}{2}i\right) + 1 - 5i = \mathbf{\frac{3}{2} - \frac{1}{2}i}.$$
+
+**2. módszer (Cramer-szabállyal — ellenőrzésképp):**
+Az együtthatómátrix determinánsa:
+$$\Delta = \begin{vmatrix} 1 + i & -1 \\ 2 & 1 - i \end{vmatrix} = (1 + i)(1 - i) - (-1)\cdot 2 = 2 + 2 = 4 \neq 0.$$
+$$\Delta_z = \begin{vmatrix} -1 + 5i & -1 \\ 6 + 2i & 1 - i \end{vmatrix} = (-1 + 5i)(1 - i) + (6 + 2i) = (-1 + i + 5i + 5) + 6 + 2i = 10 + 8i,$$
+$$\Delta_w = \begin{vmatrix} 1 + i & -1 + 5i \\ 2 & 6 + 2i \end{vmatrix} = (1 + i)(6 + 2i) - 2(-1 + 5i) = (4 + 8i) + (2 - 10i) = 6 - 2i.$$
+Innen $z = \frac{\Delta_z}{\Delta} = \frac{10 + 8i}{4} = \frac{5}{2} + 2i$ és $w = \frac{\Delta_w}{\Delta} = \frac{6 - 2i}{4} = \frac{3}{2} - \frac{1}{2}i$.
+
+*Ellenőrzés az eredeti rendszerben:*
+- $(1+i)(\frac{5}{2}+2i) - (\frac{3}{2}-\frac{1}{2}i) = (\frac{1}{2} + \frac{9}{2}i) - (\frac{3}{2} - \frac{1}{2}i) = -1 + 5i$. ✓
+- $2(\frac{5}{2}+2i) + (1-i)(\frac{3}{2}-\frac{1}{2}i) = (5+4i) + (\frac{3}{2} - \frac{1}{2}i - \frac{3}{2}i - \frac{1}{2}) = (5+4i) + (1 - 2i) = 6 + 2i$. ✓
+
+**A megoldás:** **$z = \dfrac{5}{2} + 2i$, $\;w = \dfrac{3}{2} - \dfrac{1}{2}i$**.
 
 ::: elmelet
-**Elméleti háttér — lineáris egyenletrendszer $\mathbb C$ felett.** A Gauss-elimináció (és a behelyettesítéses módszer) bármely test felett ugyanúgy működik, így $\mathbb C$ felett is; csak a számolás komplex számokkal történik. Hasznos: $(1 - i)(1 + i) = 2$ (konjugált párok szorzata valós).
+**Elméleti háttér — lineáris algebra tetszőleges test felett.**
+
+A lineáris egyenletrendszerek elmélete (Gauss-elimináció, determináns, Cramer-szabály, invertálhatóság) **nem függ** attól, hogy az együtthatók valós számok-e: bármely $K$ test (így $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ vagy akár $\mathbb{Z}_p$) felett pontosan ugyanúgy érvényes.
+Itt egy $2 \times 2$-es komplex rendszer valójában egy $4 \times 4$-es valós rendszernek felel meg ($\operatorname{Re} z, \operatorname{Im} z, \operatorname{Re} w, \operatorname{Im} w$ ismeretlenekkel) — komplex számokkal dolgozva azonban a dimenzió feleződik, és a számolás sokkal tömörebb!
 :::
+
+---
 
 ## 9. feladat
 
@@ -1475,13 +3861,32 @@ Mutassuk meg, hogy ha az $m$ és $n$ egész számok előállnak két négyzetsz�
 
 **Megoldás.**
 
-Ha $m = a^2 + b^2 = |a + bi|^2$ és $n = c^2 + d^2 = |c + di|^2$, akkor az abszolút érték multiplikativitása miatt
-$$mn = |(a + bi)(c + di)|^2 = |(ac - bd) + (ad + bc)i|^2 = (ac - bd)^2 + (ad + bc)^2,$$
-ami két egész szám négyzetének összege. $\blacksquare$
+Tegyük fel, hogy az $m$ és $n$ egész számok felírhatók két egész szám négyzetének összegeként:
+$$m = a^2 + b^2, \qquad n = c^2 + d^2 \qquad (a, b, c, d \in \mathbb{Z}).$$
+
+Használjuk a komplex számok abszolút értékének multiplikativitását! Tekintsük a $z = a + bi$ és $w = c + di$ komplex számokat (úgynevezett **Gauss-egészeket**, mivel valós és képzetes részük is egész szám).
+Ezek abszolút értékének négyzete pontosan $m$ és $n$:
+$$|z|^2 = |a + bi|^2 = a^2 + b^2 = m, \qquad |w|^2 = |c + di|^2 = c^2 + d^2 = n.$$
+
+Szorozzuk össze a két komplex számot:
+$$z \cdot w = (a + bi)(c + di) = (ac - bd) + (ad + bc)i.$$
+Mivel $a, b, c, d \in \mathbb{Z}$, a szorzat valós része ($X = ac - bd$) és képzetes része ($Y = ad + bc$) is **egész szám**!
+Most használjuk a $|zw| = |z||w|$ azonosság négyzetét:
+$$mn = |z|^2 \cdot |w|^2 = |z \cdot w|^2 = \big|(ac - bd) + (ad + bc)i\big|^2 = (ac - bd)^2 + (ad + bc)^2.$$
+Így $mn$-t két egész szám négyzetének összegeként állítottuk elő! $\blacksquare$
+
+*(Megjegyzés: ha $w$ helyett a $\overline{w} = c - di$ konjugáltat szorozzuk $z$-vel, akkor egy **második** előállítást is kapunk: $mn = |z\overline{w}|^2 = (ac + bd)^2 + (ad - bc)^2$! Például $5 = 1^2 + 2^2$ és $13 = 2^2 + 3^2$ esetén $65 = (2 - 6)^2 + (3 + 4)^2 = 4^2 + 7^2$ és $(2 + 6)^2 + (3 - 4)^2 = 8^2 + 1^2$!)*
 
 ::: elmelet
-**Elméleti háttér — Brahmagupta–Fibonacci-azonosság.** A $|zw|^2 = |z|^2|w|^2$ multiplikativitás egész komponensű komplex számokra (Gauss-egészekre) azt mondja, hogy két négyzetösszeg szorzata is négyzetösszeg: $(a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2$. A komplex számok itt egy egész számelméleti azonosság „gépezetét” adják.
+**Elméleti háttér — a Brahmagupta–Fibonacci-azonosság és Fermat kétnégyzet-tétele.**
+
+1. **Brahmagupta–Fibonacci-azonosság (7. század):**
+   $$(a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2 = (ac + bd)^2 + (ad - bc)^2.$$
+   Ez tisztán algebrai azonosság (kibontva a vegyes tagok $\pm 2abcd$ kiejtik egymást), de a komplex számok $|zw|^2 = |z|^2 |w|^2$ tulajdonsága rögtön megmagyarázza, *miért* létezik és *honnan* jönnek a $(ac \mp bd)$ és $(ad \pm bc)$ formulák!
+2. **Kapcsolat Fermat kétnégyzet-tételével:** Mivel a két négyzetösszeg alakú számok halmaza **zárt a szorzásra**, egy pozitív egész szám akkor írható fel $x^2 + y^2$-ként, ha a prímosztói felírhatók (vagy a $4k + 3$ típusú prímosztói páros kitevőn szerepelnek, hiszen $p = 4k + 1$ mindig két négyzet összege).
 :::
+
+---
 
 ## 10. feladat
 
@@ -1489,14 +3894,40 @@ Oldjuk meg az alábbi egyenleteket: $x^2 + 9 = 0$, $x^2 = -8$, $x^2 - 4x + 13 = 
 
 **Megoldás.**
 
-- $x^2 + 9 = 0$: $x = \pm 3i$; $\;x^2 + 9 = (x - 3i)(x + 3i)$.
-- $x^2 = -8$: $x = \pm 2\sqrt2\,i$; $\;x^2 + 8 = (x - 2\sqrt2\,i)(x + 2\sqrt2\,i)$.
-- $x^2 - 4x + 13 = 0$: $D = 16 - 52 = -36$, $x = \frac{4 \pm 6i}{2} = 2 \pm 3i$; $\;x^2 - 4x + 13 = (x - 2 - 3i)(x - 2 + 3i)$.
-- $x^2 - 4ix - 5 = 0$: $D = (4i)^2 + 20 = 4$, $x = \frac{4i \pm 2}{2} = \pm 1 + 2i$; $\;x^2 - 4ix - 5 = (x - 1 - 2i)(x + 1 - 2i)$.
+1. **$x^2 + 9 = 0$:**
+   $$x^2 = -9 = 9i^2 \implies x = \pm \sqrt{-9} = \mathbf{\pm 3i}.$$
+   Gyöktényezős alak $\mathbb{C}[x]$-ben:
+   $$x^2 + 9 = \mathbf{(x - 3i)(x + 3i)}.$$
+
+2. **$x^2 = -8$ (azaz $x^2 + 8 = 0$):**
+   $$x^2 = -8 = 8i^2 \implies x = \pm \sqrt{8}\,i = \mathbf{\pm 2\sqrt{2}\,i}.$$
+   Gyöktényezős alak $\mathbb{C}[x]$-ben:
+   $$x^2 + 8 = \mathbf{(x - 2\sqrt{2}\,i)(x + 2\sqrt{2}\,i)}.$$
+
+3. **$x^2 - 4x + 13 = 0$:**
+   Teljes négyzetté alakítva (vagy megoldóképlettel):
+   $$x^2 - 4x + 13 = (x - 2)^2 + 9 = 0 \iff (x - 2)^2 = -9 \iff x - 2 = \pm 3i \implies \mathbf{x_{1,2} = 2 \pm 3i}.$$
+   *(Megoldóképlettel: $D = (-4)^2 - 4\cdot 1\cdot 13 = 16 - 52 = -36 = (6i)^2$, $x_{1,2} = \frac{4 \pm 6i}{2} = 2 \pm 3i$.)*
+   Gyöktényezős alak $\mathbb{C}[x]$-ben:
+   $$x^2 - 4x + 13 = \mathbf{\big(x - (2 + 3i)\big)\big(x - (2 - 3i)\big) = (x - 2 - 3i)(x - 2 + 3i)}.$$
+
+4. **$x^2 - 4ix - 5 = 0$:**
+   *1. út (teljes négyzetté alakítással):* Mivel $(x - 2i)^2 = x^2 - 4ix + (2i)^2 = x^2 - 4ix - 4$, írjuk át az egyenletet:
+   $$(x - 2i)^2 - 1 = 0 \iff (x - 2i)^2 = 1 \iff x - 2i = \pm 1 \implies x_1 = \mathbf{1 + 2i},\quad x_2 = \mathbf{-1 + 2i}.$$
+   *2. út (megoldóképlettel):*
+   $$D = (-4i)^2 - 4 \cdot 1 \cdot (-5) = -16 + 20 = 4 \implies x_{1,2} = \frac{4i \pm \sqrt{4}}{2} = \frac{4i \pm 2}{2} = \pm 1 + 2i.$$
+   Gyöktényezős alak $\mathbb{C}[x]$-ben:
+   $$x^2 - 4ix - 5 = \mathbf{\big(x - (1 + 2i)\big)\big(x - (-1 + 2i)\big) = (x - 1 - 2i)(x + 1 - 2i)}.$$
 
 ::: elmelet
-**Elméleti háttér — másodfokú egyenlet $\mathbb C$-ben.** $ax^2 + bx + c = 0$ megoldása $x = \frac{-b \pm \sqrt D}{2a}$, ahol $\sqrt D$ a $D$ bármelyik komplex négyzetgyöke (a $\pm$ a másikat is lefedi). $\mathbb C$ felett minden polinom gyöktényezőkre bomlik (az algebra alaptétele): $ax^2 + bx + c = a(x - x_1)(x - x_2)$.
+**Elméleti háttér — valós vs. komplex együtthatós másodfokú egyenletek.**
+
+1. **Valós együtthatós polinomok** (mint az első három): ha egy $x_1 = u + vi$ nem valós szám gyök, akkor konjugáltja, $\overline{x_1} = u - vi$ **szintén gyök** ($\overline{f(x_1)} = f(\overline{x_1}) = 0$). Így $\mathbb{C}$ felett konjugált gyökpárokba rendeződnek.
+2. **Komplex együtthatós polinomok** (mint a 4., $x^2 - 4ix - 5$): itt a konjugáltak már **nem** kellenek, hogy gyökök legyenek! Az $1 + 2i$ és $-1 + 2i$ gyökök *nem* egymás konjugáltjai (hanem a $2i$-re nézve szimmetrikusak, mivel $x_1 + x_2 = 4i$)!
+3. A megoldóképlet ($x = \frac{-b \pm \sqrt{D}}{2a}$) mindkét esetben maradéktalanul működik, mert teljes négyzetté alakítással vezettük le, amely bármely testben érvényes, ahol $2 \neq 0$ és létezik $D$ négyzetgyöke (és $\mathbb{C}$-ben minden számnak van négyzetgyöke!).
 :::
+
+---
 
 ## 11. feladat
 
@@ -1504,17 +3935,65 @@ Határozzuk meg azokat a $c + di$ számokat, melyek négyzete $5 + 12i$. Oldjuk 
 
 **Megoldás.**
 
-$(c + di)^2 = (c^2 - d^2) + 2cd\,i = 5 + 12i$, továbbá az abszolút értékekből $c^2 + d^2 = |5 + 12i| = 13$. Így $c^2 = 9$, $d^2 = 4$, és $cd = 6 > 0$: **$c + di = \pm(3 + 2i)$.**
+### 1. Az $5 + 12i$ komplex négyzetgyökeinek meghatározása
 
-Az $x^2 + (2i - 3)x + (5 - i) = 0$ egyenlet diszkriminánsa
-$$D = (2i - 3)^2 - 4(5 - i) = (5 - 12i) - 20 + 4i = -15 - 8i.$$
-Ennek négyzetgyöke (ugyanígy: $c^2 - d^2 = -15$, $c^2 + d^2 = 17$, $cd = -4$): $\pm(1 - 4i)$. Így
-$$x = \frac{3 - 2i \pm (1 - 4i)}{2}, \qquad x_1 = 2 - 3i, \quad x_2 = 1 + i.$$
-(Ellenőrzés Viète-tel: $x_1 + x_2 = 3 - 2i$, $x_1x_2 = 2 + 2i - 3i + 3 = 5 - i$.)
+Keressük azokat a $z = c + di$ ($c, d \in \mathbb{R}$) számokat, amelyekre $(c + di)^2 = 5 + 12i$.
+Fejtsük ki a bal oldalt:
+$$(c^2 - d^2) + 2cd\,i = 5 + 12i.$$
+Vessük össze a valós részeket, a képzetes részeket, **és vegyük mindkét oldal abszolút értékét** (ez adja meg a legegyszerűbben a harmadik egyenletet!):
+1. $c^2 - d^2 = 5$,
+2. $2cd = 12 \implies cd = 6$,
+3. $|z|^2 = c^2 + d^2 = |5 + 12i| = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13$.
+
+Adjuk össze és vonjuk ki az (1) és (3) egyenleteket:
+- Összeadva: $2c^2 = 5 + 13 = 18 \implies c^2 = 9 \implies c = \pm 3$.
+- Kivonva: $2d^2 = 13 - 5 = 8 \implies d^2 = 4 \implies d = \pm 2$.
+
+A $4$ előjel-kombináció közül a (2) feltétel ($cd = 6 > 0$) választja ki a helyeseket: $c$-nek és $d$-nek **azonos előjelűnek** kell lennie!
+- $c = 3, d = 2 \implies 3 + 2i$,
+- $c = -3, d = -2 \implies -3 - 2i$.
+
+*Ellenőrzés:* $(3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i$. ✓
+
+**A keresett $c + di$ számok:** **$\pm(3 + 2i)$**, azaz **$3 + 2i$** és **$-3 - 2i$**.
+
+---
+
+### 2. Az $x^2 + (2i - 3)x + (5 - i) = 0$ egyenlet megoldása
+
+Alkalmazzuk a másodfokú megoldóképletet ($a = 1$, $b = 2i - 3$, $c = 5 - i$):
+1. **A diszkrimináns kiszámítása:**
+   $$D = b^2 - 4ac = (2i - 3)^2 - 4\cdot 1\cdot (5 - i) = (4i^2 - 12i + 9) - 20 + 4i = (5 - 12i) - 20 + 4i = -15 - 8i.$$
+2. **A $D = -15 - 8i$ négyzetgyökeinek meghatározása:**
+   Legyen $(u + vi)^2 = -15 - 8i$ ($u, v \in \mathbb{R}$). Ugyanazzal a módszerrel:
+   - $u^2 - v^2 = -15$,
+   - $2uv = -8 \implies uv = -4 < 0$ ($u$ és $v$ **ellentétes** előjelű!),
+   - $u^2 + v^2 = |-15 - 8i| = \sqrt{(-15)^2 + (-8)^2} = \sqrt{225 + 64} = \sqrt{289} = 17$.
+   Összeadva és kivonva az 1. és 3. egyenletet:
+   $$2u^2 = 2 \implies u = \pm 1, \qquad 2v^2 = 32 \implies v = \pm 4.$$
+   Mivel $uv = -4 < 0$, az ellentétes előjelű párok: **$u + vi = \pm(1 - 4i)$**.
+   *(Ellenőrzés: $(1 - 4i)^2 = 1 - 8i - 16 = -15 - 8i$. ✓)*
+3. **A gyökök kiszámítása:**
+   $$x_{1,2} = \frac{-b \pm \sqrt{D}}{2a} = \frac{(3 - 2i) \pm (1 - 4i)}{2}:$$
+   - $x_1 = \dfrac{(3 - 2i) + (1 - 4i)}{2} = \dfrac{4 - 6i}{2} = \mathbf{2 - 3i}$,
+   - $x_2 = \dfrac{(3 - 2i) - (1 - 4i)}{2} = \dfrac{2 + 2i}{2} = \mathbf{1 + i}$.
+
+*Ellenőrzés Viète-formulákkal:*
+- Összegük: $x_1 + x_2 = (2 - 3i) + (1 + i) = 3 - 2i = -(2i - 3) = -\frac{b}{a}$. ✓
+- Szorzatuk: $x_1 x_2 = (2 - 3i)(1 + i) = 2 + 2i - 3i - 3i^2 = 5 - i = \frac{c}{a}$. ✓
+
+**Az egyenlet megoldásai:** **$x_1 = 2 - 3i$** és **$x_2 = 1 + i$**.
 
 ::: elmelet
-**Elméleti háttér — komplex négyzetgyök algebrai alakban.** $(c + di)^2 = A + Bi$ esetén $c^2 - d^2 = A$, $2cd = B$, és az abszolút értékből $c^2 + d^2 = |A + Bi|$. A három egyenletből $c^2$ és $d^2$ kijön, az előjeleket a $2cd = B$ feltétel köti össze. Komplex együtthatós másodfokú egyenletnél a diszkrimináns négyzetgyökét így számoljuk, és a megoldóképlet változatlanul érvényes. Ellenőrzés: Viète-formulák.
+**Elméleti háttér — a komplex négyzetgyök algebrai képlete és az abszolút értékes trükk.**
+
+Miért jobb az $u^2 + v^2 = \sqrt{A^2 + B^2}$ egyenletet behozni az $u^2 - v^2 = A$, $2uv = B$ rendszerhez ahelyett, hogy behelyettesítenénk $v = \frac{B}{2u}$-t?
+- Ha behelyettesítenénk, egy $4u^4 - 4Au^2 - B^2 = 0$ másodfokú egyenletet kellene megoldani $u^2$-re (ami épp $u^2 = \frac{A + \sqrt{A^2+B^2}}{2}$-t adná).
+- Az abszolút érték $|(u+vi)^2| = |u+vi|^2 \implies u^2 + v^2 = |A+Bi|$ egyenlet ezt **egy lépésben** lineáris rendszerré alakítja $u^2$-re és $v^2$-re, így azonnal leolvasható:
+  $$\sqrt{A + Bi} = \pm\left(\sqrt{\frac{|A + Bi| + A}{2}} + \operatorname{sgn}(B)\, i \sqrt{\frac{|A + Bi| - A}{2}}\right) \qquad (B \neq 0)!$$
 :::
+
+---
 
 ## 12. feladat
 
@@ -1522,28 +4001,65 @@ Hozzuk trigonometrikus alakra a következő komplex számokat: $\sqrt{3} + i$, $
 
 **Megoldás.**
 
-$z = r(\cos\varphi + i\sin\varphi)$ alakban (szögek fokban):
+Emlékeztető: a $z = a + bi \neq 0$ komplex szám trigonometrikus alakja $z = r(\cos\varphi + i\sin\varphi)$, ahol **$r = |z| = \sqrt{a^2 + b^2} > 0$**, a $\varphi$ szöget pedig a $\cos\varphi = \frac{a}{r}$ és $\sin\varphi = \frac{b}{r}$ egyenletek együtt határozzák meg (figyelembe véve, melyik síknegyedben van $(a, b)$!).
 
-- $\sqrt3 + i = 2(\cos 30^\circ + i\sin 30^\circ)$.
-- $-2 + 2i = 2\sqrt2(\cos 135^\circ + i\sin 135^\circ)$.
-- $-1 - \sqrt3\,i = 2(\cos 240^\circ + i\sin 240^\circ)$.
-- $-5i = 5(\cos 270^\circ + i\sin 270^\circ)$.
-- $-1 + i = \sqrt2(\cos 135^\circ + i\sin 135^\circ)$.
-- $\sqrt3 - 3i = 2\sqrt3(\cos 300^\circ + i\sin 300^\circ)$ (mert $r = \sqrt{12}$, $\cos\varphi = \frac12$, $\sin\varphi = -\frac{\sqrt3}{2}$).
-- $-\sin 20^\circ + i\cos 20^\circ = \cos 110^\circ + i\sin 110^\circ$.
-- $-\cos\beta + i\sin\beta = \cos(180^\circ - \beta) + i\sin(180^\circ - \beta)$.
-- $1 + \cos\alpha + i\sin\alpha$:
-$$1 + \cos\alpha + i\sin\alpha = 2\cos^2\frac\alpha2 + 2i\sin\frac\alpha2\cos\frac\alpha2 = 2\cos\frac\alpha2\left(\cos\frac\alpha2 + i\sin\frac\alpha2\right).$$
-  Ez trigonometrikus alak, ha $\cos\frac\alpha2 > 0$; ha $\cos\frac\alpha2 < 0$, akkor
-$$-2\cos\frac\alpha2\left(\cos\left(\frac\alpha2 + 180^\circ\right) + i\sin\left(\frac\alpha2 + 180^\circ\right)\right);$$
-  ha $\cos\frac\alpha2 = 0$, a szám $0$.
-- $\dfrac{1 - i\operatorname{tg}\beta}{1 + i\operatorname{tg}\beta}$:
-$$\frac{1 - i\operatorname{tg}\beta}{1 + i\operatorname{tg}\beta} = \frac{\cos\beta - i\sin\beta}{\cos\beta + i\sin\beta} = \cos(-2\beta) + i\sin(-2\beta)$$
-  ($\cos\beta \neq 0$; a számlálót és a nevezőt $\cos\beta$-val bővítettük, majd a szögek kivonódnak).
+1. **$z_1 = \sqrt{3} + i$:**
+   $r = \sqrt{3 + 1} = 2$. $\cos\varphi = \frac{\sqrt{3}}{2}$, $\sin\varphi = \frac{1}{2}$ (I. síknegyed) $\implies \varphi = 30^\circ = \frac{\pi}{6}$:
+   $$z_1 = \mathbf{2(\cos 30^\circ + i\sin 30^\circ)} = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right).$$
+
+2. **$z_2 = -2 + 2i$:**
+   $r = \sqrt{(-2)^2 + 2^2} = \sqrt{8} = 2\sqrt{2}$. $\cos\varphi = -\frac{\sqrt{2}}{2}$, $\sin\varphi = \frac{\sqrt{2}}{2}$ (II. síknegyed) $\implies \varphi = 135^\circ = \frac{3\pi}{4}$:
+   $$z_2 = \mathbf{2\sqrt{2}(\cos 135^\circ + i\sin 135^\circ)} = 2\sqrt{2}\left(\cos\frac{3\pi}{4} + i\sin\frac{3\pi}{4}\right).$$
+
+3. **$z_3 = -1 - \sqrt{3}i$:**
+   $r = \sqrt{(-1)^2 + (-\sqrt{3})^2} = \sqrt{4} = 2$. $\cos\varphi = -\frac{1}{2}$, $\sin\varphi = -\frac{\sqrt{3}}{2}$ (III. síknegyed) $\implies \varphi = 240^\circ = \frac{4\pi}{3}$:
+   $$z_3 = \mathbf{2(\cos 240^\circ + i\sin 240^\circ)} = 2\left(\cos\frac{4\pi}{3} + i\sin\frac{4\pi}{3}\right).$$
+
+4. **$z_4 = -5i$:**
+   $r = 5$. A negatív képzetes tengelyen fekszik ($\cos\varphi = 0$, $\sin\varphi = -1$), így $\varphi = 270^\circ = \frac{3\pi}{2}$:
+   $$z_4 = \mathbf{5(\cos 270^\circ + i\sin 270^\circ)} = 5\left(\cos\frac{3\pi}{2} + i\sin\frac{3\pi}{2}\right).$$
+
+5. **$z_5 = -1 + i$:**
+   $r = \sqrt{1 + 1} = \sqrt{2}$. $\cos\varphi = -\frac{\sqrt{2}}{2}$, $\sin\varphi = \frac{\sqrt{2}}{2}$ (II. síknegyed) $\implies \varphi = 135^\circ = \frac{3\pi}{4}$:
+   $$z_5 = \mathbf{\sqrt{2}(\cos 135^\circ + i\sin 135^\circ)} = \sqrt{2}\left(\cos\frac{3\pi}{4} + i\sin\frac{3\pi}{4}\right).$$
+
+6. **$z_6 = \sqrt{3} - 3i$:**
+   $r = \sqrt{(\sqrt{3})^2 + (-3)^2} = \sqrt{3 + 9} = \sqrt{12} = 2\sqrt{3}$.
+   $\cos\varphi = \frac{\sqrt{3}}{2\sqrt{3}} = \frac{1}{2}$, $\sin\varphi = -\frac{3}{2\sqrt{3}} = -\frac{\sqrt{3}}{2}$ (IV. síknegyed) $\implies \varphi = 300^\circ = \frac{5\pi}{3}$ (vagy $-60^\circ$):
+   $$z_6 = \mathbf{2\sqrt{3}(\cos 300^\circ + i\sin 300^\circ)} = 2\sqrt{3}\left(\cos\frac{5\pi}{3} + i\sin\frac{5\pi}{3}\right).$$
+
+7. **$z_7 = -\sin 20^\circ + i\cos 20^\circ$:**
+   Használjuk a $90^\circ$-kal való eltolás azonosságait: $\cos(90^\circ + \vartheta) = -\sin\vartheta$ és $\sin(90^\circ + \vartheta) = \cos\vartheta$! Így $\vartheta = 20^\circ$-ra $90^\circ + 20^\circ = 110^\circ$:
+   $$z_7 = \mathbf{\cos 110^\circ + i\sin 110^\circ} \qquad (r = 1,\; \varphi = 110^\circ).$$
+
+8. **$z_8 = -\cos\beta + i\sin\beta$:**
+   Használjuk a $\cos(180^\circ - \beta) = -\cos\beta$ és $\sin(180^\circ - \beta) = \sin\beta$ azonosságokat (amelyek minden $\beta \in \mathbb{R}$-re igazak!):
+   $$z_8 = \mathbf{\cos(180^\circ - \beta) + i\sin(180^\circ - \beta)} = \cos(\pi - \beta) + i\sin(\pi - \beta) \qquad (r = 1).$$
+
+9. **$z_9 = 1 + \cos\alpha + i\sin\alpha$:**
+   Alkalmazzuk a félszög-azonosságokat: $1 + \cos\alpha = 2\cos^2\frac{\alpha}{2}$ és $\sin\alpha = 2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}$. Emeljük ki a $2\cos\frac{\alpha}{2}$ tényezőt:
+   $$z_9 = 2\cos^2\frac{\alpha}{2} + 2i\sin\frac{\alpha}{2}\cos\frac{\alpha}{2} = 2\cos\frac{\alpha}{2}\left(\cos\frac{\alpha}{2} + i\sin\frac{\alpha}{2}\right).$$
+   **Vigyázat!** A trigonometrikus alakban a sugár nemnegatív ($r \ge 0$), ezért szét kell választani $\cos\frac{\alpha}{2}$ előjele szerint:
+   - Ha $\cos\frac{\alpha}{2} > 0$: már trigonometrikus alak, $\mathbf{2\cos\frac{\alpha}{2}\left(\cos\frac{\alpha}{2} + i\sin\frac{\alpha}{2}\right)}$.
+   - Ha $\cos\frac{\alpha}{2} < 0$: tegyük pozitívvá a sugarat egy $-1 = \cos 180^\circ + i\sin 180^\circ$ szorzóval ($180^\circ$-os eltolással):
+     $$z_9 = \mathbf{-2\cos\frac{\alpha}{2}\left(\cos\left(\frac{\alpha}{2} + 180^\circ\right) + i\sin\left(\frac{\alpha}{2} + 180^\circ\right)\right)}.$$
+   - Ha $\cos\frac{\alpha}{2} = 0$ (azaz $\alpha = (2k+1)180^\circ$): $z_9 = \mathbf{0}$ (a nullának nincs egyértelmű argumentuma, $r = 0$).
+
+10. **$z_{10} = \dfrac{1 - i\operatorname{tg}\beta}{1 + i\operatorname{tg}\beta}$** (értelmezve, ha $\cos\beta \neq 0$, vagyis $\beta \neq \frac{\pi}{2} + k\pi$):
+    Írjuk át $\operatorname{tg}\beta = \frac{\sin\beta}{\cos\beta}$ alakba, majd bővítsük a törtet $\cos\beta$-val:
+    $$z_{10} = \frac{\cos\beta - i\sin\beta}{\cos\beta + i\sin\beta} = \frac{\cos(-\beta) + i\sin(-\beta)}{\cos\beta + i\sin\beta}.$$
+    Két $1$ abszolút értékű szám hányadosának abszolút értéke $1$, szöge pedig a szögek különbsége ($-\beta - \beta = -2\beta$):
+    $$z_{10} = \mathbf{\cos(-2\beta) + i\sin(-2\beta)}$$
+    *(vagy $-2\beta \bmod 360^\circ$ szerint; ellenőrzés algebrailag: $(\cos\beta - i\sin\beta)^2 = \cos^2\beta - \sin^2\beta - 2i\sin\beta\cos\beta = \cos(2\beta) - i\sin(2\beta) = \cos(-2\beta) + i\sin(-2\beta)$!)*.
 
 ::: elmelet
-**Elméleti háttér — trigonometrikus alak.** $z = r(\cos\varphi + i\sin\varphi)$, ahol $r = |z| \ge 0$, $\varphi$ az argumentum ($2\pi$ többszöröséig egyértelmű). Fontos, hogy $r$ **nemnegatív** legyen: ha egy átalakításból negatív szorzó jön ki, $\varphi$-t $180^\circ$-kal eltoljuk. Trigonometrikus azonosságokkal (pótszög, félszögképletek: $1 + \cos\alpha = 2\cos^2\frac\alpha2$) sok kifejezés közvetlenül ilyen alakra hozható.
+**Elméleti háttér — a trigonometrikus alak csapdái ($\varphi$ szög és $r > 0$ előjel).**
+
+1. **Miért NEM elég az $\operatorname{arctg}\frac{b}{a}$ képlet a szöghez?** Mert a tangens $\pi$ ($180^\circ$) periódusú, így $(a, b)$ és $(-a, -b)$ tangense ugyanaz, holott argumentumuk $180^\circ$-kal eltér! Mindig ellenőrizzük mind a $\cos\varphi = \frac{a}{r}$, mind a $\sin\varphi = \frac{b}{r}$ előjelét (vagy rajzoljuk le fejben, melyik síknegyedbe esik a pont).
+2. **A „$+1$ eltüntetése” ($1 + \cos\alpha + i\sin\alpha$):** Geometria szemlélettel: az origóból húzzunk $1$ és $e^{i\alpha}$ vektorokat; ezek összege a két $1$ oldalú rombusz átlója, amely pontosan a szögfelező $\frac{\alpha}{2}$ irányába mutat, hossza pedig $\left|2\cos\frac{\alpha}{2}\right|$!
 :::
+
+---
 
 ## 13. feladat
 
@@ -1551,12 +4067,34 @@ Legyen $u = 2\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right)$ és $v = 3\lef
 
 **Megoldás.**
 
-Trigonometrikus alakban szorzáskor az abszolút értékek szorzódnak, a szögek összeadódnak:
-$$u \cdot v = 6\left(\cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}\right), \qquad \frac uv = \frac23\left(\cos\left(-\frac{\pi}{12}\right) + i\sin\left(-\frac{\pi}{12}\right)\right) = \frac23\left(\cos\frac{23\pi}{12} + i\sin\frac{23\pi}{12}\right).$$
+A trigonometrikus alakú komplex számok szorzási és osztási szabálya szerint:
+- **Szorzáskor** az abszolút értékek összeszorzódnak ($r_1 r_2$), a szögek pedig **összeadódnak** ($\varphi_1 + \varphi_2$).
+- **Osztáskor** az abszolút értékek elosztódnak ($\frac{r_1}{r_2}$), a szögek pedig **kivonódnak** ($\varphi_1 - \varphi_2$).
+
+1. **Az $u \cdot v$ szorzat:**
+   - Abszolút érték: $r = 2 \cdot 3 = 6$.
+   - Szög: $\frac{\pi}{6} + \frac{\pi}{4} = \frac{2\pi + 3\pi}{12} = \frac{5\pi}{12}$.
+   Tehát:
+   $$u \cdot v = \mathbf{6\left(\cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}\right)}.$$
+
+2. **Az $\frac{u}{v}$ hányados:**
+   - Abszolút érték: $r = \frac{2}{3}$.
+   - Szög: $\frac{\pi}{6} - \frac{\pi}{4} = \frac{2\pi - 3\pi}{12} = -\frac{\pi}{12}$. (Ha a $[0, 2\pi)$ alaptartományban akarjuk megadni: $-\frac{\pi}{12} + 2\pi = \frac{23\pi}{12}$.)
+   Tehát:
+   $$\frac{u}{v} = \mathbf{\frac{2}{3}\left(\cos\left(-\frac{\pi}{12}\right) + i\sin\left(-\frac{\pi}{12}\right)\right)} = \mathbf{\frac{2}{3}\left(\cos\frac{23\pi}{12} + i\sin\frac{23\pi}{12}\right)}.$$
 
 ::: elmelet
-**Elméleti háttér — szorzás és osztás trigonometrikus alakban.** $r_1(\cos\varphi_1 + i\sin\varphi_1)\cdot r_2(\cos\varphi_2 + i\sin\varphi_2) = r_1r_2(\cos(\varphi_1 + \varphi_2) + i\sin(\varphi_1 + \varphi_2))$ — az abszolút értékek szorzódnak, a szögek összeadódnak (az addíciós tételek miatt); osztásnál osztódnak, illetve kivonódnak. Geometriailag: a szorzás **forgatva nyújtás**.
+**Elméleti háttér és bizonyítás — miért adódnak össze a szögek szorzáskor?**
+
+Szorozzuk össze algebrailag a $z_1 = r_1(\cos\varphi_1 + i\sin\varphi_1)$ és $z_2 = r_2(\cos\varphi_2 + i\sin\varphi_2)$ számokat:
+$$\begin{aligned}
+z_1 z_2 &= r_1 r_2 \big[(\cos\varphi_1 \cos\varphi_2 - \sin\varphi_1 \sin\varphi_2) + i(\sin\varphi_1 \cos\varphi_2 + \cos\varphi_1 \sin\varphi_2)\big] \\
+&= r_1 r_2 \big(\cos(\varphi_1 + \varphi_2) + i\sin(\varphi_1 + \varphi_2)\big),
+\end{aligned}$$
+a szinusz és koszinusz addíciós tételei miatt! Az osztáshoz elég észrevenni, hogy $z_2^{-1} = \frac{1}{r_2}(\cos(-\varphi_2) + i\sin(-\varphi_2))$ (hiszen szorzatuk $1 \cdot (\cos 0 + i\sin 0) = 1$), majd szorozni $z_1$-gyel. $\blacksquare$
 :::
+
+---
 
 ## 14. feladat
 
@@ -1564,13 +4102,38 @@ Mennyi $-\cos(50^\circ) - i\sin(50^\circ)$ szöge? Ha $z$ szöge $75^\circ$, akk
 
 **Megoldás.**
 
-- $-\cos 50^\circ - i\sin 50^\circ = \cos 230^\circ + i\sin 230^\circ$, **a szöge $230^\circ$.**
-- $\arg z = 75^\circ$ esetén $\arg\overline z = -75^\circ$, $\arg\overline z^4 = -300^\circ \equiv 60^\circ$, és mivel $2026$ pozitív valós, $\arg\dfrac{2026}{\overline z^4} = -60^\circ \equiv$ **$300^\circ$**.
-- $|w| = 1$ esetén $\overline w = \frac1w$, így $\dfrac{w^3}{\overline w} = w^4 = \cos 180^\circ + i\sin 180^\circ = \mathbf{-1}$.
+*(Az argumentumokat a $[0^\circ, 360^\circ)$ intervallumban adjuk meg, megjegyezve az azzal kongruens negatív szöget is.)*
+
+1. **A $-\cos 50^\circ - i\sin 50^\circ$ szöge:**
+   A $-1 = \cos 180^\circ + i\sin 180^\circ$ tényezővel való szorzás (vagy a $\cos(\varphi + 180^\circ) = -\cos\varphi$, $\sin(\varphi + 180^\circ) = -\sin\varphi$ azonosság) miatt a szög $180^\circ$-kal nő (az origóra való tükrözés):
+   $$-\cos 50^\circ - i\sin 50^\circ = \cos(50^\circ + 180^\circ) + i\sin(50^\circ + 180^\circ) = \cos 230^\circ + i\sin 230^\circ.$$
+   **A szög: $230^\circ$** (vagy $-130^\circ$).
+
+2. **A $2026 / \overline{z}^4$ szöge, ha $\arg z = 75^\circ$:**
+   Használjuk az argumentum műveleti szabályait ($360^\circ$ többszöröséig):
+   - $\arg(\overline{z}) = -\arg z = -75^\circ$ (a konjugált a valós tengelyre vett tükörkép).
+   - $\arg(\overline{z}^4) = 4 \cdot \arg(\overline{z}) = 4 \cdot (-75^\circ) = -300^\circ$.
+   - A $2026$ pozitív valós szám, így $\arg(2026) = 0^\circ$.
+   - Osztáskor a szögek kivonódnak:
+     $$\arg\left(\frac{2026}{\overline{z}^4}\right) = \arg(2026) - \arg(\overline{z}^4) = 0^\circ - (-300^\circ) = \mathbf{300^\circ} \qquad (\text{vagy } -60^\circ).$$
+
+3. **A $w^3 / \overline{w}$ értéke, ha $|w| = 1$ és $\arg w = 45^\circ$:**
+   Mivel $|w| = 1$, a 3. feladat szerint $\overline{w} = \frac{1}{w}$, vagyis $\frac{1}{\overline{w}} = w$!
+   Ezért a tört egyszerűsíthető egyetlen hatvánnyá:
+   $$\frac{w^3}{\overline{w}} = w^3 \cdot w = w^4.$$
+   A Moivre-formula szerint ($|w| = 1$, $\arg w = 45^\circ$):
+   $$w^4 = 1^4\big(\cos(4 \cdot 45^\circ) + i\sin(4 \cdot 45^\circ)\big) = \cos 180^\circ + i\sin 180^\circ = \mathbf{-1}.$$
+   *(Ellenőrzés algebrailag: $w = \frac{1+i}{\sqrt{2}}$, $w^2 = i$, $w^4 = i^2 = -1$. ✓)*
 
 ::: elmelet
-**Elméleti háttér — argumentum számolási szabályai.** $\arg(zw) = \arg z + \arg w$, $\arg(1/z) = -\arg z$, $\arg\overline z = -\arg z$, $\arg(z^n) = n\arg z$ (mind $360^\circ$ többszöröséig). Pozitív valós szám argumentuma $0$. Egységnyi abszolút értékű számra $\overline w = w^{-1}$.
+**Elméleti háttér — az argumentum „logaritmus-szerű” szabályai.**
+
+A nem nulla komplex számoknál az argumentum (modulo $2\pi$, illetve $360^\circ$) pontosan úgy viselkedik, mint a logaritmus:
+$$\arg(zw) \equiv \arg z + \arg w, \qquad \arg\left(\frac{z}{w}\right) \equiv \arg z - \arg w, \qquad \arg(z^n) \equiv n\arg z, \qquad \arg(\overline{z}) \equiv -\arg z.$$
+Az Euler-formula ($z = r e^{i\varphi}$) révén ez teljesen érthető, hiszen a szorzás az $e^{i\varphi}$ kitevőinek összeadását jelenti! (Vigyázat: ha egy **negatív** valós számmal, pl. $-2026$-tal osztunk vagy szorzunk, annak argumentuma $180^\circ$, nem $0^\circ$!)
 :::
+
+---
 
 ## 15. feladat
 
@@ -1578,21 +4141,54 @@ Mondjuk ki, és bizonyítsuk be a Moivre-formulát természetes kitevőkre. A fo
 
 **Megoldás.**
 
-**Moivre-formula:** $n \in \mathbb{N}$-re
-$$(\cos x + i\sin x)^n = \cos(nx) + i\sin(nx).$$
-*Bizonyítás* indukcióval: $n = 0, 1$ triviális. A lépés az addíciós tételekkel:
-$$(\cos nx + i\sin nx)(\cos x + i\sin x) = (\cos nx\cos x - \sin nx\sin x) + i(\sin nx\cos x + \cos nx\sin x) = \cos(n+1)x + i\sin(n+1)x.$$
-(Általában $z = r(\cos\varphi + i\sin\varphi)$ esetén $z^n = r^n(\cos n\varphi + i\sin n\varphi)$.)
+### 1. A Moivre-formula kimondása és bizonyítása
 
-**Alkalmazás:** $c = \cos x$, $s = \sin x$ jelöléssel a binomiális tétel szerint
-$$\cos 3x + i\sin 3x = (c + is)^3 = c^3 + 3c^2(is) + 3c(is)^2 + (is)^3 = (c^3 - 3cs^2) + i(3c^2s - s^3).$$
-A valós és képzetes részeket összevetve:
-$$\cos 3x = \cos^3 x - 3\cos x\sin^2 x = 4\cos^3x - 3\cos x,$$
-$$\sin 3x = 3\cos^2 x\sin x - \sin^3 x = 3\sin x - 4\sin^3 x.$$
+**Tétel (Moivre-formula):** *Minden $x \in \mathbb{R}$ valós számra és minden $n \in \mathbb{N}$ természetes számra fennáll:*
+$$(\cos x + i\sin x)^n = \cos(nx) + i\sin(nx).$$
+*(Általánosabban $z = r(\cos x + i\sin x)$-re: $z^n = r^n(\cos(nx) + i\sin(nx))$.)*
+
+**Bizonyítás ($n \in \mathbb{N}$ szerinti teljes indukcióval):**
+- **Alapeset ($n = 0$ és $n = 1$):**
+  - $n = 0$-ra: bal oldal $(\cos x + i\sin x)^0 = 1$, jobb oldal $\cos 0 + i\sin 0 = 1 + 0i = 1$. Igaz.
+  - $n = 1$-re: $(\cos x + i\sin x)^1 = \cos x + i\sin x$. Igaz.
+- **Indukciós lépés ($n \to n + 1$):**
+  Tegyük fel, hogy egy rögzített $n \ge 0$-ra $(\cos x + i\sin x)^n = \cos(nx) + i\sin(nx)$.
+  Szorozzuk meg mindkét oldalt $(\cos x + i\sin x)$-szel, majd alkalmazzuk a trigonometrikus addíciós tételeket:
+  $$\begin{aligned}
+  (\cos x + i\sin x)^{n+1} &= (\cos x + i\sin x)^n (\cos x + i\sin x) \\
+  &= \big(\cos(nx) + i\sin(nx)\big)(\cos x + i\sin x) \\
+  &= \big(\cos(nx)\cos x - \sin(nx)\sin x\big) + i\big(\sin(nx)\cos x + \cos(nx)\sin x\big) \\
+  &= \cos\big((n + 1)x\big) + i\sin\big((n + 1)x\big).
+  \end{aligned}$$
+  Ez pontosan az állítás $(n + 1)$-re. A teljes indukció elve alapján a formula minden $n \in \mathbb{N}$-re igaz. $\blacksquare$
+
+---
+
+### 2. A $\cos(3x)$ és $\sin(3x)$ kifejezése a binomiális tétellel
+
+Alkalmazzuk a Moivre-formulát $n = 3$-ra:
+$$\cos(3x) + i\sin(3x) = (\cos x + i\sin x)^3.$$
+Jelölje röviden $c = \cos x$ és $s = \sin x$, és fejtsük ki a jobb oldalt az $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ binomiális tétellel:
+$$\begin{aligned}
+(\cos x + i\sin x)^3 &= c^3 + 3c^2 (is) + 3c (is)^2 + (is)^3 \\
+&= c^3 + 3c^2 s\,i - 3cs^2 - s^3\,i \\
+&= (c^3 - 3cs^2) + i(3c^2 s - s^3).
+\end{aligned}$$
+Mivel $\cos(3x), \sin(3x), c, s$ mind **valós** számok, két komplex szám egyenlőségéből a valós és képzetes részek külön-külön egyenlők:
+$$\mathbf{\cos(3x) = \cos^3 x - 3\cos x \sin^2 x}, \qquad \mathbf{\sin(3x) = 3\cos^2 x \sin x - \sin^3 x}.$$
+
+*(Ha egyetlen függvénnyel szeretnénk felírni a $\sin^2 x + \cos^2 x = 1$ felhasználásával:*
+- $\cos(3x) = \cos^3 x - 3\cos x(1 - \cos^2 x) = 4\cos^3 x - 3\cos x$,
+- $\sin(3x) = 3(1 - \sin^2 x)\sin x - \sin^3 x = 3\sin x - 4\sin^3 x$.)
 
 ::: elmelet
-**Elméleti háttér — Moivre-formula és többszörös szögek.** $(\cos x + i\sin x)^n = \cos nx + i\sin nx$, indukcióval az addíciós tételekből. A bal oldalt a **binomiális tétellel** kifejtve, és a valós/képzetes részeket összevetve $\cos nx$ és $\sin nx$ $\cos x$ és $\sin x$ polinomjaként adódik (Csebisev-polinomok); $\sin^2 + \cos^2 = 1$-gyel egyetlen függvényre is átírható.
+**Elméleti háttér — a Moivre-formula negatív kitevőkre és a Csebisev-polinomok.**
+
+1. **Kiterjesztés negatív egészekre:** Ha $m = -n < 0$, akkor $(\cos x + i\sin x)^{-n} = \frac{1}{\cos(nx) + i\sin(nx)} = \cos(nx) - i\sin(nx) = \cos(-nx) + i\sin(-nx)$, tehát a Moivre-formula **minden $n \in \mathbb{Z}$ egész kitevőre** érvényes!
+2. **Csebisev-polinomok ($T_n$):** A fenti eljárással tetszőleges $n \ge 1$-re kifejezhető $\cos(nx)$ kizárólag $\cos x$ hatványaival (mert a valós részben csak $\sin^{2k} x = (1 - \cos^2 x)^k$ páros hatványok szerepelnek!): például $T_2(c) = 2c^2 - 1$, $T_3(c) = 4c^3 - 3c$, $T_4(c) = 8c^4 - 8c^2 + 1$. Ezek az ún. elsőfajú Csebisev-polinomok, amelyek a közelítéselméletben kiemelt szerepet játszanak.
 :::
+
+---
 
 ## 16. feladat
 
@@ -1600,17 +4196,49 @@ Mennyi az értéke a $(\sin(\pi/12) + i\cos(\pi/12))^{12}$ és a $(1 + \cos(\pi/
 
 **Megoldás.**
 
-**Első:** $\sin\frac{\pi}{12} + i\cos\frac{\pi}{12} = \cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}$ (pótszögek). A Moivre-formulával
-$$\left(\cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}\right)^{12} = \cos 5\pi + i\sin 5\pi = \mathbf{-1}.$$
+Mindkét hatványozás előtt az alapot szabályos $r(\cos\varphi + i\sin\varphi)$ trigonometrikus alakra hozzuk, majd alkalmazzuk a Moivre-formulát!
 
-**Második:** a 12. feladat szerint $1 + \cos\frac\pi5 + i\sin\frac\pi5 = 2\cos\frac{\pi}{10}\left(\cos\frac{\pi}{10} + i\sin\frac{\pi}{10}\right)$, így
-$$\left(1 + \cos\frac\pi5 + i\sin\frac\pi5\right)^5 = 32\cos^5\frac{\pi}{10}\left(\cos\frac\pi2 + i\sin\frac\pi2\right) = 32\cos^5\frac{\pi}{10}\cdot i.$$
-Mivel $\cos^2\frac{\pi}{10} = \frac{1 + \cos(\pi/5)}{2} = \frac{5 + \sqrt5}{8}$, az érték
-$$32\left(\frac{5 + \sqrt5}{8}\right)^2\sqrt{\frac{5 + \sqrt5}{8}}\; i = (15 + 5\sqrt5)\sqrt{\frac{5 + \sqrt5}{8}}\; i \approx 24{,}90\, i.$$
+### 1. $\left(\sin\frac{\pi}{12} + i\cos\frac{\pi}{12}\right)^{12}$
+
+**Figyelem!** A zárójel belseje még **nem** szabályos trigonometrikus alak, mert a valós részben $\sin$ áll, a képzetesben pedig $\cos$!
+Használjuk a pótszög-azonosságokat ($\sin\alpha = \cos(\frac{\pi}{2} - \alpha)$ és $\cos\alpha = \sin(\frac{\pi}{2} - \alpha)$):
+$$\frac{\pi}{2} - \frac{\pi}{12} = \frac{6\pi - \pi}{12} = \frac{5\pi}{12}.$$
+Tehát:
+$$\sin\frac{\pi}{12} + i\cos\frac{\pi}{12} = \cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}.$$
+Most már alkalmazható a Moivre-formula ($n = 12$-re):
+$$\left(\cos\frac{5\pi}{12} + i\sin\frac{5\pi}{12}\right)^{12} = \cos\left(12 \cdot \frac{5\pi}{12}\right) + i\sin\left(12 \cdot \frac{5\pi}{12}\right) = \cos(5\pi) + i\sin(5\pi) = -1 + 0i = \mathbf{-1}.$$
+
+---
+
+### 2. $\left(1 + \cos\frac{\pi}{5} + i\sin\frac{\pi}{5}\right)^5$
+
+1. **Az alap trigonometrikus alakra hozása:**
+   A 12. feladat 9. részében levezetett félszög-átalakítással ($\alpha = \frac{\pi}{5}$, így $\frac{\alpha}{2} = \frac{\pi}{10}$, és $\cos\frac{\pi}{10} > 0$, mert $0 < \frac{\pi}{10} = 18^\circ < 90^\circ$):
+   $$1 + \cos\frac{\pi}{5} + i\sin\frac{\pi}{5} = 2\cos^2\frac{\pi}{10} + 2i\sin\frac{\pi}{10}\cos\frac{\pi}{10} = 2\cos\frac{\pi}{10}\left(\cos\frac{\pi}{10} + i\sin\frac{\pi}{10}\right).$$
+2. **Hatványozás a Moivre-formulával:**
+   $$\begin{aligned}
+   \left(1 + \cos\frac{\pi}{5} + i\sin\frac{\pi}{5}\right)^5 &= \left(2\cos\frac{\pi}{10}\right)^5 \left(\cos\frac{\pi}{10} + i\sin\frac{\pi}{10}\right)^5 \\
+   &= 32\cos^5\frac{\pi}{10} \left(\cos\frac{5\pi}{10} + i\sin\frac{5\pi}{10}\right) \\
+   &= 32\cos^5\frac{\pi}{10} \left(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}\right) \\
+   &= \mathbf{32\cos^5\frac{\pi}{10} \cdot i}.
+   \end{aligned}$$
+3. **Pontos gyökös érték meghatározása (ráadás):**
+   A szabályos ötszög (és tízszög) szögfüggvényeiből $\cos\frac{\pi}{5} = \cos 36^\circ = \frac{1 + \sqrt{5}}{4}$ (mert $x = 36^\circ$ esetén $\sin 2x = \sin 3x \implies 2\sin x\cos x = (4\cos^2 x - 1)\sin x \implies 4\cos^2 x - 2\cos x - 1 = 0$).
+   Innen a félszög-képlettel:
+   $$\cos^2\frac{\pi}{10} = \frac{1 + \cos\frac{\pi}{5}}{2} = \frac{1 + \frac{1 + \sqrt{5}}{4}}{2} = \frac{5 + \sqrt{5}}{8}.$$
+   Tehát:
+   $$32\cos^5\frac{\pi}{10}\, i = 32 \left(\frac{5 + \sqrt{5}}{8}\right)^2 \sqrt{\frac{5 + \sqrt{5}}{8}}\; i = \frac{32}{64}(30 + 10\sqrt{5})\sqrt{\frac{5 + \sqrt{5}}{8}}\; i = \mathbf{(15 + 5\sqrt{5})\sqrt{\frac{5 + \sqrt{5}}{8}}\; i} \approx 24{,}90\, i.$$
 
 ::: elmelet
-**Elméleti háttér — hatványozás trigonometrikus alakra hozással.** Először trigonometrikus alakra hozzuk az alapot (pótszögekkel, illetve $1 + \cos\alpha + i\sin\alpha = 2\cos\frac\alpha2(\cos\frac\alpha2 + i\sin\frac\alpha2)$), aztán Moivre-formula: $z^n = r^n(\cos n\varphi + i\sin n\varphi)$. A pontos érték a félszögképletből ($\cos^2\frac\alpha2 = \frac{1 + \cos\alpha}{2}$) adódik.
+**Elméleti háttér — az „ál-trigonometrikus” alak felismerése.**
+
+Gyakori ZH-feladat a $(\sin\varphi + i\cos\varphi)^n$ vagy $(\cos\varphi - i\sin\varphi)^n$ alak: ha közvetlenül alkalmaznánk a Moivre-képletet $(\sin n\varphi + i\cos n\varphi)$-ként, az **teljesen hibás** lenne!
+- $\cos\varphi - i\sin\varphi = \cos(-\varphi) + i\sin(-\varphi)$ (konjugált),
+- $\sin\varphi + i\cos\varphi = \cos(\frac{\pi}{2} - \varphi) + i\sin(\frac{\pi}{2} - \varphi) = i(\cos\varphi - i\sin\varphi)$!
+*(Ellenőrzés az 1. részre az utóbbival: $(\sin\alpha + i\cos\alpha)^{12} = i^{12}(\cos\alpha - i\sin\alpha)^{12} = 1 \cdot (\cos(-12\alpha) + i\sin(-12\alpha)) = \cos(-\pi) + i\sin(-\pi) = -1$!)*
 :::
+
+---
 
 ## 17. feladat
 
@@ -1618,12 +4246,34 @@ A Moivre-képlet felhasználásával számítsuk ki az $(1 - i)^{12}$ kifejezés
 
 **Megoldás.**
 
-$1 - i = \sqrt2\left(\cos\left(-\frac\pi4\right) + i\sin\left(-\frac\pi4\right)\right)$, így
-$$(1 - i)^{12} = (\sqrt2)^{12}\left(\cos(-3\pi) + i\sin(-3\pi)\right) = 64 \cdot (-1) = \mathbf{-64}.$$
+1. **Az $1 - i$ alap trigonometrikus alakra hozása:**
+   - Abszolút értéke: $r = |1 - i| = \sqrt{1^2 + (-1)^2} = \sqrt{2}$.
+   - Szöge: $\cos\varphi = \frac{1}{\sqrt{2}}$, $\sin\varphi = -\frac{1}{\sqrt{2}}$ (IV. síknegyed) $\implies \varphi = -\frac{\pi}{4}$ (vagy $\frac{7\pi}{4}$).
+   Így:
+   $$1 - i = \sqrt{2}\left(\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right)\right).$$
+
+2. **Hatványozás a Moivre-formulával:**
+   $$\begin{aligned}
+   (1 - i)^{12} &= (\sqrt{2})^{12} \left(\cos\left(12 \cdot \left(-\frac{\pi}{4}\right)\right) + i\sin\left(12 \cdot \left(-\frac{\pi}{4}\right)\right)\right) \\
+   &= 2^{12/2} \big(\cos(-3\pi) + i\sin(-3\pi)\big) \\
+   &= 2^6 (\cos\pi - i\sin\pi).
+   \end{aligned}$$
+
+3. **Visszaírás algebrai alakra:**
+   Mivel $2^6 = 64$, $\cos(-3\pi) = \cos\pi = -1$ és $\sin(-3\pi) = 0$:
+   $$(1 - i)^{12} = 64 \cdot (-1 + 0i) = \mathbf{-64}.$$
+
+*Ellenőrzés algebrai úton:* $(1 - i)^2 = -2i$, így $(1 - i)^{12} = (-2i)^6 = (-2)^6 i^6 = 64 \cdot (-1) = -64$. ✓
 
 ::: elmelet
-**Elméleti háttér — Moivre-formula egész kitevőre.** $z = r(\cos\varphi + i\sin\varphi) \Rightarrow z^n = r^n(\cos n\varphi + i\sin n\varphi)$. Nagy kitevőnél a szög $n\varphi$-t $2\pi$ többszöröseivel csökkentjük, és a végén visszaírjuk algebrai alakra.
+**Elméleti háttér — mikor ad valós vagy tisztán képzetes eredményt $(a + bi)^n$?**
+
+A Moivre-formula azonnal megmutatja: $z^n = r^n(\cos(n\varphi) + i\sin(n\varphi))$ pontosan akkor:
+- **valós**, ha $\sin(n\varphi) = 0 \iff n\varphi = k\pi$ ($k \in \mathbb{Z}$); itt $12 \cdot (-\frac{\pi}{4}) = -3\pi$ páratlan többszöröse $\pi$-nek, ezért negatív valós szám lett!
+- **tisztán képzetes**, ha $\cos(n\varphi) = 0 \iff n\varphi = \frac{\pi}{2} + k\pi$ (pl. $(1 - i)^6 = -8i$ vagy $(1 - i)^2 = -2i$).
 :::
+
+---
 
 ## 18. feladat
 
@@ -1631,24 +4281,59 @@ Oldjuk meg az $x^4 = 5$ és az $x^3 = -27$ egyenleteket a komplex számok közö
 
 **Megoldás.**
 
-$z = r(\cos\varphi + i\sin\varphi)$ $n$-edik gyökei:
-$$\sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.$$
+A $z = r(\cos\varphi + i\sin\varphi)$ ($r > 0$) komplex szám $n$-edik gyökei ($n \ge 1$) az alábbi képlettel adódnak:
+$$x_k = \sqrt[n]{r}\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right), \qquad k = 0, 1, \dots, n - 1.$$
 
-- $x^4 = 5$: $x \in \{\sqrt[4]5,\ \sqrt[4]5\,i,\ -\sqrt[4]5,\ -\sqrt[4]5\,i\}$.
-- $x^3 = -27 = 27(\cos 180^\circ + i\sin 180^\circ)$:
-$$x = 3\left(\cos(60^\circ + k \cdot 120^\circ) + i\sin(60^\circ + k\cdot 120^\circ)\right),$$
-  azaz
-$$x \in \left\{\frac32 + \frac{3\sqrt3}{2}i,\ -3,\ \frac32 - \frac{3\sqrt3}{2}i\right\}.$$
-- $x^6 = -1 + i\sqrt3 = 2(\cos 120^\circ + i\sin 120^\circ)$:
-$$x = \sqrt[6]2\left(\cos(20^\circ + k \cdot 60^\circ) + i\sin(20^\circ + k\cdot 60^\circ)\right), \qquad k = 0, \dots, 5;$$
-  a szögek $20^\circ, 80^\circ, 140^\circ, 200^\circ, 260^\circ, 320^\circ$.
-- $x^n = i = \cos\frac\pi2 + i\sin\frac\pi2$:
-$$x_k = \cos\frac{(4k + 1)\pi}{2n} + i\sin\frac{(4k + 1)\pi}{2n}, \qquad k = 0, 1, \dots, n - 1$$
-  (a szög $\frac{\pi/2 + 2k\pi}{n}$).
+### 1. $x^4 = 5$
+A jobb oldal $5 = 5(\cos 0 + i\sin 0)$ ($r = 5$, $\varphi = 0$). A negyedik gyökök ($n = 4$):
+$$x_k = \sqrt[4]{5}\left(\cos\frac{2k\pi}{4} + i\sin\frac{2k\pi}{4}\right) = \sqrt[4]{5}\left(\cos\frac{k\pi}{2} + i\sin\frac{k\pi}{2}\right), \qquad k = 0, 1, 2, 3.$$
+Kiszámítva mind a négy értéket:
+- $k = 0$: $\sqrt[4]{5}(\cos 0 + i\sin 0) = \sqrt[4]{5}$,
+- $k = 1$: $\sqrt[4]{5}(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}) = \sqrt[4]{5}\,i$,
+- $k = 2$: $\sqrt[4]{5}(\cos\pi + i\sin\pi) = -\sqrt[4]{5}$,
+- $k = 3$: $\sqrt[4]{5}(\cos\frac{3\pi}{2} + i\sin\frac{3\pi}{2}) = -\sqrt[4]{5}\,i$.
+
+**Megoldáshalmaz:** $\mathbf{\big\{\sqrt[4]{5},\; \sqrt[4]{5}\,i,\; -\sqrt[4]{5},\; -\sqrt[4]{5}\,i\big\}}$.
+*(Alternatíva algebrai szorzatbontással: $x^4 - 5 = (x^2 - \sqrt{5})(x^2 + \sqrt{5}) = 0 \implies x = \pm\sqrt[4]{5}$ vagy $\pm i\sqrt[4]{5}$.)*
+
+---
+
+### 2. $x^3 = -27$
+A jobb oldal $-27 = 27(\cos 180^\circ + i\sin 180^\circ)$ ($r = 27$, $\varphi = 180^\circ$). Mivel $\sqrt[3]{27} = 3$:
+$$x_k = 3\left(\cos\frac{180^\circ + k\cdot 360^\circ}{3} + i\sin\frac{180^\circ + k\cdot 360^\circ}{3}\right) = 3\big(\cos(60^\circ + k\cdot 120^\circ) + i\sin(60^\circ + k\cdot 120^\circ)\big)$$
+($k = 0, 1, 2$):
+- $k = 0$ ($60^\circ$): $x_0 = 3(\cos 60^\circ + i\sin 60^\circ) = 3\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = \mathbf{\frac{3}{2} + \frac{3\sqrt{3}}{2}i}$,
+- $k = 1$ ($180^\circ$): $x_1 = 3(\cos 180^\circ + i\sin 180^\circ) = \mathbf{-3}$,
+- $k = 2$ ($300^\circ$): $x_2 = 3(\cos 300^\circ + i\sin 300^\circ) = 3\left(\frac{1}{2} - i\frac{\sqrt{3}}{2}\right) = \mathbf{\frac{3}{2} - \frac{3\sqrt{3}}{2}i}$.
+
+---
+
+### 3. $x^6 = -1 + i\sqrt{3}$
+Hozzuk a jobb oldalt trigonometrikus alakra:
+$$r = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2, \qquad \cos\varphi = -\frac{1}{2},\; \sin\varphi = \frac{\sqrt{3}}{2} \implies \varphi = 120^\circ = \frac{2\pi}{3}.$$
+Így $-1 + i\sqrt{3} = 2(\cos 120^\circ + i\sin 120^\circ)$. A $6$-odik gyökök ($k = 0, 1, 2, 3, 4, 5$):
+$$x_k = \mathbf{\sqrt[6]{2}\big(\cos(20^\circ + k \cdot 60^\circ) + i\sin(20^\circ + k \cdot 60^\circ)\big)} = \sqrt[6]{2}\left(\cos\frac{(3k + 1)\pi}{9} + i\sin\frac{(3k + 1)\pi}{9}\right).$$
+*(Fokban a hat gyök szögei rendre: $20^\circ,\; 80^\circ,\; 140^\circ,\; 200^\circ,\; 260^\circ,\; 320^\circ$.)*
+
+---
+
+### 4. $x^n = i$ ($n \ge 1$)
+Hozzuk $i$-t trigonometrikus alakra: $i = 1 \cdot \left(\cos\frac{\pi}{2} + i\sin\frac{\pi}{2}\right)$ ($r = 1$, $\varphi = \frac{\pi}{2}$).
+Az $n$-edik gyökök ($k = 0, 1, \dots, n - 1$):
+$$x_k = \sqrt[n]{1}\left(\cos\frac{\frac{\pi}{2} + 2k\pi}{n} + i\sin\frac{\frac{\pi}{2} + 2k\pi}{n}\right) = \mathbf{\cos\frac{(4k + 1)\pi}{2n} + i\sin\frac{(4k + 1)\pi}{2n}} \qquad (k = 0, 1, \dots, n - 1).$$
 
 ::: elmelet
-**Elméleti háttér — $n$-edik gyökvonás $\mathbb C$-ben.** Egy nem nulla komplex számnak pontosan $n$ darab $n$-edik gyöke van: $\sqrt[n]r\left(\cos\frac{\varphi + 2k\pi}{n} + i\sin\frac{\varphi + 2k\pi}{n}\right)$, $k = 0, \dots, n-1$. Ezek egy origó középpontú szabályos $n$-szög csúcsai. A $2k\pi$ tag azért kell, mert a szög csak $2\pi$ többszöröséig meghatározott, és $n$-nel osztva ezek különböző szögeket adnak.
+**Elméleti háttér és bizonyítás — miért pontosan $n$ gyöke van a $x^n = z$ egyenletnek?**
+
+1. **Közvetlen bizonyítás:** Ha $w = \rho(\cos\psi + i\sin\psi)$ megoldása a $w^n = r(\cos\varphi + i\sin\varphi)$ ($r > 0$) egyenletnek, akkor a Moivre-formula szerint:
+   $$\rho^n(\cos(n\psi) + i\sin(n\psi)) = r(\cos\varphi + i\sin\varphi).$$
+   Mivel $\rho, r > 0$, az abszolút értékek egyenlőségéből $\rho^n = r \implies \rho = \sqrt[n]{r}$ egyértelmű! A szögek pedig pontosan akkor adják ugyanazt a $\cos$ és $\sin$ értéket, ha $2\pi$ egész számú többszörösében térnek el:
+   $$n\psi = \varphi + 2k\pi \iff \psi = \frac{\varphi + 2k\pi}{n} \qquad (k \in \mathbb{Z}).$$
+   Két különböző $k_1, k_2 \in \mathbb{Z}$ pontosan akkor adja ugyanazt a pontot a körön, ha $\frac{2(k_1 - k_2)\pi}{n}$ a $2\pi$ egész többszöröse, azaz ha $n \mid (k_1 - k_2)$, vagyis $k_1 \equiv k_2 \pmod n$! Így a $k = 0, 1, \dots, n - 1$ értékek **pontosan $n$ darab** különböző gyököt adnak. $\blacksquare$
+2. **Geometriai kép:** A gyökök egy origó középpontú, $\sqrt[n]{r}$ sugarú körbe írt **szabályos $n$-szög** csúcsai; egy gyök ismeretében a többit a $\frac{2\pi}{n}$ ($\frac{360^\circ}{n}$) szöggel való sorozatos elforgatással kapjuk meg!
 :::
+
+---
 
 ## 19. feladat
 
@@ -1656,13 +4341,31 @@ Határozzuk meg a $z = -8 + 8\sqrt{3}i$ komplex szám összes harmadik gyökét!
 
 **Megoldás.**
 
-$|z| = \sqrt{64 + 192} = 16$, $\cos\varphi = -\frac12$, $\sin\varphi = \frac{\sqrt3}{2}$, így $\varphi = 120^\circ$: $z = 16(\cos 120^\circ + i\sin 120^\circ)$. A harmadik gyökök ($\sqrt[3]{16} = 2\sqrt[3]2$):
-$$w_k = 2\sqrt[3]2\left(\cos(40^\circ + k \cdot 120^\circ) + i\sin(40^\circ + k\cdot 120^\circ)\right), \quad k = 0, 1, 2,$$
-azaz a szögek $40^\circ$, $160^\circ$, $280^\circ$.
+1. **Hozzuk $z = -8 + 8\sqrt{3}i$-t trigonometrikus alakra:**
+   - Abszolút értéke:
+     $$r = |z| = \sqrt{(-8)^2 + (8\sqrt{3})^2} = \sqrt{64 + 64 \cdot 3} = \sqrt{64 \cdot 4} = 8 \cdot 2 = 16.$$
+   - Argumentuma ($\varphi$):
+     $$\cos\varphi = \frac{-8}{16} = -\frac{1}{2}, \qquad \sin\varphi = \frac{8\sqrt{3}}{16} = \frac{\sqrt{3}}{2}.$$
+     Mivel $\cos\varphi < 0$ és $\sin\varphi > 0$, a pont a II. síknegyedben van, így $\varphi = 120^\circ = \frac{2\pi}{3}$.
+   Tehát:
+   $$z = 16(\cos 120^\circ + i\sin 120^\circ) = 16\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right).$$
+
+2. **A harmadik gyökök meghatározása ($n = 3$):**
+   - A gyökök közös abszolút értéke: $\sqrt[3]{16} = \sqrt[3]{8 \cdot 2} = 2\sqrt[3]{2}$.
+   - A szögek: $\varphi_k = \frac{120^\circ + k \cdot 360^\circ}{3} = 40^\circ + k \cdot 120^\circ$ ($k = 0, 1, 2$), radiánban $\frac{2\pi}{9} + k \frac{2\pi}{3}$.
+
+   Így a három gyök trigonometrikus alakban:
+   - $w_0 = \mathbf{2\sqrt[3]{2}(\cos 40^\circ + i\sin 40^\circ)} = 2\sqrt[3]{2}\left(\cos\frac{2\pi}{9} + i\sin\frac{2\pi}{9}\right)$,
+   - $w_1 = \mathbf{2\sqrt[3]{2}(\cos 160^\circ + i\sin 160^\circ)} = 2\sqrt[3]{2}\left(\cos\frac{8\pi}{9} + i\sin\frac{8\pi}{9}\right)$,
+   - $w_2 = \mathbf{2\sqrt[3]{2}(\cos 280^\circ + i\sin 280^\circ)} = 2\sqrt[3]{2}\left(\cos\frac{14\pi}{9} + i\sin\frac{14\pi}{9}\right)$.
 
 ::: elmelet
-**Elméleti háttér — gyökök trigonometrikus alakban.** Előbb trigonometrikus alakra hozzuk a számot ($r = |z|$, $\varphi$ a $\cos\varphi = \frac ar$, $\sin\varphi = \frac br$ egyenletekből — mindkettőt figyelembe véve, hogy a helyes síknegyedet kapjuk), majd a gyökvonás képletét alkalmazzuk: az abszolút érték valós $n$-edik gyöke, a szögek $\frac{\varphi + 2k\pi}{n}$.
+**Elméleti háttér — az $x^3 = z$ egyenlet és a casus irreducibilis.**
+
+Érdekesség: ha egy valós együtthatós harmadfokú egyenletet (Cardano-képlettel) oldunk meg és mindhárom gyöke valós, akkor a képletben pontosan egy ilyen nem valós komplex szám harmadik gyöke jelenik meg (mint a $\sqrt[3]{-8 + 8\sqrt{3}i}$), amelynek szöge ($40^\circ$, azaz $\frac{2\pi}{9}$) nem fejezhető ki racionális négyzetgyökökkel — ez a híres *casus irreducibilis*, amely először kényszerítette ki a komplex számok használatát a valós algebrai problémákban!
 :::
+
+---
 
 ## 20. feladat
 
@@ -1670,17 +4373,40 @@ Legyen $k$ egy pozitív egész szám, és $\varepsilon = \cos(\frac{2\pi i}{k}) 
 
 **Megoldás.**
 
-(A lapon szereplő képletben elírás van; a szándékolt definíció $\varepsilon = \cos\frac{2\pi}{k} + i\sin\frac{2\pi}{k}$, a primitív $k$-adik egységgyök.)
+*(Megjegyzés: a feladat szövegében nyomdahiba szerepel: a helyes definíció a szokásos primitív $k$-adik egységgyök, azaz $\varepsilon = \cos\frac{2\pi}{k} + i\sin\frac{2\pi}{k}$, ahol az $i$ képzetes egység a $\sin$ előtt áll, nem a szögben.)*
 
-A Moivre-formula szerint $\varepsilon^n = \cos\frac{2\pi n}{k} + i\sin\frac{2\pi n}{k}$, és $\varepsilon^n = 1 \iff k \mid n$.
+Először számoljuk ki $\varepsilon^n$-t a Moivre-formula segítségével:
+$$\varepsilon^n = \cos\frac{2\pi n}{k} + i\sin\frac{2\pi n}{k}.$$
+Mikor egyenlő $\varepsilon^n$ az $1$-gyel? A szög pontosan akkor egész számú többszöröse $2\pi$-nek, ha $\frac{n}{k} \in \mathbb{Z}$, vagyis:
+$$\varepsilon^n = 1 \iff k \mid n.$$
+*(Továbbá minden $n \in \mathbb{Z}$-re $(\varepsilon^n)^k = \varepsilon^{nk} = \cos(2\pi n) + i\sin(2\pi n) = 1$.)*
 
-- Ha $k \mid n$: minden tag $\varepsilon^{jn} = (\varepsilon^n)^j = 1$, így $S = k$.
-- Ha $k \nmid n$: $q = \varepsilon^n \neq 1$, de $q^k = (\varepsilon^k)^n = 1$. A mértani összeg képlete szerint
-$$S = \sum_{j=0}^{k-1} q^j = \frac{q^k - 1}{q - 1} = 0. \qquad \blacksquare$$
+Írjuk át az összeget a $q = \varepsilon^n$ jelöléssel:
+$$S = \sum_{j=0}^{k-1} \varepsilon^{jn} = \sum_{j=0}^{k-1} (\varepsilon^n)^j = \sum_{j=0}^{k-1} q^j = 1 + q + q^2 + \dots + q^{k-1}.$$
+
+Vizsgáljuk meg a két esetet:
+1. **Ha $k \mid n$:**
+   Ekkor $q = \varepsilon^n = 1$, így az összeg minden egyes tagja $1^j = 1$:
+   $$S = \underbrace{1 + 1 + \dots + 1}_{k\text{ db}} = \mathbf{k}.$$
+
+2. **Ha $k \nmid n$:**
+   Ekkor $q = \varepsilon^n \neq 1$, viszont $q^k = 1$. Mivel $q \neq 1$, a mértani sorozat részletösszegének képlete ($q - 1 \neq 0$!) alkalmazható:
+   $$S = \sum_{j=0}^{k-1} q^j = \frac{q^k - 1}{q - 1} = \frac{1 - 1}{q - 1} = \mathbf{0}. \qquad \blacksquare$$
+
+*(Alternatíva a 2. esethez eltolással: mivel $qS = q + q^2 + \dots + q^k = S - 1 + q^k = S$, ezért $(q - 1)S = 0$, és mivel $q \neq 1$, csak $S = 0$ lehet!)*
 
 ::: elmelet
-**Elméleti háttér — egységgyökök összege.** $\varepsilon = \cos\frac{2\pi}{k} + i\sin\frac{2\pi}{k}$ **primitív** $k$-adik egységgyök: $\varepsilon^n = 1 \iff k \mid n$. Az $S$ összeg egy mértani sor $q = \varepsilon^n$ hányadossal; ha $q \ne 1$, akkor $q^k = 1$ miatt a $\frac{q^k - 1}{q - 1}$ képlet $0$-t ad. Ez a **diszkrét Fourier-transzformáció** és a „gyökszűrő” technika alapja (pl. minden $k$-adik binomiális együttható összegének kiszámítása).
+**Elméleti háttér — az egységgyökök ortogonalitása és a gyökszűrő (multiszekció).**
+
+Ez az egyszerű összegképlet a kombinatorika, a számelmélet és a jelfeldolgozás egyik legfontosabb alapköve:
+1. **Karakter-ortogonalitás ($\mathbb{Z}_k$-n):** Ha $k \mid (a - b)$, akkor $\sum_{j=0}^{k-1} \varepsilon^{j(a-b)} = k$, különben $0$ — ez a **diszkrét Fourier-transzformáció (DFT)** invertálási alapja!
+2. **Gyökszűrő (egy polinom vagy sorozat minden $k$-adik együtthatójának kiemelése):**
+   Ha $P(x) = \sum_{n=0}^N c_n x^n$ polinom, akkor:
+   $$\frac{1}{k}\sum_{j=0}^{k-1} P(\varepsilon^j x) = \sum_{n=0}^N c_n x^n \left(\frac{1}{k}\sum_{j=0}^{k-1} \varepsilon^{jn}\right) = \sum_{k \mid n} c_n x^n!$$
+   Például $P(x) = (1 + x)^n$-re alkalmazva $x = 1$-ben pontosan megkapjuk a $\sum_{k \mid m} \binom{n}{m}$ összeget (a 3. feladatsor 1. feladatának 16. példája pontosan ennek a $k = 2$, $\varepsilon = -1$ esete volt!).
 :::
+
+---
 
 ## 21. feladat
 
@@ -1689,17 +4415,37 @@ $$S_n = \sum_{k=0}^{n} \binom{n}{k} \cos(kx), \quad \text{illetve} \quad T_n = \
 
 **Megoldás.**
 
-Legyen $w = \cos x + i\sin x$. A Moivre-formula szerint $w^k = \cos kx + i\sin kx$, így a binomiális tétellel
-$$S_n + iT_n = \sum_{k=0}^n\binom nk w^k = (1 + w)^n.$$
-Mivel $1 + w = 1 + \cos x + i\sin x = 2\cos\frac x2\left(\cos\frac x2 + i\sin\frac x2\right)$ (ld. 12. feladat), ezért
-$$(1 + w)^n = 2^n\cos^n\frac x2\left(\cos\frac{nx}{2} + i\sin\frac{nx}{2}\right).$$
-($S_n$ és $T_n$ valós, így a valós és képzetes részek összevetésével:)
-$$S_n = 2^n\cos^n\frac x2\,\cos\frac{nx}{2}, \qquad T_n = 2^n\cos^n\frac x2\,\sin\frac{nx}{2}.$$
-(Ez az azonosság minden $x$-re érvényes, $\cos\frac x2$ előjelétől függetlenül.)
+1. **A két valós összeg egyesítése egyetlen komplex összegbe:**
+   Képezzük a $S_n + i T_n$ komplex összeget! Mivel a binomiális együtthatók valósak:
+   $$S_n + i T_n = \sum_{k=0}^n \binom{n}{k} \cos(kx) + i \sum_{k=0}^n \binom{n}{k} \sin(kx) = \sum_{k=0}^n \binom{n}{k} \big(\cos(kx) + i\sin(kx)\big).$$
+   Legyen $w = \cos x + i\sin x$. A Moivre-formula szerint minden $k \ge 0$-ra $w^k = \cos(kx) + i\sin(kx)$. Helyettesítsük be és alkalmazzuk a binomiális tételt:
+   $$S_n + i T_n = \sum_{k=0}^n \binom{n}{k} w^k \cdot 1^{n-k} = (1 + w)^n.$$
+
+2. **Az $1 + w$ alap átírása félszög-képletekkel:**
+   Használjuk az $1 + \cos x = 2\cos^2\frac{x}{2}$ és $\sin x = 2\sin\frac{x}{2}\cos\frac{x}{2}$ azonosságokat:
+   $$1 + w = (1 + \cos x) + i\sin x = 2\cos^2\frac{x}{2} + 2i\sin\frac{x}{2}\cos\frac{x}{2} = 2\cos\frac{x}{2}\left(\cos\frac{x}{2} + i\sin\frac{x}{2}\right).$$
+
+3. **Hatványozás a Moivre-formulával:**
+   Emeljük $n$-edik hatványra! Figyeljük meg, hogy a kiemelt $2\cos\frac{x}{2}$ valós szám (akkor is igaz rá a $(r z)^n = r^n z^n$ azonosság, ha $\cos\frac{x}{2} < 0$, és $n = 0$-ra vagy $\cos\frac{x}{2} = 0$-ra is, ha $n \ge 1$!):
+   $$S_n + i T_n = (1 + w)^n = \left(2\cos\frac{x}{2}\right)^n \left(\cos\frac{x}{2} + i\sin\frac{x}{2}\right)^n = 2^n \cos^n\frac{x}{2} \left(\cos\frac{nx}{2} + i\sin\frac{nx}{2}\right).$$
+
+4. **A valós és képzetes részek szétválasztása:**
+   Mivel $S_n, T_n, 2^n \cos^n\frac{x}{2}, \cos\frac{nx}{2}, \sin\frac{nx}{2}$ mind valós számok, a valós és képzetes részek összevetésével azonnal megkapjuk mindkét zárt alakot:
+   $$\mathbf{S_n = 2^n \cos^n\frac{x}{2}\, \cos\frac{nx}{2}}, \qquad \mathbf{T_n = 2^n \cos^n\frac{x}{2}\, \sin\frac{nx}{2}}.$$
+
+*Ellenőrzés speciális esetekre:*
+- $x = 0$-ra: $S_n = \sum \binom{n}{k} = 2^n \cdot 1^n \cdot 1 = 2^n$, $T_n = 0$. ✓
+- $x = \pi$-re: $S_n = \sum (-1)^k \binom{n}{k} = 0$ ($n \ge 1$), képletünk: $2^n \cos^n\frac{\pi}{2} \cdots = 0$. ✓
+- $n = 1$-re: $S_1 = 1 + \cos x = 2\cos^2\frac{x}{2}$, $T_1 = \sin x = 2\cos\frac{x}{2}\sin\frac{x}{2}$. ✓
 
 ::: elmelet
-**Elméleti háttér — valós trigonometrikus összegek komplex úton.** Egy $\sum c_k\cos kx$ összeget egy komplex összeg valós részeként írunk fel ($\cos kx = \operatorname{Re} e^{ikx}$, Moivre szerint $w^k$), a komplex összeget zárt alakra hozzuk (itt binomiális tétellel $(1 + w)^n$), majd visszatérünk a valós és képzetes részekre. A $\sin$-os összeg ugyanannak a komplex kifejezésnek a képzetes része — egy számolás mindkettőt megadja.
+**Elméleti háttér — az „emeljük fel a valós összeget $\mathbb{C}$-be” technika.**
+
+A $\sum c_k \cos(kx)$ és $\sum c_k \sin(kx)$ típusú trigonometrikus összegek valós számolással (addíciós tételekkel) gyakran rendkívül bonyolultak. Ha azonban $\cos(kx) + i\sin(kx) = e^{ikx} = w^k$-ként a komplex síkba emeljük őket, **mértani sorozatokká, binomiális összegekké vagy hatványsorokká** válnak!
+- Például ugyanezzel a módszerrel egy lépésben kijön a $\sum_{k=0}^n \cos(kx)$ és $\sum_{k=0}^n \sin(kx)$ (Dirichlet-mag) zárt alakja is: $\sum_{k=0}^n w^k = \frac{w^{n+1} - 1}{w - 1}$!
 :::
+
+---
 
 ## 22. feladat
 
@@ -1707,22 +4453,74 @@ Rajzoljuk le a komplex síkon a következő halmazokat: $\{z : \operatorname{Im}
 
 **Megoldás.**
 
-Legyen $z = x + yi$.
+Írjuk minden $z \in \mathbb{C}$ pontot a derékszögű $(x, y)$ koordinátákkal: $z = x + yi$ ($x, y \in \mathbb{R}$, tehát $x = \operatorname{Re} z$ a vízszintes tengely, $y = \operatorname{Im} z$ a függőleges tengely).
 
-1. $\operatorname{Im}(z - 2 + i) = y + 1 \ge 1 \iff y \ge 0$: **a zárt felső félsík.**
-2. $\operatorname{Re}(z - 2i) = x$, $\operatorname{Im}(z + 1) = y$: $x \le y$, **az $y = x$ egyenes és a felette lévő zárt félsík.**
-3. $|z - (-2 + 3i)| < 2$: **nyílt körlap**, középpont $-2 + 3i$, sugár $2$.
-4. $|z - (1 + i)| = |z - (-3 - i)|$: az $1 + i$ és $-3 - i$ pontokat összekötő szakasz **felezőmerőlegese**. Négyzetre emelve: $(x - 1)^2 + (y - 1)^2 = (x + 3)^2 + (y + 1)^2 \iff y = -2x - 2$.
-5. $z - \overline z = 2yi = 4i \iff y = 2$: **vízszintes egyenes.**
-6. $z\overline z - 2\operatorname{Re} z = x^2 + y^2 - 2x = 0 \iff (x - 1)^2 + y^2 = 1$: **kör**, középpont $1$, sugár $1$.
-7. $\frac1z = 2\overline z \iff 2z\overline z = 1 \iff |z| = \frac{1}{\sqrt2}$ ($z \neq 0$): **origó középpontú, $\frac{1}{\sqrt2}$ sugarú kör.**
-8. $z \neq -i$ esetén
-$$\frac{z - i}{z + i} = \frac{(z - i)(\overline z - i)}{|z + i|^2} = \frac{x^2 + y^2 - 1 - 2xi}{|z + i|^2},$$
-ennek képzetes része pontosan akkor $0$, ha $x = 0$: **a képzetes tengely, a $-i$ pont kivételével.**
+1. **$\{z : \operatorname{Im}(z - 2 + i) \ge 1\}$:**
+   $z - 2 + i = (x - 2) + (y + 1)i$, így $\operatorname{Im}(z - 2 + i) = y + 1$.
+   A feltétel: $y + 1 \ge 1 \iff \mathbf{y \ge 0}$.
+   - **Geometriai alakzat (rajz leírása):** A **zárt felső félsík** — vagyis a valós ($x$) tengely (folytonos vonallal, mert megengedett az egyenlőség) és a felette lévő teljes tartomány.
+
+2. **$\{z : \operatorname{Re}(z - 2i) \le \operatorname{Im}(z + 1)\}$:**
+   $z - 2i = x + (y - 2)i \implies \operatorname{Re}(z - 2i) = x$, és $z + 1 = (x + 1) + yi \implies \operatorname{Im}(z + 1) = y$.
+   A feltétel: $x \le y \iff \mathbf{y \ge x}$.
+   - **Geometriai alakzat:** Az **$y = x$ egyenes** (a $45^\circ$-os első-harmadik negyedes szögfelező, folytonos határvonallal) és a **felette (tőle balra felfelé) elhelyezkedő zárt félsík**.
+
+3. **$\{z : |z + 2 - 3i| < 2\}$:**
+   Írjuk át távolság alakba: $|z - (-2 + 3i)| < 2$. Mivel $|z - z_0|$ a $z$ és $z_0$ pontok euklideszi távolsága a komplex síkon, a feltétel pontosan azokból a pontokból áll, amelyek távolsága a $(-2, 3)$ ponttól szigorúan kisebb $2$-nél:
+   $$(x + 2)^2 + (y - 3)^2 < 4.$$
+   - **Geometriai alakzat:** **Nyílt körlap**, középpontja a $-2 + 3i$, azaz **$(-2, 3)$** pont, sugara **$R = 2$** (a határkörvonalat **szaggatott vonallal** rajzoljuk, mert a $< 2$ miatt a körvonal pontjai nem tartoznak bele).
+
+4. **$\{z : |z - 1 - i| = |z + 3 + i|\}$:**
+   Írjuk át két ponttól mért távolság egyenlőségének alakjára:
+   $$|z - (1 + i)| = |z - (-3 - i)|.$$
+   Azon pontok mértani helye a síkon, amelyek egyenlő távolságra vannak az $A(1, 1)$ és a $B(-3, -1)$ pontoktól, pontosan az **$AB$ szakasz felezőmerőlegese**!
+   Számoljuk ki az egyenletét koordinátákkal is:
+   $$(x - 1)^2 + (y - 1)^2 = (x + 3)^2 + (y + 1)^2$$
+   $$x^2 - 2x + 1 + y^2 - 2y + 1 = x^2 + 6x + 9 + y^2 + 2y + 1 \iff 8x + 4y + 8 = 0 \iff \mathbf{y = -2x - 2}.$$
+   - **Geometriai alakzat:** Az **$y = -2x - 2$ egyenes**, amely átmegy az $AB$ szakasz $F(-1, 0)$ felezőpontján és a $(0, -2)$ ponton, meredeksége $-2$ (merőleges az $AB$ szakaszra, amelynek meredeksége $\frac{1 - (-1)}{1 - (-3)} = \frac{1}{2}$).
+
+5. **$\{z : z - \overline{z} = 4i\}$:**
+   Mivel $z - \overline{z} = (x + yi) - (x - yi) = 2yi$, az egyenlet:
+   $$2yi = 4i \iff \mathbf{y = 2}$$
+   ($x \in \mathbb{R}$ tetszőleges).
+   - **Geometriai alakzat:** A valós tengellyel párhuzamos **vízszintes egyenes** az $y = 2$ magasságban (átmegy a $(0, 2)$, azaz $2i$ ponton).
+
+6. **$\{z : z\overline{z} - 2\operatorname{Re}(z) = 0\}$:**
+   Helyettesítsük be $z\overline{z} = x^2 + y^2$ és $\operatorname{Re}(z) = x$-et:
+   $$x^2 + y^2 - 2x = 0.$$
+   Alakítsuk teljes négyzetté $x$-re:
+   $$(x^2 - 2x + 1) + y^2 = 1 \iff \mathbf{(x - 1)^2 + y^2 = 1}.$$
+   - **Geometriai alakzat:** **Körvonal** (csak a határ!), középpontja a **$1 + 0i = (1, 0)$** pont, sugara **$R = 1$** (átmegy az origón, $(2, 0)$-n, $(1, 1)$-en és $(1, -1)$-en).
+
+7. **$\{z : 1/z = 2\overline{z}\}$:**
+   Először figyeljünk az értelmezési tartományra: a nevező miatt $z \neq 0$! Szorozzuk meg az egyenletet $z$-vel:
+   $$1 = 2 z \overline{z} = 2 |z|^2 \iff |z|^2 = \frac{1}{2} \iff \mathbf{|z| = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}}.$$
+   *(Mivel $|z| > 0$, a $z \neq 0$ feltétel automatikusan teljesül.)*
+   - **Geometriai alakzat:** **Origó középpontú körvonal**, sugara **$R = \frac{1}{\sqrt{2}} \approx 0{,}707$** (egyenlete $x^2 + y^2 = \frac{1}{2}$).
+
+8. **$\{z \in \mathbb{C} : \operatorname{Im}((z - i)/(z + i)) = 0\}$:**
+   Itt a nevező miatt kikötjük, hogy $z \neq -i$ (azaz $(x, y) \neq (0, -1)$).
+   Bővítsük a törtet a nevező konjugáltjával, $\overline{z + i} = \overline{z} - i$-vel:
+   $$\frac{z - i}{z + i} = \frac{(z - i)(\overline{z} - i)}{|z + i|^2} = \frac{z\overline{z} - i(z + \overline{z}) + i^2}{|z + i|^2} = \frac{(x^2 + y^2 - 1) - 2x\,i}{x^2 + (y + 1)^2}.$$
+   Ennek a komplex számnak a képzetes része:
+   $$\operatorname{Im}\left(\frac{z - i}{z + i}\right) = \frac{-2x}{x^2 + (y + 1)^2}.$$
+   Egy tört akkor nulla, ha a számlálója $0$ (és a nevező nem $0$): $-2x = 0 \iff \mathbf{x = 0}$ (és $z \neq -i$).
+   - **Geometriai alakzat:** A teljes **képzetes (függőleges) tengely, kivéve a $-i = (0, -1)$ pontot** (a $-i$ helyén kis üres karikát rajzolunk!).
+   *(Geometriai ellenőrzés: $\operatorname{Im} w = 0$ azt jelenti, hogy $w = \frac{z - i}{z + i} \in \mathbb{R}$, vagyis a $z$-től $i$-be és $-i$-be mutató vektorok iránya megegyezik vagy ellentétes — ez pontosan akkor történik meg, ha $z$ rajta van az $i$ és $-i$ pontokon átmenő egyenesen, azaz a képzetes tengelyen, és $z \neq -i$!)*
 
 ::: elmelet
-**Elméleti háttér — komplex síkbeli halmazok.** $|z - a|$ a $z$ és $a$ pontok **távolsága**; így $|z - a| < r$ nyílt körlap, $|z - a| = |z - b|$ felezőmerőleges. $\operatorname{Re}$, $\operatorname{Im}$ feltételek egyenesek, félsíkok. Bonyolultabb feltételeknél $z = x + yi$ helyettesítéssel valós egyenletet (egyenlőtlenséget) kapunk, amit a koordinátageometriából ismerünk fel (kör, egyenes). A hányados képzetes részéhez a nevező konjugáltjával bővítünk.
+**Elméleti háttér — a komplex síkbeli mértani helyek szótára.**
+
+| Komplex feltétel | Geometriai jelentés |
+|:---|:---|
+| $|z - z_0| = R$ ($< R$, $\le R$) | $z_0$ középpontú, $R$ sugarú kör (nyílt / zárt körlap) |
+| $|z - z_1| = |z - z_2|$ | A $z_1$ és $z_2$ pontokat összekötő szakasz felezőmerőlegese |
+| $z\overline{z} + \overline{a}z + a\overline{z} + c = 0$ ($c \in \mathbb{R}$) | Kör (ha $|a|^2 > c$): $|z + a|^2 = |a|^2 - c$ |
+| $\operatorname{Im}\left(\frac{z - a}{z - b}\right) = 0$ ($a \neq b$) | Az $a$-n és $b$-n átmenő egyenes, $b$ kivételével |
+| $\operatorname{Re}\left(\frac{z - a}{z - b}\right) = 0$ ($a \neq b$) | Az $ab$ átmérőjű Thalesz-kör, $b$ kivételével |
 :::
+
+---
 
 ## 23. feladat
 
@@ -1730,13 +4528,54 @@ A sík mely geometriai transzformációinak felelnek meg a komplex számok halma
 
 **Megoldás.**
 
-- $z \mapsto -2z + 1 - i$: középpontos hasonlóság $-2$ aránnyal (azaz $180^\circ$-os forgatás és kétszeres nagyítás), majd eltolás az $(1, -1)$ vektorral. Fixpontja $z = -2z + 1 - i$, azaz $z_0 = \frac{1 - i}{3}$; a leképezés tehát **$z_0$ középpontú, $-2$ arányú középpontos hasonlóság**: $z - z_0 \mapsto -2(z - z_0)$.
-- $z \mapsto (1 - i\sqrt3)z$: mivel $1 - i\sqrt3 = 2(\cos(-60^\circ) + i\sin(-60^\circ))$, ez **origó körüli $-60^\circ$-os (óramutató járásával egyező) forgatás és kétszeres nagyítás** (forgatva nyújtás).
-- $z \mapsto \frac{1}{\overline z} = \frac{z}{|z|^2}$ ($z \neq 0$): a kép ugyanazon az origóból induló félegyenesen van, $\frac{1}{|z|}$ távolságra: **inverzió az egységkörre.**
+### 1. $f_1(z) = -2z + 1 - i$
+
+Keressük meg a leképezés **fixpontját** ($z_0 = f_1(z_0)$):
+$$z_0 = -2z_0 + 1 - i \iff 3z_0 = 1 - i \iff z_0 = \frac{1 - i}{3} = \frac{1}{3} - \frac{1}{3}i.$$
+Vonjuk ki a $z_0 = -2z_0 + 1 - i$ egyenletet az $f_1(z) = -2z + 1 - i$ formulából:
+$$f_1(z) - z_0 = -2(z - z_0).$$
+Mivel a szorzó $-2 = 2(\cos 180^\circ + i\sin 180^\circ)$:
+- **Egyetlen transzformációként:** **Középpontos hasonlóság** a **$z_0 = \frac{1 - i}{3}$** (azaz $\left(\frac{1}{3}, -\frac{1}{3}\right)$) középpontra, **$\lambda = -2$ aránnyal** (ami $z_0$ körüli $180^\circ$-os forgatás — középpontos tükrözés — és $2$-szeres nagyítás).
+- **Kompozícióként (ha az origóból indulunk):** Origó körüli $180^\circ$-os forgatás ($z \mapsto -z$), majd $2$-szeres nagyítás az origóból ($z \mapsto 2z$), végül eltolás az $1 - i = (1, -1)$ vektorral.
+
+---
+
+### 2. $f_2(z) = (1 - i\sqrt{3})z$
+
+Írjuk fel az $a = 1 - i\sqrt{3}$ szorzót trigonometrikus alakban!
+- Abszolút értéke: $|a| = \sqrt{1^2 + (-\sqrt{3})^2} = \sqrt{1 + 3} = 2$.
+- Argumentuma: $\cos\varphi = \frac{1}{2}$, $\sin\varphi = -\frac{\sqrt{3}}{2}$ (IV. síknegyed) $\implies \varphi = -60^\circ$ (vagy $300^\circ$).
+
+Mivel a komplex szorzásnál a sugarak szorzódnak és a szögek összeadódnak:
+- minden $z$ pont távolsága az origótól **$2$-szeresére** nő,
+- minden $z$ helyvektora az origó körül **$-60^\circ$-kal** (azaz az óramutató járásával megegyezően $60^\circ$-kal, vagy pozitív irányban $300^\circ$-kal) elfordul.
+
+Tehát a leképezés: **origó középpontú forgatva nyújtás**, **$-60^\circ$-os forgatási szöggel** és **$2$-szeres nagyítási aránnyal**.
+
+---
+
+### 3. $f_3(z) = \dfrac{1}{\overline{z}}$ ($z \neq 0$)
+
+Bővítsük a törtet $z$-vel:
+$$f_3(z) = \frac{1}{\overline{z}} = \frac{z}{z \overline{z}} = \frac{z}{|z|^2} = \frac{1}{|z|} \cdot \frac{z}{|z|}.$$
+Elemezzük a képvektor irányát és hosszát ($z = r(\cos\varphi + i\sin\varphi)$ esetén):
+- **Iránya:** A $\frac{1}{|z|^2}$ szorzó pozitív valós szám, így $f_3(z)$ pontosan **ugyanazon az origóból induló félegyenesen** fekszik, mint $z$ ($\arg f_3(z) = -\arg\overline{z} = \arg z$)!
+- **Távolsága az origótól:** $|f_3(z)| = \frac{1}{|z|}$, tehát az origótól mért távolságok szorzata $1$: $|z| \cdot |f_3(z)| = 1$.
+
+Tehát a leképezés a **geometriai inverzió az egységkörre** (az origó középpontú, $1$ sugarú körre vonatkozó körinverzió)!
+*(Megjegyzés: ha egy ábra szimmetriáját vizsgáljuk, $z \mapsto 1/z$ az egységkörre való inverzió **és** a valós tengelyre való tükrözés kompozíciója lenne; itt a konjugált még egy valós tengelyre tükrözést hozzátesz, így a kettő kiejti egymást, és a tiszta körinverziót kapjuk!)*
 
 ::: elmelet
-**Elméleti háttér — komplex leképezések geometriai jelentése.** $z \mapsto az + b$ ($a \ne 0$) **hasonlósági transzformáció**: $|a|$ arányú nyújtás, $\arg a$ szögű forgatás és eltolás; ha $a \ne 1$, van fixpontja, és körülötte forgatva nyújtás. $z \mapsto \overline z$ tükrözés a valós tengelyre. $z \mapsto \frac{1}{\overline z} = \frac{z}{|z|^2}$ az egységkörre vonatkozó **inverzió**: a pontot a saját félegyenesén $\frac{1}{|z|}$ távolságra viszi.
+**Elméleti háttér — az affin hasonlóságok és a Möbius-transzformációk alapjai.**
+
+1. **Irányítástartó hasonlóságok:** A sík *minden* irányítástartó hasonlósági transzformációja pontosan $z \mapsto az + b$ ($a, b \in \mathbb{C}$, $a \neq 0$) alakú!
+   - Ha $a = 1$: eltolás a $b$ vektorral.
+   - Ha $a \neq 1$: mindig van egyetlen fixpontja ($z_0 = \frac{b}{1 - a}$), amely körül $|a|$ arányú nyújtás és $\arg a$ szögű forgatás történik.
+2. **Irányításváltó hasonlóságok:** Minden irányításváltó hasonlóság $z \mapsto a\overline{z} + b$ ($a \neq 0$) alakú (tükrözés + forgatva nyújtás / csúszva tükrözés).
+3. **Möbius-transzformációk és inverzió:** A $z \mapsto \frac{az + b}{cz + d}$ ($ad - bc \neq 0$) törtracionális leképezések (és a $\overline{z}$-s körinverziók) kör- és egyenestartók (az egyeneseket végtelen sugarú köröknek tekintve), valamint szögtartók!
 :::
+
+---
 
 ## 24. feladat
 
@@ -1744,17 +4583,51 @@ Igazoljuk, hogy egy paralelogramma oldalai hosszának négyzetösszege ugyanaz, 
 
 **Megoldás.**
 
-Legyen a paralelogramma négy csúcsa $0$, $u$, $v$, $u + v$ (komplex számok). Az oldalak hossza $|u|$ és $|v|$ (mindkettő kétszer), az átlóké $|u + v|$ és $|u - v|$. A megfelelő komplex azonosság:
-$$|u + v|^2 + |u - v|^2 = 2|u|^2 + 2|v|^2.$$
-*Bizonyítás:* $|w|^2 = w\overline w$ felhasználásával
-$$|u \pm v|^2 = (u \pm v)(\overline u \pm \overline v) = |u|^2 + |v|^2 \pm (u\overline v + \overline u v),$$
-és a két egyenlőséget összeadva a vegyes tagok kiesnek. $\blacksquare$
+### 1. Geometriai felállítás a komplex síkon
+
+Toljuk el a paralelogrammát úgy, hogy egyik csúcsa az origóba ($0$) essen (az eltolás nem változtatja az oldalak és átlók hosszát). Jelölje a $0$-ból induló két szomszédos oldalát alkotó vektorokhoz tartozó komplex számokat $u \in \mathbb{C}$ és $v \in \mathbb{C}$.
+Ekkor a paralelogramma négy csúcsa a komplex síkon:
+$$0, \qquad u, \qquad v, \qquad u + v.$$
+- A négy oldal hossza: $|u|$, $|v|$, $|u|$, $|v|$, így az **oldalak hosszának négyzetösszege**:
+  $$|u|^2 + |v|^2 + |u|^2 + |v|^2 = 2|u|^2 + 2|v|^2.$$
+- A két átló a $0$-t az $(u + v)$-vel, illetve a $v$-t az $u$-val összekötő szakasz; ezek hossza $|u + v|$, illetve $|u - v|$. Így az **átlók hosszának négyzetösszege**:
+  $$|u + v|^2 + |u - v|^2.$$
+
+### 2. A komplex azonosság megfogalmazása és bizonyítása
+
+**A megfelelő komplex azonosság (paralelogramma-szabály):** *Tetszőleges $u, v \in \mathbb{C}$ komplex számokra:*
+$$|u + v|^2 + |u - v|^2 = 2\big(|u|^2 + |v|^2\big).$$
+
+**Bizonyítás:**
+Használjuk a $|w|^2 = w \overline{w}$ alapazonosságot és a konjugálás additivitását ($\overline{u \pm v} = \overline{u} \pm \overline{v}$):
+$$\begin{aligned}
+|u + v|^2 &= (u + v)\overline{(u + v)} = (u + v)(\overline{u} + \overline{v}) = u\overline{u} + u\overline{v} + v\overline{u} + v\overline{v} = |u|^2 + |v|^2 + (u\overline{v} + \overline{u}v), \\
+|u - v|^2 &= (u - v)\overline{(u - v)} = (u - v)(\overline{u} - \overline{v}) = u\overline{u} - u\overline{v} - v\overline{u} + v\overline{v} = |u|^2 + |v|^2 - (u\overline{v} + \overline{u}v).
+\end{aligned}$$
+Adjuk össze a két egyenletet! A vegyes $(u\overline{v} + \overline{u}v)$ (azaz $2\operatorname{Re}(u\overline{v})$) tagok ellentétes előjelűek, így **kiejtik egymást**:
+$$|u + v|^2 + |u - v|^2 = \big(|u|^2 + |v|^2\big) + \big(|u|^2 + |v|^2\big) = 2|u|^2 + 2|v|^2. \qquad \blacksquare$$
+
+*(Geometriai értelmezés a koszinusztétellel: az egyik átló négyzetére $|u+v|^2 = |u|^2 + |v|^2 + 2|u||v|\cos\gamma$, a másikra $|u-v|^2 = |u|^2 + |v|^2 - 2|u||v|\cos\gamma$ teljesül — pontosan ezt láttuk komplex alakban, ahol $\operatorname{Re}(u\overline{v}) = |u||v|\cos\gamma$!)*
 
 ::: elmelet
-**Elméleti háttér — $|w|^2 = w\overline w$ és a paralelogramma-szabály.** A hossznégyzetek $w\overline w$ alakban algebrai kifejezésekként kezelhetők: $|u \pm v|^2 = |u|^2 + |v|^2 \pm 2\operatorname{Re}(u\overline v)$, és összeadva a vegyes tag kiesik. A komplex számok vektorként kezelik a sík pontjait, így geometriai tételek algebrai azonosságokká válnak.
+**Elméleti háttér — a paralelogramma-azonosság mint a skaláris szorzat kritériuma (Jordan–Neumann-tétel).**
+
+1. A paralelogramma-szabály nemcsak a komplex számokra, hanem **minden belső szorzatos (skaláris szorzatos) vektortérre** (Hilbert-térre) igaz, hiszen $\|u \pm v\|^2 = \|u\|^2 + \|v\|^2 \pm 2\langle u, v \rangle$.
+2. **Neumann János és Pascual Jordan híres tétele (1935):** Ha egy normált vektortérben a norma teljesíti a $\|u + v\|^2 + \|u - v\|^2 = 2(\|u\|^2 + \|v\|^2)$ paralelogramma-azonosságot, akkor a norma **biztosan származtatható egy skaláris szorzatból** (a polarizációs azonosság segítségével: $\langle u, v \rangle = \frac{1}{4}(\|u+v\|^2 - \|u-v\|^2)$)!
+3. A komplex síkon ennek egy másik szép alkalmazása a háromszög súlyvonalának hossza ($m_c = \frac{1}{2}|u + v|$): $m_c^2 = \frac{2a^2 + 2b^2 - c^2}{4}$ azonnal következik a fenti képletből!
 :::
 
 # Algebra és számelmélet – 6. feladatsor – megoldások
+
+Alapfogalmak és tételek a feladatsorhoz:
+- **Kongruencia és műveletek:** $a \equiv b \pmod m \iff m \mid (a - b)$. A kongruencia ekvivalenciareláció, és kompatibilis az összeadással, kivonással, szorzással és hatványozással.
+- **Teljes és redukált maradékrendszer:** Egy $m$-elemű $\{r_1, \dots, r_m\}$ halmaz **teljes maradékrendszer** modulo $m$, ha elemei páronként inkongruensek modulo $m$. Egy $\varphi(m)$-elemű halmaz **redukált maradékrendszer** modulo $m$, ha minden eleme relatív prím $m$-hez, és elemei páronként inkongruensek modulo $m$.
+- **Kis Fermat-tétel és Euler–Fermat-tétel:** Ha $\operatorname{lnko}(a, m) = 1$, akkor $a^{\varphi(m)} \equiv 1 \pmod m$. Prím $m = p$ és $p \nmid a$ esetén $a^{p-1} \equiv 1 \pmod p$, illetve minden $a \in \mathbb{Z}$-re $a^p \equiv a \pmod p$.
+- **Lineáris kongruenciák és diofantoszi egyenletek:** Az $ax \equiv b \pmod m$ kongruencia (illetve az $ax + my = b$ egyenlet) pontosan akkor oldható meg, ha $d = (a, m) \mid b$; ekkor modulo $m$ pontosan $d$ darab inkongruens megoldás létezik (egy modulo $\frac{m}{d}$ osztály).
+- **Kínai maradéktétel (CRT):** Ha az $m_1, \dots, m_k$ modulusok páronként relatív prímek, akkor az $x \equiv c_i \pmod{m_i}$ ($i = 1, \dots, k$) szimultán kongruenciarendszernek létezik megoldása, és az egyértelmű modulo $M = m_1 m_2 \cdots m_k$.
+- **Primitív pitagoraszi számhármasok:** Az $a^2 + b^2 = c^2$ egyenlet $(a, b, c) = 1$ pozitív egész megoldásai (amelyekben $b$ páros) pontosan $a = u^2 - v^2$, $b = 2uv$, $c = u^2 + v^2$ alakúak, ahol $u > v > 0$, $(u, v) = 1$ és $u \not\equiv v \pmod 2$.
+
+---
 
 ## 1. feladat
 
@@ -1770,22 +4643,43 @@ Igazoljuk a kongruencia alábbi elemi tulajdonságait:
 
 **Megoldás.**
 
-Definíció szerint $a \equiv b \pmod m \iff m \mid a - b$.
+Induljunk ki a kongruencia definíciójából: $u \equiv v \pmod m \iff m \mid (u - v)$, vagyis létezik olyan $k \in \mathbb{Z}$ egész szám, hogy $u - v = km$.
 
-(1) Ha $m \mid a - b$, akkor $m \mid -(a - b) = b - a$, azaz $b \equiv a$.
+**(1) Szimmetria:**
+Ha $a \equiv b \pmod m$, akkor $m \mid a - b$, azaz $a - b = km$ valamely $k \in \mathbb{Z}$-re. Szorozzuk meg mindkét oldalt $(-1)$-gyel:
+$$b - a = -(a - b) = (-k)m.$$
+Mivel $-k \in \mathbb{Z}$, azért $m \mid b - a$, vagyis **$b \equiv a \pmod m$**.
 
-(2) Ha $m \mid a - b$ és $m \mid b - c$, akkor $m \mid (a - b) + (b - c) = a - c$, azaz $a \equiv c$.
+**(2) Tranzitivitás:**
+Ha $a \equiv b \pmod m$ és $b \equiv c \pmod m$, akkor léteznek $k_1, k_2 \in \mathbb{Z}$ úgy, hogy $a - b = k_1 m$ és $b - c = k_2 m$. Adjuk össze a két egyenlőséget (a $b$ kiesik!):
+$$a - c = (a - b) + (b - c) = k_1 m + k_2 m = (k_1 + k_2)m.$$
+Mivel $k_1 + k_2 \in \mathbb{Z}$, ezért $m \mid a - c$, vagyis **$a \equiv c \pmod m$**.
 
-(3) A lapon szereplő $a + a' \equiv b + b'$ elírás; a helyes állítás $a + b \equiv a' + b'$. (Az elírt alak nem igaz: $a = a' = 0$, $b = b' = 1$, $m = 3$ esetén $0 \not\equiv 2$.)
+**(3) Összeadás és szorzás kongruenciával:**
+*(Megjegyzés: a feladatlapban szereplő $a + a' \equiv b + b' \pmod m$ sajtóhiba; a helyes állítás **$a + b \equiv a' + b' \pmod m$**! Az elírt alak ellenpéldája: $a = a' = 0$, $b = b' = 1$, $m = 3$ esetén $0 \equiv 0$, $1 \equiv 1$, mégis $0 + 0 = 0 \not\equiv 2 = 1 + 1 \pmod 3$.)*
 
-- Összeg: $(a + b) - (a' + b') = (a - a') + (b - b')$, és mindkét tag osztható $m$-mel.
-- Szorzat: $ab - a'b' = a(b - b') + b'(a - a')$, és mindkét tag osztható $m$-mel.
+A feltételek szerint $a - a' = k_1 m$ és $b - b' = k_2 m$ ($k_1, k_2 \in \mathbb{Z}$).
+- **Összeg ($a + b \equiv a' + b' \pmod m$):**
+  $$(a + b) - (a' + b') = (a - a') + (b - b') = k_1 m + k_2 m = (k_1 + k_2)m.$$
+  Mivel $k_1 + k_2 \in \mathbb{Z}$, $m \mid (a + b) - (a' + b')$, vagyis $a + b \equiv a' + b' \pmod m$.
+- **Szorzat ($ab \equiv a'b' \pmod m$):**
+  Alkalmazzuk a „hozzáadunk és kivonunk egy vegyes tagot” ($a b'$) trükköt:
+  $$ab - a'b' = ab - ab' + ab' - a'b' = a(b - b') + b'(a - a') = a(k_2 m) + b'(k_1 m) = (a k_2 + b' k_1)m.$$
+  Mivel $a k_2 + b' k_1 \in \mathbb{Z}$, $m \mid ab - a'b'$, tehát **$ab \equiv a'b' \pmod m$**.
 
-(4) $(xa + yb) - (xa' + yb') = x(a - a') + y(b - b')$ osztható $m$-mel. $\blacksquare$
+**(4) Lineáris kombináció kongruenciával:**
+Számítsuk ki $(xa + yb) - (xa' + yb')$ különbségét, és csoportosítsuk $x$ és $y$ szerint:
+$$(xa + yb) - (xa' + yb') = x(a - a') + y(b - b') = x(k_1 m) + y(k_2 m) = (x k_1 + y k_2)m.$$
+Mivel $x, y, k_1, k_2 \in \mathbb{Z}$, ezért $x k_1 + y k_2 \in \mathbb{Z}$, tehát $m \mid (xa + yb) - (xa' + yb')$, azaz **$xa + yb \equiv xa' + yb' \pmod m$**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a kongruencia ekvivalenciareláció és kompatibilis a műveletekkel.** $a \equiv b \pmod m \iff m \mid a - b$. Reflexív, szimmetrikus, tranzitív, és **összeadással, szorzással felcserélhető** — ezért a maradékosztályokkal számolhatunk ($\mathbb Z_m$ gyűrű). A bizonyítások mind arra épülnek, hogy $m$ többszöröseinek összege és egész számszorosa is $m$ többszöröse; a szorzatnál a „hozzáadunk és elveszünk” fogás: $ab - a'b' = a(b - b') + b'(a - a')$.
+**Elméleti háttér — a maradékosztályok $\mathbb{Z}_m$ gyűrűjének jóldefiniáltsága.**
+
+1. Mivel a modulo $m$ kongruencia reflexív ($a \equiv a$), szimmetrikus (1) és tranzitív (2), ez egy **ekvivalenciareláció** $\mathbb{Z}$-n, amely az egész számokat $m$ darab páronként diszjunkt **maradékosztályra** ($\overline{0}, \overline{1}, \dots, \overline{m-1}$) bontja.
+2. A (3) tulajdonság pontosan azt bizonyítja, hogy az osztályokon értelmezett $\overline{a} + \overline{b} := \overline{a + b}$ összeadás és $\overline{a} \cdot \overline{b} := \overline{ab}$ szorzás **jóldefiniált** (nem függ attól, hogy melyik $a, b$ reprezentánst választjuk a maradékosztályból!). Így születik meg a $\mathbb{Z}_m$ maradékosztály-gyűrű.
 :::
+
+---
 
 ## 2. feladat
 
@@ -1793,15 +4687,43 @@ Adjunk meg egy-egy teljes maradékrendszert mod 7, amely (1) csupa páratlan sz�
 
 **Megoldás.**
 
-Teljes maradékrendszer mod 7: 7 szám, amelyek páronként különböző maradékot adnak (minden maradék $0, \dots, 6$ pontosan egyszer).
+Egy $7$ elemű $\{r_0, r_1, \dots, r_6\}$ számhalmaz pontosan akkor **teljes maradékrendszer modulo $7$**, ha elemei $7$-tel osztva a $0, 1, 2, 3, 4, 5, 6$ maradékok mindegyikét pontosan egyszer veszik fel (azaz páronként inkongruensek mod $7$). Mivel minden osztályból szabadon választhatunk bármilyen $r + 7k$ alakú reprezentánst, könnyen teljesíthetjük a kikötéseket:
 
-1. **Csupa páratlan:** $1, 3, 5, 7, 9, 11, 13$; maradékaik $1, 3, 5, 0, 2, 4, 6$.
-2. **Csupa negatív:** $-1, -2, -3, -4, -5, -6, -7$; maradékaik $6, 5, 4, 3, 2, 1, 0$.
-3. **Csupa prím:** $7, 29, 2, 3, 11, 5, 13$; maradékaik rendre $0, 1, 2, 3, 4, 5, 6$.
+1. **Csupa páratlan számokból álló teljes maradékrendszer mod $7$:**
+   Vegyük az első $7$ pozitív páratlan számot:
+   $$\{1,\; 3,\; 5,\; 7,\; 9,\; 11,\; 13\}.$$
+   *Ellenőrzés (maradékok mod $7$):*
+   $1 \equiv 1$, $\;3 \equiv 3$, $\;5 \equiv 5$, $\;7 \equiv 0$, $\;9 \equiv 2$, $\;11 \equiv 4$, $\;13 \equiv 6 \pmod 7$.
+   Mind a hét maradék ($0, 1, 2, 3, 4, 5, 6$) pontosan egyszer fordul elő, és minden elem páratlan! ✓
+
+2. **Csupa negatív számokból álló teljes maradékrendszer mod $7$:**
+   Vegyük az első $7$ negatív egész számot:
+   $$\{-1,\; -2,\; -3,\; -4,\; -5,\; -6,\; -7\}.$$
+   *Ellenőrzés (maradékok mod $7$):*
+   $-1 \equiv 6$, $\;-2 \equiv 5$, $\;-3 \equiv 4$, $\;-4 \equiv 3$, $\;-5 \equiv 2$, $\;-6 \equiv 1$, $\;-7 \equiv 0 \pmod 7$.
+   Mind a hét maradék egyszer szerepel, és mind negatív! ✓
+
+3. **Csupa prímszámból álló teljes maradékrendszer mod $7$:**
+   Keressünk minden $r \in \{0, 1, 2, 3, 4, 5, 6\}$ maradékosztályba egy-egy prímszámot ($7k + r$ alakban):
+   - $r = 0$: **$7$** (az egyetlen $7$-tel osztható prím!)
+   - $r = 1$: $7 + 1 = 8$ nem, $14 + 1 = 15$ nem, $21 + 1 = 22$ nem, $28 + 1 =$ **$29$** (prím!)
+   - $r = 2$: **$2$** (prím!)
+   - $r = 3$: **$3$** (prím!)
+   - $r = 4$: $4$ nem, $7 + 4 =$ **$11$** (prím!)
+   - $r = 5$: **$5$** (prím!)
+   - $r = 6$: $6$ nem, $7 + 6 =$ **$13$** (prím!)
+   Tehát egy megfelelő halmaz:
+   $$\{7,\; 29,\; 2,\; 3,\; 11,\; 5,\; 13\}.$$
+   Mind a hét szám prímszám, maradékaik mod $7$ rendre $0, 1, 2, 3, 4, 5, 6$. ✓
 
 ::: elmelet
-**Elméleti háttér — teljes maradékrendszer.** $m$ darab egész, amelyek páronként inkongruensek modulo $m$ (így minden maradékosztályból pontosan egyet tartalmaznak). Bármely osztályból tetszőleges reprezentáns választható; a feladat a reprezentánsok ügyes megválasztása (páratlan: $+7$ eltolással, negatív: $-7$-tel, prím: **Dirichlet-tétel** szerint minden $(a, 7) = 1$ osztályban van prím, a $0$ osztályban a $7$).
+**Elméleti háttér — mikor létezik adott tulajdonságú teljes maradékrendszer?**
+
+1. **Számtani sorozatok mint teljes maradékrendszerek:** Ha $a, a + d, a + 2d, \dots, a + (m-1)d$ egy $m$ tagú számtani sorozat, az pontosan akkor alkot teljes maradékrendszert modulo $m$, ha **$\operatorname{lnko}(d, m) = 1$**! Ezért adott az (1) feladatban a $d = 2$ különbségű $1, 3, \dots, 13$ sorozat automatikusan teljes maradékrendszert mod $7$ (hiszen $(2, 7) = 1$)! (Páros $m$-re viszont nem létezhet csupa páratlan teljes maradékrendszer, mert akkor egyik elem sem osztható $2$-vel, így $0 \pmod m$ hiányozna!)
+2. **Prímszámok (Dirichlet tétele):** Mivel a $\equiv 0 \pmod m$ osztályba csak akkor eshet prím, ha maga $m$ prím (egyébként $mk$ nem prím $k \ge 1$-re), csupa pozitív prímszámból álló teljes maradékrendszer modulo $m$ **pontosan akkor létezik, ha $m$ prímszám** (Dirichlet tétele pedig garantálja, hogy az összes többi osztályban végtelen sok prím található).
 :::
+
+---
 
 ## 3. feladat
 
@@ -1809,13 +4731,33 @@ Redukált maradékrendszert alkot-e a $\{7, 19, 31, 43, 55, 67, 79, 91\}$ halmaz
 
 **Megoldás.**
 
-**Nem.** A redukált maradékrendszer elemei relatív prímek a modulushoz. A $\varphi(30) = 8$ elemszám stimmel, de $55 = 5 \cdot 11$ és $(55, 30) = 5 \neq 1$.
+**Nem alkot redukált maradékrendszert modulo $30$.**
 
-(Ráadásul a maradékok sem különbözőek: mod 30 a halmaz $7, 19, 1, 13, 25, 7, 19, 1$, hiszen az elemek $12$-esével nőnek.)
+*Indoklás (a redukált maradékrendszer mindkét feltétele megvizsgálva):*
+Egy $H$ halmaz pontosan akkor alkot redukált maradékrendszert modulo $m = 30$, ha:
+1. elemszáma pontosan $\varphi(30) = \varphi(2 \cdot 3 \cdot 5) = 1 \cdot 2 \cdot 4 = 8$ (ez teljesül, $|H| = 8$);
+2. **minden eleme relatív prím $30$-hoz**;
+3. **elemei páronként inkongruensek modulo $30$**.
+
+A megadott halmaz a 2. és a 3. feltételt is megsérti (már egyetlen hiba is elég a cáfolathoz!):
+- **A relatív prímség sérül ($55$):**
+  $55 = 5 \cdot 11$, és $30 = 2 \cdot 3 \cdot 5$, így $\operatorname{lnko}(55, 30) = 5 \neq 1$! (Tehát $55$ nem eleme a redukált maradékosztályoknak.)
+- **Az inkongruencia is sérül (a maradékok ismétlődnek mod $30$):**
+  Számítsuk ki a halmaz elemeinek maradékát modulo $30$:
+  $$7 \equiv 7, \quad 19 \equiv 19, \quad 31 \equiv 1, \quad 43 \equiv 13, \quad 55 \equiv 25, \quad 67 \equiv \mathbf{7}, \quad 79 \equiv \mathbf{19}, \quad 91 \equiv \mathbf{1} \pmod{30}.$$
+  Látható, hogy $7 \equiv 67 \pmod{30}$, $19 \equiv 79 \pmod{30}$ és $31 \equiv 91 \pmod{30}$, tehát $8$ különböző maradék helyett csak $5$ különböző maradék jelenik meg!
+  *(Ennek oka, hogy a halmaz egy $d = 12$ különbségű számtani sorozat, és $\operatorname{lnko}(12, 30) = 6$, így a maradékok $\frac{30}{6} = 5$-ös periódussal ismétlődnek!)*
 
 ::: elmelet
-**Elméleti háttér — redukált maradékrendszer.** $\varphi(m)$ darab, $m$-hez relatív prím, páronként inkongruens egész. Két feltétel: (1) minden elem relatív prím $m$-hez, (2) nincs két kongruens elem. Egyetlen sérülő feltétel elég a cáfolathoz. (Ha egy számtani sorozat különbsége nem relatív prím a modulushoz, a maradékok ismétlődnek.)
+**Elméleti háttér — az Euler-féle $\varphi$-függvény és a redukált maradékrendszer próbája.**
+
+Ha egy $m = p_1^{\alpha_1} \cdots p_k^{\alpha_k}$ modulusra redukált maradékrendszert vizsgálunk:
+- Elemeinek száma $\varphi(m) = m \prod_{i=1}^k \left(1 - \frac{1}{p_i}\right)$ (itt $\varphi(30) = 30 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 8$).
+- Egy elem pontosan akkor relatív prím $m$-hez, ha egyik $p_i$ prímosztóval sem osztható ($30$-nál $2$-vel, $3$-mal és $5$-tel).
+- Észrevehetjük, hogy $91 = 7 \cdot 13$ relatív prím $30$-hoz, de mivel $91 = 3 \cdot 30 + 1 \equiv 31 \pmod{30}$, már $31$-gyel azonos maradékosztályban van!
 :::
+
+---
 
 ## 4. feladat
 
@@ -1823,13 +4765,28 @@ Határozzuk meg a $7^{2026}$ szám utolsó két számjegyét.
 
 **Megoldás.**
 
-Az utolsó két számjegy a mod 100 maradék. $7^2 = 49$ és $7^4 = 2401 \equiv 1 \pmod{100}$. Mivel $2026 = 4 \cdot 506 + 2$:
-$$7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 1 \cdot 49 \pmod{100}.$$
-**Az utolsó két számjegy: 49.**
+Egy szám tízes számrendszerbeli **utolsó két számjegyét** a **$100$-zal való osztási maradéka** adja meg! Számoljunk tehát modulo $100$.
+
+1. **A $7$ kis hatványai modulo $100$:**
+   $$7^1 = 7, \qquad 7^2 = 49, \qquad 7^3 = 343 \equiv 43 \pmod{100}, \qquad 7^4 = 49^2 = (50 - 1)^2 = 2500 - 100 + 1 = 2401 \equiv \mathbf{1} \pmod{100}.$$
+   Mivel $7^4 \equiv 1 \pmod{100}$, a $7$ modulo $100$ vett rendje $o_{100}(7) = 4$, tehát a hatványok utolsó két jegye $4$-es periódussal ismétlődik ($07, 49, 43, 01, 07, \dots$).
+
+2. **A $2026$ kitevő redukálása modulo $4$:**
+   Osszuk el $2026$-ot $4$-gyel maradékosan:
+   $$2026 = 4 \cdot 506 + 2.$$
+   Helyettesítsük be:
+   $$7^{2026} = 7^{4 \cdot 506 + 2} = \left(7^4\right)^{506} \cdot 7^2 \equiv 1^{506} \cdot 49 = 49 \pmod{100}.$$
+
+**A $7^{2026}$ szám utolsó két számjegye: $49$.**
 
 ::: elmelet
-**Elméleti háttér — utolsó két jegy és a rend.** Az utolsó két jegy a $100$-as maradék. Ha egy kis kitevőre $a^k \equiv 1 \pmod{100}$ (itt $k = 4$, a $7$ **rendje**), akkor a kitevőt elég $k$-val osztva venni. Általános korlát: az Euler–Fermat-tétel szerint $k \mid \varphi(100) = 40$.
+**Elméleti háttér — utolsó két jegy, Euler–Fermat és Carmichael-függvény.**
+
+1. Ha $\operatorname{lnko}(a, 100) = 1$, akkor az Euler–Fermat-tétel garantálja, hogy $a^{\varphi(100)} = a^{40} \equiv 1 \pmod{100}$ (mivel $\varphi(100) = \varphi(4)\varphi(25) = 2 \cdot 20 = 40$).
+2. Sőt, mivel $\mathbb{Z}_{100}^\times \cong \mathbb{Z}_2 \times \mathbb{Z}_{20}$, minden relatív prím $a$-ra már $a^{20} \equiv 1 \pmod{100}$ is igaz (a Carmichael-függvény $\lambda(100) = \operatorname{lkkt}(\varphi(4), \varphi(25)) = \operatorname{lkkt}(2, 20) = 20$)! A konkrét $a = 7$-nek ennél is kisebb, $4$-es a rendje, mert $7^2 = 49 \equiv -1 \pmod{25}$ és $7^2 \equiv 1 \pmod 4$, így $7^4 \equiv 1$ mind mod $4$, mind mod $25$!
 :::
+
+---
 
 ## 5. feladat (házi feladat)
 
@@ -1837,22 +4794,53 @@ Igazoljuk, hogy ha $m$ prím, akkor a kongruenciákból négyzetgyököt vonhatu
 
 **Megoldás.**
 
-**$m$ prím.** $a^2 \equiv b^2 \pmod m \iff m \mid a^2 - b^2 = (a - b)(a + b)$. Prím szorzatot csak úgy oszthat, ha valamelyik tényezőt osztja. Tehát $m \mid a - b$ vagy $m \mid a + b$, azaz $a \equiv b$ vagy $a \equiv -b$. $\blacksquare$
+### 1. Az állítás igazolása prímszám $m$ esetén
 
-**Összetett modulusra nem igaz minden esetben.** Ellenpéldák:
+Legyen $m = p$ prímszám, és tegyük fel, hogy $a^2 \equiv b^2 \pmod p$.
+A kongruencia definíciója szerint ez pontosan azt jelenti, hogy:
+$$p \mid a^2 - b^2.$$
+Bontsuk szorzattá a különbséget a $(a - b)(a + b)$ azonossággal:
+$$p \mid (a - b)(a + b).$$
+Mivel $p$ **prímszám**, az Euklideszi lemma szerint ha $p$ oszt egy szorzatot, akkor osztania kell legalább az egyik tényezőt:
+$$p \mid a - b \qquad \text{vagy} \qquad p \mid a + b.$$
+Ez kongruencia alakban pontosan azt jelenti, hogy:
+$$a \equiv b \pmod p \qquad \text{vagy} \qquad a \equiv -b \pmod p. \qquad \blacksquare$$
 
-- $m = 4$: $0^2 \equiv 2^2 \pmod 4$, de $0 \not\equiv \pm 2 \pmod 4$.
-- $m = 15$: $1^2 \equiv 4^2 = 16 \pmod{15}$, de $1 \not\equiv \pm 4 \pmod{15}$.
+---
 
-Van viszont olyan összetett modulus, amelyre igaz, például $m = 6$. Pontosan a $m = 2p$ ($p$ páratlan prím) alakú összetett számok ilyenek:
+### 2. Igaz-e összetett $m$ modulusra?
 
-- Ha $p^2 \mid m$ valamely $p$ prímre, akkor $a = 0$, $b = m/p$ ellenpélda: $m \mid b^2$, de $b \not\equiv 0$.
-- Egyébként $m$ négyzetmentes. Ha két különböző páratlan prímosztója van, $p$ és $q$, akkor $(m/q, q) = 1$. A kínai maradéktétel szerint van olyan $b$, hogy $b \equiv 1 \pmod{m/q}$ és $b \equiv -1 \pmod q$. Ekkor $b^2 \equiv 1 \pmod m$, de $b \not\equiv 1$ (mod $q$ nem) és $b \not\equiv -1$ (mod $p$ nem). Tehát $a = 1$ és ez a $b$ ellenpélda.
-- $m = 2p$-re: mod 2 mindig $b \equiv -b$, mod $p$ pedig $a \equiv \pm b$. Ezért $a \equiv \pm b \pmod{2p}$.
+**Nem igaz minden összetett modulusra!**
+
+- **Egyszerű ellenpéldák:**
+  - **$m = 4$:** $0^2 = 0 \equiv 4 = 2^2 \pmod 4$, mégis $0 \not\equiv 2 \pmod 4$ és $0 \not\equiv -2 \pmod 4$!
+  - **$m = 8$:** $1^2 \equiv 3^2 = 9 \pmod 8$, mégis $1 \not\equiv \pm 3 \pmod 8$.
+  - **$m = 15$:** $1^2 \equiv 4^2 = 16 \pmod{15}$, mégis $1 \not\equiv \pm 4 \pmod{15}$.
+
+- **Teljes jellemzés: mely $m > 1$ modulusokra igaz mégis a tulajdonság?**
+  Érdekes módon **vannak** olyan összetett számok, amelyekre az állítás igaz — például $m = 6$ ($2 \cdot 3$)! Vizsgáljuk meg szisztematikusan az összes esetet:
+  1. *Ha $m$ osztható valamely prím négyzetével ($p^2 \mid m$):*
+     Legyen $a = 0$ és $b = \frac{m}{p}$. Ekkor $b^2 = \frac{m^2}{p^2} = m \cdot \frac{m}{p^2}$ osztható $m$-mel (mivel $p^2 \mid m$), tehát $a^2 \equiv b^2 \pmod m$, de $m \nmid \pm b$, mert $0 < b < m$. Tehát **nem igaz**.
+  2. *Ha $m$ négyzetmentes, és legalább két különböző **páratlan** prímosztója van ($m = p \cdot q \cdot r$, ahol $p, q$ különböző páratlan prímek, $(q, m/q) = 1$):*
+     A kínai maradéktétel szerint létezik olyan $b \in \mathbb{Z}$, amelyre:
+     $$b \equiv 1 \pmod{\frac{m}{q}} \qquad \text{és} \qquad b \equiv -1 \pmod q.$$
+     Ekkor $b^2 \equiv 1 \pmod{m/q}$ és $b^2 \equiv 1 \pmod q$ is teljesül, így $b^2 \equiv 1^2 \pmod m$. Azonban $b \not\equiv 1 \pmod m$ (mert mod $q$ $-1 \not\equiv 1$, hiszen $q > 2$), és $b \not\equiv -1 \pmod m$ (mert mod $p$ $1 \not\equiv -1$, hiszen $p > 2$)! Tehát $a = 1$ és $b$ ellenpélda: **nem igaz**.
+  3. *Ha $m = 2p$, ahol $p$ páratlan prím (pl. $m = 6, 10, 14, \dots$):*
+     Ha $a^2 \equiv b^2 \pmod{2p}$, akkor mod $2$ és mod $p$ is teljesül:
+     - mod $p$: mivel $p$ prím, $a \equiv b \pmod p$ vagy $a \equiv -b \pmod p$;
+     - mod $2$: $a^2 \equiv b^2 \pmod 2 \implies a$ és $b$ azonos paritású, tehát $a \equiv b \pmod 2$ **és egyben** $a \equiv -b \pmod 2$ is igaz (mivel mod $2$ minden szám megegyezik az ellentettjével)!
+     Ezért ha $a \equiv b \pmod p$, akkor $a \equiv b \pmod{2p}$; ha pedig $a \equiv -b \pmod p$, akkor $a \equiv -b \pmod{2p}$. Tehát **$m = 2p$-re IGAZ**!
+
+  *Összefoglalva:* A tulajdonság pontosan az $m \in \{1, 2\} \cup \{p,\; 2p \mid p \text{ prím}\}$ modulusokra teljesül (és minden más összetett $m$-re hamis).
 
 ::: elmelet
-**Elméleti háttér — prímmodulus: $\mathbb Z_p$ test.** Prím $p$ esetén $p \mid xy \Rightarrow p \mid x$ vagy $p \mid y$ (Euklideszi lemma), ezért $\mathbb Z_p$ nullosztómentes (test). $a^2 - b^2 = (a - b)(a + b)$, így négyzetgyökvonás „$\pm$ erejéig” egyértelmű. Összetett modulusnál nullosztók vannak, és a **kínai maradéktétel** lehetővé teszi, hogy a prímtényezőkre külön-külön különböző előjelet válasszunk — ezért ott több négyzetgyök is lehet.
+**Elméleti háttér — az $x^2 \equiv 1 \pmod m$ gyökeinek száma.**
+
+Minden $\mathbb{Z}_p$ ($p$ prím) gyűrű **test** (nincsenek nullosztói), ezért egy másodfokú $x^2 - b^2 \equiv 0 \pmod p$ polinomnak legfeljebb $2$ gyöke lehet, ezek pontosan $\pm b \pmod p$.
+Összetett $m = \prod p_i^{\alpha_i}$ esetén a kínai maradéktétel miatt a gyökök száma a prímhatványokon vett gyökszámok **szorzata**! Így például $15 = 3 \cdot 5$-re az $x^2 \equiv 1 \pmod{15}$ kongruenciának $2 \cdot 2 = 4$ gyöke van ($\{1, 4, 11, 14\}$), $105 = 3 \cdot 5 \cdot 7$-re pedig már $8$ gyöke van — ez az RSA- és a Rabin-titkosítási rendszer alapja!
 :::
+
+---
 
 ## 6. feladat
 
@@ -1860,18 +4848,58 @@ Számítsuk ki az alábbi hatványok maradékait a megadott modulusokra nézve: 
 
 **Megoldás.**
 
-**$12^{1003} \bmod 17$:** a kis Fermat-tétel szerint $12^{16} \equiv 1 \pmod{17}$, és $1003 = 16 \cdot 62 + 11$, így $12^{1003} \equiv 12^{11}$. Mivel $12 \equiv -5$:
-$$(-5)^2 = 25 \equiv 8,\quad (-5)^4 \equiv 64 \equiv -4,\quad (-5)^8 \equiv 16 \equiv -1 \pmod{17},$$
-$$12^{11} \equiv (-5)^8 \cdot (-5)^2 \cdot (-5) \equiv (-1) \cdot 8 \cdot (-5) = 40 \equiv 6 \pmod{17}.$$
-**A maradék 6.**
+### 1. $12^{1003} \pmod{17}$ kiszámítása
 
-**$5^{123} \bmod 18$:** $(5, 18) = 1$ és $\varphi(18) = 6$, így az Euler–Fermat-tétel szerint $5^6 \equiv 1$. Mivel $123 = 6 \cdot 20 + 3$:
-$$5^{123} \equiv 5^3 = 125 = 6 \cdot 18 + 17 \equiv 17 \pmod{18}.$$
-**A maradék 17.**
+1. **A kitevő redukálása a kis Fermat-tétellel:**
+   Mivel $17$ prímszám és $17 \nmid 12$, a kis Fermat-tétel szerint:
+   $$12^{16} \equiv 1 \pmod{17}.$$
+   Osszuk el az $1003$ kitevőt $16$-tal maradékosan ($16 \cdot 60 = 960$, $1003 - 960 = 43 = 16 \cdot 2 + 11$):
+   $$1003 = 16 \cdot 62 + 11.$$
+   Így:
+   $$12^{1003} = \left(12^{16}\right)^{62} \cdot 12^{11} \equiv 1^{62} \cdot 12^{11} = 12^{11} \pmod{17}.$$
+
+2. **A $12^{11} \pmod{17}$ kiszámítása ismételt négyzetre emeléssel:**
+   Célszerű a kisebb abszolút értékű negatív reprezentánssal számolni: $12 \equiv -5 \pmod{17}$.
+   Számoljuk ki $(-5)$ kettőhatvány-kitevőit modulo $17$:
+   - $(-5)^1 = -5$,
+   - $(-5)^2 = 25 = 17 + 8 \equiv 8 \pmod{17}$,
+   - $(-5)^4 \equiv 8^2 = 64 = 4 \cdot 17 - 4 \equiv -4 \pmod{17}$,
+   - $(-5)^8 \equiv (-4)^2 = 16 \equiv -1 \pmod{17}$.
+   Mivel $11 = 8 + 2 + 1$, írjuk fel $12^{11}$-t e három hatvány szorzataként:
+   $$12^{11} \equiv (-5)^{11} = (-5)^8 \cdot (-5)^2 \cdot (-5)^1 \equiv (-1) \cdot 8 \cdot (-5) = 40 = 2 \cdot 17 + 6 \equiv \mathbf{6} \pmod{17}.$$
+
+   *(Gyors ellenőrzés inverzzel: mivel $(-5)^8 \equiv -1 \pmod{17}$ és $11 = 16 - 5$, $12^{11} \equiv (-5)^{-5} = \big((-5)^5\big)^{-1} \equiv \big((-4)\cdot (-5)\big)^{-1} = 20^{-1} \equiv 3^{-1} \equiv 6 \pmod{17}$, mert $3 \cdot 6 = 18 \equiv 1$! ✓)*
+
+**Az első maradék:** **$12^{1003} \equiv 6 \pmod{17}$**.
+
+---
+
+### 2. $5^{123} \pmod{18}$ kiszámítása
+
+1. **Az Euler–Fermat-tétel alkalmazása:**
+   Ellenőrizzük a feltételt: $\operatorname{lnko}(5, 18) = 1$, tehát alkalmazható az Euler–Fermat-tétel!
+   Számoljuk ki $\varphi(18)$-at ($18 = 2 \cdot 3^2$):
+   $$\varphi(18) = 18 \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right) = 18 \cdot \frac{1}{2} \cdot \frac{2}{3} = 6.$$
+   Így $5^6 \equiv 1 \pmod{18}$.
+   *(Ellenőrzés kézzel is: $5^2 = 25 \equiv 7$, $5^3 \equiv 35 \equiv -1 \pmod{18}$, tehát $5^6 = (5^3)^2 \equiv (-1)^2 = 1 \pmod{18}$!)*
+
+2. **A $123$ kitevő redukálása modulo $6$:**
+   $$123 = 6 \cdot 20 + 3.$$
+   Tehát:
+   $$5^{123} = (5^6)^{20} \cdot 5^3 \equiv 1^{20} \cdot 5^3 = 125 = 6 \cdot 18 + 17 \equiv \mathbf{17} \pmod{18}.$$
+   *(Vagy még rövidebben: $5^3 = 125 = 7 \cdot 18 - 1 \equiv -1 \pmod{18}$, tehát $5^{123} = (5^3)^{41} \equiv (-1)^{41} = -1 \equiv 17 \pmod{18}$!)*
+
+**A második maradék:** **$5^{123} \equiv 17 \pmod{18}$**.
 
 ::: elmelet
-**Elméleti háttér — kis Fermat- és Euler–Fermat-tétel.** Ha $(a, m) = 1$, akkor $a^{\varphi(m)} \equiv 1 \pmod m$ (prím $m = p$-re $a^{p-1} \equiv 1$). Így a kitevő $\varphi(m)$ szerint redukálható: $a^n \equiv a^{n \bmod \varphi(m)}$. A maradék hatványt ismételt négyzetre emeléssel (és negatív reprezentánsok használatával) számoljuk.
+**Elméleti háttér — gyors hatványozás (bináris hatványozás) és kitevőredukció.**
+
+Nagy $a^N \bmod m$ hatványok számolásának kétlépéses univerzális módszere:
+1. **Kitevőredukció:** Ha $\operatorname{lnko}(a, m) = 1$, akkor $a^{\varphi(m)} \equiv 1 \pmod m$, így $N$ helyettesíthető $N \bmod \varphi(m)$-mel (azaz legfeljebb $\varphi(m) - 1$-re csökkentjük a kitevőt).
+2. **Bináris hatványozás (ismételt négyzetre emelés):** A maradék kitevőt felírjuk $2$-es számrendszerben ($11 = 8 + 2 + 1$), kiszámoljuk az $a^{2^j} \bmod m$ értékeket sorozatos négyzetre emeléssel és modulo $m$ maradékképzéssel, majd összeszorozzuk a megfelelőket. Ez csak $O(\log N)$ szorzást igényel!
 :::
+
+---
 
 ## 7. feladat
 
@@ -1879,16 +4907,44 @@ Bizonyítsuk be, hogy az $n^7 - n$ kifejezés minden $n$ egész szám esetén os
 
 **Megoldás.**
 
-$42 = 2 \cdot 3 \cdot 7$, páronként relatív prím tényezőkkel. Elég tehát mindhárommal való oszthatóságot igazolni.
+Bontsuk $42$-t páronként relatív prím prímtényezőkre:
+$$42 = 2 \cdot 3 \cdot 7.$$
+Mivel $2, 3, 7$ páronként relatív prímek, elég igazolnunk, hogy minden $n \in \mathbb{Z}$-re $2 \mid n^7 - n$, $3 \mid n^7 - n$ és $7 \mid n^7 - n$.
 
-- **7:** a kis Fermat-tétel szerint $n^7 \equiv n \pmod 7$.
-- **2 és 3:** $n^7 - n = n(n^6 - 1) = n(n^3 - 1)(n^3 + 1) = (n - 1)n(n + 1)(n^2 + n + 1)(n^2 - n + 1)$. Ebben szerepel három szomszédos egész, $(n - 1)n(n + 1)$ szorzata, ami osztható 2-vel és 3-mal.
+**1. bizonyítás (szorzattá bontással és a kis Fermat-tétellel):**
+- **Oszthatóság $7$-tel:**
+  Mivel $7$ prímszám, a **kis Fermat-tétel** ($n^p \equiv n \pmod p$ alakja) **minden** $n \in \mathbb{Z}$ egész számra teljesül (akkor is, ha $7 \mid n$, hiszen akkor $0 \equiv 0$, és akkor is, ha $7 \nmid n$, mert akkor $n^6 \equiv 1 \implies n^7 \equiv n$):
+  $$n^7 \equiv n \pmod 7 \iff 7 \mid n^7 - n.$$
+- **Oszthatóság $2$-vel és $3$-mal:**
+  Alakítsuk szorzattá az $n^7 - n$ kifejezést:
+  $$n^7 - n = n(n^6 - 1) = n(n^3 - 1)(n^3 + 1) = n(n - 1)(n^2 + n + 1)(n + 1)(n^2 - n + 1).$$
+  Rendezzük át az első tényezőket:
+  $$n^7 - n = (n - 1)n(n + 1)(n^2 + n + 1)(n^2 - n + 1).$$
+  Itt szerepel a három egymást követő egész szám, $(n - 1)n(n + 1)$ szorzata!
+  - Két szomszédos egész közül az egyik páros, így $2 \mid (n - 1)n(n + 1) \mid n^7 - n$.
+  - Három szomszédos egész közül az egyik osztható $3$-mal, így $3 \mid (n - 1)n(n + 1) \mid n^7 - n$.
 
-Tehát $42 \mid n^7 - n$. $\blacksquare$
+Mivel $2, 3, 7$ mind osztják $n^7 - n$-t és páronként relatív prímek, szorzatuk is osztja: **$42 \mid n^7 - n$**. $\blacksquare$
+
+**2. bizonyítás (kizárólag a kis Fermat-tétellel mindhárom prímre!):**
+Ha $p \in \{2, 3, 7\}$, akkor vizsgáljuk $n^7 - n = n(n^6 - 1)$-et:
+- Ha $p \mid n$, akkor $p \mid n(n^6 - 1)$ azonnal igaz.
+- Ha $p \nmid n$, akkor a kis Fermat-tétel szerint $n^{p-1} \equiv 1 \pmod p$:
+  - $p = 2$: $p - 1 = 1 \mid 6 \implies n^6 = (n^1)^6 \equiv 1 \pmod 2$.
+  - $p = 3$: $p - 1 = 2 \mid 6 \implies n^6 = (n^2)^3 \equiv 1 \pmod 3$.
+  - $p = 7$: $p - 1 = 6 \mid 6 \implies n^6 \equiv 1 \pmod 7$.
+Mindhárom prímre $p \mid n^7 - n$, tehát $42 \mid n^7 - n$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — oszthatóság prímtényezőnként.** $42 = 2 \cdot 3 \cdot 7$ páronként relatív prím tényezőkkel; mindegyikkel külön elég. A kis Fermat-tétel $n^p \equiv n \pmod p$ alakja **minden** egészre igaz (a $p \mid n$ esetben is). Kisebb prímekre szorzattá bontással szomszédos számok szorzatát keressük.
+**Elméleti háttér — az $n^k - n$ kifejezés állandó osztói.**
+
+Mely $p$ prímszámok osztják az $n^k - n$ kifejezést *minden* $n \in \mathbb{Z}$-re (rögzített $k \ge 2$ mellett)?
+- Ha $k = 7$ (mint itt), a $k - 1 = 6$ számnak a pozitív osztói: $1, 2, 3, 6$.
+- A hozzájuk tartozó $d + 1$ számok: $1 + 1 = 2$ (prím), $2 + 1 = 3$ (prím), $3 + 1 = 4$ (nem prím!), $6 + 1 = 7$ (prím).
+- Így **pontosan** a $2, 3$ és $7$ prímekre teljesül $(p - 1) \mid 6$, ezért a legnagyobb olyan szám, amely minden $n$-re osztja $n^7 - n$-et, pontosan $2 \cdot 3 \cdot 7 = 42$! (Hasonlóan: $n^5 - n$-nél $k - 1 = 4$ osztói $1, 2, 4 \implies p \in \{2, 3, 5\}$, szorzatuk $30$ — lásd a 2. feladatsor 16. feladatát! $n^{13} - n$-nél $k - 1 = 12$ osztói $1, 2, 3, 4, 6, 12 \implies p \in \{2, 3, 5, 7, 13\}$, szorzatuk $2730$!)
 :::
+
+---
 
 ## 8. feladat
 
@@ -1896,17 +4952,41 @@ Legyen $m$ páros, és $a_1, a_2, \dots, a_m$ illetve $b_1, b_2, \dots, b_m$ egy
 
 **Megoldás.**
 
-Mindkét rendszer elemei a $0, 1, \dots, m - 1$ maradékokat adják valamilyen sorrendben. Ezért
-$$\sum_{i=1}^m a_i \equiv \sum_{i=1}^m b_i \equiv 0 + 1 + \dots + (m - 1) = \frac{m(m - 1)}{2} \pmod m.$$
-Páros $m$-re $\frac{m(m-1)}{2} = \frac m2 (m - 1) = \frac m2 \cdot m - \frac m2 \equiv -\frac m2 \equiv \frac m2 \pmod m$.
+Használjunk **indirekt bizonyítást** és egy klasszikus **invariánst**: a teljes maradékrendszer elemeinek összegét modulo $m$!
 
-Ha $a_i + b_i$ teljes maradékrendszer volna, az összegük $\equiv \frac m2 \pmod m$ lenne. Valójában
-$$\sum (a_i + b_i) = \sum a_i + \sum b_i \equiv \frac m2 + \frac m2 = m \equiv 0 \pmod m,$$
-és $\frac m2 \not\equiv 0 \pmod m$. Ellentmondás. $\blacksquare$
+1. **Számítsuk ki egy tetszőleges teljes maradékrendszer elemeinek összegét modulo $m$:**
+   Mivel $a_1, a_2, \dots, a_m$ teljes maradékrendszer modulo $m$, a $\{a_1, \dots, a_m\}$ elemek modulo $m$ valamilyen sorrendben pontosan a $\{0, 1, 2, \dots, m - 1\}$ maradékokkal kongruensek. Ugyanez igaz a $b_1, \dots, b_m$ rendszerre is.
+   Ezért a kongruenciák összeadhatósága miatt:
+   $$\sum_{i=1}^m a_i \equiv 0 + 1 + 2 + \dots + (m - 1) = \frac{m(m - 1)}{2} \pmod m,$$
+   és ugyanúgy:
+   $$\sum_{i=1}^m b_i \equiv \frac{m(m - 1)}{2} \pmod m.$$
+
+2. **Mennyi ez az összeg páros $m$ esetén?**
+   Mivel $m$ **páros**, írjuk $m = 2k$ alakban ($k = \frac{m}{2} \in \mathbb{Z}^+$). Ekkor:
+   $$\frac{m(m - 1)}{2} = k(2k - 1) = 2k^2 - k = k \cdot (2k) - k = k m - \frac{m}{2} \equiv -\frac{m}{2} \equiv \frac{m}{2} \pmod m.$$
+   *(Például $m = 4$-re $0 + 1 + 2 + 3 = 6 \equiv 2 = \frac{4}{2} \pmod 4$; $m = 6$-ra $0 + 1 + 2 + 3 + 4 + 5 = 15 \equiv 3 = \frac{6}{2} \pmod 6$.)*
+   Fontos: mivel $0 < \frac{m}{2} < m$, azért **$\frac{m}{2} \not\equiv 0 \pmod m$**!
+
+3. **Ellentmondás felállítása:**
+   Tegyük fel indirekt módon, hogy az $s_i = a_i + b_i$ ($i = 1, \dots, m$) összegek teljes maradékrendszert alkotnak modulo $m$.
+   Ekkor az ő összegüknek is kongruensnek kell lennie $\frac{m}{2}$-vel modulo $m$:
+   $$\sum_{i=1}^m (a_i + b_i) \equiv \frac{m}{2} \pmod m.$$
+   Másrészt viszont az összeg szétbontható:
+   $$\sum_{i=1}^m (a_i + b_i) = \sum_{i=1}^m a_i + \sum_{i=1}^m b_i \equiv \frac{m}{2} + \frac{m}{2} = m \equiv 0 \pmod m.$$
+   A két eredményből az következne, hogy $\frac{m}{2} \equiv 0 \pmod m$, azaz $m \mid \frac{m}{2}$, ami lehetetlen!
+
+Ez az ellentmondás igazolja, hogy $a_1 + b_1, \dots, a_m + b_m$ **nem** lehet teljes maradékrendszer modulo $m$. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — invariáns: a maradékrendszer összege.** Egy teljes maradékrendszer elemeinek összege mindig $0 + 1 + \dots + (m-1) = \frac{m(m-1)}{2}$ modulo $m$, függetlenül a reprezentánsoktól. Páros $m$-re ez $\frac m2 \not\equiv 0$, páratlanra $\equiv 0$. Ha egy feltételezett rendszer összege más maradékot ad, nem lehet teljes maradékrendszer — invariáns-érvelés.
+**Elméleti háttér — miért kellett, hogy $m$ PÁROS legyen? (És mi történik páratlan $m$-re?)**
+
+1. **Páratlan $m = 2k + 1$ esetén az állítás HAMIS!**
+   Páratlan $m$-re $\frac{m - 1}{2} = k$ egész szám, ezért a maradékok összege $\frac{m(m - 1)}{2} = k \cdot m \equiv \mathbf{0} \pmod m$! Így az összeg $0 + 0 \equiv 0 \pmod m$ már nem ad ellentmondást!
+   És valóban: ha páratlan $m$-re vesszük a $(0, 1, \dots, m - 1)$ és $(0, 1, \dots, m - 1)$ rendszereket, összegük $(0, 2, 4, \dots, 2m - 2)$, amely modulo $m$ **teljes maradékrendszer** (mivel $\operatorname{lnko}(2, m) = 1$)!
+2. **Páros $m$-re egy mélyebb általánosítás (Hall házassági tétele / párosítási probléma):** Bármely két páros rendű teljes maradékrendszer páronkénti összegében legalább két elem azonos maradékot ad — sőt, ezt felhasználták bizonyos latin négyzetek (ortogonális latin négyzetek, pl. Euler $6 \times 6$-os tisztjei!) létezésének vizsgálatánál is!
 :::
+
+---
 
 ## 9. feladat
 
@@ -1914,13 +4994,44 @@ Legyen $p$ egy $4k + 3$ alakú prímszám. Igazoljuk, hogy az $x^2 \equiv -1 \pm
 
 **Megoldás.**
 
-Tegyük fel, hogy $x^2 \equiv -1 \pmod p$. Ekkor $p \nmid x$ (különben $0 \equiv -1$ lenne). A kis Fermat-tétel szerint $x^{p - 1} \equiv 1$. Másrészt $p - 1 = 4k + 2$, így
-$$x^{p-1} = (x^2)^{2k + 1} \equiv (-1)^{2k + 1} = -1 \pmod p.$$
-Tehát $1 \equiv -1 \pmod p$, azaz $p \mid 2$. Ez ellentmondás, mert $p \ge 3$. $\blacksquare$
+Tegyük fel indirekt módon, hogy létezik olyan $x \in \mathbb{Z}$ egész szám, amely megoldása a kongruenciának:
+$$x^2 \equiv -1 \pmod p.$$
+
+1. **Ellenőrizzük, hogy $p \nmid x$:**
+   Ha $p \mid x$ volna, akkor $x \equiv 0 \pmod p \implies x^2 \equiv 0 \pmod p$, amiből $0 \equiv -1 \pmod p$, vagyis $p \mid 1$ következne, ami lehetetlen ($p \ge 3$).
+   Tehát **$p \nmid x$**.
+
+2. **Alkalmazzuk a kis Fermat-tételt:**
+   Mivel $p$ prím és $p \nmid x$, a kis Fermat-tétel szerint:
+   $$x^{p - 1} \equiv 1 \pmod p.$$
+
+3. **Használjuk fel a $p = 4k + 3$ alakot:**
+   Ekkor $p - 1 = (4k + 3) - 1 = 4k + 2 = 2(2k + 1)$. Írjuk fel $x^{p - 1}$-et $(x^2)$-en keresztül:
+   $$x^{p - 1} = x^{2(2k + 1)} = \left(x^2\right)^{2k + 1}.$$
+   Helyettesítsük be az $x^2 \equiv -1 \pmod p$ feltételt! Mivel a $2k + 1$ kitevő **páratlan**, $(-1)^{2k + 1} = -1$:
+   $$x^{p - 1} \equiv (-1)^{2k + 1} = -1 \pmod p.$$
+
+4. **Ellentmondás:**
+   A 2. és 3. lépésből együtt az adódik, hogy:
+   $$1 \equiv -1 \pmod p \iff p \mid 1 - (-1) = 2.$$
+   Mivel $p = 4k + 3 \ge 3$ (hiszen a legkisebb ilyen prím $k = 0$-ra a $3$), a $p \mid 2$ állítás lehetetlen!
+
+Ez az ellentmondás bizonyítja, hogy $p = 4k + 3$ alakú prímszámra az $x^2 \equiv -1 \pmod p$ kongruenciának **nincs megoldása**. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — kis Fermat-tétel és rend.** Ha $x^2 \equiv -1 \pmod p$, akkor $x^4 \equiv 1$, tehát $x$ rendje $4$, és a rend osztja $p - 1$-et (kis Fermat). $p = 4k + 3$-ra $4 \nmid p - 1$, ellentmondás. A bizonyítás ugyanezt mondja ki közvetlenül: $x^{p-1} = (x^2)^{(p-1)/2} \equiv (-1)^{\text{páratlan}}$. (Ez a **kvadratikus maradékok** elméletének első lépése: $-1$ pontosan akkor négyzet mod $p$, ha $p \equiv 1 \pmod 4$.)
+**Elméleti háttér — az első kiegészítő tétel: mikor kvadratikus maradék a $-1$?**
+
+1. **Teljes jellemzés ($p$ páratlan prím esetén):**
+   $$\left(\frac{-1}{p}\right) = (-1)^{\frac{p-1}{2}} = \begin{cases} +1 & (\text{van megoldása } x^2 \equiv -1 \pmod p\text{-nek}), \text{ ha } p \equiv 1 \pmod 4, \\ -1 & (\text{nincs megoldása}), \text{ ha } p \equiv 3 \pmod 4. \end{cases}$$
+   *Miért van mindig megoldás $p = 4k + 1$-re?* A Wilson-tétel szerint $(p - 1)! \equiv -1 \pmod p$. Párosítva a tényezőket $j$ és $p - j \equiv -j \pmod p$ ($j = 1, \dots, 2k$):
+   $$-1 \equiv (p - 1)! = \prod_{j=1}^{2k} j(p - j) \equiv \prod_{j=1}^{2k} (-j^2) = (-1)^{2k} \big((2k)!\big)^2 = \big((2k)!\big)^2 \pmod p,$$
+   tehát $x = (2k)!$ konkrét megoldás!
+2. **Alkalmazás (Fermat kétnégyzet-tétele és a $4k + 1$ prímek végtelensége):**
+   - Ebből következik, hogy egy $4k + 3$ típusú prím **soha nem oszthat** $x^2 + y^2$ alakú összeget anélkül, hogy külön-külön $p \mid x$-et és $p \mid y$-t is osztaná! (Így $p = 4k+3$ nem írható fel $x^2+y^2$-ként.)
+   - Továbbá az $N = (2 p_1 \cdots p_r)^2 + 1$ szám minden prímosztója $4k + 1$ alakú, amivel igazolható, hogy végtelen sok $4k + 1$ prím létezik!
 :::
+
+---
 
 ## 10. feladat
 
@@ -1928,15 +5039,67 @@ Oldjuk meg az alábbi kongruenciákat: $5x \equiv 8 \pmod{23}$, $17^{41}x \equiv
 
 **Megoldás.**
 
-**$5x \equiv 8 \pmod{23}$:** $(5, 23) = 1$, és $5 \cdot 14 = 70 = 3 \cdot 23 + 1$, tehát $5^{-1} \equiv 14$. Így $x \equiv 8 \cdot 14 = 112 \equiv 20 \pmod{23}$. **$x \equiv 20 \pmod{23}$.** (Ellenőrzés: $5 \cdot 20 = 100 = 4 \cdot 23 + 8$.)
+Az $ax \equiv b \pmod m$ lineáris kongruencia pontosan akkor oldható meg, ha $d = \operatorname{lnko}(a, m) \mid b$. Ha $d = 1$, akkor $a$-nak létezik multiplikatív inverze modulo $m$, és a megoldás $x \equiv a^{-1}b \pmod m$ egyetlen maradékosztály modulo $m$.
 
-**$17^{41}x \equiv 3 \pmod{100}$:** $(17, 100) = 1$ és $\varphi(100) = 40$, így $17^{41} \equiv 17$. Az egyenlet $17x \equiv 3 \pmod{100}$. Mivel $17 \cdot 53 = 901 \equiv 1$, kapjuk: $x \equiv 3 \cdot 53 = 159 \equiv 59$. **$x \equiv 59 \pmod{100}$.** (Ellenőrzés: $17 \cdot 59 = 1003$.)
+### 1. $5x \equiv 8 \pmod{23}$
 
-**$15x \equiv 7 \pmod{55}$:** $(15, 55) = 5$, és $5 \nmid 7$. **Nincs megoldás.** ($15x - 55y$ mindig osztható 5-tel.)
+- *Megoldhatóság:* $\operatorname{lnko}(5, 23) = 1 \mid 8$, így pontosan egy maradékosztály a megoldás mod $23$.
+- *Megoldás $23$ többszöröseinek hozzáadásával (gyors út):*
+  Keressünk olyan $8 + 23k$ számot, amely osztható $5$-tel ($8 \equiv 3 \pmod 5$, $23 \equiv 3 \pmod 5 \implies 3 + 3k \equiv 0 \pmod 5 \implies k = 4$):
+  $$5x \equiv 8 + 4 \cdot 23 = 8 + 92 = 100 \pmod{23}.$$
+  Mivel $\operatorname{lnko}(5, 23) = 1$, egyszerűsíthetünk $5$-tel:
+  $$x \equiv \frac{100}{5} = \mathbf{20} \pmod{23}.$$
+- *(Ugyanez az $5^{-1}$ inverzzel, kibővített euklideszi algoritmussal: $23 = 4\cdot 5 + 3$, $5 = 1\cdot 3 + 2$, $3 = 1\cdot 2 + 1 \implies 1 = 2(23 - 4\cdot 5) - 5 = 2\cdot 23 - 9\cdot 5$, így $5^{-1} \equiv -9 \equiv 14 \pmod{23}$, ahonnan $x \equiv 8 \cdot 14 = 112 = 4\cdot 23 + 20 \equiv 20 \pmod{23}$.)*
+- *Ellenőrzés:* $5 \cdot 20 = 100 = 4 \cdot 23 + 8 \equiv 8 \pmod{23}$. ✓
+
+**Megoldás:** **$x \equiv 20 \pmod{23}$** (vagyis $x = 20 + 23t$, $t \in \mathbb{Z}$).
+
+---
+
+### 2. $17^{41}x \equiv 3 \pmod{100}$
+
+1. **Az együttható ($17^{41}$) redukálása modulo $100$:**
+   Mivel $\operatorname{lnko}(17, 100) = 1$, az Euler–Fermat-tétel szerint $17^{\varphi(100)} \equiv 1 \pmod{100}$, ahol $\varphi(100) = 40$.
+   Így $17^{41} = 17^{40} \cdot 17 \equiv 1 \cdot 17 = 17 \pmod{100}$.
+   A kongruencia tehát egyszerűsödik:
+   $$17x \equiv 3 \pmod{100}.$$
+2. **A $17$ inverzének meghatározása modulo $100$ (kibővített euklideszi algoritmussal):**
+   $$\begin{aligned}
+   100 &= 5 \cdot 17 + 15 \\
+   17 &= 1 \cdot 15 + 2 \\
+   15 &= 7 \cdot 2 + 1.
+   \end{aligned}$$
+   Visszafelé helyettesítve:
+   $$1 = 15 - 7 \cdot 2 = 15 - 7(17 - 15) = 8 \cdot 15 - 7 \cdot 17 = 8(100 - 5\cdot 17) - 7\cdot 17 = 8\cdot 100 - 47\cdot 17.$$
+   Tehát $17 \cdot (-47) \equiv 1 \pmod{100}$, vagyis $17^{-1} \equiv -47 \equiv \mathbf{53} \pmod{100}$.
+3. **Szorzás az inverzzel:**
+   $$x \equiv 53 \cdot 3 = 159 \equiv \mathbf{59} \pmod{100}.$$
+   *(Ellenőrzés: $17 \cdot 59 = 1003 = 10 \cdot 100 + 3 \equiv 3 \pmod{100}$. ✓)*
+
+**Megoldás:** **$x \equiv 59 \pmod{100}$** (vagyis $x = 59 + 100t$, $t \in \mathbb{Z}$).
+
+---
+
+### 3. $15x \equiv 7 \pmod{55}$
+
+Számoljuk ki az együttható és a modulus legnagyobb közös osztóját:
+$$\operatorname{lnko}(15, 55) = 5.$$
+Ha létezne olyan $x \in \mathbb{Z}$, amelyre $15x \equiv 7 \pmod{55}$, akkor definíció szerint $55 \mid 15x - 7$, vagyis $15x - 7 = 55y \iff 15x - 55y = 7$ teljesülne valamely $y \in \mathbb{Z}$-re.
+A bal oldal azonban minden egész $x, y$-ra osztható $5$-tel ($5 \mid 5(3x - 11y)$), míg a jobb oldal, a $7$ nem osztható $5$-tel ($5 \nmid 7$)!
+
+**A kongruenciának nincs megoldása.**
 
 ::: elmelet
-**Elméleti háttér — lineáris kongruencia.** $ax \equiv b \pmod m$ pontosan akkor oldható meg, ha $d = (a, m) \mid b$, és ekkor $d$ megoldás van modulo $m$ (egy modulo $\frac md$). Ha $(a, m) = 1$, egyetlen megoldás van: $x \equiv a^{-1}b$, ahol az inverz a kibővített euklideszi algoritmusból (vagy próbálgatással) jön. Hatványos együtthatót előbb Euler–Fermattal redukálunk.
+**Elméleti háttér — az $ax \equiv b \pmod m$ lineáris kongruencia teljes megoldási elmélete.**
+
+**Tétel:** *Legyen $d = \operatorname{lnko}(a, m)$. Az $ax \equiv b \pmod m$ kongruenciának:*
+1. *ha $d \nmid b$, akkor **$0$ megoldása** van;*
+2. *ha $d \mid b$, akkor **pontosan $d$ darab inkongruens megoldása** van modulo $m$! Ha mindhárom számot elosztjuk $d$-vel, az eredeti kongruencia ekvivalens az*
+   $$\frac{a}{d}x \equiv \frac{b}{d} \pmod{\frac{m}{d}}$$
+   *kongruenciával, amelyben már $\operatorname{lnko}\left(\frac{a}{d}, \frac{m}{d}\right) = 1$, így annak egyetlen $x_0 \pmod{\frac{m}{d}}$ megoldásából a modulo $m$ megoldások pontosan az $x_0, x_0 + \frac{m}{d}, \dots, x_0 + (d - 1)\frac{m}{d}$ osztályok!*
 :::
+
+---
 
 ## 11. feladat
 
@@ -1944,19 +5107,50 @@ Egy egyetemi rendezvényre 300 forintos és 500 forintos szendvicseket rendeltek
 
 **Megoldás.**
 
-Legyen $x$ a 300 Ft-os, $y$ az 500 Ft-os szendvicsek száma, $x, y \ge 1$:
-$$300x + 500y = 7300 \iff 3x + 5y = 73.$$
-Mod 3: $5y \equiv 2y \equiv 73 \equiv 1$, így $y \equiv 2 \pmod 3$, azaz $y = 2, 5, 8, 11, 14, \dots$; $x = \frac{73 - 5y}{3}$ pozitív kell legyen, tehát $y \le 14$.
+Jelölje $x \in \mathbb{Z}^+$ a $300$ forintos, $y \in \mathbb{Z}^+$ pedig az $500$ forintos szendvicsek darabszámát ($x \ge 1,\; y \ge 1$).
+A teljes költség egyenlete:
+$$300x + 500y = 7300.$$
+Osszuk el mindkét oldalt $100$-zal:
+$$3x + 5y = 73.$$
 
-| $y$ (500 Ft) | 2 | 5 | 8 | 11 | 14 |
-|---|---|---|---|---|---|
-| $x$ (300 Ft) | 21 | 16 | 11 | 6 | 1 |
+**1. módszer (kongruenciával):**
+Tekintsük az egyenletet modulo $3$ (a kisebbik együttható szerint, vagy mod $5$-tel még kevesebb maradékot nézve — nézzük mindkettőt!):
+- *Modulo $3$:* $3x \equiv 0$, $5 \equiv 2$, $73 = 24 \cdot 3 + 1 \equiv 1 \pmod 3$, tehát:
+  $$2y \equiv 1 \equiv 4 \pmod 3 \implies y \equiv 2 \pmod 3.$$
+- *Korlát $y$-ra ($x \ge 1$ miatt):*
+  $$5y = 73 - 3x \le 73 - 3 \cdot 1 = 70 \implies y \le 14.$$
+- Mivel $y \ge 1$, $y \le 14$ és $y \equiv 2 \pmod 3$, $y$ lehetséges értékei: **$2, 5, 8, 11, 14$**.
+- Számítsuk ki minden ilyen $y$-hoz a $x = \frac{73 - 5y}{3}$ értékét:
 
-**Öt lehetőség van:** $(x, y) = (21, 2), (16, 5), (11, 8), (6, 11), (1, 14)$.
+| $y$ ($500$ Ft-os) | $73 - 5y$ | $x = \frac{73 - 5y}{3}$ ($300$ Ft-os) | Ellenőrzés ($300x + 500y$) |
+|:---:|:---:|:---:|:---:|
+| $2$ | $63$ | **$21$** | $6300 + 1000 = 7300$ ✓ |
+| $5$ | $48$ | **$16$** | $4800 + 2500 = 7300$ ✓ |
+| $8$ | $33$ | **$11$** | $3300 + 4000 = 7300$ ✓ |
+| $11$ | $18$ | **$6$** | $1800 + 5500 = 7300$ ✓ |
+| $14$ | $3$ | **$1$** | $300 + 7000 = 7300$ ✓ |
+
+**2. módszer (általános diofantoszi megoldással):**
+Egy partikuláris megoldás (pl. próbával): $x_0 = 1, y_0 = 14$ ($3 \cdot 1 + 5 \cdot 14 = 73$). Mivel $\operatorname{lnko}(3, 5) = 1$, az összes egész megoldás:
+$$x = 1 + 5t, \qquad y = 14 - 3t \qquad (t \in \mathbb{Z}).$$
+Az $x \ge 1$ és $y \ge 1$ feltételekből:
+$$1 + 5t \ge 1 \implies t \ge 0, \qquad 14 - 3t \ge 1 \implies 3t \le 13 \implies t \le 4.$$
+Tehát $t \in \{0, 1, 2, 3, 4\}$, ami pontosan az $(1, 14), (6, 11), (11, 8), (16, 5), (21, 2)$ párokat adja!
+
+**Összesen $5$ lehetőség van:**
+- $21$ db $300$ Ft-os és $2$ db $500$ Ft-os,
+- $16$ db $300$ Ft-os és $5$ db $500$ Ft-os,
+- $11$ db $300$ Ft-os és $8$ db $500$ Ft-os,
+- $6$ db $300$ Ft-os és $11$ db $500$ Ft-os,
+- $1$ db $300$ Ft-os és $14$ db $500$ Ft-os szendvics.
 
 ::: elmelet
-**Elméleti háttér — lineáris diofantoszi egyenlet pozitív megoldásai.** $ax + by = c$ megoldásai — ha $(a, b) \mid c$ — egy partikuláris megoldásból és a homogén egyenlet megoldásaiból állnak: $x = x_0 + \frac{b}{d}t$, $y = y_0 - \frac adt$. Modulo $a$ (vagy $b$) vett kongruencia gyorsan adja az egyik változó lehetséges maradékát, a pozitivitási feltételek pedig véges sok $t$-re szűkítenek.
+**Elméleti háttér — az érmeprobléma (Frobenius-szám) és pozitív megoldások száma.**
+
+Ha $a, b \in \mathbb{N}^+$ és $(a, b) = 1$, akkor az $ax + by = c$ egyenletnek nagy $c$ esetén (pontosabban minden $c > ab$-re!) biztosan van pozitív egész megoldása, és minden $ab$-vel való növelés pontosan $1$-gyel növeli a megoldások számát. A legnagyobb olyan $c$ egész, amelyre $ax + by = c$-nek **nincs nemnegatív** ($x, y \ge 0$) megoldása, az ún. **Frobenius-szám**: $g(a, b) = ab - a - b$ (Sylvester tétele)! Itt $a = 3, b = 5$-re $3 \cdot 5 - 3 - 5 = 7$ (tehát $700$ Ft felett *minden* százas összeg kifizethető nemnegatív számú $300$-as és $500$-as szendviccsel!).
 :::
+
+---
 
 ## 12. feladat
 
@@ -1968,14 +5162,47 @@ Oldjuk meg az egész számok halmazán a következő lineáris diofantoszi egyen
 
 **Megoldás.**
 
-(1) $(14, 35) = 7 \mid 91$, így van megoldás. 7-tel osztva $2x + 5y = 13$. Egy partikuláris megoldás $x_0 = 4$, $y_0 = 1$. A homogén egyenlet $2x + 5y = 0$ megoldásai $(5t, -2t)$. Tehát
-$$x = 4 + 5t, \quad y = 1 - 2t \qquad (t \in \mathbb{Z}).$$
+Egy $ax + by = c$ lineáris diofantoszi egyenlet pontosan akkor oldható meg az egész számok körében, ha $d = \operatorname{lnko}(a, b) \mid c$.
 
-(2) $(15, 21) = 3$, de $3 \nmid 38$. **Nincs egész megoldás.**
+### (1) $14x + 35y = 91$
+
+1. **Megoldhatóság ellenőrzése és egyszerűsítés:**
+   Számoljuk ki az együtthatók legnagyobb közös osztóját: $\operatorname{lnko}(14, 35) = 7$.
+   Mivel $91 = 7 \cdot 13$, azért $7 \mid 91$, tehát **van egész megoldás**!
+   Osszuk el az egyenlet mindkét oldalát $7$-tel, így relatív prím együtthatókhoz jutunk:
+   $$2x + 5y = 13.$$
+2. **Partikuláris megoldás keresése:**
+   Bézout szerint $2 \cdot (-2) + 5 \cdot 1 = 1$, szorozva $13$-mal: $(-26, 13)$, vagy egyszerű próbálgatással $y = 1$-re $2x = 13 - 5 = 8 \implies x_0 = 4, y_0 = 1$.
+3. **Az összes egész megoldás felírása:**
+   Tegyük fel, hogy $(x, y) \in \mathbb{Z}^2$ tetszőleges megoldása a $2x + 5y = 13$ egyenletnek. Vonjuk ki belőle a $2x_0 + 5y_0 = 13$ ($x_0 = 4, y_0 = 1$) egyenletet:
+   $$2(x - 4) + 5(y - 1) = 0 \iff 2(x - 4) = 5(1 - y).$$
+   Mivel $\operatorname{lnko}(2, 5) = 1$, az Euklideszi lemma szerint $5 \mid (x - 4)$, vagyis létezik $t \in \mathbb{Z}$ úgy, hogy $x - 4 = 5t \implies x = 4 + 5t$.
+   Visszahelyettesítve: $2(5t) = 5(1 - y) \implies 1 - y = 2t \implies y = 1 - 2t$.
+   *Ellenőrzés:* $14(4 + 5t) + 35(1 - 2t) = 56 + 70t + 35 - 70t = 91$ minden $t \in \mathbb{Z}$-re! ✓
+
+**A megoldáshalmaz:**
+$$x = 4 + 5t, \qquad y = 1 - 2t \qquad (t \in \mathbb{Z}).$$
+
+---
+
+### (2) $15x + 21y = 38$
+
+Számoljuk ki az együtthatók legnagyobb közös osztóját:
+$$\operatorname{lnko}(15, 21) = 3.$$
+Bármely $x, y \in \mathbb{Z}$ egész számokra a bal oldal osztható $3$-mal: $15x + 21y = 3(5x + 7y)$.
+A jobb oldal, a $38 = 3 \cdot 12 + 2$ viszont **nem osztható $3$-mal** ($3 \nmid 38$).
+
+**Az egyenletnek nincs egész megoldása** (megoldáshalmaz: $\emptyset$).
 
 ::: elmelet
-**Elméleti háttér — megoldhatóság és általános megoldás.** $ax + by = c$ pontosan akkor oldható meg egészekben, ha $(a, b) \mid c$ (a bal oldal mindig osztható $(a, b)$-vel; a Bézout-azonosság pedig mutat megoldást). $d$-vel osztva relatív prím együtthatókat kapunk, és az általános megoldás $x = x_0 + \frac bd t$, $y = y_0 - \frac ad t$, $t \in \mathbb Z$.
+**Elméleti háttér és bizonyítás — a lineáris diofantoszi egyenlet szerkezete.**
+
+**Tétel:** *Ha $d = (a, b) \mid c$ és $(x_0, y_0)$ az $ax + by = c$ egyenlet egy rögzített egész megoldása, akkor az egyenlet összes egész megoldása:*
+$$x = x_0 + \frac{b}{d} t, \qquad y = y_0 - \frac{a}{d} t \qquad (t \in \mathbb{Z}).$$
+**Miért a lineáris algebra analógja ez?** Pontosan ugyanaz az elv, mint az 1. feladatsorban az $A\mathbf{x} = \mathbf{b}$ rendszernél: az általános megoldás egy **partikuláris megoldás** $(x_0, y_0)$ plusz a **homogén egyenlet** ($a'u + b'v = 0$, $(a', b') = 1$) összes egész megoldása, $\left(b't, -a't\right)$!
 :::
+
+---
 
 ## 13. feladat
 
@@ -1983,15 +5210,38 @@ Igazoljuk, hogy ha $N$ nem $m$-edik hatvány, akkor $\sqrt[m]{N}$ irracionális.
 
 **Megoldás.**
 
-Legyen $N$ pozitív egész, $m \ge 2$, és tegyük fel, hogy $\sqrt[m]{N} = \frac pq$, ahol $p, q$ pozitív egészek és $(p, q) = 1$. Ekkor
-$$N q^m = p^m.$$
-Ha $q > 1$, legyen $r$ a $q$ egy prímosztója. Ekkor $r \mid p^m$, így (prím lévén) $r \mid p$, ami ellentmond $(p, q) = 1$-nek. Tehát $q = 1$ és $N = p^m$, azaz $N$ $m$-edik hatvány. Ez ellentmond a feltevésnek. $\blacksquare$
+Legyen $N$ természetes (vagy egész) szám, $m \ge 2$ egész, és tegyük fel, hogy $N$ nem $m$-edik hatványa egyetlen egész számnak sem (tehát $\sqrt[m]{N} \notin \mathbb{Z}$; ha $N = 0$, akkor $0 = 0^m$ $m$-edik hatvány; páros $m$-re nyilván $N > 0$, páratlan $m$-re negatív $N$ esetén $\sqrt[m]{-|N|} = -\sqrt[m]{|N|}$, így feltehető, hogy $N > 0$).
 
-(Másképp: a számelmélet alaptétele szerint $p^m$ kanonikus alakjában minden kitevő osztható $m$-mel, és $q^m$-ben is. Így $N = p^m/q^m$-ben is, tehát $N$ $m$-edik hatvány.)
+Tegyük fel indirekt módon, hogy $\sqrt[m]{N}$ **racionális** szám!
+
+**1. bizonyítás (az Euklideszi lemmával):**
+Ha $\sqrt[m]{N} \in \mathbb{Q}$, akkor felírható egyszerűsített tört alakban:
+$$\sqrt[m]{N} = \frac{p}{q}, \qquad \text{ahol } p, q \in \mathbb{Z}^+ \text{ és } \operatorname{lnko}(p, q) = 1.$$
+Emeljük az egyenlet mindkét oldalát az $m$-edik hatványra, majd szorozzunk át $q^m$-nel:
+$$N = \frac{p^m}{q^m} \implies N \cdot q^m = p^m.$$
+Vizsgáljuk meg $q$ értékét!
+- Ha $q > 1$ volna, akkor $q$-nak lenne legalább egy $r$ prímtényezője ($r \mid q$).
+- Ekkor $r \mid q^m \implies r \mid N q^m = p^m$.
+- Mivel $r$ prím és $r \mid p^m$, az Euklideszi lemma miatt **$r \mid p$** is teljesül!
+- Így $r$ közös prímosztója lenne $p$-nek és $q$-nak, ami **ellentmond** az $\operatorname{lnko}(p, q) = 1$ feltevésnek!
+Következésképpen $q$ nem lehet $1$-nél nagyobb, vagyis **$q = 1$**!
+Ekkor viszont $N = \frac{p^m}{1^m} = p^m$, vagyis $N$ az egész $p$ szám $m$-edik hatványa — ami **ellentmond** a feladat feltevésének! $\blacksquare$
+
+*(Megjegyzés: ugyanez egy mondattal a 3. feladatsor 20. feladatából, a racionális gyöktesztből is következik! Hiszen $\sqrt[m]{N}$ gyöke az $x^m - N = 0$ normált egész együtthatós polinomnak ($a_m = 1$), ezért minden racionális gyöke csak egész szám lehet!)*
+
+**2. bizonyítás (a számelmélet alaptételével):**
+Az $N q^m = p^m$ egyenlőségben nézzük meg bármely $r$ prímszám kitevőjét ($v_r$):
+$$v_r(N) + m \cdot v_r(q) = m \cdot v_r(p) \implies v_r(N) = m \big(v_r(p) - v_r(q)\big).$$
+Tehát az $N$ kanonikus prímfelbontásában **minden egyes prím kitevője osztható $m$-mel** ($v_r(N) = m \cdot \gamma_r$), amiből $N = \left(\prod r^{\gamma_r}\right)^m$ — vagyis $N$ teljes $m$-edik hatvány, ellentmondás! $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — irracionalitás prímtényezőkkel.** Ha $\sqrt[m]N = \frac pq$ egyszerűsített tört, akkor $Nq^m = p^m$; a nevező bármely prímosztója az **Euklideszi lemma** szerint $p$-t is osztaná, ellentmondva az egyszerűsítettségnek. Így $q = 1$, és $N$ teljes $m$-edik hatvány. Ez a $\sqrt2 \notin \mathbb Q$ bizonyítás általánosítása.
+**Elméleti háttér — az „egész lezártság” (normált polinomok racionális gyökei).**
+
+A fenti két bizonyítás ugyanazt a mély algebrai tulajdonságot mutatja: az egész számok $\mathbb{Z}$ gyűrűje **egészre zárt** a $\mathbb{Q}$ hányadostestében — vagyis ha egy racionális szám gyöke egy *normált* (főegyüttható $= 1$) egész együtthatós polinomnak (mint $x^m - N$), akkor az a szám **szükségszerűen egész szám**!
+Ezért egy gyök ($N^{1/m}$) vagy egész szám, vagy rögtön irracionális — soha nem lehet nem-egész racionális tört!
 :::
+
+---
 
 ## 14. feladat
 
@@ -1999,22 +5249,51 @@ Határozzuk meg az összes olyan primitív pitagoraszi számhármast, amelyben a
 
 **Megoldás.**
 
-A primitív pitagoraszi számhármasok alakja
-$$a = u^2 - v^2, \quad b = 2uv, \quad c = u^2 + v^2,$$
-ahol $u > v > 0$, $(u, v) = 1$, és $u, v$ különböző paritású. 15 páratlan, így nem lehet $b$.
+Egy $(a, b, c) \in (\mathbb{Z}^+)^3$ számhármas **primitív pitagoraszi számhármas**, ha $a^2 + b^2 = c^2$ és $\operatorname{lnko}(a, b, c) = 1$. A pitagoraszi számhármasok alaptétele szerint (a $b$ páros befogó választásával) minden ilyen hármas egyértelműen felírható:
+$$a = u^2 - v^2, \qquad b = 2uv, \qquad c = u^2 + v^2,$$
+ahol $u > v > 0$ egész számok, **$\operatorname{lnko}(u, v) = 1$**, és **$u$ és $v$ ellentétes paritásúak** (az egyik páros, a másik páratlan).
 
-- **$c = 15$:** $u^2 + v^2 = 15$ nem lehetséges, mert $15 \equiv 3 \pmod 4$ nem áll elő két négyzetszám összegeként.
-- **$a = 15$:** $(u - v)(u + v) = 15$, ahol $u - v < u + v$:
-  - $u - v = 1$, $u + v = 15$: $u = 8$, $v = 7$, a hármas $(15, 112, 113)$;
-  - $u - v = 3$, $u + v = 5$: $u = 4$, $v = 1$, a hármas $(15, 8, 17)$.
+Vizsgáljuk meg, melyik pozícióban ($a, b$ vagy $c$) állhat a $15$:
 
-  Mindkét esetben $(u, v) = 1$ és $u, v$ különböző paritású, tehát a hármasok primitívek.
+1. **Lehet-e $b = 15$ (a páros befogó)?**
+   **Nem**, mert $b = 2uv$ mindig páros, a $15$ viszont páratlan!
 
-**A megoldások: $(8, 15, 17)$ és $(15, 112, 113)$.** (A $(9, 12, 15)$, $(15, 20, 25)$, $(15, 36, 39)$ hármasok nem primitívek.)
+2. **Lehet-e $c = 15$ (az átfogó)?**
+   Vizsgáljuk az $u^2 + v^2 = 15$ egyenletet!
+   - *Modulo $4$ indoklás:* $15 \equiv 3 \pmod 4$. Mivel egy négyzetszám $4$-gyel osztva csak $0$-t vagy $1$-et adhat maradékul, két négyzet összege mod $4$ csak $0, 1$ vagy $2$ lehet — **$3$ soha**!
+   - *(Vagy próbával: $u > v \ge 1$ és $u^2 < 15 \implies u \in \{2, 3\}$, és $15 - 4 = 11$, $15 - 9 = 6$, egyik sem négyzetszám.)*
+   Tehát **$c = 15$ lehetetlen**.
+
+3. **Lehet-e $a = 15$ (a páratlan befogó)?**
+   Oldjuk meg az $u^2 - v^2 = 15$ egyenletet szorzattá bontással:
+   $$(u - v)(u + v) = 15.$$
+   Mivel $u > v > 0$, mindkét tényező pozitív egész, és $0 < u - v < u + v$. A $15$ két ilyen pozitív szorzatfelbontása van:
+   - **1. eset:** $u - v = 1$ és $u + v = 15$.
+     Összeadva: $2u = 16 \implies u = 8$, innen $v = 7$.
+     *Feltételek ellenőrzése:* $(8, 7) = 1$ ✓, és $8$ páros, $7$ páratlan (ellentétes paritás) ✓.
+     A kapott számhármas:
+     $$a = 8^2 - 7^2 = 15, \qquad b = 2 \cdot 8 \cdot 7 = 112, \qquad c = 8^2 + 7^2 = 113.$$
+     *Ellenőrzés:* $15^2 + 112^2 = 225 + 12544 = 12769 = 113^2$, és $(15, 112, 113) = 1$. ✓
+
+   - **2. eset:** $u - v = 3$ és $u + v = 5$.
+     Összeadva: $2u = 8 \implies u = 4$, innen $v = 1$.
+     *Feltételek ellenőrzése:* $(4, 1) = 1$ ✓, és $4$ páros, $1$ páratlan ✓.
+     A kapott számhármas:
+     $$a = 4^2 - 1^2 = 15, \qquad b = 2 \cdot 4 \cdot 1 = 8, \qquad c = 4^2 + 1^2 = 17.$$
+     *Ellenőrzés:* $15^2 + 8^2 = 225 + 64 = 289 = 17^2$, és $(8, 15, 17) = 1$. ✓
+
+**A keresett primitív pitagoraszi számhármasok:** **$(8, 15, 17)$** és **$(15, 112, 113)$**.
+*(Megjegyzés: a $(9, 12, 15)$, $(15, 20, 25)$ és $(15, 36, 39)$ hármasokban is szerepel a $15$, de ezek nem primitívek, mert közös osztójuk van: $3$, $5$, illetve $3$.)*
 
 ::: elmelet
-**Elméleti háttér — pitagoraszi számhármasok paraméterezése.** A primitív megoldások pontosan $(u^2 - v^2, 2uv, u^2 + v^2)$, ahol $u > v > 0$, $(u, v) = 1$, $u \not\equiv v \pmod 2$. Adott elem esetén eldöntjük, melyik szerepet töltheti be (páratlan elem nem lehet $2uv$; az átfogó $u^2 + v^2$ nem lehet $\equiv 3 \pmod 4$), majd a megfelelő egyenletet szorzattá bontjuk ($u^2 - v^2 = (u - v)(u + v)$).
+**Elméleti háttér — miért $u^2 - v^2,\; 2uv,\; u^2 + v^2$ a primitív pitagoraszi számhármasok paraméterezése?**
+
+1. Egy primitív hármasban $a$ és $b$ nem lehet egyszerre páros (különben $2 \mid c$ is), és nem lehet egyszerre páratlan sem (különben $c^2 = a^2 + b^2 \equiv 1 + 1 = 2 \pmod 4$, ami lehetetlen!). Így az egyik páratlan ($a$), a másik páros ($b$).
+2. Az $b^2 = c^2 - a^2 = (c - a)(c + a)$ egyenletet $4$-gyel osztva: $\left(\frac{b}{2}\right)^2 = \frac{c - a}{2} \cdot \frac{c + a}{2}$. Mivel $(a, c) = 1$ és mindkettő páratlan, a jobb oldal két tényezője **relatív prím**! Ha két relatív prím szám szorzata négyzetszám, akkor mindkettő önmagában is négyzetszám: $\frac{c + a}{2} = u^2$ és $\frac{c - a}{2} = v^2$, ahonnan pontosan $c = u^2 + v^2$, $a = u^2 - v^2$, $b = 2uv$ adódik!
+3. Érdekesség a 2. esetből: ha $n \ge 3$ páratlan, az $u - v = 1$, $u + v = n$ választás mindig megadja az $(n,\; \frac{n^2-1}{2},\; \frac{n^2+1}{2})$ primitív hármast!
 :::
+
+---
 
 ## 15. feladat
 
@@ -2022,35 +5301,52 @@ Keressük meg az összes olyan derékszögű háromszöget, amelynek oldalhossza
 
 **Megoldás.**
 
-Legyenek a derékszögű háromszög befogói $a$ és $b$, átfogója $c$ ($a, b, c \in \mathbb{Z}^+$, feltehető, hogy $a \le b$). A feltétel szerint
-$$\frac{ab}{2} = a + b + c \iff ab - 2(a + b) = 2c.$$
-Négyzetre emelve mindkét oldalt, és kihasználva a Pitagorasz-tételt ($c^2 = a^2 + b^2$):
-$$(ab - 2(a + b))^2 = 4c^2 = 4(a^2 + b^2).$$
-Kifejtve a bal oldalt:
-$$a^2 b^2 - 4ab(a + b) + 4(a^2 + 2ab + b^2) = 4a^2 + 8ab + 4b^2.$$
-Mindkét oldalból kivonva $4a^2 + 8ab + 4b^2$-et:
+Jelölje a derékszögű háromszög két befogóját $a$ és $b$, átfogóját pedig $c$ ($a, b, c \in \mathbb{Z}^+$). A szimmetria miatt feltehetjük, hogy $a \le b$.
+
+A feladat feltétele ($T = K$) és a Pitagorasz-tétel alapján két egyenletünk van:
+$$T = \frac{ab}{2} = a + b + c = K, \qquad \text{és} \qquad a^2 + b^2 = c^2.$$
+
+### 1. A $c$ kiküszöbölése és az egyenlet szorzattá alakítása
+
+Az első egyenletből szorozzunk be $2$-vel, és fejezzük ki $2c$-t:
+$$ab = 2a + 2b + 2c \iff ab - 2(a + b) = 2c.$$
+Emeljük négyzetre mindkét oldalt, és használjuk a $c^2 = a^2 + b^2$ Pitagorasz-tételt:
+$$\big(ab - 2(a + b)\big)^2 = 4c^2 = 4(a^2 + b^2).$$
+Fejtsük ki a bal oldalt:
+$$a^2 b^2 - 4ab(a + b) + 4(a + b)^2 = 4a^2 + 4b^2,$$
+$$a^2 b^2 - 4ab(a + b) + 4a^2 + 8ab + 4b^2 = 4a^2 + 4b^2.$$
+Vonjuk ki mindkét oldalból $4a^2 + 4b^2$-et:
 $$a^2 b^2 - 4ab(a + b) + 8ab = 0.$$
-Mivel $a, b > 0$, így $ab \neq 0$, oszthatunk $ab$-vel:
-$$ab - 4(a + b) + 8 = 0 \iff ab - 4a - 4b + 8 = 0.$$
-Ezt szorzattá alakítva:
-$$(a - 4)(b - 4) = 8.$$
-Mivel $a \le b$ pozitív egészek, és $a - 4 \le b - 4$, a 8 lehetséges pozitív szorzatfelbontásai:
-1. $a - 4 = 1$ és $b - 4 = 8 \implies a = 5$, $b = 12$. Ekkor $c = \sqrt{5^2 + 12^2} = 13$.
-   - Kerület: $K = 5 + 12 + 13 = 30$.
-   - Terület: $T = \frac{5 \cdot 12}{2} = 30$.
-2. $a - 4 = 2$ és $b - 4 = 4 \implies a = 6$, $b = 8$. Ekkor $c = \sqrt{6^2 + 8^2} = 10$.
-   - Kerület: $K = 6 + 8 + 10 = 24$.
-   - Terület: $T = \frac{6 \cdot 8}{2} = 24$.
+Mivel $a, b > 0$, biztosan $ab \neq 0$, így **oszthatunk $ab$-vel**:
+$$ab - 4a - 4b + 8 = 0.$$
+*(Geometriai gyorsút ugyanehez: a beírt kör sugara $r = \frac{T}{s} = \frac{2T}{K} = 2$, derékszögű háromszögben pedig $r = \frac{a + b - c}{2}$, amiből $c = a + b - 4$; ezt $a^2 + b^2 = (a + b - 4)^2$-be írva $2ab - 8a - 8b + 16 = 0 \implies ab - 4a - 4b + 8 = 0$!)*
 
-Negatív osztópárok nem adnak megoldást, mert $a, b \ge 1$ miatt $a - 4 \ge -3$, így $a - 4$ nem lehet $-4$ vagy $-8$.
+Bontsuk szorzattá a bilineáris egyenletet ($ab - 4a - 4b + 16 = (a - 4)(b - 4)$):
+$$(a - 4)(b - 4) = 16 - 8 = 8.$$
 
-(Megjegyzés: Geometriai úton is célhoz érünk: a beírt kör sugara $r = \frac{T}{s} = \frac{2T}{K} = 2$. Derékszögű háromszögben $r = \frac{a+b-c}{2} = 2$, amiből $c = a + b - 4$. Ezt az $a^2 + b^2 = c^2$ egyenletbe helyettesítve szintén az $(a - 4)(b - 4) = 8$ egyenlet adódik.)
+### 2. Az osztópárok vizsgálata
 
-**A megoldások: az $(5, 12, 13)$ és a $(6, 8, 10)$ oldalú háromszögek.**
+Mivel $a, b \ge 1$ egész számok és $a \le b$, ezért $a - 4$ és $b - 4$ olyan egész számok, amelyek szorzata $8$, továbbá:
+$$-3 \le a - 4 \le b - 4.$$
+- Ha mindkét tényező negatív volna, akkor $a - 4 \le -4$ vagy $b - 4 \le -4$? Nem: két negatív egész szorzata $8$ csak a $(-4)(-2)$ vagy $(-8)(-1)$ lehet, ezekben pedig a kisebbik tényező $-4$ vagy $-8$, ami ellentmond az $a - 4 \ge -3$ korlátnak! (Tehát nincs negatív osztópár.)
+- A $8$ pozitív osztópárjai ($A \le B$, $AB = 8$):
+  1. **$a - 4 = 1,\; b - 4 = 8 \implies a = 5,\; b = 12$:**
+     Ekkor $c = \sqrt{5^2 + 12^2} = \sqrt{169} = 13$.
+     *Ellenőrzés:* $T = \frac{5 \cdot 12}{2} = 30$, $K = 5 + 12 + 13 = 30$. ✓
+  2. **$a - 4 = 2,\; b - 4 = 4 \implies a = 6,\; b = 8$:**
+     Ekkor $c = \sqrt{6^2 + 8^2} = \sqrt{100} = 10$.
+     *Ellenőrzés:* $T = \frac{6 \cdot 8}{2} = 24$, $K = 6 + 8 + 10 = 24$. ✓
+
+**Pontosan két ilyen derékszögű háromszög létezik:** a **$(5, 12, 13)$** és a **$(6, 8, 10)$** oldalhosszúságú háromszögek.
 
 ::: elmelet
-**Elméleti háttér — egész oldalú háromszögek és diofantoszi egyenletek.** A geometriai feltételek ($T = K$ és $a^2 + b^2 = c^2$) diofantoszi egyenletre vezetnek. Az $ab - 4a - 4b + 8 = 0$ alakú bilineáris egyenletek standard megoldása a szorzattá alakítás: $(a - u)(b - v) = uv - C$, amellyel a probléma véges sok osztópár vizsgálatára redukálódik. Geometriai szempontból a feltétel rögzíti a beírt kör sugarát ($r = T/s = 2$).
+**Elméleti háttér — az $ab - ma - nb + c = 0$ diofantoszi egyenletek és a beírt kör.**
+
+1. **A bilineáris trükk:** Az $ab - ma - nb + c = 0$ egyenlet mindig átírható $(a - n)(b - m) = mn - c$ alakra, amivel az egész megoldások megkeresése véges sok osztópár felsorolására redukálódik (Simon's Favorite Factoring Trick).
+2. **Minden derékszögű háromszög beírt körének sugara egész:** Ha $a, b, c \in \mathbb{Z}^+$ pitagoraszi számhármas, akkor $(a + b - c)$ mindig páros (mert $a^2 + b^2 = c^2 \implies a + b - c \equiv a^2 + b^2 - c^2 = 0 \pmod 2$), tehát a beírt kör sugara, $r = \frac{a + b - c}{2}$ **mindig pozitív egész szám**! Ezzel a $T = K$ feltétel ekvivalens azzal, hogy $r = 2$ (az általános $T = k \cdot K \iff r = 2k$ feladatban ugyanígy $(a - 4k)(b - 4k) = 8k^2$ adódik!).
 :::
+
+---
 
 ## 16. feladat
 
@@ -2058,23 +5354,40 @@ Igazoljuk, hogy a Nagy Fermat-tétel bizonyításához elegendő belátni, hogy 
 
 **Megoldás.**
 
-A Nagy Fermat-tétel állítása szerint az $x^n + y^n = z^n$ egyenletnek semmilyen $n \ge 3$ egész kitevőre nincsenek $x, y, z \in \mathbb{Z}^+$ megoldásai. (A feladatban $p$ tetszőleges páratlan prímet jelöl, hiszen $p = 2$ esetén végtelen sok pozitív egész megoldás létezik, a pitagoraszi számhármasok.)
+*(Megjegyzés: a Nagy Fermat-tétel az $n \ge 3$ egész kitevőkre szól, a $p$ pedig tetszőleges **páratlan prímszámot** jelöl, hiszen $p = 2$-re a pitagoraszi számhármasok — pl. $3^2 + 4^2 = 5^2$ — végtelen sok pozitív egész megoldást adnak!)*
 
-Tegyük fel, hogy az állítást már igazoltuk az $n = 4$ esetre, valamint minden $n = p$ páratlan prímre. Legyen $n \ge 3$ egy tetszőleges egész szám. Két eset lehetséges:
+Tegyük fel, hogy már bebizonyítottuk:
+- (A) az $X^4 + Y^4 = Z^4$ egyenletnek nincs pozitív egész megoldása, és
+- (B) minden $p \ge 3$ páratlan prímszámra az $X^p + Y^p = Z^p$ egyenletnek sincs pozitív egész megoldása.
 
-1. **$n$-nek van páratlan prímosztója:** Jelölje ezt $p$. Ekkor $n = p \cdot k$ valamely $k \ge 1$ egészre. Ha létezne olyan $(x, y, z)$ pozitív egész számhármas, amelyre $x^n + y^n = z^n$, akkor a hatványozás azonosságai szerint:
-$$(x^k)^p + (y^k)^p = (z^k)^p.$$
-Legyen $X = x^k$, $Y = y^k$, $Z = z^k$. Mivel $x, y, z \ge 1$ és $k \ge 1$, az $X, Y, Z$ számok szintén pozitív egészek, és kielégítik az $X^p + Y^p = Z^p$ egyenletet. Ez azonban ellentmond annak a feltevésnek, hogy páratlan $p$ prím esetén az egyenletnek nincs pozitív egész megoldása.
+Mutassuk meg, hogy ebből következik a Nagy Fermat-tétel **minden** $n \ge 3$ egész számra!
+Legyen $n \ge 3$ egy tetszőleges egész szám. Vizsgáljuk meg $n$ prímtényezős felbontását! Két eset lehetséges:
 
-2. **$n$-nek nincs páratlan prímosztója:** Mivel $n > 1$, ezért $n$ egyetlen lehetséges prímosztója a 2, vagyis $n = 2^m$ alakú 2-hatvány. Mivel $n \ge 3$, ezért $m \ge 2$, amiből következik, hogy $4 \mid n$. Így $n = 4 \cdot k$ valamely $k \ge 1$ egészre. Ekkor:
-$$(x^k)^4 + (y^k)^4 = (z^k)^4,$$
-így $X = x^k, Y = y^k, Z = z^k \in \mathbb{Z}^+$ megoldása lenne az $X^4 + Y^4 = Z^4$ egyenletnek. Ez ellentmond annak a feltevésnek, hogy $n = 4$-re sincs pozitív egész megoldás.
+1. **1. eset: $n$-nek van legalább egy páratlan prímosztója.**
+   Jelölje $p \ge 3$ az $n$ egy páratlan prímosztóját. Ekkor $n = p \cdot k$ valamely $k \in \mathbb{Z}^+$ pozitív egészre.
+   Tegyük fel indirekt módon, hogy az $x^n + y^n = z^n$ egyenletnek létezik $(x, y, z) \in (\mathbb{Z}^+)^3$ pozitív egész megoldása. Ekkor a hatványozás $(a^{km}) = (a^k)^m$ szabályával írjuk át az egyenletet:
+   $$(x^k)^p + (y^k)^p = (z^k)^p.$$
+   Legyen $X = x^k$, $Y = y^k$, $Z = z^k$. Mivel $x, y, z \ge 1$ és $k \ge 1$, az $X, Y, Z$ számok szintén pozitív egészek, és kielégítik az $X^p + Y^p = Z^p$ egyenletet — ami **ellentmond** a (B) feltevésnek!
 
-Mivel minden $n \ge 3$ egész szám vagy osztható legalább egy páratlan prímmel, vagy osztható 4-gyel, ezért bármely $n \ge 3$ kitevőjű megoldás maga után vonna egy megoldást valamely páratlan prímre vagy 4-re is. Így valóban elegendő ezeket az eseteket igazolni. $\blacksquare$
+2. **2. eset: $n$-nek nincs páratlan prímosztója.**
+   Mivel $n \ge 3 > 1$, a számelmélet alaptétele szerint $n$ egyetlen prímosztója a $2$ lehet, vagyis $n = 2^m$ kettőhatvány. Mivel $n \ge 3$, azért $m \ge 2$, tehát $4 \mid n$, azaz $n = 4 \cdot k$ valamely $k \in \mathbb{Z}^+$ pozitív egészre!
+   Ha létezne $(x, y, z) \in (\mathbb{Z}^+)^3$ megoldás $x^n + y^n = z^n$-re, akkor:
+   $$(x^k)^4 + (y^k)^4 = (z^k)^4,$$
+   vagyis $(X, Y, Z) = (x^k, y^k, z^k) \in (\mathbb{Z}^+)^3$ pozitív egész megoldása lenne az $X^4 + Y^4 = Z^4$ egyenletnek — ami **ellentmond** az (A) feltevésnek!
+
+Mivel minden $n \ge 3$ egész számra az 1. és a 2. eset valamelyike biztosan fennáll, egyik esetben sem létezhet pozitív egész megoldás. Tehát valóban elég az $n = 4$ és a $p \ge 3$ prím eseteket igazolni. $\blacksquare$
 
 ::: elmelet
-**Elméleti háttér — a Nagy Fermat-tétel redukciója.** Ha az $x^n + y^n = z^n$ egyenletnek van megoldása, akkor minden olyan $d$ kitevőre is van, amely osztja $n$-et, hiszen $(x^{n/d})^d + (y^{n/d})^d = (z^{n/d})^d$. Emiatt a megoldhatatlanság az osztókról öröklődik a többszörösökre: elegendő a minimális kitevőkre bizonyítani. Mivel minden $n \ge 3$ szám osztható vagy egy páratlan prímmel, vagy $4$-gyel, a feladat a páratlan prímekre és a 4-re redukálódik.
+**Elméleti háttér — a Fermat-tétel redukciójának története.**
+
+1. **Miért kellett külön az $n = 4$ eset, miért nem elég csak $n = p$ (beleértve a $p = 2$-t)?**
+   Mert $p = 2$-re $x^2 + y^2 = z^2$ **megoldható** ($3^2 + 4^2 = 5^2$), így az $n = 4 = 2 \cdot 2$ és általában a $2^m$ kitevők nem redukálhatók $n = 2$-re — ezért a „legkisebb rossz” páros kitevő a $4$!
+2. **Történelmi megjegyzés:**
+   - Az $n = 4$ esetet maga **Pierre de Fermat** bizonyította be az ún. **végtelen leszállás** módszerével (sőt, azt is igazolta, hogy $x^4 + y^4 = z^2$-nek sincs pozitív egész megoldása!).
+   - Az $n = 3$-at Euler, az $n = 5$-öt Dirichlet és Legendre, az $n = 7$-et Lamé igazolta. A teljes tételt (az összes páratlan prímre) végül **Andrew Wiles** bizonyította be 1994–1995-ben az elliptikus görbék és moduláris formák elméletének segítségével!
 :::
+
+---
 
 ## 17. feladat
 
@@ -2087,33 +5400,42 @@ x &\equiv 3 \pmod 7
 
 **Megoldás.**
 
-A modulusok $m_1 = 4$, $m_2 = 5$, $m_3 = 7$ páronként relatív prímek: $(4, 5) = (4, 7) = (5, 7) = 1$. A kínai maradéktétel szerint létezik megoldás, és az egyértelmű modulo $M = 4 \cdot 5 \cdot 7 = 140$.
+1. **A feltételek ellenőrzése:**
+   A modulusok $m_1 = 4$, $m_2 = 5$, $m_3 = 7$ páronként relatív prímek: $(4, 5) = (4, 7) = (5, 7) = 1$. A kínai maradéktétel szerint tehát van megoldás, és az egyértelmű modulo:
+   $$M = m_1 m_2 m_3 = 4 \cdot 5 \cdot 7 = 140.$$
 
-Alkalmazzuk a kínai maradéktétel standard konstrukcióját:
-- $M_1 = \frac{M}{m_1} = \frac{140}{4} = 35$,
-- $M_2 = \frac{M}{m_2} = \frac{140}{5} = 28$,
-- $M_3 = \frac{M}{m_3} = \frac{140}{7} = 20$.
+2. **A segédmodulusok ($M_i = M / m_i$) és inverzeik ($M_i y_i \equiv 1 \pmod{m_i}$) kiszámítása:**
+   - $M_1 = \frac{140}{4} = 35$:
+     $$35 y_1 \equiv 1 \pmod 4 \iff 3 y_1 \equiv 1 \pmod 4 \iff -y_1 \equiv 1 \pmod 4 \implies \mathbf{y_1 = 3}$$
+     *(ellenőrzés: $35 \cdot 3 = 105 = 26 \cdot 4 + 1 \equiv 1 \pmod 4$ ✓)*.
+   - $M_2 = \frac{140}{5} = 28$:
+     $$28 y_2 \equiv 1 \pmod 5 \iff 3 y_2 \equiv 1 \equiv 6 \pmod 5 \implies \mathbf{y_2 = 2}$$
+     *(ellenőrzés: $28 \cdot 2 = 56 = 11 \cdot 5 + 1 \equiv 1 \pmod 5$ ✓)*.
+   - $M_3 = \frac{140}{7} = 20$:
+     $$20 y_3 \equiv 1 \pmod 7 \iff 6 y_3 \equiv 1 \pmod 7 \iff -y_3 \equiv 1 \pmod 7 \implies \mathbf{y_3 = 6}$$
+     *(ellenőrzés: $20 \cdot 6 = 120 = 17 \cdot 7 + 1 \equiv 1 \pmod 7$ ✓)*.
 
-Meghatározzuk az $M_i y_i \equiv 1 \pmod{m_i}$ inverzeket:
-1. $35 y_1 \equiv 1 \pmod 4 \iff 3 y_1 \equiv 1 \pmod 4 \iff -y_1 \equiv 1 \implies y_1 \equiv 3 \pmod 4$.
-2. $28 y_2 \equiv 1 \pmod 5 \iff 3 y_2 \equiv 1 \pmod 5 \iff 3 y_2 \equiv 6 \implies y_2 \equiv 2 \pmod 5$.
-3. $20 y_3 \equiv 1 \pmod 7 \iff 6 y_3 \equiv 1 \pmod 7 \iff -y_3 \equiv 1 \implies y_3 \equiv 6 \pmod 7$.
+3. **A megoldás összeállítása a CRT-formulával ($x_0 = \sum_{i=1}^3 c_i M_i y_i$):**
+   Itt $c_1 = 1$, $c_2 = 2$, $c_3 = 3$:
+   $$x_0 = 1 \cdot 35 \cdot 3 + 2 \cdot 28 \cdot 2 + 3 \cdot 20 \cdot 6 = 105 + 112 + 360 = 577.$$
+   Redukáljuk $577$-et modulo $M = 140$:
+   $$577 = 4 \cdot 140 + 17 \implies x \equiv \mathbf{17} \pmod{140}.$$
 
-A megoldás:
-$$x_0 = c_1 M_1 y_1 + c_2 M_2 y_2 + c_3 M_3 y_3,$$
-ahol $c_1 = 1$, $c_2 = 2$, $c_3 = 3$.
-Behelyettesítve az értékeket:
-$$x_0 = 1 \cdot 35 \cdot 3 + 2 \cdot 28 \cdot 2 + 3 \cdot 20 \cdot 6 = 105 + 112 + 360 = 577.$$
-Modulo 140 redukálva ($577 = 4 \cdot 140 + 17$):
-$$x_0 \equiv 17 \pmod{140}.$$
+*Ellenőrzés:* $17 = 4\cdot 4 + 1 \equiv 1 \pmod 4$, $\;17 = 3\cdot 5 + 2 \equiv 2 \pmod 5$, $\;17 = 2\cdot 7 + 3 \equiv 3 \pmod 7$. ✓
 
-(Ellenőrzés: $17 = 4 \cdot 4 + 1 \equiv 1 \pmod 4$, $17 = 3 \cdot 5 + 2 \equiv 2 \pmod 5$, $17 = 2 \cdot 7 + 3 \equiv 3 \pmod 7$.)
-
-**A megoldás: $x \equiv 17 \pmod{140}$.**
+**A rendszer megoldása:** **$x \equiv 17 \pmod{140}$** (azaz $x = 17 + 140t$, $t \in \mathbb{Z}$).
 
 ::: elmelet
-**Elméleti háttér — kínai maradéktétel.** Ha az $m_1, \dots, m_k$ modulusok páronként relatív prímek, akkor az $x \equiv c_i \pmod{m_i}$ rendszer megoldható, és a megoldás modulo $M = \prod m_i$ egyértelmű. Az $M_i = M/m_i$ számokhoz megkeressük az $M_i y_i \equiv 1 \pmod{m_i}$ inverzeket. Ekkor az $e_i = M_i y_i$ számokra $e_i \equiv 1 \pmod{m_i}$ és $e_i \equiv 0 \pmod{m_j}$ ($j \neq i$), vagyis $x = \sum c_i e_i$ kielégíti a rendszert.
+**Elméleti háttér és bizonyítás — a kínai maradéktétel (CRT) konstrukciója.**
+
+**Tétel:** *Ha $m_1, \dots, m_k \in \mathbb{N}^+$ páronként relatív prímek és $M = \prod_{i=1}^k m_i$, akkor az $x \equiv c_i \pmod{m_i}$ ($1 \le i \le k$) rendszer megoldása egyértelmű modulo $M$, és:*
+$$x \equiv \sum_{i=1}^k c_i M_i y_i \pmod M, \qquad \text{ahol } M_i = \frac{M}{m_i} \text{ és } M_i y_i \equiv 1 \pmod{m_i}.$$
+**Bizonyítás:**
+1. *Létezés:* Mivel $m_i$ relatív prím minden más $m_j$-hez ($j \neq i$), relatív prím a szorzatukhoz, $M_i$-hez is, így létezik $y_i$ inverz mod $m_i$. Legyen $e_i = M_i y_i$. Ekkor egyrészt $e_i \equiv 1 \pmod{m_i}$, másrészt minden $j \neq i$-re $m_j \mid M_i \implies e_i \equiv 0 \pmod{m_j}$! Tehát $x_0 = \sum_{i=1}^k c_i e_i$ modulo $m_r$-ben $x_0 \equiv c_r \cdot 1 + \sum_{i \neq r} c_i \cdot 0 = c_r \pmod{m_r}$.
+2. *Egyértelműség:* Ha $x$ és $x'$ is megoldás, akkor minden $i$-re $m_i \mid (x - x')$. Mivel az $m_i$-k páronként relatív prímek, szorzatuk is osztja: $M \mid (x - x')$, azaz $x \equiv x' \pmod M$. $\blacksquare$
 :::
+
+---
 
 ## 18. feladat
 
@@ -2121,32 +5443,45 @@ Keresd meg azt a legkisebb pozitív egész számot, amely 3-mal osztva 2-t, 5-te
 
 **Megoldás.**
 
-A feltételek kongruenciákkal felírva:
+Írjuk fel a feltételeket szimultán kongruenciarendszerként:
 $$\begin{aligned}
 x &\equiv 2 \pmod 3 \\
 x &\equiv 3 \pmod 5 \\
 x &\equiv 2 \pmod 7
 \end{aligned}$$
-A modulusok prímek (így páronként relatív prímek), a szorzatuk $M = 3 \cdot 5 \cdot 7 = 105$.
+A $3, 5, 7$ modulusok különböző prímek, így páronként relatív prímek; szorzatuk $M = 3 \cdot 5 \cdot 7 = 105$.
 
-Mivel az első és a harmadik kongruenciában a maradék megegyezik ($x \equiv 2 \pmod 3$ és $x \equiv 2 \pmod 7$), és $(3, 7) = 1$, ez egyenértékű azzal, hogy
+**1. módszer (a közös maradék összevonásával + behelyettesítéssel — a leggyorsabb!):**
+Vegyük észre, hogy az első és a harmadik kongruencia jobb oldala **ugyanaz a $2$**!
+Mivel $3 \mid (x - 2)$, $7 \mid (x - 2)$ és $(3, 7) = 1$, a két feltétel pontosan ekvivalens azzal, hogy $21 \mid (x - 2)$, azaz:
 $$x \equiv 2 \pmod{21}.$$
-Ezért $x = 21k + 2$ valamely $k \in \mathbb{Z}$ egészre. Behelyettesítve a második kongruenciába:
-$$21k + 2 \equiv 3 \pmod 5 \iff 1k + 2 \equiv 3 \pmod 5 \iff k \equiv 1 \pmod 5.$$
-Így $k = 5t + 1$ ($t \in \mathbb{Z}$), amiből
-$$x = 21(5t + 1) + 2 = 105t + 23 \implies x \equiv 23 \pmod{105}.$$
+Írjuk fel $x$-et ennek megfelelően: $x = 21k + 2$ ($k \in \mathbb{Z}$), és helyettesítsük be a maradék kongruenciába, $x \equiv 3 \pmod 5$-be:
+$$21k + 2 \equiv 3 \pmod 5.$$
+Mivel $21 \equiv 1 \pmod 5$:
+$$k + 2 \equiv 3 \pmod 5 \implies k \equiv 1 \pmod 5.$$
+Tehát $k = 5t + 1$ ($t \in \mathbb{Z}$), amiből:
+$$x = 21(5t + 1) + 2 = 105t + 23 \iff x \equiv 23 \pmod{105}.$$
 
-(A standard formulával: $M_1 = 35 \implies y_1 \equiv 2$, $M_2 = 21 \implies y_2 \equiv 1$, $M_3 = 15 \implies y_3 \equiv 1$. Ekkor $x = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 + 30 = 233 \equiv 23 \pmod{105}$.)
+**2. módszer (standard CRT-formulával):**
+- $M_1 = 35 \equiv 2 \pmod 3 \implies 2y_1 \equiv 1 \pmod 3 \implies y_1 = 2$.
+- $M_2 = 21 \equiv 1 \pmod 5 \implies y_2 = 1$.
+- $M_3 = 15 \equiv 1 \pmod 7 \implies y_3 = 1$.
+$$x_0 = 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 140 + 63 + 30 = 233 = 2 \cdot 105 + 23 \equiv 23 \pmod{105}.$$
 
-A legkisebb pozitív egész megoldást a $t = 0$ adja: $x = 23$.
+Mivel $23 \pmod{105}$ legkisebb pozitív reprezentánsa maga a **$23$** ($t = 0$), a keresett szám $23$.
 
-(Ellenőrzés: $23 = 7 \cdot 3 + 2$, $23 = 4 \cdot 5 + 3$, $23 = 3 \cdot 7 + 2$.)
+*Ellenőrzés:* $23 = 7 \cdot 3 + 2$, $\;23 = 4 \cdot 5 + 3$, $\;23 = 3 \cdot 7 + 2$. ✓
 
-**A legkisebb pozitív egész szám: 23.**
+**A legkisebb pozitív egész szám: $23$.**
 
 ::: elmelet
-**Elméleti háttér — szimultán kongruenciák egyszerűsítése.** Ha egy rendszerben két kongruenciának azonos a maradéka ($x \equiv c \pmod{m_1}$ és $x \equiv c \pmod{m_2}$), akkor azok összevonhatók egyetlen $x \equiv c \pmod{[m_1, m_2]}$ kongruenciává. A kapott $x \equiv x_0 \pmod M$ megoldáshalmaz legkisebb pozitív eleme a $0 < x \le M$ feltételnek eleget tevő reprezentáns.
+**Elméleti háttér — azonos maradékok és általános szimultán kongruenciák.**
+
+1. **Azonos maradék összevonása:** Ha $x \equiv c \pmod{m_1}$ és $x \equiv c \pmod{m_2}$, akkor $(m_1, m_2) = 1$ nélkül is igaz, hogy ez pontosan ekvivalens az $x \equiv c \pmod{\operatorname{lkkt}(m_1, m_2)}$ egyetlen kongruenciával!
+2. **Szun-ce történelmi feladata:** Ez pontosan az ókori kínai matematikus, Szun-ce (Kr. u. 3–5. század) híres *Szuan-csing* kézikönyvéből származó legelső, klasszikus feladata („vannak ismeretlen számú tárgyak; hármasával számolva 2 marad, ötösével 3 marad, hetesével 2 marad…”), amelyről a kínai maradéktétel a nevét kapta!
 :::
+
+---
 
 ## 19. feladat
 
@@ -2154,43 +5489,50 @@ Egy kalózhajón a legénység aranypénzeket zsákmányolt. Ha 11 egyenlő rés
 
 **Megoldás.**
 
-Jelölje $N$ az aranypénzek számát ($N \in \mathbb{Z}^+$). A szöveg alapján az alábbi szimultán kongruenciarendszert kapjuk:
+Jelölje $N \in \mathbb{Z}^+$ a zsákmányolt aranypénzek számát. A szöveg alapján az alábbi kongruenciarendszer áll fel:
 $$\begin{aligned}
 N &\equiv 6 \pmod{11} \\
 N &\equiv 4 \pmod{13} \\
 N &\equiv 12 \pmod{17}
 \end{aligned}$$
-A modulusok prímszámok, így páronként relatív prímek. A közös modulus:
-$$M = 11 \cdot 13 \cdot 17 = 143 \cdot 17 = 2431.$$
 
-Kiszámítjuk az $M_i = \frac{M}{m_i}$ értékeket és azok inverzeit modulo $m_i$:
-1. $M_1 = 13 \cdot 17 = 221$. Mivel $221 = 20 \cdot 11 + 1 \equiv 1 \pmod{11}$, ezért:
-   $$1 \cdot y_1 \equiv 1 \pmod{11} \implies y_1 \equiv 1 \pmod{11}.$$
-2. $M_2 = 11 \cdot 17 = 187$. Mivel $187 = 14 \cdot 13 + 5 \equiv 5 \pmod{13}$, ezért:
-   $$5 y_2 \equiv 1 \pmod{13} \iff 5 y_2 \equiv 40 \pmod{13} \implies y_2 \equiv 8 \pmod{13}.$$
-3. $M_3 = 11 \cdot 13 = 143$. Mivel $143 = 8 \cdot 17 + 7 \equiv 7 \pmod{17}$, ezért:
-   $$7 y_3 \equiv 1 \pmod{17} \iff 7 y_3 \equiv 35 \pmod{17} \implies y_3 \equiv 5 \pmod{17}.$$
+1. **A közös modulus kiszámítása:**
+   Mivel $11, 13, 17$ különböző prímszámok, páronként relatív prímek, szorzatuk:
+   $$M = 11 \cdot 13 \cdot 17 = 143 \cdot 17 = 2431.$$
 
-A partikuláris megoldás:
-$$N_0 = c_1 M_1 y_1 + c_2 M_2 y_2 + c_3 M_3 y_3 = 6 \cdot 221 \cdot 1 + 4 \cdot 187 \cdot 8 + 12 \cdot 143 \cdot 5.$$
-A szorzatok értékei:
-$$6 \cdot 221 = 1326,$$
-$$4 \cdot 187 \cdot 8 = 4 \cdot 1496 = 5984,$$
-$$12 \cdot 143 \cdot 5 = 60 \cdot 143 = 8580.$$
-Összegük:
-$$N_0 = 1326 + 5984 + 8580 = 15890.$$
-Modulo 2431 redukálva ($15890 = 6 \cdot 2431 + 1304$):
-$$N \equiv 1304 \pmod{2431}.$$
+2. **Az $M_i = M/m_i$ értékek és inverzeik meghatározása:**
+   - **$M_1 = 13 \cdot 17 = 221$:**
+     Mivel $221 = 20 \cdot 11 + 1 \equiv 1 \pmod{11}$, az inverz azonnal:
+     $$1 \cdot y_1 \equiv 1 \pmod{11} \implies \mathbf{y_1 = 1}.$$
+   - **$M_2 = 11 \cdot 17 = 187$:**
+     Mivel $187 = 14 \cdot 13 + 5 \equiv 5 \pmod{13}$, keressük az $5 y_2 \equiv 1 \pmod{13}$ megoldását ($5 \cdot 8 = 40 = 3 \cdot 13 + 1$):
+     $$\mathbf{y_2 = 8}.$$
+   - **$M_3 = 11 \cdot 13 = 143$:**
+     Mivel $143 = 8 \cdot 17 + 7 \equiv 7 \pmod{17}$, keressük a $7 y_3 \equiv 1 \pmod{17}$ megoldását ($7 \cdot 5 = 35 = 2 \cdot 17 + 1$):
+     $$\mathbf{y_3 = 5}.$$
 
-(Ellenőrzés: $1304 = 118 \cdot 11 + 6$, $1304 = 100 \cdot 13 + 4$, $1304 = 76 \cdot 17 + 12$.)
+3. **A megoldás összeállítása:**
+   $$N_0 = 6 \cdot 221 \cdot 1 + 4 \cdot 187 \cdot 8 + 12 \cdot 143 \cdot 5 = 1326 + 5984 + 8580 = 15890.$$
+   Osszuk el $15890$-et maradékosan $2431$-gyel ($6 \cdot 2431 = 14586$, és $15890 - 14586 = 1304$):
+   $$N \equiv 1304 \pmod{2431}.$$
+   *(Alternatív behelyettesítéses út ellenőrzésként: vegyük észre, hogy $N \equiv 6 \equiv -5 \pmod{11}$ és $N \equiv 12 \equiv -5 \pmod{17}$! Így a közös maradék miatt $N \equiv -5 \pmod{187}$, azaz $N = 187k - 5$! Ezt a másodikba helyettesítve: $5k - 5 \equiv 4 \pmod{13} \iff 5k \equiv 9 \equiv 35 \pmod{13} \implies k \equiv 7 \pmod{13}$! Tehát $N = 187 \cdot 7 - 5 = 1309 - 5 = 1304$!)*
 
-Mivel pozitív darabszámot keresünk, a legkisebb lehetséges érték az $1304$.
+*Ellenőrzés:*
+- $1304 = 118 \cdot 11 + 6 \equiv 6 \pmod{11}$, ✓
+- $1304 = 100 \cdot 13 + 4 \equiv 4 \pmod{13}$, ✓
+- $1304 = 76 \cdot 17 + 12 \equiv 12 \pmod{17}$. ✓
 
-**Legalább 1304 aranypénzt zsákmányoltak.**
+Mivel $1 \le 1304 < 2431$, a legkisebb pozitív megoldás $1304$.
+
+**Legalább $1304$ aranypénzt zsákmányoltak.**
 
 ::: elmelet
-**Elméleti háttér — szöveges feladatok modellezése kongruenciákkal.** Az osztási maradékokra vonatkozó feltételek szimultán kongruenciarendszerként formalizálhatók. Páronként relatív prím modulusok esetén a kínai maradéktétel garantálja az egyértelmű megoldhatóságot modulo $M = \prod m_i$. A valós problémákban a minimális pozitív megoldás a kongruenciaosztály legkisebb pozitív eleme.
+**Elméleti háttér — a negatív közös maradék észrevétele CRT-feladatoknál.**
+
+Sok szöveges CRT-feladatban a maradékok látszólag különböznek ($6 \pmod{11}$ és $12 \pmod{17}$), ám ha **negatív maradékokra** váltunk ($6 - 11 = -5$ és $12 - 17 = -5$), kiderül, hogy a hiányzó érmék száma ($5$) megegyezik! Ilyenkor az $N + 5$ szám osztható $11$-gyel és $17$-tel is (tehát $187$-tel), amivel a három egyenletből álló rendszer **egyetlen lépésben** kétegyenletessé egyszerűsödik és fejben is ellenőrizhetővé válik.
 :::
+
+---
 
 ## 20. feladat
 
@@ -2198,49 +5540,67 @@ Oldjuk meg az $x^3 + x + 57 \equiv 0 \pmod{27}$ kongruenciát.
 
 **Megoldás.**
 
-A modulus $27 = 3^3$ prímhatvány. A magasabb fokú prímhatvány modulusú kongruenciákat lépésről lépésre, a prím hatványai szerint felemelve (Hensel-felemeléssel) oldjuk meg. Legyen $f(x) = x^3 + x + 57$.
+A modulus prímhatvány: $27 = 3^3$. Az ilyen magasabb fokú prímhatvány-kongruenciákat lépésről lépésre, a prím növekvő hatványaira emelve ($\bmod\ 3 \to \bmod\ 9 \to \bmod\ 27$) oldjuk meg (**Hensel-felemelés**). Jelölje $f(x) = x^3 + x + 57$.
 
-**1. lépés: Megoldás modulo 3.**
-Mivel $57 = 3 \cdot 19 \equiv 0 \pmod 3$, a kongruencia modulo 3:
+### 1. lépés: Megoldás modulo $3$
+Ha $27 \mid f(x)$, akkor szükségszerűen $3 \mid f(x)$, tehát először az $f(x) \equiv 0 \pmod 3$ kongruenciát oldjuk meg.
+Mivel $57 = 3 \cdot 19 \equiv 0 \pmod 3$, a kongruencia:
 $$x^3 + x \equiv 0 \pmod 3.$$
-A kis Fermat-tétel szerint minden egészre $x^3 \equiv x \pmod 3$, így
-$$x^3 + x \equiv x + x = 2x \equiv -x \equiv 0 \pmod 3 \implies x \equiv 0 \pmod 3.$$
-(A maradékokat behelyettesítve is látható: $f(0) \equiv 0$, $f(1) \equiv 2$, $f(2) \equiv 1 \pmod 3$, tehát $x \equiv 0 \pmod 3$ az egyetlen megoldás.)
+Teszteljük a három maradékosztályt ($0, 1, 2$):
+- $x = 0$: $0^3 + 0 = 0 \equiv 0 \pmod 3$ ✓
+- $x = 1$: $1^3 + 1 = 2 \not\equiv 0 \pmod 3$ ✗
+- $x = 2$: $2^3 + 2 = 10 \equiv 1 \not\equiv 0 \pmod 3$ ✗
+*(Vagy kis Fermat-tétellel: $x^3 \equiv x \pmod 3 \implies 2x \equiv 0 \pmod 3 \implies x \equiv 0 \pmod 3$.)*
 
-**2. lépés: Felemelés modulo $3^2 = 9$-re.**
-Az $x \equiv 0 \pmod 3$ feltétel miatt a megoldást $x = 3t$ alakban keressük ($t \in \{0, 1, 2\}$). Helyettesítsük be az $f(x)$ polinomba modulo 9:
+Tehát modulo $3$ egyetlen megoldás van: **$x \equiv 0 \pmod 3$**.
+
+---
+
+### 2. lépés: Felemelés modulo $3^2 = 9$-re
+Mivel $x \equiv 0 \pmod 3$, a megoldás $x = 3t$ alakú ($t \in \mathbb{Z}$, és elég $t \in \{0, 1, 2\}$-t vizsgálni). Helyettesítsük be $x = 3t$-t az $f(x) \equiv 0 \pmod 9$ kongruenciába:
 $$f(3t) = (3t)^3 + 3t + 57 = 27t^3 + 3t + 57.$$
 Mivel $27t^3 \equiv 0 \pmod 9$ és $57 = 6 \cdot 9 + 3 \equiv 3 \pmod 9$:
-$$f(3t) \equiv 3t + 3 \equiv 0 \pmod 9 \iff 3t \equiv -3 \equiv 6 \pmod 9.$$
-3-mal osztva a kongruenciát és a modulust is:
-$$t \equiv 2 \pmod 3.$$
-Tehát modulo 9 egyetlen megoldás van: $x = 3 \cdot 2 = 6$, azaz
-$$x \equiv 6 \pmod 9.$$
-(Ellenőrzés: $f(6) = 6^3 + 6 + 57 = 216 + 6 + 57 = 279 = 31 \cdot 9 \equiv 0 \pmod 9$.)
+$$3t + 3 \equiv 0 \pmod 9.$$
+Osszuk el a kongruenciát **és a modulust is** $3$-mal ($\operatorname{lnko}(3, 9) = 3$):
+$$t + 1 \equiv 0 \pmod 3 \implies t \equiv 2 \pmod 3.$$
+Visszaírva $x = 3t$-be ($t = 2 + 3u$):
+$$x = 3(2 + 3u) = 6 + 9u \implies \mathbf{x \equiv 6 \pmod 9}.$$
+*(Ellenőrzés: $f(6) = 216 + 6 + 57 = 279 = 31 \cdot 9 \equiv 0 \pmod 9$. ✓)*
 
-**3. lépés: Felemelés modulo $3^3 = 27$-re.**
-Az $x \equiv 6 \pmod 9$ miatt a megoldás $x = 6 + 9u$ alakba írható ($u \in \{0, 1, 2\}$).
-Kifejtve $f(6 + 9u)$-t modulo 27:
+---
+
+### 3. lépés: Felemelés modulo $3^3 = 27$-re
+Mivel $x \equiv 6 \pmod 9$, írjuk fel $x = 6 + 9u$ alakban ($u \in \mathbb{Z}$), és helyettesítsük be az $f(x) \equiv 0 \pmod{27}$ kongruenciába:
+$$f(6 + 9u) = (6 + 9u)^3 + (6 + 9u) + 57.$$
+Fejtsük ki $(6 + 9u)^3$-at a binomiális tétellel modulo $27$:
 $$(6 + 9u)^3 = 6^3 + 3 \cdot 6^2 \cdot (9u) + 3 \cdot 6 \cdot (9u)^2 + (9u)^3.$$
-Mivel $3 \cdot 36 \cdot 9u = 27 \cdot 36 u \equiv 0 \pmod{27}$ és a további tagok a $9^2 = 81$ többszörösei, ezért
-$$(6 + 9u)^3 \equiv 6^3 = 216 \equiv 0 \pmod{27} \quad (\text{mivel } 216 = 8 \cdot 27).$$
-Így:
-$$f(6 + 9u) \equiv 6^3 + (6 + 9u) + 57 \equiv 0 + 9u + 63 \pmod{27}.$$
+Figyeljük meg, hogy az utolsó három tag mind osztható $27$-tel (mert $3 \cdot 9 = 27$, illetve $9^2 = 81 = 3 \cdot 27$), és $6^3 = 216 = 8 \cdot 27 \equiv 0 \pmod{27}$!
+Ezért $(6 + 9u)^3 \equiv 0 \pmod{27}$!
+Így a teljes egyenlet modulo $27$:
+$$0 + (6 + 9u) + 57 \equiv 0 \pmod{27} \iff 9u + 63 \equiv 0 \pmod{27}.$$
 Mivel $63 = 2 \cdot 27 + 9 \equiv 9 \pmod{27}$:
-$$9u + 9 \equiv 0 \pmod{27} \iff 9u \equiv -9 \equiv 18 \pmod{27}.$$
-9-cel osztva az egyenletet és a modulust is:
-$$u \equiv 2 \pmod 3.$$
-Így modulo 27 a megoldás:
-$$x = 6 + 9 \cdot 2 = 24 \pmod{27}.$$
+$$9u + 9 \equiv 0 \pmod{27}.$$
+Osszuk el a kongruenciát és a modulust is $9$-cel:
+$$u + 1 \equiv 0 \pmod 3 \implies u \equiv 2 \pmod 3.$$
+Visszaírva $x = 6 + 9u$-ba ($u = 2 + 3v$):
+$$x = 6 + 9(2 + 3v) = 24 + 27v \implies \mathbf{x \equiv 24 \pmod{27}}.$$
 
-(Ellenőrzés: $24 \equiv -3 \pmod{27}$. Kiszámítva: $f(-3) = (-3)^3 + (-3) + 57 = -27 - 3 + 57 = 27 \equiv 0 \pmod{27}$.)
+*Ellenőrzés:* Mivel $24 \equiv -3 \pmod{27}$, számoljuk ki $f(-3)$-at:
+$$f(-3) = (-3)^3 + (-3) + 57 = -27 - 3 + 57 = 27 \equiv 0 \pmod{27}. \quad \checkmark$$
 
-**A megoldás: $x \equiv 24 \pmod{27}$.**
+**A kongruencia egyetlen megoldása modulo $27$:** **$x \equiv 24 \pmod{27}$** (vagyis $x \equiv -3 \pmod{27}$).
 
 ::: elmelet
-**Elméleti háttér — kongruenciák megoldása prímhatvány modulusra és a Hensel-lemma.** Egy $f(x) \equiv 0 \pmod{p^k}$ kongruenciát lépésről lépésre oldunk meg: először modulo $p$, majd a kapott gyököket feloldjuk modulo $p^2, p^3, \dots$ hatványokra. Ha $x_0$ megoldás mod $p^j$, akkor a követező lépésben $x = x_0 + t p^j$ alakban keresünk megoldást modulo $p^{j+1}$. A Taylor-fejtés szerint $f(x_0 + t p^j) \equiv f(x_0) + t p^j f'(x_0) \pmod{p^{j+1}}$. Ha $f'(x_0) \not\equiv 0 \pmod p$, a megoldás minden lépésben egyértelműen emelhető fel (Hensel-lemma). Jelen esetben $f'(x) = 3x^2 + 1$, így $f'(0) = 1 \not\equiv 0 \pmod 3$, ami biztosította az egyértelmű felemelést.
-:::
+**Elméleti háttér és bizonyítás — a Hensel-lemma (Newton-módszer a számelméletben).**
 
+**Tétel (Hensel-lemma):** *Legyen $f \in \mathbb{Z}[x]$ egész együtthatós polinom, $p$ prím, $k \ge 1$, és tegyük fel, hogy $f(x_k) \equiv 0 \pmod{p^k}$.*
+*Ha $x = x_k + t \cdot p^k$ alakban keresünk megoldást modulo $p^{k+1}$, akkor a Taylor-kifejtés szerint a $(t p^k)^2$ és magasabb hatványú tagok mind oszthatók $p^{2k}$-nal, és mivel $k \ge 1 \implies 2k \ge k + 1$, ezek **eltűnnek modulo $p^{k+1}$**! Így:*
+$$f(x_k + t p^k) \equiv f(x_k) + t p^k f'(x_k) \pmod{p^{k+1}}.$$
+Mivel $p^k \mid f(x_k)$, oszthatunk $p^k$-nal:
+$$t \cdot f'(x_k) \equiv -\frac{f(x_k)}{p^k} \pmod p.$$
+1. **Ha $f'(x_k) \not\equiv 0 \pmod p$** (mint itt: $f'(x) = 3x^2 + 1$, tehát $f'(x_k) \equiv 1 \not\equiv 0 \pmod 3$!), akkor $f'(x_k)$ invertálható modulo $p$, így $t \bmod p$ **egyértelműen** meghatározott: $x_k$ pontosan egy módon emelhető fel modulo $p^{k+1}$-re, majd $p^{k+2}$-re, és így tovább!
+2. **Ha $f'(x_k) \equiv 0 \pmod p$:** ekkor ha $p^{k+1} \mid f(x_k)$, akkor mind a $p$ darab $t \in \{0, \dots, p-1\}$ megoldás (elágazás), ha pedig $p^{k+1} \nmid f(x_k)$, akkor $0$ megoldás (az ág elhal).
+:::
 
 # Algebra és számelmélet – 7. feladatsor – megoldások
 
