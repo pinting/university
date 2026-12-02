@@ -1056,7 +1056,7 @@ Numerikusan:
 $$e_1 = 2, \quad e_2 = 2{,}25, \quad e_{10} \approx 2{,}5937, \quad e_{100} \approx 2{,}7048, \quad e_{1000} \approx 2{,}7169,$$
 és a sorozat egyre közelebb kerül a
 $$e = 2{,}718281828\dots$$
-számhoz. Hangsúlyozzuk: ez egyelőre **puszta tapasztalat**, nem bizonyítás. Ahhoz előbb tisztáznunk kell, mit jelent az, hogy „egyre közelebb kerül”. A pénzügyi kérdésre a válasz tehát: a pénzünk nem nő korlátlanul, akármilyen sűrűn tőkésítünk is, legfeljebb $e \approx 2{,}718$ forintunk lehet. (A „folytonos kamatozás” pontos tárgyalása a 86. szakasz differenciálegyenleteinél jön elő.)
+számhoz. Hangsúlyozzuk: ez egyelőre **puszta tapasztalat**, nem bizonyítás. Ahhoz előbb tisztáznunk kell, mit jelent az, hogy „egyre közelebb kerül”. A pénzügyi kérdésre a válasz tehát: a pénzünk nem nő korlátlanul, akármilyen sűrűn tőkésítünk is, legfeljebb $e \approx 2{,}718$ forintunk lehet. (Történeti érdekesség: Jacob Bernoulli 1683-ban éppen ilyen kamatszámítási problémák vizsgálata során fedezte fel az $e$ számot. A „folytonos kamatozás” pontos tárgyalása a 86. szakasz differenciálegyenleteinél jön elő.)
 
 ## 18. A sorozat határértéke
 
@@ -2054,6 +2054,30 @@ A minoráns kritérium szerint a harmonikus sor divergenciájából azonnal köv
 
 **Kitekintés: a sorrend számít!** A $1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots$ váltakozó előjelű harmonikus sor konvergens (összege $\ln 2$). Bernhard Riemann azonban megmutatta, hogy tagjait alkalmas sorrendbe rakva **bármilyen** előre megadott összeget elérhetünk, sőt divergens sort is kaphatunk. Ez éles ellentétben áll a sorozatokkal, amelyek határértékét az átrendezés nem változtatja meg (23. szakasz). Az ok: a pozitív és a negatív tagok külön-külön végtelen összeget adnak, és a sorrend megválasztásával szabályozhatjuk, melyik „végtelen” mikor érvényesül. A sorok átrendezésének részletes elmélete a következő félév anyaga.
 
+### Az $e$ szám sor-előállítása
+
+A 21. szakaszban az $e$ számot az $\left(1 + \frac{1}{n}\right)^n$ sorozat határértékeként definiáltuk. A 85. szakaszban látni fogjuk, hogy az $e^x$ Taylor-sorából $x = 1$-re adódik az $e = \sum_{k=0}^\infty \frac{1}{k!}$ sor-előállítás — ezt azonban már itt, közvetlenül a határérték-definícióból kiindulva is be tudjuk bizonyítani.
+
+> **Tétel.** Az $\displaystyle \sum_{k=0}^{\infty} \frac{1}{k!}$ sor konvergens, és összege az $e$ szám:
+> $$e = 1 + \frac{1}{1!} + \frac{1}{2!} + \dots = \sum_{k=0}^{\infty} \frac{1}{k!}.$$
+
+*Bizonyítás.* Írjuk fel a binomiális tétellel az $\left(1 + \frac{1}{n}\right)^n$ sorozat $n$-edik tagját ($n \in \mathbb{N}$). Minden $0 \le k \le n$ esetén $\binom{n}{k}\frac{1}{n^k} = \frac{1}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$, tehát
+$$\left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k}\cdot 1^{n-k} = \sum_{k=0}^{n}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right),$$
+ahol $k = 0$-ra az üres szorzat értéke $1$ (és $0! = 1$).
+
+*Alsó becslés és a sor konvergenciája.* Rögzítsünk egy tetszőleges $N \in \mathbb{N}$ számot. Minden $n > N$ esetén a szumma $N$-ig tartó részében szereplő összes tényező $1 - \frac{m}{n} > 0$, a maradék tagok ($k = N + 1, \dots, n$) pedig szigorúan pozitívak, így
+$$\left(1 + \frac{1}{n}\right)^n > \sum_{k=0}^{N}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right).$$
+Rögzített $N$ mellett vegyük az $n \to +\infty$ határátmenetet. A jobb oldalon véges sok tényező szorzataiból álló véges összeg van, és minden rögzített $m$-re $1 - \frac{m}{n} \to 1$, ezért a rendezés öröklődése (19. szakasz) és a műveleti szabályok (25. szakasz) alapján
+$$e \ge \sum_{k=0}^{N}\frac{1}{k!}.$$
+Mivel a $\sum_{k=0}^{\infty}\frac{1}{k!}$ sor pozitív tagú, és a részletösszegei minden $N \in \mathbb{N}$-re felülről korlátosak $e$-vel, a 36. szakasz szerint a sor **konvergens**, és az $N \to +\infty$ határátmenettel
+$$\sum_{k=0}^{\infty}\frac{1}{k!} \le e.$$
+
+*Felső becslés.* Másrészt minden $n \in \mathbb{N}$ és $0 \le k \le n$, $0 \le m \le k - 1$ esetén $0 < 1 - \frac{m}{n} \le 1$, ezért
+$$\left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{n}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right) \le \sum_{k=0}^{n}\frac{1}{k!} < \sum_{k=0}^{\infty}\frac{1}{k!}.$$
+Itt $n \to +\infty$ határátmenetet véve kapjuk, hogy
+$$e \le \sum_{k=0}^{\infty}\frac{1}{k!}.$$
+A két egyenlőtlenségből következik az állítás: $e = \sum_{k=0}^{\infty}\frac{1}{k!}$. $\blacksquare$
+
 ---
 
 ## A VII. rész összefoglalása
@@ -2062,7 +2086,7 @@ A minoráns kritérium szerint a harmonikus sor divergenciájából azonnal köv
 - Cauchy-kritérium: a sor pontosan akkor konvergens, ha a késői szeletek $|a_n + \dots + a_m|$ tetszőlegesen kicsik.
 - Szükséges feltétel: konvergens sor tagjai $0$-hoz tartanak. **Nem elégséges** (harmonikus sor).
 - Pozitív tagú sor pontosan akkor konvergens, ha részletösszegei korlátosak; ebből az összehasonlító kritérium.
-- Nevezetes sorok: $\sum q^n = \frac{1}{1-q}$ ($|q| < 1$); $\sum \frac{1}{n(n+1)} = 1$ (teleszkopikus); $\sum \frac{1}{n^2}$ konvergens; $\sum \frac{1}{n} = +\infty$.
+- Nevezetes sorok: $\sum q^n = \frac{1}{1-q}$ ($|q| < 1$); $\sum \frac{1}{n(n+1)} = 1$ (teleszkopikus); $\sum \frac{1}{n^2}$ konvergens; $\sum \frac{1}{n} = +\infty$; $\sum_{k=0}^\infty \frac{1}{k!} = e$.
 
 ## Feladatok a VII. részhez
 
@@ -3495,6 +3519,89 @@ a differenciahányados határértéke létezik, de végtelen. A grafikonnak van 
 
 **Történeti megjegyzés.** Sokáig úgy hitték, hogy a folytonos függvények „legfeljebb néhány sarokponttól eltekintve” differenciálhatók; számos „bizonyítás” is született erre. Weierstrass azonban 1872-ben olyan folytonos függvényt konstruált, amely **sehol sem** differenciálható (a konstrukció és története megtalálható Szőkefalvi-Nagy Béla *Valós függvények és függvénysorok* című könyvében). A felfedezés megdöbbentette a kor matematikusait; Charles Hermite így írt egy levelében: *„Rémülettel és borzalommal fordulok el ettől a siralmas fekélytől: függvények, amelyeknek nincs deriváltjuk.”* Ma tudjuk, hogy bizonyos értelemben a „legtöbb” folytonos függvény ilyen — a szép, differenciálható függvények a kivételek.
 
+### Kitekintés: sehol sem differenciálható, folytonos függvény (Gillis-konstrukció)
+
+A Weierstrass-féle függvény helyett egy geometriailag különösen szemléletes, zárt téglalapok egymásba skatulyázásával megadott példát mutatunk be, amelynek minden értéke ráadásul kontinuum sok helyen felvétetik.
+
+> **Tétel (Gillis).** Létezik olyan $f \in C[0, 1]$ folytonos függvény, amely egyetlen nem elfajuló részintervallumon sem monoton, sehol sem differenciálható (a végpontokban féloldali értelemben sem), és minden $y_0 \in R(f)$ értékre az $f^{-1}(y_0)$ őskép kontinuum számosságú.
+
+*Bizonyítás.* A függvény grafikonját zárt téglalapok egymásba skatulyázott sorozatának metszeteként állítjuk elő a $[0, 1] \times [0, 1]$ egységnégyzetben.
+
+**1. A konstrukció lépései.**
+
+- **0-adik szint:** Legyen $F_0 = [0, 1] \times [0, 1]$. Jelöljük meg a $(0, 0)$ és $(1, 1)$ átellenes sarokpontokat.
+- **1-es szint:** $F_0$-on belül helyezzünk el $6$ darab zárt téglalapot, amelyek $x$-vetületei felosztják a $[0, 1]$ intervallumot, szélességük $\frac{1}{6} < \frac{1}{4}$, magasságuk $\frac{1}{2}$, egymást követő téglalapok egy függőleges oldalegyenesen csatlakoznak, és mindegyiknek két átellenes sarokpontja van megjelölve:
+  $$R_1 = \left[0,\tfrac{1}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_2 = \left[\tfrac{1}{6},\tfrac{2}{6}\right]\!\times\!\left[\tfrac{1}{2},1\right],\ R_3 = \left[\tfrac{2}{6},\tfrac{3}{6}\right]\!\times\!\left[\tfrac{1}{2},1\right],$$
+  $$R_4 = \left[\tfrac{3}{6},\tfrac{4}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_5 = \left[\tfrac{4}{6},\tfrac{5}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_6 = \left[\tfrac{5}{6},1\right]\!\times\!\left[\tfrac{1}{2},1\right].$$
+  A megjelölt átellenes sarkok rendre $(0, 0)$ és $(\frac{1}{6}, \frac{1}{2})$; $(\frac{1}{6}, \frac{1}{2})$ és $(\frac{2}{6}, 1)$; $(\frac{2}{6}, 1)$ és $(\frac{3}{6}, \frac{1}{2})$; $(\frac{3}{6}, \frac{1}{2})$ és $(\frac{4}{6}, 0)$; $(\frac{4}{6}, 0)$ és $(\frac{5}{6}, \frac{1}{2})$; valamint $(\frac{5}{6}, \frac{1}{2})$ és $(1, 1)$. (Így két szomszédos téglalap a közös függőleges egyenesen pontosan a megjelölt sarkában találkozik, és közben a magasság „fel–le” oszcillál.) Legyen $F_1 = \bigcup_{i=1}^{6} R_i$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=4.2,
+  rect/.style={draw=black, fill=black!8, thin},
+  corner/.style={circle, fill=black, inner sep=1.2pt}
+]
+  \draw[thin, black!40] (0,0) rectangle (1,1);
+  \draw[rect] (0/6, 0) rectangle (1/6, 0.5);
+  \draw[rect] (1/6, 0.5) rectangle (2/6, 1);
+  \draw[rect] (2/6, 0.5) rectangle (3/6, 1);
+  \draw[rect] (3/6, 0) rectangle (4/6, 0.5);
+  \draw[rect] (4/6, 0) rectangle (5/6, 0.5);
+  \draw[rect] (5/6, 0.5) rectangle (6/6, 1);
+  \draw[dashed, black!55] (0,0) -- (1/6,0.5) -- (2/6,1) -- (3/6,0.5) -- (4/6,0) -- (5/6,0.5) -- (1,1);
+  \foreach \x/\y in {0/0, {1/6}/0.5, {2/6}/1, {3/6}/0.5, {4/6}/0, {5/6}/0.5, 1/1} {
+    \node[corner] at (\x, \y) {};
+  }
+  \node[below left] at (0, 0) {\footnotesize $(0,0)$};
+  \node[above right] at (1, 1) {\footnotesize $(1,1)$};
+  \node[below] at (1/12, 0) {\footnotesize $R_1$};
+  \node[above] at (3/12, 1) {\footnotesize $R_2$};
+  \node[above] at (5/12, 1) {\footnotesize $R_3$};
+  \node[below] at (7/12, 0) {\footnotesize $R_4$};
+  \node[below] at (9/12, 0) {\footnotesize $R_5$};
+  \node[above] at (11/12, 1) {\footnotesize $R_6$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+- **$k$-adik szint:** Általánosan, ha a $k$-adik szinten álló egyik zárt téglalap $T_k = [a_k, b_k] \times [c_k, d_k]$ — amelynek szélessége $b_k - a_k = \frac{1}{6^k} < \frac{1}{4^k}$, magassága $d_k - c_k = \frac{1}{2^k}$, és két átellenes sarka meg van jelölve —, akkor ebben az $1$-es szint mintájára (ha a két megjelölt sarok a bal alsó és a jobb felső, akkor közvetlenül átskálázva; ha a bal felső és a jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ kisebb zárt téglalapot, amelyek szélessége $\frac{1}{6^{k+1}} < \frac{1}{4^{k+1}}$, magassága $\frac{1}{2^{k+1}}$, és két átellenes sarkuk meg van jelölve. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
+
+Minden $k \ge 0$ és minden $x \in [0, 1]$ esetén tekintsük az $S_k(x) = \{t \in \mathbb{R} : (x, t) \in F_k\}$ függőleges metszetet.
+
+- Ha $x$ egyetlen $k$-adik szintű téglalap oldalegyenesére sem esik, akkor $S_k(x) = [c_k, d_k]$ egy $\frac{1}{2^k}$ hosszúságú korlátos zárt intervallum.
+- Ha $x$ két szomszédos $k$-adik szintű téglalap ($[a_k, x] \times [c_k, d_k]$ és $[x, b'_k] \times [c'_k, d'_k]$) közös függőleges oldalán fekszik, akkor a két téglalap osztozik ezen a függőleges egyenesen lévő közös megjelölt sarkán, így $[c_k, d_k] \cap [c'_k, d'_k] \neq \emptyset$, tehát $S_k(x) = [c_k, d_k] \cup [c'_k, d'_k]$ szintén korlátos zárt intervallum, amelynek hossza legfeljebb $\frac{2}{2^k} = \frac{1}{2^{k-1}}$. (Az $x = 0$ és $x = 1$ végpontokon $S_k(x)$ egyetlen $\frac{1}{2^k}$ hosszúságú intervallum.)
+
+Mivel $F_0 \supset F_1 \supset F_2 \supset \dots$, az $S_0(x) \supset S_1(x) \supset S_2(x) \supset \dots$ egymásba skatulyázott korlátos zárt intervallumok hossza $\le \frac{2}{2^k} \to 0$, így a Cantor-féle közösrész-tulajdonság (9. szakasz) alapján minden $x \in [0, 1]$-hez **egyetlen** olyan $y = f(x)$ szám létezik, amelyre
+$$\{(x, f(x))\} = \bigcap_{k=0}^{\infty} F_k \cap \{(x, t) : t \in \mathbb{R}\}.$$
+Megjegyezzük, hogy bármely $k$-adik szintű téglalap mindkét megjelölt sarokpontja minden későbbi szinten is megjelölt sarokpont marad (a közös csúcsot a csatlakozó altéglalapok megtartják), ezért minden megjelölt sarokpont rajta van $f$ grafikonján. Speciálisan $f(0) = 0$ és $f(1) = 1$.
+
+**2. $f$ folytonossága.** Legyen $x \in [0, 1]$ és $\varepsilon > 0$ tetszőleges. Válasszunk $k \in \mathbb{N}$-et úgy, hogy $\frac{1}{2^k} < \varepsilon$.
+
+- Ha $x$ egyetlen $k$-adik szintű téglalap oldalegyenesére sem esik, akkor $x \in (a_k, b_k)$ valamely $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap $x$-vetületének belsejében van. Minden $t \in [a_k, b_k]$-ra $f(t) \in [c_k, d_k]$, így létezik $\delta > 0$, hogy $(x - \delta, x + \delta) \subset [a_k, b_k]$, és ekkor $|t - x| < \delta$ esetén $|f(t) - f(x)| \le d_k - c_k = \frac{1}{2^k} < \varepsilon$.
+- Ha $x$ két $k$-adik szintű téglalap, $T_k = [a_k, x] \times [c_k, d_k]$ és $T'_k = [x, b'_k] \times [c'_k, d'_k]$ közös függőleges oldalán van, akkor $(x, f(x))$ a két téglalap közös megjelölt sarka, tehát $f(x) \in [c_k, d_k] \cap [c'_k, d'_k]$. Mivel mindkét téglalap magassága $\frac{1}{2^k} < \varepsilon$, ezért $t \in [a_k, x]$ esetén $|f(t) - f(x)| \le d_k - c_k < \varepsilon$, és $t \in [x, b'_k]$ esetén $|f(t) - f(x)| \le d'_k - c'_k < \varepsilon$; azaz az $(a_k, b'_k)$ nyílt környezeten $|f(t) - f(x)| < \varepsilon$. (Az $x = 0$ és $x = 1$ végpontokon ugyanígy egyoldali folytonosság adódik.)
+
+Mivel $f \in C[0, 1]$, $f(0) = 0$, $f(1) = 1$, és $f(x) \in [0, 1]$ minden $x$-re, a Bolzano–Darboux-tétel szerint az értékkészlet $R(f) = [0, 1]$.
+
+**3. $f$ egyetlen intervallumon sem monoton.** Legyen $[a, b] \subset [0, 1]$ tetszőleges nem elfajuló intervallum. Mivel a $k$-adik szintű téglalapok szélessége $\frac{1}{6^k} \to 0$, választható olyan $k \in \mathbb{N}$ (például $\frac{2}{6^k} \le b - a$) és egy $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap, hogy $a \le a_k < b_k \le b$. A $T_k$-n belüli $6$ darab $(k+1)$-edik szintű téglalap közös függőleges oldalainak abszcisszáit $a_k = t_0 < t_1 < t_2 < t_3 < t_4 < t_5 < t_6 = b_k$ jelöléssel írva a megjelölt sarkok vagy $f(t_0) = c_k < f(t_2) = d_k > f(t_4) = c_k$ (ha $T_k$-ban a bal alsó és a jobb felső sarok volt megjelölve), vagy $f(t_0) = d_k > f(t_2) = c_k < f(t_4) = d_k$ (a tükrözött esetben). Így $f$ egyik esetben sem monoton $[a_k, b_k]$-n, tehát $[a, b]$-n sem.
+
+**4. $f$ sehol sem differenciálható.** Legyen $\xi \in (0, 1)$, és tegyük fel indirekt, hogy létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$ úgy, hogy $|x - \xi| < \delta$ esetén
+$$\left|\frac{f(x) - f(\xi)}{x - \xi} - f'(\xi)\right| < 1 \implies |f(x) - f(\xi)| \le M \cdot |x - \xi|,$$
+ahol $M = |f'(\xi)| + 1 > 0$. Válasszunk olyan nagy $k \in \mathbb{N}$ indexet, amelyre egyszerre teljesül $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $[a_k, b_k] \subset (\xi - \delta, \xi + \delta)$, így
+$$|f(a_k) - f(\xi)| \le M(\xi - a_k), \qquad |f(b_k) - f(\xi)| \le M(b_k - \xi).$$
+A két egyenlőtlenséget összeadva és a háromszög-egyenlőtlenséget használva:
+$$|f(b_k) - f(a_k)| \le |f(b_k) - f(\xi)| + |f(\xi) - f(a_k)| \le M(b_k - a_k) = M \cdot \frac{1}{6^k} < M \cdot \frac{1}{4^k}.$$
+Másrészt $T_k$ két átellenes megjelölt sarokpontja illeszkedik $f$ grafikonjára, ezért
+$$|f(b_k) - f(a_k)| = d_k - c_k = \frac{1}{2^k}.$$
+Így $\frac{1}{2^k} < M \cdot \frac{1}{4^k} < \frac{1}{2^k}$, ami ellentmondás. (A $\xi = 0$ és $\xi = 1$ végpontokra a féloldali deriváltaknál ugyanígy adódik ellentmondás a $[0, \frac{1}{6^k}]$, illetve $[\frac{6^k - 1}{6^k}, 1]$ téglalapon.) Tehát $f$ sehol sem differenciálható.
+
+**5. Minden $y_0 \in [0, 1]$ esetén $f^{-1}(y_0)$ kontinuum számosságú.** Legyen $y_0 \in [0, 1]$. Elég minden végtelen $0$–$1$ sorozathoz, $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$, olyan $x(\omega) \in [0, 1]$ pontot rendelni, hogy $f(x(\omega)) = y_0$, és $\omega \neq \omega'$ esetén $x(\omega) \neq x(\omega')$. (Mivel $\{0, 1\}^{\mathbb{N}}$ kontinuum számosságú — például a kettes számrendszerbeli törtekkel $[0, 1]$-re képezve — és $f^{-1}(y_0) \subseteq [0, 1]$, ebből következik, hogy $f^{-1}(y_0)$ is kontinuum számosságú.)
+
+Az $1$-es szint téglalapjai közül ha $y_0 \in [0, \frac{1}{2}]$, akkor az $R_1$ és $R_4$ téglalapok; ha $y_0 \in (\frac{1}{2}, 1]$, akkor az $R_2$ és $R_6$ téglalapok olyan diszjunkt zárt téglalapok, amelyeknek $y$-vetülete tartalmazza $y_0$-t, és $x$-vetületeik diszjunkt zárt intervallumok. Általánosabban, indukcióval: ha az $n$ hosszúságú $\omega_n \in \{0, 1\}^n$ sorozathoz már kiválasztottuk az $n$-edik szintű $T_{n, \omega_n} = I_{y_0, \omega_n} \times [c_{n, \omega_n}, d_{n, \omega_n}]$ téglalapot úgy, hogy $y_0 \in [c_{n, \omega_n}, d_{n, \omega_n}]$, akkor $T_{n, \omega_n}$-ben a $6$ darab $(n+1)$-edik szintű altéglalap közül (akár az eredeti, akár a tükrözött elrendezésben) az $1$-es és $4$-es, illetve a $2$-es és $6$-os altéglalapok közül az egyik pár $y$-vetülete tartalmazza $y_0$-t, és $x$-vetületeik ($I_{y_0, \omega_n 0}$ és $I_{y_0, \omega_n 1}$) diszjunkt zárt részintervallumai $I_{y_0, \omega_n}$-nek.
+
+Ha $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$, és $\omega|_n = (\omega_1, \dots, \omega_n)$, akkor az $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumok hossza $\frac{1}{6^n} \to 0$, így a Cantor-féle közösrész-tulajdonság szerint metszetük egyetlen pont:
+$$\{x(\omega)\} = \bigcap_{n=1}^{\infty} I_{y_0, \omega|_n}.$$
+Mivel $(x(\omega), y_0) \in T_{n, \omega|_n} \subset F_n$ teljesül minden $n \ge 1$-re (és $F_0$-ra is), ezért $y_0 = f(x(\omega))$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ koordinátánál $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. A leképezés tehát injektív, és a bizonyítás teljes. $\blacksquare$
+
 > **Definíció (féloldali derivált).** Az $f$ **jobbról differenciálható** $a$-ban, ha értelmezve van az $[a, a + \delta)$-n, és a
 > $$f'_+(a) = \lim_{x \to a+0}\frac{f(x) - f(a)}{x - a}$$
 > határérték létezik és véges. Hasonlóan definiáljuk a **bal oldali deriváltat**, $f'_-(a)$-t.
@@ -3936,6 +4043,38 @@ mert $|x\sin\frac{1}{x}| \le |x|$. Tehát $f$ mindenütt differenciálható, de 
 **Alkalmazás.** Létezik-e olyan $f$, amelyre minden $x$-re $f'(x) = \operatorname{sgn} x$? **Nem** — mert a $\operatorname{sgn}$ nem Darboux-tulajdonságú (a $[-1, 1]$-en a $\frac{1}{2}$ értéket nem veszi fel), márpedig minden derivált az. Általában: **egy derivált függvénynek nem lehet ugrása.** (A következő félévben ennek az lesz a következménye, hogy az $\operatorname{sgn}$ függvénynek nincs primitív függvénye.)
 
 **Alkalmazás: előjeltáblázatok jogossága.** Ha egy derivált függvénynek egy intervallumon nincs zérushelye, akkor ott állandó előjelű (különben a Darboux-tétel szerint valahol nulla volna). Ezért szabad a függvényvizsgálatnál a derivált zérushelyei közötti intervallumokon egy-egy pontban kiszámolni az előjelet (77. és 82. szakasz).
+
+### Kitekintés: minden intervallumon minden értéket felvevő függvény
+
+A fenti $x^2 \sin\frac{1}{x}$ példa csak egyetlen pontban szakad. Valójában azonban létezik olyan Darboux-tulajdonságú függvény is, amely még csak nem is lokálisan korlátos egyetlen pontban sem — minden nem elfajuló részintervallumon **minden valós értéket** felvesz.
+
+> **Tétel.** Létezik olyan $f : [0, 1] \to \mathbb{R}$ függvény, amely minden nem elfajuló részintervallumon minden $\mathbb{R}$-beli értéket felvesz (így Darboux-tulajdonságú, de sehol sem folytonos).
+
+*Bizonyítás.* Először konstruáljunk egy olyan $\tilde{f} : [0, 1] \to [0, 1]$ függvényt, amely minden nem elfajuló részintervallumon minden $[0, 1]$-beli értéket felvesz.
+
+Minden $x \in [0, 1]$ számot írjunk fel kettes számrendszerben: $x = 0{,}a_{x,1}a_{x,2}a_{x,3}\dots_{(2)}$, ahol ha egy számnak kétféle előállítása van, a véges (nullákra végződő) alakot választjuk (kivéve $x = 1 = 0{,}111\dots_{(2)}$ esetén). Definiáljuk a következő sorozatot és függvényt:
+$$f_n(x) = \frac{a_{x,1} + a_{x,2} + \dots + a_{x,n}}{n}, \qquad \tilde{f}(x) = \limsup_{n \to \infty} f_n(x).$$
+Nyilvánvaló, hogy $0 \le f_n(x) \le 1$, így $\tilde{f}(x) \in [0, 1]$.
+
+Legyen adott egy tetszőleges $y \in [0, 1]$ érték és egy nem elfajuló részintervallum; ennek belsejében van egy zárt $[a, b] \subset [0, 1]$ ($a < b$) intervallum, abban pedig választható egy diadikus részintervallum:
+$$I = \left(\frac{t}{2^{k_0}},\, \frac{t + 1}{2^{k_0}}\right) \subset [a, b]$$
+megfelelő $k_0 \in \mathbb{N}$ és $0 \le t < 2^{k_0}$ mellett (elég $\frac{2}{2^{k_0}} < b - a$-t választani). Megmutatjuk, hogy létezik $x \in I$, amelyre $\tilde{f}(x) = y$.
+
+Ha $x \in I$, akkor $x$ első $k_0$ kettes számrendszerbeli jegye $(a_{x,1}, \dots, a_{x,k_0})$ rögzített (megegyezik $\frac{t}{2^{k_0}}$ véges alakjának első $k_0$ jegyével), míg a $j > k_0$ indexű jegyek szabadon választhatók, feltéve, hogy a sorozat sem csupa $0$-ra, sem csupa $1$-re nem végződik (így $x$ biztosan az $I$ nyílt intervallumba esik, és a megadott alak éppen a választott kanonikus felírása). A $j > k_0$ jegyeket a következő három eset szerint választjuk meg:
+
+1. **Ha $y = 0$:** Legyen $a_{x,j} = 1$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 0$ egyébként ($j > k_0$). Ekkor a sorozat nem végződik sem csupa $0$-ra, sem csupa $1$-re, tehát $x \in I$. Az első $n$ jegy között a $k_0$-on túl legfeljebb $\sqrt{n}$ darab $1$-es van, így $0 \le f_n(x) \le \frac{k_0 + \sqrt{n}}{n} \to 0$, tehát $\tilde{f}(x) = 0 = y$.
+2. **Ha $y = 1$:** Legyen $a_{x,j} = 0$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 1$ egyébként ($j > k_0$). Ekkor szintén $x \in I$, és $1 - \frac{k_0 + \sqrt{n}}{n} \le f_n(x) \le 1$, így $f_n(x) \to 1$, tehát $\tilde{f}(x) = 1 = y$.
+3. **Ha $0 < y < 1$:** Válasszunk egy $k_1 > k_0$ indexet úgy, hogy $\frac{a_{x,1} + \dots + a_{x,k_0}}{k_1} < y$, és legyen $a_{x,j} = 0$ minden $k_0 < j \le k_1$ esetén; ekkor $f_{k_1}(x) < y$. Indukcióval, ha $k \ge k_1$-re már definiáltuk $a_{x,1}, \dots, a_{x,k}$-t úgy, hogy $f_k(x) < y$, akkor legyen
+   $$a_{x,k+1} = \begin{cases} 1, & \text{ha } \frac{a_{x,1} + \dots + a_{x,k} + 1}{k + 1} < y, \\ 0, & \text{egyébként.} \end{cases}$$
+   Ha $a_{x,k+1} = 1$, akkor definíció szerint $f_{k+1}(x) < y$; ha $a_{x,k+1} = 0$, akkor $f_{k+1}(x) = \frac{k}{k+1}f_k(x) < y$. Így minden $k \ge k_1$-re teljesül, hogy $f_k(x) < y$, tehát $\limsup_{k \to \infty} f_k(x) \le y$.
+
+   Másrészről állítjuk, hogy minden $k > k_1$-hez létezik olyan $m > k$, amelyre $a_{x,m} = 0$ (különben $a_{x,m} = 1$ lenne minden $m > k$-ra, így $f_m(x) \to 1$, ami ellentmond annak, hogy $f_m(x) < y < 1$). Ha $m > k_1$ és $a_{x,m} = 0$, akkor a definíció szerint
+   $$\frac{a_{x,1} + \dots + a_{x,m-1} + 1}{m} \ge y \implies f_m(x) = \frac{a_{x,1} + \dots + a_{x,m-1}}{m} \ge y - \frac{1}{m}.$$
+   Mivel végtelen sok ilyen $m_j > k_1$ index létezik ($m_j \to \infty$), ezek mentén $f_{m_j}(x) \ge y - \frac{1}{m_j}$, tehát $\limsup_{k \to \infty} f_k(x) \ge y$. Következésképpen $\tilde{f}(x) = y$. Végül jegyezzük meg, hogy végtelen sok $1$-es is szerepel a jegyek között (ha csupa $0$-ra végződne a sorozat, akkor $f_{m_j}(x) \to 0$ volna, ami ellentmond annak, hogy $f_{m_j}(x) \ge y - \frac{1}{m_j} \to y > 0$), így valóban $x \in I$.
+
+Végül válasszunk egy olyan $g : [0, 1] \to \mathbb{R}$ függvényt, amely a $[0, 1]$ intervallumot ráképezi $\mathbb{R}$-re; ilyen például a
+$$g(t) = \begin{cases} \tan\!\left(\pi t - \frac{\pi}{2}\right), & \text{ha } t \in (0, 1), \\ 0, & \text{ha } t \in \{0, 1\}. \end{cases}$$
+Ekkor az $f(x) = g(\tilde{f}(x))$ kompozíció $[0, 1]$ minden nem elfajuló részintervallumán minden valós értéket felvesz. Ebből azonnal következik, hogy $f$ Darboux-tulajdonságú, ugyanakkor egyetlen pontban sem folytonos (hiszen egyetlen pont tetszőlegesen kis környezetében sem korlátos). $\blacksquare$
 
 ## 76. Monotonitási feltételek
 
@@ -4451,9 +4590,9 @@ A lemma szerint (a $k = |x - a|$ választással) a jobb oldal $0$-hoz tart, teh�
 
 **Az exponenciális sor.** Az $e^x$ minden deriváltja $e^x$, és az $x$ és $0$ közötti intervallumon $e^y \le \max(1, e^x) = M$. A tétel szerint tehát minden $x \in \mathbb{R}$-re
 $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$$
-Speciálisan $x = 1$-re
-$$e = \sum_{n=0}^{\infty}\frac{1}{n!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \dots,$$
-és ez a sor nagyon gyorsan konvergál, ahogy az előző szakasz 1. példájában láttuk.
+Speciálisan $x = 1$-re visszakapjuk a 37. szakaszban közvetlenül is belátott
+$$e = \sum_{n=0}^{\infty}\frac{1}{n!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \dots$$
+sor-előállítást, és ez a sor nagyon gyorsan konvergál, ahogy az előző szakasz 1. példájában láttuk.
 
 **A trigonometrikus sorok.** A $\sin$ és a $\cos$ minden deriváltja $\pm\sin$ vagy $\pm\cos$, tehát abszolút értékben legfeljebb $1$. A tétel $M = 1$-gyel minden $x$-re alkalmazható:
 $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \dots = \sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n + 1)!},$$
@@ -4464,7 +4603,7 @@ $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \dots = \sum_{
 $$\operatorname{sh}x = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \dots, \qquad \operatorname{ch}x = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$$
 Figyeljük meg: **ugyanazok a tagok, mint a $\sin$ és a $\cos$ soraiban, csak váltakozó előjelek nélkül.** Ez a legmélyebb magyarázata a trigonometrikus és a hiperbolikus függvények közötti párhuzamnak. (Komplex számokkal: ha az $e^x$ sorába $x$ helyett $ix$-et írunk, és felhasználjuk, hogy $i^2 = -1$, akkor a valós rész a $\cos x$, a képzetes rész a $\sin x$ sorát adja — ez az **Euler-formula**, $e^{ix} = \cos x + i\sin x$.)
 
-**Kitekintés: az $e$ irracionális.** Az exponenciális sor segítségével egyszerű bizonyítás adható. Tegyük fel, hogy $e = \frac{p}{q}$ ($p, q \in \mathbb{N}$). Mivel $2 < e < 1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots = 3$, $e$ nem egész, tehát $q \ge 2$. Tekintsük az
+**Kitekintés: az $e$ irracionális (Fourier bizonyítása).** Az exponenciális sor segítségével egyszerű bizonyítás adható. Tegyük fel, hogy $e = \frac{p}{q}$ ($p, q \in \mathbb{N}$). Mivel $2 < e < 1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots = 3$, $e$ nem egész, tehát $q \ge 2$. Tekintsük az
 $$a = q!\left(e - \sum_{k=0}^{q}\frac{1}{k!}\right) = q!\sum_{k=q+1}^{\infty}\frac{1}{k!}$$
 számot. Egyrészt $a$ **egész**: $q!e = (q - 1)!\,p$, és $k \le q$ esetén $\frac{q!}{k!}$ egész. Másrészt $a > 0$, és
 $$a = \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots < \frac{1}{q + 1} + \frac{1}{(q + 1)^2} + \dots = \frac{1}{q} \le \frac{1}{2}.$$

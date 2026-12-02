@@ -80,6 +80,89 @@ a differenciahányados határértéke létezik, de végtelen. A grafikonnak van 
 
 **Történeti megjegyzés.** Sokáig úgy hitték, hogy a folytonos függvények „legfeljebb néhány sarokponttól eltekintve” differenciálhatók; számos „bizonyítás” is született erre. Weierstrass azonban 1872-ben olyan folytonos függvényt konstruált, amely **sehol sem** differenciálható (a konstrukció és története megtalálható Szőkefalvi-Nagy Béla *Valós függvények és függvénysorok* című könyvében). A felfedezés megdöbbentette a kor matematikusait; Charles Hermite így írt egy levelében: *„Rémülettel és borzalommal fordulok el ettől a siralmas fekélytől: függvények, amelyeknek nincs deriváltjuk.”* Ma tudjuk, hogy bizonyos értelemben a „legtöbb” folytonos függvény ilyen — a szép, differenciálható függvények a kivételek.
 
+### Kitekintés: sehol sem differenciálható, folytonos függvény (Gillis-konstrukció)
+
+A Weierstrass-féle függvény helyett egy geometriailag különösen szemléletes, zárt téglalapok egymásba skatulyázásával megadott példát mutatunk be, amelynek minden értéke ráadásul kontinuum sok helyen felvétetik.
+
+> **Tétel (Gillis).** Létezik olyan $f \in C[0, 1]$ folytonos függvény, amely egyetlen nem elfajuló részintervallumon sem monoton, sehol sem differenciálható (a végpontokban féloldali értelemben sem), és minden $y_0 \in R(f)$ értékre az $f^{-1}(y_0)$ őskép kontinuum számosságú.
+
+*Bizonyítás.* A függvény grafikonját zárt téglalapok egymásba skatulyázott sorozatának metszeteként állítjuk elő a $[0, 1] \times [0, 1]$ egységnégyzetben.
+
+**1. A konstrukció lépései.**
+
+- **0-adik szint:** Legyen $F_0 = [0, 1] \times [0, 1]$. Jelöljük meg a $(0, 0)$ és $(1, 1)$ átellenes sarokpontokat.
+- **1-es szint:** $F_0$-on belül helyezzünk el $6$ darab zárt téglalapot, amelyek $x$-vetületei felosztják a $[0, 1]$ intervallumot, szélességük $\frac{1}{6} < \frac{1}{4}$, magasságuk $\frac{1}{2}$, egymást követő téglalapok egy függőleges oldalegyenesen csatlakoznak, és mindegyiknek két átellenes sarokpontja van megjelölve:
+  $$R_1 = \left[0,\tfrac{1}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_2 = \left[\tfrac{1}{6},\tfrac{2}{6}\right]\!\times\!\left[\tfrac{1}{2},1\right],\ R_3 = \left[\tfrac{2}{6},\tfrac{3}{6}\right]\!\times\!\left[\tfrac{1}{2},1\right],$$
+  $$R_4 = \left[\tfrac{3}{6},\tfrac{4}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_5 = \left[\tfrac{4}{6},\tfrac{5}{6}\right]\!\times\!\left[0,\tfrac{1}{2}\right],\ R_6 = \left[\tfrac{5}{6},1\right]\!\times\!\left[\tfrac{1}{2},1\right].$$
+  A megjelölt átellenes sarkok rendre $(0, 0)$ és $(\frac{1}{6}, \frac{1}{2})$; $(\frac{1}{6}, \frac{1}{2})$ és $(\frac{2}{6}, 1)$; $(\frac{2}{6}, 1)$ és $(\frac{3}{6}, \frac{1}{2})$; $(\frac{3}{6}, \frac{1}{2})$ és $(\frac{4}{6}, 0)$; $(\frac{4}{6}, 0)$ és $(\frac{5}{6}, \frac{1}{2})$; valamint $(\frac{5}{6}, \frac{1}{2})$ és $(1, 1)$. (Így két szomszédos téglalap a közös függőleges egyenesen pontosan a megjelölt sarkában találkozik, és közben a magasság „fel–le” oszcillál.) Legyen $F_1 = \bigcup_{i=1}^{6} R_i$.
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[scale=4.2,
+  rect/.style={draw=black, fill=black!8, thin},
+  corner/.style={circle, fill=black, inner sep=1.2pt}
+]
+  \draw[thin, black!40] (0,0) rectangle (1,1);
+  \draw[rect] (0/6, 0) rectangle (1/6, 0.5);
+  \draw[rect] (1/6, 0.5) rectangle (2/6, 1);
+  \draw[rect] (2/6, 0.5) rectangle (3/6, 1);
+  \draw[rect] (3/6, 0) rectangle (4/6, 0.5);
+  \draw[rect] (4/6, 0) rectangle (5/6, 0.5);
+  \draw[rect] (5/6, 0.5) rectangle (6/6, 1);
+  \draw[dashed, black!55] (0,0) -- (1/6,0.5) -- (2/6,1) -- (3/6,0.5) -- (4/6,0) -- (5/6,0.5) -- (1,1);
+  \foreach \x/\y in {0/0, {1/6}/0.5, {2/6}/1, {3/6}/0.5, {4/6}/0, {5/6}/0.5, 1/1} {
+    \node[corner] at (\x, \y) {};
+  }
+  \node[below left] at (0, 0) {\footnotesize $(0,0)$};
+  \node[above right] at (1, 1) {\footnotesize $(1,1)$};
+  \node[below] at (1/12, 0) {\footnotesize $R_1$};
+  \node[above] at (3/12, 1) {\footnotesize $R_2$};
+  \node[above] at (5/12, 1) {\footnotesize $R_3$};
+  \node[below] at (7/12, 0) {\footnotesize $R_4$};
+  \node[below] at (9/12, 0) {\footnotesize $R_5$};
+  \node[above] at (11/12, 1) {\footnotesize $R_6$};
+\end{tikzpicture}
+\end{adjustbox}
+\end{center}
+
+- **$k$-adik szint:** Általánosan, ha a $k$-adik szinten álló egyik zárt téglalap $T_k = [a_k, b_k] \times [c_k, d_k]$ — amelynek szélessége $b_k - a_k = \frac{1}{6^k} < \frac{1}{4^k}$, magassága $d_k - c_k = \frac{1}{2^k}$, és két átellenes sarka meg van jelölve —, akkor ebben az $1$-es szint mintájára (ha a két megjelölt sarok a bal alsó és a jobb felső, akkor közvetlenül átskálázva; ha a bal felső és a jobb alsó, akkor függőlegesen tükrözve) elhelyezünk $6$ kisebb zárt téglalapot, amelyek szélessége $\frac{1}{6^{k+1}} < \frac{1}{4^{k+1}}$, magassága $\frac{1}{2^{k+1}}$, és két átellenes sarkuk meg van jelölve. Legyen $F_{k+1}$ ezen $6^{k+1}$ darab $(k+1)$-edik szintű téglalap uniója.
+
+Minden $k \ge 0$ és minden $x \in [0, 1]$ esetén tekintsük az $S_k(x) = \{t \in \mathbb{R} : (x, t) \in F_k\}$ függőleges metszetet.
+
+- Ha $x$ egyetlen $k$-adik szintű téglalap oldalegyenesére sem esik, akkor $S_k(x) = [c_k, d_k]$ egy $\frac{1}{2^k}$ hosszúságú korlátos zárt intervallum.
+- Ha $x$ két szomszédos $k$-adik szintű téglalap ($[a_k, x] \times [c_k, d_k]$ és $[x, b'_k] \times [c'_k, d'_k]$) közös függőleges oldalán fekszik, akkor a két téglalap osztozik ezen a függőleges egyenesen lévő közös megjelölt sarkán, így $[c_k, d_k] \cap [c'_k, d'_k] \neq \emptyset$, tehát $S_k(x) = [c_k, d_k] \cup [c'_k, d'_k]$ szintén korlátos zárt intervallum, amelynek hossza legfeljebb $\frac{2}{2^k} = \frac{1}{2^{k-1}}$. (Az $x = 0$ és $x = 1$ végpontokon $S_k(x)$ egyetlen $\frac{1}{2^k}$ hosszúságú intervallum.)
+
+Mivel $F_0 \supset F_1 \supset F_2 \supset \dots$, az $S_0(x) \supset S_1(x) \supset S_2(x) \supset \dots$ egymásba skatulyázott korlátos zárt intervallumok hossza $\le \frac{2}{2^k} \to 0$, így a Cantor-féle közösrész-tulajdonság (9. szakasz) alapján minden $x \in [0, 1]$-hez **egyetlen** olyan $y = f(x)$ szám létezik, amelyre
+$$\{(x, f(x))\} = \bigcap_{k=0}^{\infty} F_k \cap \{(x, t) : t \in \mathbb{R}\}.$$
+Megjegyezzük, hogy bármely $k$-adik szintű téglalap mindkét megjelölt sarokpontja minden későbbi szinten is megjelölt sarokpont marad (a közös csúcsot a csatlakozó altéglalapok megtartják), ezért minden megjelölt sarokpont rajta van $f$ grafikonján. Speciálisan $f(0) = 0$ és $f(1) = 1$.
+
+**2. $f$ folytonossága.** Legyen $x \in [0, 1]$ és $\varepsilon > 0$ tetszőleges. Válasszunk $k \in \mathbb{N}$-et úgy, hogy $\frac{1}{2^k} < \varepsilon$.
+
+- Ha $x$ egyetlen $k$-adik szintű téglalap oldalegyenesére sem esik, akkor $x \in (a_k, b_k)$ valamely $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap $x$-vetületének belsejében van. Minden $t \in [a_k, b_k]$-ra $f(t) \in [c_k, d_k]$, így létezik $\delta > 0$, hogy $(x - \delta, x + \delta) \subset [a_k, b_k]$, és ekkor $|t - x| < \delta$ esetén $|f(t) - f(x)| \le d_k - c_k = \frac{1}{2^k} < \varepsilon$.
+- Ha $x$ két $k$-adik szintű téglalap, $T_k = [a_k, x] \times [c_k, d_k]$ és $T'_k = [x, b'_k] \times [c'_k, d'_k]$ közös függőleges oldalán van, akkor $(x, f(x))$ a két téglalap közös megjelölt sarka, tehát $f(x) \in [c_k, d_k] \cap [c'_k, d'_k]$. Mivel mindkét téglalap magassága $\frac{1}{2^k} < \varepsilon$, ezért $t \in [a_k, x]$ esetén $|f(t) - f(x)| \le d_k - c_k < \varepsilon$, és $t \in [x, b'_k]$ esetén $|f(t) - f(x)| \le d'_k - c'_k < \varepsilon$; azaz az $(a_k, b'_k)$ nyílt környezeten $|f(t) - f(x)| < \varepsilon$. (Az $x = 0$ és $x = 1$ végpontokon ugyanígy egyoldali folytonosság adódik.)
+
+Mivel $f \in C[0, 1]$, $f(0) = 0$, $f(1) = 1$, és $f(x) \in [0, 1]$ minden $x$-re, a Bolzano–Darboux-tétel szerint az értékkészlet $R(f) = [0, 1]$.
+
+**3. $f$ egyetlen intervallumon sem monoton.** Legyen $[a, b] \subset [0, 1]$ tetszőleges nem elfajuló intervallum. Mivel a $k$-adik szintű téglalapok szélessége $\frac{1}{6^k} \to 0$, választható olyan $k \in \mathbb{N}$ (például $\frac{2}{6^k} \le b - a$) és egy $k$-adik szintű $T_k = [a_k, b_k] \times [c_k, d_k]$ téglalap, hogy $a \le a_k < b_k \le b$. A $T_k$-n belüli $6$ darab $(k+1)$-edik szintű téglalap közös függőleges oldalainak abszcisszáit $a_k = t_0 < t_1 < t_2 < t_3 < t_4 < t_5 < t_6 = b_k$ jelöléssel írva a megjelölt sarkok vagy $f(t_0) = c_k < f(t_2) = d_k > f(t_4) = c_k$ (ha $T_k$-ban a bal alsó és a jobb felső sarok volt megjelölve), vagy $f(t_0) = d_k > f(t_2) = c_k < f(t_4) = d_k$ (a tükrözött esetben). Így $f$ egyik esetben sem monoton $[a_k, b_k]$-n, tehát $[a, b]$-n sem.
+
+**4. $f$ sehol sem differenciálható.** Legyen $\xi \in (0, 1)$, és tegyük fel indirekt, hogy létezik a véges $f'(\xi)$ derivált. Ekkor $\varepsilon = 1$-hez létezik $\delta > 0$ úgy, hogy $|x - \xi| < \delta$ esetén
+$$\left|\frac{f(x) - f(\xi)}{x - \xi} - f'(\xi)\right| < 1 \implies |f(x) - f(\xi)| \le M \cdot |x - \xi|,$$
+ahol $M = |f'(\xi)| + 1 > 0$. Válasszunk olyan nagy $k \in \mathbb{N}$ indexet, amelyre egyszerre teljesül $\frac{1}{6^k} < \delta$ és $2^k > M$ (azaz $M \cdot \frac{1}{4^k} < \frac{1}{2^k}$), és legyen $T_k = [a_k, b_k] \times [c_k, d_k]$ egy olyan $k$-adik szintű téglalap, amelyre $\xi \in [a_k, b_k]$. Mivel $b_k - a_k = \frac{1}{6^k} < \delta$, azért $[a_k, b_k] \subset (\xi - \delta, \xi + \delta)$, így
+$$|f(a_k) - f(\xi)| \le M(\xi - a_k), \qquad |f(b_k) - f(\xi)| \le M(b_k - \xi).$$
+A két egyenlőtlenséget összeadva és a háromszög-egyenlőtlenséget használva:
+$$|f(b_k) - f(a_k)| \le |f(b_k) - f(\xi)| + |f(\xi) - f(a_k)| \le M(b_k - a_k) = M \cdot \frac{1}{6^k} < M \cdot \frac{1}{4^k}.$$
+Másrészt $T_k$ két átellenes megjelölt sarokpontja illeszkedik $f$ grafikonjára, ezért
+$$|f(b_k) - f(a_k)| = d_k - c_k = \frac{1}{2^k}.$$
+Így $\frac{1}{2^k} < M \cdot \frac{1}{4^k} < \frac{1}{2^k}$, ami ellentmondás. (A $\xi = 0$ és $\xi = 1$ végpontokra a féloldali deriváltaknál ugyanígy adódik ellentmondás a $[0, \frac{1}{6^k}]$, illetve $[\frac{6^k - 1}{6^k}, 1]$ téglalapon.) Tehát $f$ sehol sem differenciálható.
+
+**5. Minden $y_0 \in [0, 1]$ esetén $f^{-1}(y_0)$ kontinuum számosságú.** Legyen $y_0 \in [0, 1]$. Elég minden végtelen $0$–$1$ sorozathoz, $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$, olyan $x(\omega) \in [0, 1]$ pontot rendelni, hogy $f(x(\omega)) = y_0$, és $\omega \neq \omega'$ esetén $x(\omega) \neq x(\omega')$. (Mivel $\{0, 1\}^{\mathbb{N}}$ kontinuum számosságú — például a kettes számrendszerbeli törtekkel $[0, 1]$-re képezve — és $f^{-1}(y_0) \subseteq [0, 1]$, ebből következik, hogy $f^{-1}(y_0)$ is kontinuum számosságú.)
+
+Az $1$-es szint téglalapjai közül ha $y_0 \in [0, \frac{1}{2}]$, akkor az $R_1$ és $R_4$ téglalapok; ha $y_0 \in (\frac{1}{2}, 1]$, akkor az $R_2$ és $R_6$ téglalapok olyan diszjunkt zárt téglalapok, amelyeknek $y$-vetülete tartalmazza $y_0$-t, és $x$-vetületeik diszjunkt zárt intervallumok. Általánosabban, indukcióval: ha az $n$ hosszúságú $\omega_n \in \{0, 1\}^n$ sorozathoz már kiválasztottuk az $n$-edik szintű $T_{n, \omega_n} = I_{y_0, \omega_n} \times [c_{n, \omega_n}, d_{n, \omega_n}]$ téglalapot úgy, hogy $y_0 \in [c_{n, \omega_n}, d_{n, \omega_n}]$, akkor $T_{n, \omega_n}$-ben a $6$ darab $(n+1)$-edik szintű altéglalap közül (akár az eredeti, akár a tükrözött elrendezésben) az $1$-es és $4$-es, illetve a $2$-es és $6$-os altéglalapok közül az egyik pár $y$-vetülete tartalmazza $y_0$-t, és $x$-vetületeik ($I_{y_0, \omega_n 0}$ és $I_{y_0, \omega_n 1}$) diszjunkt zárt részintervallumai $I_{y_0, \omega_n}$-nek.
+
+Ha $\omega = (\omega_1, \omega_2, \dots) \in \{0, 1\}^{\mathbb{N}}$, és $\omega|_n = (\omega_1, \dots, \omega_n)$, akkor az $I_{y_0, \omega|_1} \supset I_{y_0, \omega|_2} \supset \dots$ egymásba skatulyázott zárt intervallumok hossza $\frac{1}{6^n} \to 0$, így a Cantor-féle közösrész-tulajdonság szerint metszetük egyetlen pont:
+$$\{x(\omega)\} = \bigcap_{n=1}^{\infty} I_{y_0, \omega|_n}.$$
+Mivel $(x(\omega), y_0) \in T_{n, \omega|_n} \subset F_n$ teljesül minden $n \ge 1$-re (és $F_0$-ra is), ezért $y_0 = f(x(\omega))$. Ha $\omega \neq \omega'$, akkor az első eltérő $n$ koordinátánál $I_{y_0, \omega|_n} \cap I_{y_0, \omega'|_n} = \emptyset$, tehát $x(\omega) \neq x(\omega')$. A leképezés tehát injektív, és a bizonyítás teljes. $\blacksquare$
+
 > **Definíció (féloldali derivált).** Az $f$ **jobbról differenciálható** $a$-ban, ha értelmezve van az $[a, a + \delta)$-n, és a
 > $$f'_+(a) = \lim_{x \to a+0}\frac{f(x) - f(a)}{x - a}$$
 > határérték létezik és véges. Hasonlóan definiáljuk a **bal oldali deriváltat**, $f'_-(a)$-t.

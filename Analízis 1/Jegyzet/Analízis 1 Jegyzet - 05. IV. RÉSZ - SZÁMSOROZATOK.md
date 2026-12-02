@@ -70,7 +70,7 @@ Numerikusan:
 $$e_1 = 2, \quad e_2 = 2{,}25, \quad e_{10} \approx 2{,}5937, \quad e_{100} \approx 2{,}7048, \quad e_{1000} \approx 2{,}7169,$$
 és a sorozat egyre közelebb kerül a
 $$e = 2{,}718281828\dots$$
-számhoz. Hangsúlyozzuk: ez egyelőre **puszta tapasztalat**, nem bizonyítás. Ahhoz előbb tisztáznunk kell, mit jelent az, hogy „egyre közelebb kerül”. A pénzügyi kérdésre a válasz tehát: a pénzünk nem nő korlátlanul, akármilyen sűrűn tőkésítünk is, legfeljebb $e \approx 2{,}718$ forintunk lehet. (A „folytonos kamatozás” pontos tárgyalása a 86. szakasz differenciálegyenleteinél jön elő.)
+számhoz. Hangsúlyozzuk: ez egyelőre **puszta tapasztalat**, nem bizonyítás. Ahhoz előbb tisztáznunk kell, mit jelent az, hogy „egyre közelebb kerül”. A pénzügyi kérdésre a válasz tehát: a pénzünk nem nő korlátlanul, akármilyen sűrűn tőkésítünk is, legfeljebb $e \approx 2{,}718$ forintunk lehet. (Történeti érdekesség: Jacob Bernoulli 1683-ban éppen ilyen kamatszámítási problémák vizsgálata során fedezte fel az $e$ számot. A „folytonos kamatozás” pontos tárgyalása a 86. szakasz differenciálegyenleteinél jön elő.)
 
 ## 18. A sorozat határértéke
 

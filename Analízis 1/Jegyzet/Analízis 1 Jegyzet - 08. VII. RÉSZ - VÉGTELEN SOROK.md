@@ -136,6 +136,30 @@ A minoráns kritérium szerint a harmonikus sor divergenciájából azonnal köv
 
 **Kitekintés: a sorrend számít!** A $1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots$ váltakozó előjelű harmonikus sor konvergens (összege $\ln 2$). Bernhard Riemann azonban megmutatta, hogy tagjait alkalmas sorrendbe rakva **bármilyen** előre megadott összeget elérhetünk, sőt divergens sort is kaphatunk. Ez éles ellentétben áll a sorozatokkal, amelyek határértékét az átrendezés nem változtatja meg (23. szakasz). Az ok: a pozitív és a negatív tagok külön-külön végtelen összeget adnak, és a sorrend megválasztásával szabályozhatjuk, melyik „végtelen” mikor érvényesül. A sorok átrendezésének részletes elmélete a következő félév anyaga.
 
+### Az $e$ szám sor-előállítása
+
+A 21. szakaszban az $e$ számot az $\left(1 + \frac{1}{n}\right)^n$ sorozat határértékeként definiáltuk. A 85. szakaszban látni fogjuk, hogy az $e^x$ Taylor-sorából $x = 1$-re adódik az $e = \sum_{k=0}^\infty \frac{1}{k!}$ sor-előállítás — ezt azonban már itt, közvetlenül a határérték-definícióból kiindulva is be tudjuk bizonyítani.
+
+> **Tétel.** Az $\displaystyle \sum_{k=0}^{\infty} \frac{1}{k!}$ sor konvergens, és összege az $e$ szám:
+> $$e = 1 + \frac{1}{1!} + \frac{1}{2!} + \dots = \sum_{k=0}^{\infty} \frac{1}{k!}.$$
+
+*Bizonyítás.* Írjuk fel a binomiális tétellel az $\left(1 + \frac{1}{n}\right)^n$ sorozat $n$-edik tagját ($n \in \mathbb{N}$). Minden $0 \le k \le n$ esetén $\binom{n}{k}\frac{1}{n^k} = \frac{1}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$, tehát
+$$\left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k}\cdot 1^{n-k} = \sum_{k=0}^{n}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right),$$
+ahol $k = 0$-ra az üres szorzat értéke $1$ (és $0! = 1$).
+
+*Alsó becslés és a sor konvergenciája.* Rögzítsünk egy tetszőleges $N \in \mathbb{N}$ számot. Minden $n > N$ esetén a szumma $N$-ig tartó részében szereplő összes tényező $1 - \frac{m}{n} > 0$, a maradék tagok ($k = N + 1, \dots, n$) pedig szigorúan pozitívak, így
+$$\left(1 + \frac{1}{n}\right)^n > \sum_{k=0}^{N}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right).$$
+Rögzített $N$ mellett vegyük az $n \to +\infty$ határátmenetet. A jobb oldalon véges sok tényező szorzataiból álló véges összeg van, és minden rögzített $m$-re $1 - \frac{m}{n} \to 1$, ezért a rendezés öröklődése (19. szakasz) és a műveleti szabályok (25. szakasz) alapján
+$$e \ge \sum_{k=0}^{N}\frac{1}{k!}.$$
+Mivel a $\sum_{k=0}^{\infty}\frac{1}{k!}$ sor pozitív tagú, és a részletösszegei minden $N \in \mathbb{N}$-re felülről korlátosak $e$-vel, a 36. szakasz szerint a sor **konvergens**, és az $N \to +\infty$ határátmenettel
+$$\sum_{k=0}^{\infty}\frac{1}{k!} \le e.$$
+
+*Felső becslés.* Másrészt minden $n \in \mathbb{N}$ és $0 \le k \le n$, $0 \le m \le k - 1$ esetén $0 < 1 - \frac{m}{n} \le 1$, ezért
+$$\left(1 + \frac{1}{n}\right)^n = \sum_{k=0}^{n}\frac{1}{k!}\prod_{m=0}^{k-1}\left(1 - \frac{m}{n}\right) \le \sum_{k=0}^{n}\frac{1}{k!} < \sum_{k=0}^{\infty}\frac{1}{k!}.$$
+Itt $n \to +\infty$ határátmenetet véve kapjuk, hogy
+$$e \le \sum_{k=0}^{\infty}\frac{1}{k!}.$$
+A két egyenlőtlenségből következik az állítás: $e = \sum_{k=0}^{\infty}\frac{1}{k!}$. $\blacksquare$
+
 ---
 
 ## A VII. rész összefoglalása
@@ -144,7 +168,7 @@ A minoráns kritérium szerint a harmonikus sor divergenciájából azonnal köv
 - Cauchy-kritérium: a sor pontosan akkor konvergens, ha a késői szeletek $|a_n + \dots + a_m|$ tetszőlegesen kicsik.
 - Szükséges feltétel: konvergens sor tagjai $0$-hoz tartanak. **Nem elégséges** (harmonikus sor).
 - Pozitív tagú sor pontosan akkor konvergens, ha részletösszegei korlátosak; ebből az összehasonlító kritérium.
-- Nevezetes sorok: $\sum q^n = \frac{1}{1-q}$ ($|q| < 1$); $\sum \frac{1}{n(n+1)} = 1$ (teleszkopikus); $\sum \frac{1}{n^2}$ konvergens; $\sum \frac{1}{n} = +\infty$.
+- Nevezetes sorok: $\sum q^n = \frac{1}{1-q}$ ($|q| < 1$); $\sum \frac{1}{n(n+1)} = 1$ (teleszkopikus); $\sum \frac{1}{n^2}$ konvergens; $\sum \frac{1}{n} = +\infty$; $\sum_{k=0}^\infty \frac{1}{k!} = e$.
 
 ## Feladatok a VII. részhez
 

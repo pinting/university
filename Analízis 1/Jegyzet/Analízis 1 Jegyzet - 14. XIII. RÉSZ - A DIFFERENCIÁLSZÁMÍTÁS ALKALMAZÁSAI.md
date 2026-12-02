@@ -132,6 +132,38 @@ mert $|x\sin\frac{1}{x}| \le |x|$. Tehát $f$ mindenütt differenciálható, de 
 
 **Alkalmazás: előjeltáblázatok jogossága.** Ha egy derivált függvénynek egy intervallumon nincs zérushelye, akkor ott állandó előjelű (különben a Darboux-tétel szerint valahol nulla volna). Ezért szabad a függvényvizsgálatnál a derivált zérushelyei közötti intervallumokon egy-egy pontban kiszámolni az előjelet (77. és 82. szakasz).
 
+### Kitekintés: minden intervallumon minden értéket felvevő függvény
+
+A fenti $x^2 \sin\frac{1}{x}$ példa csak egyetlen pontban szakad. Valójában azonban létezik olyan Darboux-tulajdonságú függvény is, amely még csak nem is lokálisan korlátos egyetlen pontban sem — minden nem elfajuló részintervallumon **minden valós értéket** felvesz.
+
+> **Tétel.** Létezik olyan $f : [0, 1] \to \mathbb{R}$ függvény, amely minden nem elfajuló részintervallumon minden $\mathbb{R}$-beli értéket felvesz (így Darboux-tulajdonságú, de sehol sem folytonos).
+
+*Bizonyítás.* Először konstruáljunk egy olyan $\tilde{f} : [0, 1] \to [0, 1]$ függvényt, amely minden nem elfajuló részintervallumon minden $[0, 1]$-beli értéket felvesz.
+
+Minden $x \in [0, 1]$ számot írjunk fel kettes számrendszerben: $x = 0{,}a_{x,1}a_{x,2}a_{x,3}\dots_{(2)}$, ahol ha egy számnak kétféle előállítása van, a véges (nullákra végződő) alakot választjuk (kivéve $x = 1 = 0{,}111\dots_{(2)}$ esetén). Definiáljuk a következő sorozatot és függvényt:
+$$f_n(x) = \frac{a_{x,1} + a_{x,2} + \dots + a_{x,n}}{n}, \qquad \tilde{f}(x) = \limsup_{n \to \infty} f_n(x).$$
+Nyilvánvaló, hogy $0 \le f_n(x) \le 1$, így $\tilde{f}(x) \in [0, 1]$.
+
+Legyen adott egy tetszőleges $y \in [0, 1]$ érték és egy nem elfajuló részintervallum; ennek belsejében van egy zárt $[a, b] \subset [0, 1]$ ($a < b$) intervallum, abban pedig választható egy diadikus részintervallum:
+$$I = \left(\frac{t}{2^{k_0}},\, \frac{t + 1}{2^{k_0}}\right) \subset [a, b]$$
+megfelelő $k_0 \in \mathbb{N}$ és $0 \le t < 2^{k_0}$ mellett (elég $\frac{2}{2^{k_0}} < b - a$-t választani). Megmutatjuk, hogy létezik $x \in I$, amelyre $\tilde{f}(x) = y$.
+
+Ha $x \in I$, akkor $x$ első $k_0$ kettes számrendszerbeli jegye $(a_{x,1}, \dots, a_{x,k_0})$ rögzített (megegyezik $\frac{t}{2^{k_0}}$ véges alakjának első $k_0$ jegyével), míg a $j > k_0$ indexű jegyek szabadon választhatók, feltéve, hogy a sorozat sem csupa $0$-ra, sem csupa $1$-re nem végződik (így $x$ biztosan az $I$ nyílt intervallumba esik, és a megadott alak éppen a választott kanonikus felírása). A $j > k_0$ jegyeket a következő három eset szerint választjuk meg:
+
+1. **Ha $y = 0$:** Legyen $a_{x,j} = 1$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 0$ egyébként ($j > k_0$). Ekkor a sorozat nem végződik sem csupa $0$-ra, sem csupa $1$-re, tehát $x \in I$. Az első $n$ jegy között a $k_0$-on túl legfeljebb $\sqrt{n}$ darab $1$-es van, így $0 \le f_n(x) \le \frac{k_0 + \sqrt{n}}{n} \to 0$, tehát $\tilde{f}(x) = 0 = y$.
+2. **Ha $y = 1$:** Legyen $a_{x,j} = 0$, ha $j = k_0 + m^2$ valamely $m \in \mathbb{N}$-re, és $a_{x,j} = 1$ egyébként ($j > k_0$). Ekkor szintén $x \in I$, és $1 - \frac{k_0 + \sqrt{n}}{n} \le f_n(x) \le 1$, így $f_n(x) \to 1$, tehát $\tilde{f}(x) = 1 = y$.
+3. **Ha $0 < y < 1$:** Válasszunk egy $k_1 > k_0$ indexet úgy, hogy $\frac{a_{x,1} + \dots + a_{x,k_0}}{k_1} < y$, és legyen $a_{x,j} = 0$ minden $k_0 < j \le k_1$ esetén; ekkor $f_{k_1}(x) < y$. Indukcióval, ha $k \ge k_1$-re már definiáltuk $a_{x,1}, \dots, a_{x,k}$-t úgy, hogy $f_k(x) < y$, akkor legyen
+   $$a_{x,k+1} = \begin{cases} 1, & \text{ha } \frac{a_{x,1} + \dots + a_{x,k} + 1}{k + 1} < y, \\ 0, & \text{egyébként.} \end{cases}$$
+   Ha $a_{x,k+1} = 1$, akkor definíció szerint $f_{k+1}(x) < y$; ha $a_{x,k+1} = 0$, akkor $f_{k+1}(x) = \frac{k}{k+1}f_k(x) < y$. Így minden $k \ge k_1$-re teljesül, hogy $f_k(x) < y$, tehát $\limsup_{k \to \infty} f_k(x) \le y$.
+
+   Másrészről állítjuk, hogy minden $k > k_1$-hez létezik olyan $m > k$, amelyre $a_{x,m} = 0$ (különben $a_{x,m} = 1$ lenne minden $m > k$-ra, így $f_m(x) \to 1$, ami ellentmond annak, hogy $f_m(x) < y < 1$). Ha $m > k_1$ és $a_{x,m} = 0$, akkor a definíció szerint
+   $$\frac{a_{x,1} + \dots + a_{x,m-1} + 1}{m} \ge y \implies f_m(x) = \frac{a_{x,1} + \dots + a_{x,m-1}}{m} \ge y - \frac{1}{m}.$$
+   Mivel végtelen sok ilyen $m_j > k_1$ index létezik ($m_j \to \infty$), ezek mentén $f_{m_j}(x) \ge y - \frac{1}{m_j}$, tehát $\limsup_{k \to \infty} f_k(x) \ge y$. Következésképpen $\tilde{f}(x) = y$. Végül jegyezzük meg, hogy végtelen sok $1$-es is szerepel a jegyek között (ha csupa $0$-ra végződne a sorozat, akkor $f_{m_j}(x) \to 0$ volna, ami ellentmond annak, hogy $f_{m_j}(x) \ge y - \frac{1}{m_j} \to y > 0$), így valóban $x \in I$.
+
+Végül válasszunk egy olyan $g : [0, 1] \to \mathbb{R}$ függvényt, amely a $[0, 1]$ intervallumot ráképezi $\mathbb{R}$-re; ilyen például a
+$$g(t) = \begin{cases} \tan\!\left(\pi t - \frac{\pi}{2}\right), & \text{ha } t \in (0, 1), \\ 0, & \text{ha } t \in \{0, 1\}. \end{cases}$$
+Ekkor az $f(x) = g(\tilde{f}(x))$ kompozíció $[0, 1]$ minden nem elfajuló részintervallumán minden valós értéket felvesz. Ebből azonnal következik, hogy $f$ Darboux-tulajdonságú, ugyanakkor egyetlen pontban sem folytonos (hiszen egyetlen pont tetszőlegesen kis környezetében sem korlátos). $\blacksquare$
+
 ## 76. Monotonitási feltételek
 
 A Lagrange-tétel legfontosabb következménye: a derivált előjeléből a függvény monotonitására következtethetünk.
@@ -646,9 +678,9 @@ A lemma szerint (a $k = |x - a|$ választással) a jobb oldal $0$-hoz tart, teh�
 
 **Az exponenciális sor.** Az $e^x$ minden deriváltja $e^x$, és az $x$ és $0$ közötti intervallumon $e^y \le \max(1, e^x) = M$. A tétel szerint tehát minden $x \in \mathbb{R}$-re
 $$e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$$
-Speciálisan $x = 1$-re
-$$e = \sum_{n=0}^{\infty}\frac{1}{n!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \dots,$$
-és ez a sor nagyon gyorsan konvergál, ahogy az előző szakasz 1. példájában láttuk.
+Speciálisan $x = 1$-re visszakapjuk a 37. szakaszban közvetlenül is belátott
+$$e = \sum_{n=0}^{\infty}\frac{1}{n!} = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \dots$$
+sor-előállítást, és ez a sor nagyon gyorsan konvergál, ahogy az előző szakasz 1. példájában láttuk.
 
 **A trigonometrikus sorok.** A $\sin$ és a $\cos$ minden deriváltja $\pm\sin$ vagy $\pm\cos$, tehát abszolút értékben legfeljebb $1$. A tétel $M = 1$-gyel minden $x$-re alkalmazható:
 $$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \dots = \sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n + 1)!},$$
@@ -659,7 +691,7 @@ $$\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \dots = \sum_{
 $$\operatorname{sh}x = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \dots, \qquad \operatorname{ch}x = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \dots$$
 Figyeljük meg: **ugyanazok a tagok, mint a $\sin$ és a $\cos$ soraiban, csak váltakozó előjelek nélkül.** Ez a legmélyebb magyarázata a trigonometrikus és a hiperbolikus függvények közötti párhuzamnak. (Komplex számokkal: ha az $e^x$ sorába $x$ helyett $ix$-et írunk, és felhasználjuk, hogy $i^2 = -1$, akkor a valós rész a $\cos x$, a képzetes rész a $\sin x$ sorát adja — ez az **Euler-formula**, $e^{ix} = \cos x + i\sin x$.)
 
-**Kitekintés: az $e$ irracionális.** Az exponenciális sor segítségével egyszerű bizonyítás adható. Tegyük fel, hogy $e = \frac{p}{q}$ ($p, q \in \mathbb{N}$). Mivel $2 < e < 1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots = 3$, $e$ nem egész, tehát $q \ge 2$. Tekintsük az
+**Kitekintés: az $e$ irracionális (Fourier bizonyítása).** Az exponenciális sor segítségével egyszerű bizonyítás adható. Tegyük fel, hogy $e = \frac{p}{q}$ ($p, q \in \mathbb{N}$). Mivel $2 < e < 1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots = 3$, $e$ nem egész, tehát $q \ge 2$. Tekintsük az
 $$a = q!\left(e - \sum_{k=0}^{q}\frac{1}{k!}\right) = q!\sum_{k=q+1}^{\infty}\frac{1}{k!}$$
 számot. Egyrészt $a$ **egész**: $q!e = (q - 1)!\,p$, és $k \le q$ esetén $\frac{q!}{k!}$ egész. Másrészt $a > 0$, és
 $$a = \frac{1}{q + 1} + \frac{1}{(q + 1)(q + 2)} + \dots < \frac{1}{q + 1} + \frac{1}{(q + 1)^2} + \dots = \frac{1}{q} \le \frac{1}{2}.$$
